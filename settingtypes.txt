@@ -267,6 +267,10 @@ mcl_serverplayer_enable_anticheat (Enable anti-cheat integration for CSM clients
 # that preserves insertion order for events with the same priority/tick.
 mcl_redstone_ordered_event_queue (Enable ordered event queue) bool false
 
+# When enabled, burned out redstone torches will periodically attempt to
+# turn back on instead of staying off permanently.
+mcl_redstone_torch_burnout_recovery (Redstone torch burnout recovery) bool false
+
 [Debugging]
 # If enabled mapgen timings will be dumped to log
 mcl_logging_mapgen (Log chunk generation) bool false

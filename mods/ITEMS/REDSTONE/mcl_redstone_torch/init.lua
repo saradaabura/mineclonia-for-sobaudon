@@ -23,13 +23,17 @@ mcl_torches.register_torch({
 	sounds = mcl_sounds.node_sound_wood_defaults(),
 })
 
+local BURNOUT_RECOVERY = core.settings:get_bool("mcl_redstone_torch_burnout_recovery", false)
+
 local burnout_tab = {}
 
 local function inc_burnout(pos)
 	local h = core.hash_node_position(pos)
 	burnout_tab[h] = (burnout_tab[h] or 0) + 1
 	mcl_redstone.after(30, function()
-		burnout_tab[h] = burnout_tab[h] > 1 and burnout_tab[h] - 1 or nil
+		if burnout_tab[h] then
+			burnout_tab[h] = burnout_tab[h] > 1 and burnout_tab[h] - 1 or nil
+		end
 	end)
 end
 
@@ -44,6 +48,13 @@ for _, name in pairs({ "mcl_redstone_torch:redstone_torch_off", "mcl_redstone_to
 				if mcl_redstone.get_power(pos, core.wallmounted_to_dir(node.param2)) == 0 then
 					if check_burnout(pos) then
 						core.sound_play("fire_extinguish_flame", {pos = pos, gain = 0.25, max_hear_distance = 16}, true)
+						if BURNOUT_RECOVERY then
+							local h = core.hash_node_position(pos)
+							burnout_tab[h] = math.random(0, 3)
+							mcl_redstone.after(32 + math.random(0, 16), function()
+								mcl_redstone.update_node(pos)
+							end)
+						end
 						return
 					end
 
