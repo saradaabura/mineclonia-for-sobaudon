@@ -76,7 +76,7 @@ local function remove_bobber(player, object)
 	end
 end
 
-local function fish(itemstack, player, pointed_thing)
+function mcl_fishing.fish(itemstack, player, pointed_thing)
 	if pointed_thing and pointed_thing.type == "node" then
 		-- Call on_rightclick if the pointed node defines it
 		local rc = mcl_util.call_on_rightclick(itemstack, player, pointed_thing)
@@ -84,11 +84,7 @@ local function fish(itemstack, player, pointed_thing)
 	end
 	local pos = player:get_pos()
 
-	local durability = 65
-	local unbreaking = mcl_enchanting.get_enchantment(itemstack, "unbreaking")
-	if unbreaking > 0 then
-		durability = durability * (unbreaking + 1)
-	end
+	local durability = mcl_util.calculate_durability(itemstack)
 
 	--Check for bobber if so handle.
 	if bobbers[player] then
@@ -354,8 +350,8 @@ core.register_tool("mcl_fishing:fishing_rod", {
 	wield_image = "mcl_fishing_fishing_rod.png^[transformFY^[transformR90",
 	wield_scale = { x = 1.5, y = 1.5, z = 1 },
 	stack_max = 1,
-	on_place = fish,
-	on_secondary_use = fish,
+	on_place = mcl_fishing.fish,
+	on_secondary_use = mcl_fishing.fish,
 	sound = { breaks = "default_tool_breaks" },
 	_mcl_uses = 65,
 	_mcl_toollike_wield = true,
