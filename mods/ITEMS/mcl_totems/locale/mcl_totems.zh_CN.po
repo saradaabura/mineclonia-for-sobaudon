@@ -22,7 +22,7 @@ msgstr "在手持它的时候能保护你免于死亡"
 
 #: mods/ITEMS/mcl_totems/init.lua:12
 msgid ""
-"A totem of undying is a rare artifact which may safe you from certain death."
+"A totem of undying is a rare artifact which may save you from certain death."
 msgstr "不死图腾是一种罕见的神器，它或许能让你免于必死之境。"
 
 #: mods/ITEMS/mcl_totems/init.lua:13

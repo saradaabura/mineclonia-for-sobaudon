@@ -22,7 +22,7 @@ msgstr ""
 
 #: mods/ITEMS/mcl_totems/init.lua:12
 msgid ""
-"A totem of undying is a rare artifact which may safe you from certain death."
+"A totem of undying is a rare artifact which may save you from certain death."
 msgstr ""
 "Тотем безсмертя - рідкісний артефакт, який може врятувати вас від неминучої "
 "смерті."

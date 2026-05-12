@@ -9,7 +9,7 @@ end)
 core.register_craftitem("mcl_totems:totem", {
 	description = S("Totem of Undying"),
 	_tt_help = core.colorize(mcl_colors.GREEN, S("Protects you from death while wielding it")),
-	_doc_items_longdesc = S("A totem of undying is a rare artifact which may safe you from certain death."),
+	_doc_items_longdesc = S("A totem of undying is a rare artifact which may save you from certain death."),
 	_doc_items_usagehelp = S("The totem only works while you hold it in your hand. If you receive fatal damage, you are saved from death and you get a second chance with 1 HP. The totem is destroyed in the process, however."),
 	inventory_image = "mcl_totems_totem.png",
 	wield_image = "mcl_totems_totem.png",
@@ -26,7 +26,8 @@ core.register_craftitem("mcl_totems:totem_wielded", {
 	stack_max = 1,
 })
 
-local particle_colors = {"98BF22", "C49E09", "337D0B", "B0B021", "1E9200"} -- TODO: real MC colors
+-- Yellow/green mix approximating Java Edition totem particles (see minecraft.wiki Totem_of_Undying).
+local particle_colors = { "98BF22", "C49E09", "337D0B", "B0B021", "1E9200" }
 
 -- Save the player from death when holding totem of undying in hand
 mcl_damage.register_modifier(function(obj, damage, reason)
