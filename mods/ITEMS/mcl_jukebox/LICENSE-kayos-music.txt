@@ -1,0 +1,11 @@
+LifelessAI music (bundled OGG files)
+=====================================
+
+The sound files named `mcl_jukebox_kayos_*.ogg` in this mod’s `sounds/`
+directory are recordings by **LifelessAI**, bundled here for in-game
+jukebox playback. They were copied from the rights holder’s local
+`kayos_music` / `kayos_music_contentdb` asset paths on the machine that
+installed this build.
+
+Redistribution outside this game build should follow the rights holder’s
+license.

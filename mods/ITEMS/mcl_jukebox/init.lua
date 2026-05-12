@@ -1,5 +1,6 @@
 local S = core.get_translator(core.get_current_modname())
 local C = core.colorize
+local modpath = core.get_modpath(core.get_current_modname())
 
 mcl_jukebox = {}
 mcl_jukebox.registered_records = {}
@@ -336,6 +337,8 @@ mcl_jukebox.register_record({
 	exclude_from_creeperdrop = true,
 	comparator_signal = 6,
 })
+
+dofile(modpath .. "/kayos_music.lua")
 
 --add backward compatibility
 core.register_alias("mcl_jukebox:record_1", "mcl_jukebox:record_13")
