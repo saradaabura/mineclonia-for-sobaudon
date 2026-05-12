@@ -1,4 +1,4 @@
-local function chech_valid_nodes(name)
+local function check_valid_nodes(name)
 	local valid_nodes = {
 		"mcl_core:barrier",
 		"mcl_core:ice",
@@ -64,7 +64,7 @@ local function check_placement_allowed(node, wdir)
 	if wdir == 0 then
 		return false
 	elseif not defs.buildable_to then
-		if not chech_valid_nodes(name) then
+		if not check_valid_nodes(name) then
 			if wdir == 1 then
 				return check_wdir1_exceptions(name, node.param2)
 			end
