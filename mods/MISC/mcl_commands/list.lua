@@ -4,11 +4,14 @@ core.register_chatcommand("list", {
 	description = S("Show who is logged on"),
 	params = "",
 	privs = {},
-	func = function(name)
-		local players = ""
+	func = function()
+		local names = {}
 		for player in mcl_util.connected_players() do
-			players = players..player:get_player_name().."\n"
+			table.insert(names, player:get_player_name())
 		end
-		core.chat_send_player(name, players)
-	end
+		if #names == 0 then
+			return true, S("No players online.")
+		end
+		return true, table.concat(names, "\n")
+	end,
 })

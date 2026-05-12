@@ -80,29 +80,49 @@ msgstr "在指定位置放置指定方塊"
 msgid "Invalid node"
 msgstr "無效方塊"
 
-#: mods/MISC/mcl_commands/setblock.lua:18
-msgid "@1 spawned."
-msgstr "@1 已生成。"
+#: mods/MISC/mcl_commands/setblock.lua:20
+msgid "Block set at @1: @2."
+msgstr "在 @1 設置方塊：@2"
 
 #: mods/MISC/mcl_commands/setblock.lua:20
 msgid "Invalid parameters (see /help setblock)"
 msgstr "無效參數（見 /help setblock）"
 
 #: mods/MISC/mcl_commands/sound.lua:4
-msgid "<sound> <target>"
-msgstr "<sound> <target>"
+msgid "<sound> <player>"
+msgstr "<sound> <player>"
 
 #: mods/MISC/mcl_commands/sound.lua:5
-msgid "Play a sound. Arguments: <sound>: name of the sound. <target>: Target."
-msgstr "播放聲音。參數 <sound>：聲音名稱：參數 <target>：目標玩家。"
+msgid "Play a sound for a player. Arguments: <sound>: internal sound name. <player>: exact online player name."
+msgstr "Play a sound for a player. Arguments: <sound>: internal sound name. <player>: exact online player name."
+
+#: mods/MISC/mcl_commands/sound.lua:15
+msgid "Missing sound name (see /help playsound)"
+msgstr "Missing sound name (see /help playsound)"
 
 #: mods/MISC/mcl_commands/sound.lua:18
-msgid "Sound name is invalid!"
-msgstr "無效的聲音名稱！"
+msgid "Missing target player (see /help playsound)"
+msgstr "Missing target player (see /help playsound)"
 
-#: mods/MISC/mcl_commands/sound.lua:23
-msgid "Target is invalid!!"
-msgstr "無效的目標！"
+#: mods/MISC/mcl_commands/sound.lua:24
+msgid "Sound name is invalid!"
+msgstr "Sound name is invalid!"
+
+#: mods/MISC/mcl_commands/sound.lua:29
+msgid "Target is invalid!"
+msgstr "Target is invalid!"
+
+#: mods/MISC/mcl_commands/sound.lua:32
+msgid "Played @1 for @2."
+msgstr "Played @1 for @2."
+
+#: mods/MISC/mcl_commands/list.lua:13
+msgid "No players online."
+msgstr "No players online."
+
+#: mods/MISC/mcl_commands/seed.lua:9
+msgid "Seed: [@1@2]"
+msgstr "Seed: [@1@2]"
 
 #: mods/MISC/mcl_commands/summon.lua:8
 msgid "Only peaceful mobs allowed!"

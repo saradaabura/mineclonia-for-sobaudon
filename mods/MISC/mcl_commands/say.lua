@@ -9,10 +9,10 @@ core.register_chatcommand("say", {
 	description = S("Send a message to every player"),
 	privs = {announce=true},
 	func = function(name, param)
-		if not param then
+		if not param or param == "" then
 			return false, S("Invalid usage, see /help say.")
 		end
-		core.chat_send_all(("["..name.."] "..param))
+		core.chat_send_all("[" .. name .. "] " .. param)
 		return true
 	end,
 })

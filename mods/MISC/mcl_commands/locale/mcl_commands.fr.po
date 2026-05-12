@@ -82,29 +82,49 @@ msgstr "Placer le noeud à une position donnée"
 msgid "Invalid node"
 msgstr "Noeud non valide"
 
-#: mods/MISC/mcl_commands/setblock.lua:18
-msgid "@1 spawned."
-msgstr "@1 est apparu."
+#: mods/MISC/mcl_commands/setblock.lua:20
+msgid "Block set at @1: @2."
+msgstr "Bloc défini à @1 : @2"
 
 #: mods/MISC/mcl_commands/setblock.lua:20
 msgid "Invalid parameters (see /help setblock)"
 msgstr "Paramètres invalides (voir /help setblock)"
 
 #: mods/MISC/mcl_commands/sound.lua:4
-msgid "<sound> <target>"
-msgstr "<sound> <target>"
+msgid "<sound> <player>"
+msgstr "<sound> <joueur>"
 
 #: mods/MISC/mcl_commands/sound.lua:5
-msgid "Play a sound. Arguments: <sound>: name of the sound. <target>: Target."
-msgstr "Jouer un son. Arguments : <sound> : nom du son. <target> : cible."
+msgid "Play a sound for a player. Arguments: <sound>: internal sound name. <player>: exact online player name."
+msgstr "Joue un son pour un joueur. Arguments : <sound> : nom interne du son. <player> : nom exact du joueur connecté."
+
+#: mods/MISC/mcl_commands/sound.lua:15
+msgid "Missing sound name (see /help playsound)"
+msgstr "Nom du son manquant (voir /help playsound)"
 
 #: mods/MISC/mcl_commands/sound.lua:18
+msgid "Missing target player (see /help playsound)"
+msgstr "Joueur cible manquant (voir /help playsound)"
+
+#: mods/MISC/mcl_commands/sound.lua:24
 msgid "Sound name is invalid!"
 msgstr "Le nom du son n'est pas valide !"
 
-#: mods/MISC/mcl_commands/sound.lua:23
-msgid "Target is invalid!!"
+#: mods/MISC/mcl_commands/sound.lua:29
+msgid "Target is invalid!"
 msgstr "La cible n'est pas valide !"
+
+#: mods/MISC/mcl_commands/sound.lua:32
+msgid "Played @1 for @2."
+msgstr "@1 joué pour @2."
+
+#: mods/MISC/mcl_commands/list.lua:13
+msgid "No players online."
+msgstr "Aucun joueur en ligne."
+
+#: mods/MISC/mcl_commands/seed.lua:9
+msgid "Seed: [@1@2]"
+msgstr "Graine : [@1@2]"
 
 #: mods/MISC/mcl_commands/summon.lua:8
 msgid "Only peaceful mobs allowed!"

@@ -14,8 +14,9 @@ core.register_chatcommand("setblock", {
 			if itemstack:is_empty() or not core.registered_nodes[itemstack:get_name()] then
 				return false, S("Invalid node")
 			end
-			core.set_node(p, {name=nodestring})
-			return true, S("@1 spawned.", nodestring)
+			core.set_node(p, {name = nodestring})
+			local posstr = core.pos_to_string(vector.new(p.x, p.y, p.z))
+			return true, S("Block set at @1: @2.", posstr, nodestring)
 		end
 		return false, S("Invalid parameters (see /help setblock)")
 	end,

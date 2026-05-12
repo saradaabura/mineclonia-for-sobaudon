@@ -79,32 +79,51 @@ msgstr "Node (Block) an der gegebenen Position platzieren"
 
 #: mods/MISC/mcl_commands/setblock.lua:15
 msgid "Invalid node"
-msgstr "Unültiger Node"
+msgstr "Ungültiger Node"
 
-#: mods/MISC/mcl_commands/setblock.lua:18
-msgid "@1 spawned."
-msgstr "@1 gespawnt."
+#: mods/MISC/mcl_commands/setblock.lua:20
+msgid "Block set at @1: @2."
+msgstr "Block bei @1 gesetzt: @2."
 
 #: mods/MISC/mcl_commands/setblock.lua:20
 msgid "Invalid parameters (see /help setblock)"
 msgstr "Ungültige Parameter (siehe „/help setblock”)"
 
 #: mods/MISC/mcl_commands/sound.lua:4
-msgid "<sound> <target>"
-msgstr "<sound> <target>"
+msgid "<sound> <player>"
+msgstr "<sound> <player>"
 
 #: mods/MISC/mcl_commands/sound.lua:5
-msgid "Play a sound. Arguments: <sound>: name of the sound. <target>: Target."
-msgstr ""
-"Einen Ton abspielen. Argumente: <sound>: Name des Sounds. <target>: Ziel."
+msgid "Play a sound for a player. Arguments: <sound>: internal sound name. <player>: exact online player name."
+msgstr "Spielt einen Sound für einen Spieler ab. Argumente: <sound>: interner Soundname. <player>: exakter Spielername (online)."
+
+#: mods/MISC/mcl_commands/sound.lua:15
+msgid "Missing sound name (see /help playsound)"
+msgstr "Soundname fehlt (siehe „/help playsound“)"
 
 #: mods/MISC/mcl_commands/sound.lua:18
+msgid "Missing target player (see /help playsound)"
+msgstr "Zielspieler fehlt (siehe „/help playsound“)"
+
+#: mods/MISC/mcl_commands/sound.lua:24
 msgid "Sound name is invalid!"
 msgstr "Soundname ist ungültig!"
 
-#: mods/MISC/mcl_commands/sound.lua:23
-msgid "Target is invalid!!"
+#: mods/MISC/mcl_commands/sound.lua:29
+msgid "Target is invalid!"
 msgstr "Ziel ist ungültig!"
+
+#: mods/MISC/mcl_commands/sound.lua:32
+msgid "Played @1 for @2."
+msgstr "@1 für @2 abgespielt."
+
+#: mods/MISC/mcl_commands/list.lua:13
+msgid "No players online."
+msgstr "Keine Spieler online."
+
+#: mods/MISC/mcl_commands/seed.lua:9
+msgid "Seed: [@1@2]"
+msgstr "Seed: [@1@2]"
 
 #: mods/MISC/mcl_commands/summon.lua:8
 msgid "Only peaceful mobs allowed!"

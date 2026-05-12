@@ -82,31 +82,49 @@ msgstr "Establecer nodo en la posición dada"
 msgid "Invalid node"
 msgstr "Nodo no válido"
 
-#: mods/MISC/mcl_commands/setblock.lua:18
-msgid "@1 spawned."
-msgstr "@1 generado."
+#: mods/MISC/mcl_commands/setblock.lua:20
+msgid "Block set at @1: @2."
+msgstr "Bloque colocado en @1: @2"
 
 #: mods/MISC/mcl_commands/setblock.lua:20
 msgid "Invalid parameters (see /help setblock)"
 msgstr "Parámetros no válidos (Revisa el comando \"/help setblock\")"
 
 #: mods/MISC/mcl_commands/sound.lua:4
-msgid "<sound> <target>"
-msgstr "<sound> <target>"
+msgid "<sound> <player>"
+msgstr "<sound> <jugador>"
 
 #: mods/MISC/mcl_commands/sound.lua:5
-msgid "Play a sound. Arguments: <sound>: name of the sound. <target>: Target."
-msgstr ""
-"Reproduce un sonido. Argumentos: <sound>: nombre del sonido. <target>: "
-"objetivo."
+msgid "Play a sound for a player. Arguments: <sound>: internal sound name. <player>: exact online player name."
+msgstr "Reproduce un sonido para un jugador. Argumentos: <sound>: nombre interno del sonido. <player>: nombre exacto del jugador conectado."
+
+#: mods/MISC/mcl_commands/sound.lua:15
+msgid "Missing sound name (see /help playsound)"
+msgstr "Falta el nombre del sonido (ver /help playsound)"
 
 #: mods/MISC/mcl_commands/sound.lua:18
+msgid "Missing target player (see /help playsound)"
+msgstr "Falta el jugador objetivo (ver /help playsound)"
+
+#: mods/MISC/mcl_commands/sound.lua:24
 msgid "Sound name is invalid!"
 msgstr "¡El nombre del sonido no es válido!"
 
-#: mods/MISC/mcl_commands/sound.lua:23
-msgid "Target is invalid!!"
-msgstr "¡¡El objetivo no es válido!!"
+#: mods/MISC/mcl_commands/sound.lua:29
+msgid "Target is invalid!"
+msgstr "¡El objetivo no es válido!"
+
+#: mods/MISC/mcl_commands/sound.lua:32
+msgid "Played @1 for @2."
+msgstr "Se reprodujo @1 para @2."
+
+#: mods/MISC/mcl_commands/list.lua:13
+msgid "No players online."
+msgstr "No hay jugadores en línea."
+
+#: mods/MISC/mcl_commands/seed.lua:9
+msgid "Seed: [@1@2]"
+msgstr "Semilla: [@1@2]"
 
 #: mods/MISC/mcl_commands/summon.lua:8
 msgid "Only peaceful mobs allowed!"

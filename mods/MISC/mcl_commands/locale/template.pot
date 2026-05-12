@@ -85,8 +85,8 @@ msgstr ""
 msgid "Invalid node"
 msgstr ""
 
-#: mods/MISC/mcl_commands/setblock.lua:18
-msgid "@1 spawned."
+#: mods/MISC/mcl_commands/setblock.lua:20
+msgid "Block set at @1: @2."
 msgstr ""
 
 #: mods/MISC/mcl_commands/setblock.lua:20
@@ -94,19 +94,39 @@ msgid "Invalid parameters (see /help setblock)"
 msgstr ""
 
 #: mods/MISC/mcl_commands/sound.lua:4
-msgid "<sound> <target>"
+msgid "<sound> <player>"
 msgstr ""
 
 #: mods/MISC/mcl_commands/sound.lua:5
-msgid "Play a sound. Arguments: <sound>: name of the sound. <target>: Target."
+msgid "Play a sound for a player. Arguments: <sound>: internal sound name. <player>: exact online player name."
+msgstr ""
+
+#: mods/MISC/mcl_commands/sound.lua:15
+msgid "Missing sound name (see /help playsound)"
 msgstr ""
 
 #: mods/MISC/mcl_commands/sound.lua:18
+msgid "Missing target player (see /help playsound)"
+msgstr ""
+
+#: mods/MISC/mcl_commands/sound.lua:24
 msgid "Sound name is invalid!"
 msgstr ""
 
-#: mods/MISC/mcl_commands/sound.lua:23
-msgid "Target is invalid!!"
+#: mods/MISC/mcl_commands/sound.lua:29
+msgid "Target is invalid!"
+msgstr ""
+
+#: mods/MISC/mcl_commands/sound.lua:32
+msgid "Played @1 for @2."
+msgstr ""
+
+#: mods/MISC/mcl_commands/list.lua:13
+msgid "No players online."
+msgstr ""
+
+#: mods/MISC/mcl_commands/seed.lua:9
+msgid "Seed: [@1@2]"
 msgstr ""
 
 #: mods/MISC/mcl_commands/summon.lua:8
