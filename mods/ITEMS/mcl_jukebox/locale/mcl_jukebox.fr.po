@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Luanti textdomain mcl_jukebox x.x.x\n"
 "Report-Msgid-Bugs-To: no@example.com\n"
-"POT-Creation-Date: 2026-04-01 20:58+0200\n"
+"POT-Creation-Date: 2026-04-01 21:41+0200\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -24,15 +24,12 @@ msgstr ""
 "Un disque de musique contient une seule piste musicale qui peut être "
 "utilisée dans un juke-box pour lire de la musique."
 
-#: mods/ITEMS/mcl_jukebox/init.lua:31
+#: mods/ITEMS/mcl_jukebox/init.lua:32 mods/ITEMS/mcl_jukebox/init.lua:34
 msgid ""
 "Place a music disc into an empty jukebox to play the music. Use the jukebox "
-"again to retrieve the music disc. The music can only be heard by you, not by "
-"other players."
+"again to retrieve the music disc. Players within about @1 blocks of the "
+"jukebox can hear the music."
 msgstr ""
-"Placez un disque de musique dans un juke-box vide pour lire la musique. "
-"Utilisez à nouveau le juke-box pour récupérer le disque de musique. La "
-"musique ne peut être entendue que par vous, pas par les autres joueurs."
 
 #: mods/ITEMS/mcl_jukebox/init.lua:34
 msgid "@1—@2"
@@ -56,13 +53,9 @@ msgstr ""
 "Les juke-box diffusent de la musique lorsqu'ils sont fournis avec un disque "
 "de musique."
 
-#: mods/ITEMS/mcl_jukebox/init.lua:160
+#: mods/ITEMS/mcl_jukebox/init.lua:238 mods/ITEMS/mcl_jukebox/init.lua:240
 msgid ""
 "Place a music disc into an empty jukebox to insert the music disc and play "
 "music. If the jukebox already has a music disc, you will retrieve this music "
-"disc first. The music can only be heard by you, not by other players."
+"disc first. Players within about @1 blocks of the jukebox can hear the music."
 msgstr ""
-"Placez un disque de musique dans un juke-box vide pour insérer le disque de "
-"musique et lire de la musique. Si le juke-box possède déjà un disque de "
-"musique, vous allez d'abord récupérer ce disque de musique. La musique ne "
-"peut être entendue que par vous, pas par les autres joueurs."
