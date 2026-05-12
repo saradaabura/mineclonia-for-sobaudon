@@ -197,7 +197,7 @@ function core.handle_node_drops(pos, drops, digger)
 			local chance = fortune_drop.chance or fortune_drop.get_chance and fortune_drop.get_chance(fortune_level)
 			if not chance or math.random() < chance then
 				drops = discrete_uniform_distribution(fortune_drop.multiply and drops or fortune_drop.items, min_count, max_count, fortune_drop.cap)
-			elseif fortune_drop.override then
+			elseif fortune_drop.override or fortune_drop.overwrite then
 				drops = {}
 			end
 		else

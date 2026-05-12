@@ -13,8 +13,12 @@ core.register_on_joinplayer(function(player)
 	local pn = player:get_player_name()
 	local pm = player:get_meta()
 	local last_confirm = pm:get_int("mcla_last_confirmed_unsupported_protocol")
-	local current_protocol = core.get_player_information(pn).protocol_version
-	local skip_nag = core.get_player_information and current_protocol >= minimum_required_protocol_version
+	local info = core.get_player_information and core.get_player_information(pn)
+	if not info then
+		return
+	end
+	local current_protocol = info.protocol_version or 0
+	local skip_nag = current_protocol >= minimum_required_protocol_version
 	if not skip_nag and last_confirm < current_protocol then
 		core.show_formspec(pn, "mcl_init:version_nagscreen", table.concat({
 			"formspec_version[4]",
@@ -34,7 +38,8 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 
 	local pn = player:get_player_name()
 	local pm = player:get_meta()
-	local current_protocol = core.get_player_information(pn).protocol_version
+	local info = core.get_player_information and core.get_player_information(pn)
+	local current_protocol = info and info.protocol_version or 0
 	if fields.leave then
 		core.kick_player(pn, fs_title)
 	elseif fields.notagain then

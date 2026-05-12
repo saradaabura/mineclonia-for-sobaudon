@@ -820,7 +820,13 @@ local function ground_height (context, node)
 	if fixed then
 		return fixed + below.y
 	else
-		local boxes = core.get_node_boxes ("collision_box", below)
+		-- Pass node table: native get_node_boxes can error on some nodes / edges
+		-- without it (see mineclonia #4409).
+		local noderef = core.get_node (below)
+		local ok, boxes = pcall (core.get_node_boxes, "collision_box", below, noderef)
+		if not ok or type (boxes) ~= "table" or #boxes == 0 then
+			return below.y + 1
+		end
 		local y = 0
 
 		for _, box in ipairs (boxes) do

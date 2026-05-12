@@ -262,7 +262,7 @@ mcl_flowers.fortune_wheat_seed_drop = {
 	min_count = 1,
 	max_count = 1,
 	factor = 2,
-	overwrite = true,
+	override = true,
 }
 
 mcl_flowers.add_large_plant("double_grass", {
