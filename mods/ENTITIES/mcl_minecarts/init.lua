@@ -631,6 +631,16 @@ function mcl_minecarts.place_minecart(itemstack, pointed_thing, placer)
 		mcl_redstone.swap_node(railpos, newnode)
 	end
 
+	-- One minecart per rail cell (avoids stacking / dispenser overlap; see mineclonia #426).
+	for obj in core.objects_inside_radius(railpos, 0.55) do
+		if not obj:is_player() then
+			local le = obj:get_luaentity()
+			if le and le.name and string.sub(le.name, 1, 14) == "mcl_minecarts:" then
+				return itemstack
+			end
+		end
+	end
+
 	local entity_id = entity_mapping[itemstack:get_name()]
 	local cart = core.add_entity(railpos, entity_id)
 	if not cart or not cart:get_pos() then return end
@@ -685,7 +695,6 @@ local function register_craftitem(itemstring, entity_id, description, tt_help, l
 			-- Place minecart as entity on rail. If there's no rail, just drop it.
 			local placed
 			if core.get_item_group(dropnode.name, "rail") ~= 0 then
-				-- FIXME: This places minecarts even if the spot is already occupied
 				local pointed_thing = { under = droppos, above = { x=droppos.x, y=droppos.y+1, z=droppos.z } }
 				placed = mcl_minecarts.place_minecart(stack, pointed_thing)
 			end
