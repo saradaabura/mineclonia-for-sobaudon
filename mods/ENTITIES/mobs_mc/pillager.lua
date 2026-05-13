@@ -276,6 +276,12 @@ end
 -- Pillager AI.
 ------------------------------------------------------------------------
 
+local function pillager_target_iron_golem (_, _, _, luaentity)
+	return luaentity
+		and luaentity.name == "mobs_mc:iron_golem"
+		and not luaentity._outpost_caged
+end
+
 pillager.ai_functions = {
 	illager.check_locked_target,
 	illager.check_recover_banner,
@@ -295,9 +301,8 @@ pillager._targeting_rules = {
 		"mobs_mc:villager",
 		"mobs_mc:wandering_trader",
 	}, nil, nil, nil),
-	mcl_mobs.build_nearest_target_rule ("mobs_mc:iron_golem", {
-		"mobs_mc:iron_golem",
-	}, nil, nil, nil),
+	mcl_mobs.build_nearest_target_rule ("mobs_mc:iron_golem", pillager_target_iron_golem, nil,
+					    nil, nil),
 	mcl_mobs.build_alert_receiver_rule (),
 }
 

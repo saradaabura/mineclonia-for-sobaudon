@@ -672,20 +672,21 @@ mcl_craftguide.add_search_filter("groups", function(item, groups)
 end)
 
 local function search(data)
-	local filter = data.filter
+	local filter = data.filter or ""
+	local filter_key = string.lower(filter)
 
-	if searches[filter] then
-		data.items = searches[filter]
+	if searches[filter_key] then
+		data.items = searches[filter_key]
 		return
 	end
 
 	local filtered_list, c = {}, 0
 	local extras = "^(.-)%+([%w_]+)=([%w_,]+)"
-	local search_filter = next(search_filters) and string.match(filter, extras)
+	local search_filter = next(search_filters) and string.match(filter_key, extras)
 	local filters = {}
 
 	if search_filter then
-		for filter_name, values in string.gmatch(filter, string.sub(extras, 6, -1)) do
+		for filter_name, values in string.gmatch(filter_key, string.sub(extras, 6, -1)) do
 			if search_filters[filter_name] then
 				values = string.split(values, ",")
 				filters[filter_name] = values
@@ -698,7 +699,7 @@ local function search(data)
 		local def  = core.registered_items[item]
 		if def then
 			local desc = string.lower(core.get_translated_string(data.lang_code, def.description))
-			local search_in = item .. desc
+			local search_in = string.lower(item) .. desc
 			local to_add
 
 			if search_filter then
@@ -708,7 +709,7 @@ local function search(data)
 						string.find(search_in, search_filter, 1, true))
 				end
 			else
-				to_add = string.find(search_in, filter, 1, true)
+				to_add = string.find(search_in, filter_key, 1, true)
 			end
 
 			if to_add then
@@ -720,10 +721,10 @@ local function search(data)
 
 	if not next(recipe_filters) then
 		-- Cache the results only if searched 2 times
-		if searches[filter] == nil then
-			searches[filter] = false
+		if searches[filter_key] == nil then
+			searches[filter_key] = false
 		else
-			searches[filter] = filtered_list
+			searches[filter_key] = filtered_list
 		end
 	end
 

@@ -148,7 +148,7 @@ function mcl_structures.find_highest_y(pp)
 	return y
 end
 
-function mcl_structures.spawn_mobs(mob, spawnon, p1 ,p2 ,_ ,n , water)
+function mcl_structures.spawn_mobs(mob, spawnon, p1 ,p2 ,_ ,n , water, extra_sdata)
 	n = n or 1
 	local sp = {}
 	if water then
@@ -166,7 +166,13 @@ function mcl_structures.spawn_mobs(mob, spawnon, p1 ,p2 ,_ ,n , water)
 		if not peaceful and i <= n then
 			local pos = vector.offset(node,0,1,0)
 			if pos then
-				local sdata = core.serialize ({_structure_generation_spawn = true,})
+				local data = { _structure_generation_spawn = true, }
+				if extra_sdata then
+					for k, v in pairs (extra_sdata) do
+						data[k] = v
+					end
+				end
+				local sdata = core.serialize (data)
 				local obj = core.add_entity(vector.offset(pos,0,-0.5,0),mob, sdata)
 				if obj then
 					local entity = obj:get_luaentity ()
