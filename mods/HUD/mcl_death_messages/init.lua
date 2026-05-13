@@ -143,22 +143,27 @@ mcl_death_messages = {
 	},
 }
 
+local function death_display_name(obj)
+	return mcl_util.sanitize_utf8_display(mcl_util.get_object_name(obj))
+end
+
 local function get_item_killer_message(obj, messages, reason)
 	if messages.item then
 		local wielded = mcl_util.get_wielditem(reason.source)
-		local itemname = wielded:get_meta():get_string("name")
+		local rawname = wielded:get_meta():get_string("name")
+		local itemname = mcl_util.sanitize_utf8_display(rawname)
 		if itemname ~= "" then
 			itemname = "[" .. itemname .. "]"
 			if mcl_enchanting.is_enchanted(wielded:get_name()) then
 				itemname = core.colorize(mcl_colors.AQUA, itemname)
 			end
-			return S(messages.item, mcl_util.get_object_name(obj), mcl_util.get_object_name(reason.source), itemname)
+			return S(messages.item, death_display_name(obj), death_display_name(reason.source), itemname)
 		end
 	end
 end
 
 local function get_plain_killer_message(obj, messages, reason)
-	return messages.killer and S(messages.killer, mcl_util.get_object_name(obj), mcl_util.get_object_name(reason.source))
+	return messages.killer and S(messages.killer, death_display_name(obj), death_display_name(reason.source))
 end
 
 local function get_killer_message(obj, messages, reason)
@@ -167,18 +172,18 @@ end
 
 local function get_assist_message(obj, messages, _)
 	if messages.assist and mcl_death_messages.assist[obj] then
-		return S(messages.assist, mcl_util.get_object_name(obj), mcl_death_messages.assist[obj].name)
+		return S(messages.assist, death_display_name(obj), mcl_death_messages.assist[obj].name)
 	end
 end
 
 local function get_plain_message(obj, messages, _)
 	if messages.plain then
-		return S(messages.plain, mcl_util.get_object_name(obj))
+		return S(messages.plain, death_display_name(obj))
 	end
 end
 
 local function get_fallback_message(obj, _, reason)
-	return "mcl_death_messages.messages." .. reason.type .. " " .. mcl_util.get_object_name(obj)
+	return "mcl_death_messages.messages." .. reason.type .. " " .. death_display_name(obj)
 end
 
 mcl_damage.register_on_death(function(obj, reason)
@@ -217,7 +222,7 @@ end)
 mcl_damage.register_on_damage(function(obj, damage, reason)
       if mcl_util.get_hp (obj) - damage > 0 then
 		if reason.source then
-			mcl_death_messages.assist[obj] = {name = mcl_util.get_object_name(reason.source), timeout = 5}
+			mcl_death_messages.assist[obj] = {name = death_display_name(reason.source), timeout = 5}
 		else
 			mcl_death_messages.assist[obj] = nil
 		end

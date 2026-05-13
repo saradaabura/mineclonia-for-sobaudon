@@ -261,9 +261,10 @@ function mcl_sus_nodes.get_random_item(pos)
 				if #lootitems > 0 then
 					return lootitems[1]
 				end
-			else
-				return sus_drops_default[pr:next(1, #sus_drops_default)]
 			end
+			-- No structure / levelgen archaeology metadata: player-placed or
+			-- otherwise unseeded suspicious blocks must not yield random loot.
+			return nil
 		end
 	end
 end
@@ -434,11 +435,11 @@ core.register_entity("mcl_sus_nodes:item_entity", {
 core.register_tool("mcl_sus_nodes:brush", {
 	description = S("Brush"),
 	_doc_items_longdesc = S("Brushes are used in archeology to discover hidden items"),
-	_doc_items_usagehelp = S("Use the brush on a suspicious node to uncover its secrets"),
+	_doc_items_usagehelp = S("Right-click (place) the brush on a suspicious block to uncover its contents."),
 	_doc_items_hidden = false,
 	inventory_image = "mcl_sus_nodes_brush.png",
 	groups = { tool=2, brush = 1, dig_speed_class=0, enchantability=-1 },
-	on_use = brush_node,
+	on_place = brush_node,
 	sound = { breaks = "default_tool_breaks" },
 	_mcl_toollike_wield = true,
 	_mcl_uses = 64

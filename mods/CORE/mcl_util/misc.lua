@@ -244,3 +244,17 @@ end
 function mcl_util.lcg_next (a, c, m, state)
 	return (a * state + c) % m
 end
+
+--- Replace invalid UTF-8 so strings are safe for gettext / chat (issue #4244).
+function mcl_util.sanitize_utf8_display(s)
+	if type(s) ~= "string" or s == "" then
+		return s
+	end
+	if type(utf8) == "table" and utf8.len then
+		local len = utf8.len(s)
+		if not len then
+			return "?"
+		end
+	end
+	return s
+end
