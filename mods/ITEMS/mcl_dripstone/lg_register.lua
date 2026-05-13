@@ -644,13 +644,13 @@ local function generate_large_dripstone (parms, rng, wind)
 	local radius, scale, bluntness
 		= parms.radius, parms.scale, parms.bluntness
 	local dir = parms.dir
-	local y, origin_y = parms.origin_y, parms.origin_y
-	local x, z = parms.origin_x, parms.origin_z
-	local max = parms.is_stalagmite	and (index_heightmap (x, z, true)) or huge
+	local origin_y = parms.origin_y
+	local ox, oz = parms.origin_x, parms.origin_z
+	local max = parms.is_stalagmite	and (index_heightmap (ox, oz, true)) or huge
 	for dx = -radius, radius do
 		for dz = -radius, radius do
 			local dist = mathsqrt (dx * dx + dz * dz)
-			local x, z = x + dx, z + dz
+			local col_x, col_z = ox + dx, oz + dz
 			if dist <= radius then
 				local height = dripstone_height (dist, radius,
 								 scale, bluntness)
@@ -661,19 +661,18 @@ local function generate_large_dripstone (parms, rng, wind)
 					end
 
 					local placed = false
-					for y = y, mathmin (y + (height - 1) * dir, max), dir do
-						local x = x
-						local z = z
+					for y = origin_y, mathmin (origin_y + (height - 1) * dir, max), dir do
+						local wx, wz = col_x, col_z
 						if wind then
-							x = floor (x + (origin_y - y) * wind.x)
-							z = floor (z + (origin_y - y) * wind.z)
+							wx = floor (col_x + (origin_y - y) * wind.x)
+							wz = floor (col_z + (origin_y - y) * wind.z)
 						end
-						if air_water_or_lava_p (x, y, z) then
+						if air_water_or_lava_p (wx, y, wz) then
 							placed = true
-							set_block (x, y, z, cid_dripstone_block, 0)
+							set_block (wx, y, wz, cid_dripstone_block, 0)
 						elseif placed then
 							-- Cut short by stone.
-							if dripstone_replaceable_p (x, y, z) then
+							if dripstone_replaceable_p (wx, y, wz) then
 								break
 							end
 						end

@@ -14,7 +14,7 @@ This function is a simplified version of core.rotate_and_place.
 The Minetest function is seen as inappropriate because this includes mirror
 images of possible orientations, causing problems with pillar shadings.
 ]]
-function mcl_util.rotate_axis_and_place(itemstack, placer, pointed_thing, infinitestacks, _)
+function mcl_util.rotate_axis_and_place(itemstack, placer, pointed_thing, infinitestacks, invert_wall)
 	local rc = mcl_util.call_on_rightclick(itemstack, placer, pointed_thing)
 	if rc then return rc end
 
@@ -58,9 +58,9 @@ function mcl_util.rotate_axis_and_place(itemstack, placer, pointed_thing, infini
 	if is_y then
 		p2 = 0
 	elseif is_x then
-		p2 = 12
+		p2 = invert_wall and 6 or 12
 	elseif is_z then
-		p2 = 6
+		p2 = invert_wall and 12 or 6
 	end
 	core.set_node(pos, {name = wield_name, param2 = p2})
 
