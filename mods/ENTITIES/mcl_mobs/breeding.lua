@@ -397,7 +397,7 @@ function mob_class:follow_herd (pos)
 end
 
 ----------------------------------------------------------------------------------
--- Tamable mob interaction with owners.  FIXME: why is this in breeding.lua?
+-- Tamable mob interaction with owners.  NOTE: lives here historically with herd/tame helpers.
 ----------------------------------------------------------------------------------
 
 function mob_class:stay ()

@@ -196,7 +196,7 @@ mcl_player.register_globalstep(function(player, dtime)
 			* Not on or at climbable
 			* On walkable
 			* Not on disable_jump
-		FIXME: This code is pretty hacky and it is possible to miss some jumps or detect false
+		NOTE: This code is pretty hacky and it is possible to miss some jumps or detect false
 		jumps because of delays, rounding errors, etc.
 		What this code *really* needs is some kind of jumping “callback” which this engine lacks
 		as of 0.4.15.
