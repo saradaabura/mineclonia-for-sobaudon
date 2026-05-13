@@ -528,8 +528,11 @@ local function enderman_ungrief (self, self_pos, dtime)
 
 		local node_below = vector.offset (place_pos, 0, -1, 0)
 
-		-- Also check to see if protected.
-		if core.get_node (place_pos).name == "air"
+		-- Do not place blocks in the nether roof void band (#4111).
+		if mcl_worlds.pos_to_dimension (place_pos) == "nether"
+				and place_pos.y > mcl_vars.mg_nether_max - 6 then
+			-- skip placement this tick
+		elseif core.get_node (place_pos).name == "air"
 			and not core.is_protected (place_pos, "")
 		-- and whether the node below is sturdy.
 			and self:is_up_face_sturdy (node_below) then

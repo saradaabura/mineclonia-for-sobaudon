@@ -26,6 +26,8 @@ mcl_damage = {
 		falling_node = {},	-- this is falling_block in MC
 		spit = {is_projectile = true},
 		mob = {},
+		-- Bee / hive sting without an attacking entity (see mcl_beehives)
+		bee_sting = {},
 		player = {},
 		arrow = {is_projectile = true},
 		fireball = {is_projectile = true, is_fire = true},

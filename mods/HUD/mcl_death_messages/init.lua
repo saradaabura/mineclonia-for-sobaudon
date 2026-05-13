@@ -40,6 +40,10 @@ mcl_death_messages = {
 			plain = NS("@1 was pricked to death"),
 			assist = NS("@1 walked into a cactus whilst trying to escape @2"),
 		},
+		bee_sting = {
+			plain = NS("@1 was stung to death"),
+			assist = NS("@1 was stung to death whilst trying to escape @2"),
+		},
 		fall = {
 			plain = NS("@1 hit the ground too hard"),
 			assist = NS("@1 hit the ground too hard whilst trying to escape @2"),
@@ -90,6 +94,7 @@ mcl_death_messages = {
 			assist = NS("@1 was squashed by a falling block whilst fighting @2"),
 		},
 		mob = {
+			plain = NS("@1 died"),
 			killer = NS("@1 was slain by @2"),
 			item = NS("@1 was slain by @2 using @3"),
 		},
