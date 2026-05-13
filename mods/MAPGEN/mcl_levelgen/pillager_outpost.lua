@@ -58,7 +58,7 @@ if not mcl_levelgen.is_levelgen_environment
 		if data.schematic_type == "mcl_levelgen:pillager_outpost_cage_1" then
 			v.y = v.y - 0.5
 			core.add_entity (v, "mobs_mc:iron_golem",
-				core.serialize ({ _outpost_caged = true, }))
+				core.serialize ({ pillager_outpost_caged = true, }))
 		else
 			local pr = PcgRandom (data.random_seed)
 			local n = pr:next (1, 3)

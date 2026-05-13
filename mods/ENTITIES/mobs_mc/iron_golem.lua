@@ -464,24 +464,24 @@ function golem:mob_activate (staticdata, dtime)
 		return false
 	end
 	self._poppy_texture = "blank.png"
-	if self._outpost_caged then
+	if self.pillager_outpost_caged then
 		local p = self.object:get_pos ()
-		self._outpost_cage_anchor = { x = p.x, y = p.y, z = p.z }
+		self.pillager_outpost_cage_anchor = { x = p.x, y = p.y, z = p.z }
 	end
 	return true
 end
 
 function golem:do_custom (dtime)
 	self:crack_overlay ()
-	if self._outpost_caged and self._outpost_cage_anchor then
+	if self.pillager_outpost_caged and self.pillager_outpost_cage_anchor then
 		local p = self.object:get_pos ()
-		local a = self._outpost_cage_anchor
+		local a = self.pillager_outpost_cage_anchor
 		local dx = p.x - a.x
 		local dy = p.y - a.y
 		local dz = p.z - a.z
 		if dx * dx + dy * dy + dz * dz > 36 then
-			self._outpost_caged = false
-			self._outpost_cage_anchor = nil
+			self.pillager_outpost_caged = nil
+			self.pillager_outpost_cage_anchor = nil
 		end
 	end
 end

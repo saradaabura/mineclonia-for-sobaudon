@@ -279,7 +279,7 @@ end
 local function pillager_target_iron_golem (_, _, _, luaentity)
 	return luaentity
 		and luaentity.name == "mobs_mc:iron_golem"
-		and not luaentity._outpost_caged
+		and not luaentity.pillager_outpost_caged
 end
 
 pillager.ai_functions = {
