@@ -178,11 +178,7 @@ core.register_entity(":__builtin:falling_node", {
 				end
 			elseif bcd and bcd.buildable_to and
 					(core.get_item_group(self.node.name, "float") == 0 or
-					bcd.liquidtype == "none") and
-					core.get_item_group(self.node.name, "falling_node_damage") == 0 then
-				-- Light falling nodes (e.g. sand) may pass through buildable_to nodes.
-				-- Heavy damage dealers (anvils) must not delete air or thin nodes below
-				-- while still falling; see issue #4247.
+					bcd.liquidtype == "none") then
 				core.remove_node(bcp)
 				return
 			end
