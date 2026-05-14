@@ -1,13 +1,12 @@
 local S = core.get_translator(core.get_current_modname())
 local C = core.colorize
-local modpath = core.get_modpath(core.get_current_modname())
 
 mcl_jukebox = {}
 mcl_jukebox.registered_records = {}
 
 local HEAR_DISTANCE = 65
 
--- Position hash -> { handles = { [player_name] = handle }, pos, spec, t0_us }
+-- Player name-indexed table containing the currently heard track
 local active_tracks = {}
 mcl_jukebox.active_tracks = active_tracks
 
@@ -29,10 +28,7 @@ function mcl_jukebox.register_record_definition(def)
 	mcl_jukebox.registered_records[itemstring] = def
 	local entryname = S("Music Disc")
 	local longdesc = S("A music disc holds a single music track which can be used in a jukebox to play music.")
-	local usagehelp = S(
-		"Place a music disc into an empty jukebox to play the music. Use the jukebox again to retrieve the music disc. Players within about @1 blocks of the jukebox can hear the music.",
-		HEAR_DISTANCE
-	)
+	local usagehelp = S("Place a music disc into an empty jukebox to play the music. Use the jukebox again to retrieve the music disc. The music can only be heard by you, not by other players.")
 	core.register_craftitem(":"..itemstring, {
 		description = S("Music Disc"),
 		_tt_help = C(mcl_colors.GRAY, S("@1—@2", def.author, def.title)),
@@ -103,88 +99,20 @@ local function now_playing(player, name)
 	end, {playername, id, hud_sequence_numbers[playername]})
 end
 
-local JUKE_START_TIME = (type(core.has_feature) == "function")
-	and core.has_feature("sound_params_start_time")
-	or false
-
-local function jukebox_play_params(pos, player_name, start_offset_sec)
-	local params = {
-		gain = 1,
-		pos = pos,
-		max_hear_distance = HEAR_DISTANCE,
-		to_player = player_name,
-	}
-	if JUKE_START_TIME and start_offset_sec > 0 then
-		params.start_time = start_offset_sec
-	end
-	return params
-end
-
-local function jukebox_sound_start(spec, pos, player_name, start_offset_sec)
-	return core.sound_play(spec, jukebox_play_params(pos, player_name, start_offset_sec))
-end
-
-local function jukebox_stop_hash(ph)
-	local st = active_tracks[ph]
-	if not st then
-		return
-	end
-	for _, h in pairs(st.handles) do
-		core.sound_stop(h)
-	end
-	active_tracks[ph] = nil
-end
-
-local jukebox_sync_accum = 0
-local function jukebox_sync_nearby_players(dtime)
-	jukebox_sync_accum = jukebox_sync_accum + dtime
-	if jukebox_sync_accum < 0.25 then
-		return
-	end
-	jukebox_sync_accum = 0
-	for ph, st in pairs(active_tracks) do
-		local pos = st.pos
-		local in_range = {}
-		for pl in mcl_util.connected_players(pos, HEAR_DISTANCE) do
-			in_range[pl:get_player_name()] = true
-		end
-		for pname, h in pairs(st.handles) do
-			if (not in_range[pname]) or (not core.get_player_by_name(pname)) then
-				core.sound_stop(h)
-				st.handles[pname] = nil
-			end
-		end
-		for pname in pairs(in_range) do
-			if not st.handles[pname] then
-				local offset_sec = 0
-				if JUKE_START_TIME and st.t0_us then
-					offset_sec = (core.get_us_time() - st.t0_us) / 1000000
-				end
-				st.handles[pname] = jukebox_sound_start(st.spec, pos, pname, offset_sec)
-			end
-		end
-		if not next(st.handles) then
-			active_tracks[ph] = nil
-		end
-	end
-end
-
-core.register_globalstep(jukebox_sync_nearby_players)
-
 local function check_active_tracks()
-	for ph, st in pairs(active_tracks) do
+	for k,v in pairs(active_tracks) do
+		local pos = core.get_position_from_hash(k)
 		local player_near = false
-		for _ in mcl_util.connected_players(st.pos, HEAR_DISTANCE) do
+		for _ in mcl_util.connected_players(pos, HEAR_DISTANCE) do
 			player_near = true
 			break
 		end
 		if not player_near then
-			for _, h in pairs(st.handles) do
-				core.sound_stop(h)
-			end
-			active_tracks[ph] = nil
+			core.sound_stop(v)
+			active_tracks[k] = nil
 		end
 	end
+
 end
 
 core.register_on_leaveplayer(function(player)
@@ -209,21 +137,15 @@ local function play_record(pos, itemstack, player)
 	local name = core.registered_aliases[item_name] or item_name
 	local ph = core.hash_node_position(pos)
 	if mcl_jukebox.registered_records[name] then
-		jukebox_stop_hash(ph)
-		local spec = mcl_jukebox.registered_records[name].sound
-		local handles = {}
-		local pos_copy = { x = pos.x, y = pos.y, z = pos.z }
-		local t0_us = core.get_us_time()
-		for pl in mcl_util.connected_players(pos_copy, HEAR_DISTANCE) do
-			local pname = pl:get_player_name()
-			handles[pname] = jukebox_sound_start(spec, pos_copy, pname, 0)
+		if active_tracks[ph] then
+			core.sound_stop(active_tracks[ph])
+			active_tracks[ph] = nil
 		end
-		active_tracks[ph] = {
-			handles = handles,
-			pos = pos_copy,
-			spec = spec,
-			t0_us = t0_us,
-		}
+		active_tracks[ph] = core.sound_play(mcl_jukebox.registered_records[name].sound, {
+			gain = 1,
+			pos = pos,
+			max_hear_distance = HEAR_DISTANCE,
+		})
 		now_playing(player, name)
 		return true
 	end
@@ -235,10 +157,7 @@ core.register_node("mcl_jukebox:jukebox", {
 	description = S("Jukebox"),
 	_tt_help = S("Uses music discs to play music"),
 	_doc_items_longdesc = S("Jukeboxes play music when they're supplied with a music disc."),
-	_doc_items_usagehelp = S(
-		"Place a music disc into an empty jukebox to insert the music disc and play music. If the jukebox already has a music disc, you will retrieve this music disc first. Players within about @1 blocks of the jukebox can hear the music.",
-		HEAR_DISTANCE
-	),
+	_doc_items_usagehelp = S("Place a music disc into an empty jukebox to insert the music disc and play music. If the jukebox already has a music disc, you will retrieve this music disc first. The music can only be heard by you, not by other players."),
 	tiles = {"mcl_jukebox_top.png", "mcl_jukebox_side.png", "mcl_jukebox_side.png"},
 	sounds = mcl_sounds.node_sound_wood_defaults(),
 	groups = {handy=1,axey=1, container=7, deco_block=1, material_wood=1, flammable=-1, unmovable_by_piston = 1},
@@ -260,7 +179,9 @@ core.register_node("mcl_jukebox:jukebox", {
 		local inv = meta:get_inventory()
 		if not inv:is_empty("main") then
 			-- Jukebox contains a disc: Stop music and remove disc
-			jukebox_stop_hash(ph)
+			if active_tracks[ph] then
+				core.sound_stop(active_tracks[ph])
+			end
 			local lx = pos.x
 			local ly = pos.y+1
 			local lz = pos.z
@@ -269,6 +190,10 @@ core.register_node("mcl_jukebox:jukebox", {
 			-- Rotate record to match with “slot” texture
 			dropped_item:set_yaw(math.pi/2)
 			inv:set_stack("main", 1, "")
+			if active_tracks[ph] then
+				core.sound_stop(active_tracks[ph])
+				active_tracks[ph] = nil
+			end
 			if active_huds[cname] then
 				clicker:hud_remove(active_huds[cname])
 				active_huds[cname] = nil
@@ -328,7 +253,10 @@ core.register_node("mcl_jukebox:jukebox", {
 			local dropped_item = core.add_item(p, stack)
 			-- Rotate record to match with “slot” texture
 			dropped_item:set_yaw(math.pi/2)
-			jukebox_stop_hash(ph)
+			if active_tracks[ph] then
+				core.sound_stop(active_tracks[ph])
+				active_tracks[ph] = nil
+			end
 			if active_huds[name] then
 				digger:hud_remove(active_huds[name])
 				active_huds[name] = nil
@@ -408,7 +336,6 @@ mcl_jukebox.register_record({
 	exclude_from_creeperdrop = true,
 	comparator_signal = 6,
 })
-
 
 --add backward compatibility
 core.register_alias("mcl_jukebox:record_1", "mcl_jukebox:record_13")
