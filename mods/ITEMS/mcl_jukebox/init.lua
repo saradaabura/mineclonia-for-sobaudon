@@ -145,7 +145,7 @@ local function jukebox_sync_nearby_players(dtime)
 	for ph, st in pairs(active_tracks) do
 		local pos = st.pos
 		local in_range = {}
-		for _, pl in mcl_util.connected_players(pos, HEAR_DISTANCE) do
+		for pl in mcl_util.connected_players(pos, HEAR_DISTANCE) do
 			in_range[pl:get_player_name()] = true
 		end
 		for pname, h in pairs(st.handles) do
@@ -214,7 +214,7 @@ local function play_record(pos, itemstack, player)
 		local handles = {}
 		local pos_copy = { x = pos.x, y = pos.y, z = pos.z }
 		local t0_us = core.get_us_time()
-		for _, pl in mcl_util.connected_players(pos_copy, HEAR_DISTANCE) do
+		for pl in mcl_util.connected_players(pos_copy, HEAR_DISTANCE) do
 			local pname = pl:get_player_name()
 			handles[pname] = jukebox_sound_start(spec, pos_copy, pname, 0)
 		end
@@ -409,7 +409,6 @@ mcl_jukebox.register_record({
 	comparator_signal = 6,
 })
 
-dofile(modpath .. "/kayos_music.lua")
 
 --add backward compatibility
 core.register_alias("mcl_jukebox:record_1", "mcl_jukebox:record_13")

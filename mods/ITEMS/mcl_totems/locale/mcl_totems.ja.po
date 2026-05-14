@@ -22,7 +22,7 @@ msgstr "それを手にしている間、死からあなたを守護"
 
 #: mods/ITEMS/mcl_totems/init.lua:12
 msgid ""
-"A totem of undying is a rare artifact which may save you from certain death."
+"A totem of undying is a rare artifact which may safe you from certain death."
 msgstr ""
 "不死のトーテムはレアなアーティファクトで、あなたを絶命から救ってくれるかもで"
 "す。"

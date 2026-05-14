@@ -22,7 +22,7 @@ msgstr "Suojelee sinua kuolemalta, kun pidät sitä kädessäsi"
 
 #: mods/ITEMS/mcl_totems/init.lua:12
 msgid ""
-"A totem of undying is a rare artifact which may save you from certain death."
+"A totem of undying is a rare artifact which may safe you from certain death."
 msgstr ""
 "Kuolemattomuuden toteemi on harvinainen artefakti, joka voi pelastaa sinut "
 "kuolemalta."
