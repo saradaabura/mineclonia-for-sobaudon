@@ -4633,7 +4633,7 @@ mcl_levelgen.register_biome ("OldGrowthPineTaiga", {
 	},
 	has_precipitation = true,
 	temperature = 0.300000,
-	grass_palette_index = 31,
+	grass_palette_index = 12,
 	groups = {
 		is_overworld = true,
 		is_taiga = true,
