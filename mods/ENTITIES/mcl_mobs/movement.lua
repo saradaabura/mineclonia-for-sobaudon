@@ -611,6 +611,27 @@ function mob_class:do_go_pos (dtime, moveresult)
 					self._jump_force = math.min (exact * 1.1, self.jump_height)
 				end
 			end
+			-- Count consecutive failed jumps.  A jump that raised the
+			-- mob's position by more than 0.3 blocks is a success
+			-- (e.g. climbing a step); only jumps that return the mob to
+			-- approximately the same height count as failures.
+			local start_y = self._jump_start_y
+			local attempts
+			if start_y and pos.y > start_y + 0.3 then
+				attempts = 1  -- made progress; reset failure count
+			else
+				attempts = (self._jump_attempts or 0) + 1
+			end
+			if attempts > 3 then
+				-- Repeated failed jumps; cancel navigation.
+				self._jump_attempts = nil
+				self._jump_start_y = nil
+				self.should_jump = 0
+				self:cancel_navigation ()
+				return
+			end
+			self._jump_attempts = attempts
+			self._jump_start_y = pos.y
 			self._jump = true
 			self.movement_goal = "jump"
 			self.should_jump = 0
@@ -622,6 +643,9 @@ function mob_class:do_go_pos (dtime, moveresult)
 		end
 		return
 	end
+	-- Not blocked: clear jump failure state.
+	self._jump_attempts = nil
+	self._jump_start_y = nil
 end
 
 function mob_class:do_jump_goal (dtime, moveresult)
@@ -633,6 +657,13 @@ function mob_class:do_jump_goal (dtime, moveresult)
 
 	if not self._jump
 		and (moveresult.touching_ground or moveresult.standing_on_object) then
+		-- If the engine auto-stepped the mob onto the obstacle while
+		-- the jump velocity was still positive, kill the residual
+		-- upward velocity so the mob doesn't overshoot.
+		local v = self.object:get_velocity ()
+		if v and v.y > 0 then
+			self.object:set_velocity (vector.new (v.x, 0, v.z))
+		end
 		self.movement_goal = nil
 	end
 end
@@ -758,6 +789,8 @@ function mob_class:cancel_navigation ()
 	mob.stupid_target = nil
 	mob.movement_goal = nil
 	mob._last_wp = nil
+	mob._jump_attempts = nil
+	mob._jump_start_y = nil
 end
 
 function mob_class:go_to_stupidly (pos, factor)
