@@ -258,7 +258,7 @@ function mob_class:check_jump (self_pos, moveresult)
 			local boxes = core.get_node_boxes ("collision_box", pos)
 			if pos.y + 0.5 > self_pos.y then
 				for _, box in ipairs (boxes) do
-					max_y = math.max (max_y or 0, pos.y + box[2], pos.y + box[5])
+					max_y = math.max (max_y or -math.huge, pos.y + box[2], pos.y + box[5])
 				end
 			end
 		end
