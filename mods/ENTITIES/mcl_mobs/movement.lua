@@ -246,8 +246,6 @@ function mob_class:check_jump (self_pos, moveresult)
 	local max_y = nil
 	local dir = vector.zero ()
 
-	-- Read the height of every colliding node in moveresult,
-	-- and the node above.
 	for _, item in pairs (moveresult.collisions) do
 		if item.type == "node"
 			and (item.new_velocity.x ~= item.old_velocity.x
@@ -264,15 +262,32 @@ function mob_class:check_jump (self_pos, moveresult)
 		end
 	end
 
+	-- Maximum obstacle height this mob may attempt to jump.
+	-- Unridden mobs are capped at 1.4 so high-jumping mobs (horses,
+	-- withers) never autonomously clear a fence or wall (~1.5 rise).
+	-- When carrying a rider, a mob may attempt any obstacle its
+	-- jump_height can clear — a rider can cause the mount to jump a fence.
+	-- The 1.25× factor corrects for discrete-tick physics exceeding the
+	-- continuous formula by ~14%.
+	local formula = (self.fall_speed ~= 0)
+		and self.jump_height * self.jump_height
+		    / (2 * math.abs (self.fall_speed) * 20) * 1.25
+		or math.huge
+	local max_jump_clearance = self.driver and formula or math.min (formula, 1.4)
+
 	if max_y and (max_y > self_pos.y)
-		and (max_y - self_pos.y > self._initial_step_height) then
+		and (max_y - self_pos.y > self._initial_step_height)
+		and (max_y - self_pos.y <= max_jump_clearance) then
 		-- Verify that the direction of the collision measured as a
 		-- force substantially matches the direction of movement.
 		dir = vector.normalize (dir)
 		local yaw = self:get_yaw ()
 		local d = math.atan2 (dir.z, dir.x) - math.pi / 2
 		local diff = math.atan2 (math.sin (d - yaw), math.cos (yaw - d))
-		return math.abs (diff) < math.rad (40) -- ~40 deg.
+		-- Return the rise height (truthy) so callers can scale the jump.
+		if math.abs (diff) < math.rad (40) then
+			return max_y - self_pos.y
+		end
 	end
 end
 
@@ -322,7 +337,9 @@ end
 
 function mob_class:go_to_pos (b, velocity, animation)
 	local mob = self:mob_controlling_movement ()
-	mob.movement_goal = "go_pos"
+	if mob.movement_goal ~= "jump" then
+		mob.movement_goal = "go_pos"
+	end
 	mob.movement_target = b
 	mob.movement_velocity = velocity or mob.movement_speed
 	mob:set_animation (animation or "walk")
@@ -575,11 +592,25 @@ function mob_class:do_go_pos (dtime, moveresult)
 	local node_surface = pos.y
 	local target_node_surface = math.floor (target.y + 0.5) - 0.5
 
-	if self:check_jump (pos, moveresult) then
+	local rise = self:check_jump (pos, moveresult)
+	if rise then
 		if self.should_jump and self.should_jump > 2
 		-- Be more eager to jump if it is really certain that
 		-- this mob expects to do so.
 			or target_node_surface - node_surface >= 0.98 then
+			-- Scale jump force to clear this obstacle with a small margin
+			-- rather than always jumping at full height.  When ridden, use
+			-- the mob's full jump_height so the rider clears the obstacle
+			-- with headroom to spare.
+			if self.fall_speed ~= 0 and type (rise) == "number" then
+				if self.driver then
+					self._jump_force = self.jump_height
+				else
+					local exact = math.sqrt (
+						rise * 2 * math.abs (self.fall_speed) * 20 / 1.25)
+					self._jump_force = math.min (exact * 1.1, self.jump_height)
+				end
+			end
 			self._jump = true
 			self.movement_goal = "jump"
 			self.should_jump = 0

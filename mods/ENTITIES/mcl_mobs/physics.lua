@@ -966,7 +966,9 @@ function mob_class:accelerate_relative (acc, speed_x, speed_y)
 end
 
 function mob_class:get_jump_force (moveresult)
-	return self.jump_height
+	local force = self._jump_force or self.jump_height
+	self._jump_force = nil
+	return force
 end
 
 function mob_class:jump_actual (v, jump_force)

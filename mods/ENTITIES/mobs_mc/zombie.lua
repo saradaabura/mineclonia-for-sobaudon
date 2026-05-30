@@ -401,7 +401,8 @@ function zombie:gwp_close_memorized_doors ()
 end
 
 function zombie:check_jump (self_pos, moveresult)
-	if mob_class.check_jump (self, self_pos, moveresult) then
+	local rise = mob_class.check_jump (self, self_pos, moveresult)
+	if rise then
 		-- Verify that no door is being broken...
 		local door = self._breaking_door
 		if door then
@@ -417,9 +418,8 @@ function zombie:check_jump (self_pos, moveresult)
 			end
 		end
 
-		return true
+		return rise
 	end
-	return false
 end
 
 function zombie:do_custom (dtime)
