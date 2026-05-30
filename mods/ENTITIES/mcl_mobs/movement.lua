@@ -267,7 +267,7 @@ function mob_class:check_jump (self_pos, moveresult)
 	-- withers) never autonomously clear a fence or wall (~1.5 rise).
 	-- When carrying a rider, a mob may attempt any obstacle its
 	-- jump_height can clear — a rider can cause the mount to jump a fence.
-	-- The 1.25× factor corrects for discrete-tick physics exceeding the
+	-- The 1.25x factor corrects for discrete-tick physics exceeding the
 	-- continuous formula by ~14%.
 	local formula = (self.fall_speed ~= 0)
 		and self.jump_height * self.jump_height
