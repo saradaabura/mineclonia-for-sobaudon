@@ -114,24 +114,24 @@ mcl_gamemode.register_on_gamemode_change(mcl_meshhand.update_player)
 core.override_item("", {
 	tool_capabilities = mcl_meshhand.survival_hand_tool_caps,
 	on_place = function(_, placer, pointed_thing)
-		if core.is_creative_enabled(placer:get_player_name()) then
-			local name = core.get_node(pointed_thing.under).name
-			local stack = ItemStack(name)
-			local def = stack:get_definition()
-			if type(def._mcl_baseitem) == "function" then
-				stack = def._mcl_baseitem(pointed_thing.under)
-			elseif core.get_item_group(name, "not_in_creative_inventory") > 0 then
-				if not def.drop and not def._mcl_baseitem then return end
-				name = def._mcl_baseitem or def.drop
-				stack = ItemStack(name)
-			end
-			local inv = placer:get_inventory()
-			stack:set_count(stack:get_stack_max())
-			local istack = inv:remove_item("main", stack)
-			if istack:get_count() <= 0 then
-				return stack
-			end
+		local name = core.get_node(pointed_thing.under).name
+		local stack = ItemStack(name)
+		local def = stack:get_definition()
+		if type(def._mcl_baseitem) == "function" then
+			stack = def._mcl_baseitem(pointed_thing.under)
+		elseif core.get_item_group(name, "not_in_creative_inventory") > 0 then
+			if not def.drop and not def._mcl_baseitem then return end
+			name = def._mcl_baseitem or def.drop
+			stack = ItemStack(name)
+		end
+		local inv = placer:get_inventory()
+		stack:set_count(stack:get_stack_max())
+		local istack = inv:remove_item("main", stack)
+		if istack:get_count() > 0 then
 			return istack
+		end
+		if minetest.is_creative_enabled(placer:get_player_name()) then
+			return stack
 		end
 	end,
 })
