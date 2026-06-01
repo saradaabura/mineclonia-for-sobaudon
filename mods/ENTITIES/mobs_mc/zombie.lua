@@ -207,6 +207,8 @@ local zombie = table.merge (posing_humanoid, {
 	_reinforcement_type = "mobs_mc:zombie",
 	_convert_to = "mobs_mc:drowned",
 	_time_submerged = 0,
+	_is_converting = false,
+	_time_converting = 0,
 })
 
 mobs_mc.zombie = zombie
@@ -576,18 +578,21 @@ end
 ------------------------------------------------------------------------
 
 function zombie:step_conversion (dtime)
-	if self._immersion_depth > self:get_eye_height () then
+	if self._is_converting then
+		if self._time_converting > 15 then
+			self:replace_with (self._convert_to, true)
+			return false
+		else
+			self._time_converting = self._time_converting + dtime
+		end
+	elseif self._immersion_depth > self:get_eye_height () then
 		self._time_submerged = self._time_submerged + dtime
 		if self._time_submerged > 30 then
 			self.shaking = true
-			if self._time_submerged > 45 then
-				self:replace_with (self._convert_to, true)
-				return false
-			end
+			self._is_converting = true
 		end
 	else
 		self._time_submerged = 0
-		self.shaking = false
 	end
 end
 
