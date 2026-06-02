@@ -24,23 +24,6 @@ local S = core.get_translator(core.get_current_modname())
 
 
 
-mcl_achievements.register_achievement("mcl:dirt", {
-	title = S("dirt!"),
-	description = S("Pick up a dirt from the floor."),
-	icon = "mcl_core_diamond_ore.png",
-	type = "Advancement",
-
-	subscribed = {"mcl:item_pickup"},
-	initial_state = nil,
-	on_trackable = function(trackable, player, itemname)
-		if itemname == "mcl_core:dirt" then
-			return true, nil
-		else
-			return false, nil
-		end
-	end
-})
-
 awards.register_on_unlock(function(name, def)
 	if def.reward_xp then
 		local player = core.get_player_by_name(name)
@@ -185,65 +168,83 @@ awards.register_achievement("mcl:bullseye", {
 
 -- Item pickup achievements: These are awarded when picking up a certain item.
 -- The achivements are manually given in the mod mcl_item_entity.
-awards.register_achievement("mcl:diamonds", {
+mcl_achievements.register_achievement("mcl:diamonds", {
 	title = S("DIAMONDS!"),
 	description = S("Pick up a diamond from the floor."),
 	icon = "mcl_core_diamond_ore.png",
 	type = "Advancement",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, itemname) return itemname == "mcl_core:diamond" end
 })
-awards.register_achievement("mcl:blazeRod", {
+mcl_achievements.register_achievement("mcl:blazeRod", {
 	title = S("Into Fire"),
 	description = S("Pick up a blaze rod from the floor."),
 	icon = "mcl_mobitems_blaze_rod.png",
 	type = "Advancement",
 	group = "Nether",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, itemname) return itemname == "mcl_mobitems:blaze_rod" end
 })
 
-awards.register_achievement("mcl:killCow", {
+mcl_achievements.register_achievement("mcl:killCow", {
 	title = S("Cow Tipper"),
 	description = S("Pick up leather from the floor.\nHint: Cows and some other animals have a chance to drop leather, when killed."),
 	icon = "mcl_mobitems_leather.png",
 	type = "Advancement",
 	group = "Adventure",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, itemname) return itemname == "mcl_mobitems:leather" end
 })
-awards.register_achievement("mcl:mineWood", {
+mcl_achievements.register_achievement("mcl:mineWood", {
 	title = S("Getting Wood"),
 	description = S("Pick up a wood item from the ground.\nHint: Punch a tree trunk until it pops out as an item."),
 	icon = "default_tree.png",
 	type = "Advancement",
 	group = "Overworld",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, itemname)
+		return core.get_item_group(itemname, "tree") ~= 0
+	end
 })
 
-awards.register_achievement("mcl:whosCuttingOnions", {
+mcl_achievements.register_achievement("mcl:whosCuttingOnions", {
 	title = S("Who is Cutting Onions?"),
 	description = S("Pick up a crying obsidian from the floor."),
 	icon = "default_obsidian.png^mcl_core_crying_obsidian.png",
 	type = "Advancement",
 	group = "Nether",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, itemname) return itemname == "mcl_core:crying_obsidian" end
 })
 
-awards.register_achievement("mcl:hiddenInTheDepths", {
+mcl_achievements.register_achievement("mcl:hiddenInTheDepths", {
 	title = S("Hidden in the Depths"),
 	description = S("Pick up an Ancient Debris from the floor."),
 	icon = "mcl_nether_ancient_debris_side.png",
 	type = "Advancement",
 	group = "Nether",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, itemname) return itemname == "mcl_nether:ancient_debris" end
 })
 
-awards.register_achievement("mcl:PickUpDragonEgg", {
+mcl_achievements.register_achievement("mcl:PickUpDragonEgg", {
 	title = S("The Next Generation"),
 	description = S("Hold the Dragon Egg.\nHint: Pick up the egg from the ground and have it in your inventory."),
 	icon = "mcl_end_dragon_egg.png",
 	type = "Goal",
 	group = "End",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, itemname) return itemname == "mcl_end:dragon_egg" end
 })
 
-awards.register_achievement("mcl:skysTheLimit", {
+mcl_achievements.register_achievement("mcl:skysTheLimit", {
 	title = S("Sky's the Limit"),
 	description = S("Find the elytra and prepare to fly above and beyond!"),
 	icon = "mcl_armor_inv_elytra.png",
 	type = "Goal",
 	group = "End",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, itemname) return itemname == "mcl_armor:elytra" end
 }) -- TODO: Make also unlock when moved to inventory, not just picking up from ground
 
 -- Smelting achivements: These are awarded when picking up an item from a furnace
@@ -255,6 +256,8 @@ awards.register_achievement("mcl:acquireIron", {
 	type = "Advancement",
 	group = "Overworld",
 })
+
+-- TODO: Award on obtaining (smelting? currently picking up is sufficient) mcl_fishing:fish_cooked or mcl_fishing:salmon_cooked
 awards.register_achievement("mcl:cookFish", {
 	title = S("Delicious Fish"),
 	description = S("Take any cooked fish after cooking it in a furnace, smoker, campfire or soul campfire.\nHint: Use a fishing rod to catch a fish and cook it in a furnace."),
@@ -593,26 +596,34 @@ core.register_on_player_receive_fields(function(player, _, fields)
 end)
 
 
-awards.register_achievement("mcl:stoneAge", {
+mcl_achievements.register_achievement("mcl:stoneAge", {
 	title		= S("Stone Age"),
 	description	= S("Mine a stone with new pickaxe."),
 	icon		= "default_cobble.png",
 	type = "Advancement",
 	group = "Overworld",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, itemname)
+		return core.get_item_group(itemname, "cobble") ~= 0
+	end
 })
-awards.register_achievement("mcl:hotStuff", {
+mcl_achievements.register_achievement("mcl:hotStuff", {
 	title		= S("Hot Stuff"),
 	description	= S("Put lava in a bucket."),
 	icon		= "bucket_lava.png",
 	type = "Advancement",
 	group = "Overworld",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, itemname) return itemname == "mcl_buckets:bucket_lava" end,
 })
-awards.register_achievement("mcl:obsidian", {
+mcl_achievements.register_achievement("mcl:obsidian", {
 	title		= S("Ice Bucket Challenge"),
 	description	= S("Obtain an obsidian block."),
 	icon		= "default_obsidian.png",
 	type = "Advancement",
 	group = "Overworld",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, itemname) return itemname == "mcl_core:obsidian" end,
 })
 
 awards.register_achievement("mcl:hero_of_the_village", {
@@ -730,4 +741,61 @@ awards.register_achievement ("mcl:very_very_frightening", {
 	icon = "mcl_tridents_trident_item.png",
 	type = "Advancement",
 	group = "Overworld",
+})
+
+
+-- TODO: Update all the images and descriptions
+mcl_achievements.register_achievement("mcl:tameAnimal", {
+	title		= S("Best Friends Forever"),
+	description	= S("Tame an animal using food"),
+	icon		= "default_cobble.png",
+	type = "Advancement",
+	group = "Overworld",
+	subscribed = {"mcl:tame_animal"},
+	on_trackable = function()
+		return true -- Taming any animal works
+	end
+})
+
+mcl_achievements.register_achievement("mcl:tameAllCats", {
+	title		= S("A Complete Catalogue"),
+	description	= S("Tame all Cat variants"),
+	icon		= "default_cobble.png",
+	type = "Advancement",
+	group = "Overworld",
+	subscribed = {"mcl:tame_animal"},
+	initial_state = {},
+	on_trackable = function(_, animal, progress)
+		if animal.name ~= "mobs_mc:cat" then return false, progress end
+		progress[animal._cat_variant] = true
+
+		-- Check whether the advancement has been completed
+		for variant_name, _ in pairs(mobs_mc.cat_variants) do
+			if not progress[variant_name] then return false, progress end
+		end
+
+		return true, progress
+	end
+})
+
+
+mcl_achievements.register_achievement("mcl:tameAllWolves", {
+	title		= S("The Whole Pack"),
+	description	= S("Tame all Wolf variants"),
+	icon		= "default_cobble.png",
+	type = "Advancement",
+	group = "Overworld",
+	subscribed = {"mcl:tame_animal"},
+	initial_state = {},
+	on_trackable = function(_, animal, progress)
+		if animal.name ~= "mobs_mc:wolf" then return false, progress end
+		progress[animal._wolf_variant] = true
+
+		-- Check whether the advancement has been completed
+		for variant_name, _ in pairs(mobs_mc.wolf_variants) do
+			if not progress[variant_name] then return false, progress end
+		end
+
+		return true, progress
+	end
 })

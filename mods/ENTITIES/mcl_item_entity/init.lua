@@ -1,6 +1,5 @@
 mcl_item_entity = {}
 
-local MULTIPLE_AWARDS_DELAY = 3 --Delay when picking up 1 item prouces multiple awards.
 
 --basic settings
 local item_drop_settings                 = {} --settings table
@@ -21,28 +20,6 @@ local function get_gravity()
 	return tonumber(core.settings:get("movement_gravity")) or 9.81
 end
 mcl_item_entity.get_gravity = get_gravity
-
-local registered_pickup_achievement = {}
-
-function mcl_item_entity.register_pickup_achievement(itemname, award)
-	if not registered_pickup_achievement[itemname] then
-		registered_pickup_achievement[itemname] = {}
-	end
-	table.insert(registered_pickup_achievement[itemname], award)
-end
-
-mcl_item_entity.register_pickup_achievement("cobble", "mcl:stoneAge")
-mcl_item_entity.register_pickup_achievement("tree", "mcl:mineWood")
-mcl_item_entity.register_pickup_achievement("mcl_core:obsidian", "mcl:obsidian")
-mcl_item_entity.register_pickup_achievement("mcl_mobitems:blaze_rod", "mcl:blazeRod")
-mcl_item_entity.register_pickup_achievement("mcl_mobitems:leather", "mcl:killCow")
-mcl_item_entity.register_pickup_achievement("mcl_core:diamond", "mcl:diamonds")
-mcl_item_entity.register_pickup_achievement("mcl_core:crying_obsidian", "mcl:whosCuttingOnions")
-mcl_item_entity.register_pickup_achievement("mcl_nether:ancient_debris", "mcl:hiddenInTheDepths")
-mcl_item_entity.register_pickup_achievement("mcl_end:dragon_egg", "mcl:PickUpDragonEgg")
-mcl_item_entity.register_pickup_achievement("mcl_armor:elytra", "mcl:skysTheLimit")
-mcl_item_entity.register_pickup_achievement("mcl_fishing:fish_cooked", "mcl:cookFish")
-mcl_item_entity.register_pickup_achievement("mcl_fishing:salmon_cooked", "mcl:cookFish")
 
 local enabled_damage = core.settings:get_bool("enable_damage")
 local online_players
@@ -405,7 +382,8 @@ core.register_entity(":__builtin:item", {
 			return
 		end
 
-		self:check_pickup_achievements(player)
+		local itemname = itemstack:get_name()
+		mcl_achievements.notify_trackable("mcl:obtain_item", player, itemname)
 
 		if leftovers:get_count() < count then
 			-- play sound if something was picked up
@@ -431,23 +409,6 @@ core.register_entity(":__builtin:item", {
 		else
 			-- Update entity itemstring
 			self:set_item(leftovers:to_string())
-		end
-	end,
-
-	check_pickup_achievements = function(self, player)
-		local itemname = ItemStack(self.itemstring):get_name()
-		local playername = player:get_player_name()
-
-		mcl_achievements.notify_trackable("mcl:item_pickup", player, itemname)
-
-		for name,awardstable in pairs(registered_pickup_achievement) do
-			for k,award in pairs(awardstable) do
-				if itemname == name or core.get_item_group(itemname, name) ~= 0 then
-					core.after((k-1) * MULTIPLE_AWARDS_DELAY, function(playername,award)
-						awards.unlock(playername, award)
-					end,playername,award)
-				end
-			end
 		end
 	end,
 

@@ -140,6 +140,7 @@ local wolf_variants = {
 		"#is_badlands",
 	}),
 }
+mobs_mc.wolf_variants = wolf_variants
 
 local variant_by_biome = {}
 

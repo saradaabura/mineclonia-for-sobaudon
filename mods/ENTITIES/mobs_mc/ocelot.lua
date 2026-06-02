@@ -19,7 +19,7 @@ local food = {
 }
 
 ------------------------------------------------------------------------
--- Ozelot.
+-- Ocelot.
 ------------------------------------------------------------------------
 local ocelot = {
 	description = S("Ocelot"),
@@ -402,40 +402,64 @@ mcl_mobs.register_mob ("mobs_mc:ocelot", ocelot)
 -- Cat.
 ------------------------------------------------------------------------
 
-local cat_default_textures = {
-	"mobs_mc_cat_black.png",
-	"mobs_mc_cat_british_shorthair.png",
-	"mobs_mc_cat_calico.png",
-	"mobs_mc_cat_jellie.png",
-	"mobs_mc_cat_persian.png",
-	"mobs_mc_cat_ragdoll.png",
-	"mobs_mc_cat_red.png",
-	"mobs_mc_cat_siamese.png",
-	"mobs_mc_cat_tabby.png",
-	"mobs_mc_cat_white.png",
+local cat_variants = {
+	all_black = "mobs_mc_cat_all_black.png",
+	tuxedo = "mobs_mc_cat_black.png",
+	british_shorthair = "mobs_mc_cat_british_shorthair.png",
+	calico = "mobs_mc_cat_calico.png",
+	jellie = "mobs_mc_cat_jellie.png",
+	persian = "mobs_mc_cat_persian.png",
+	ragdoll = "mobs_mc_cat_ragdoll.png",
+	red = "mobs_mc_cat_red.png",
+	siamese = "mobs_mc_cat_siamese.png",
+	tabby = "mobs_mc_cat_tabby.png",
+	white = "mobs_mc_cat_white.png",
+}
+mobs_mc.cat_variants = cat_variants
+
+local cat_default_variants = {
+	"tuxedo",
+	"british_shorthair",
+	"calico",
+	"jellie",
+	"persian",
+	"ragdoll",
+	"red",
+	"siamese",
+	"tabby",
+	"white",
 }
 
-local cat_witch_hut_textures = {
-	"mobs_mc_cat_all_black.png",
+local cat_witch_hut_variants = {
+	"all_black",
 }
 
-local cat_full_moon_textures = {
-	"mobs_mc_cat_all_black.png",
-	"mobs_mc_cat_black.png",
-	"mobs_mc_cat_british_shorthair.png",
-	"mobs_mc_cat_calico.png",
-	"mobs_mc_cat_jellie.png",
-	"mobs_mc_cat_persian.png",
-	"mobs_mc_cat_ragdoll.png",
-	"mobs_mc_cat_red.png",
-	"mobs_mc_cat_siamese.png",
-	"mobs_mc_cat_tabby.png",
-	"mobs_mc_cat_white.png",
+local cat_full_moon_variants = {
+	"tuxedo",
+	"british_shorthair",
+	"calico",
+	"jellie",
+	"persian",
+	"ragdoll",
+	"red",
+	"siamese",
+	"tabby",
+	"white",
 }
+
+-- Backwards compatibility
+local function get_cat_variant_by_texture(texture)
+	for variant, variant_texture in pairs(cat_variants) do
+		if texture == variant_texture then
+			return variant
+		end
+	end
+end
 
 local cat = table.merge (ocelot, {
 	description = S("Cat"),
-	textures = cat_default_textures,
+	-- Textures are actually set by update_textures.
+	textures = {},
 	can_despawn = true,
 	tamed = false,
 	runaway = false,
@@ -820,32 +844,52 @@ function cat:any_witch_hut ()
 	return any_witch_hut (mcl_util.get_nodepos (self_pos))
 end
 
-function cat:update_textures ()
-	local texturelist = cat_default_textures
-	if self:any_witch_hut () then
-		texturelist = cat_witch_hut_textures
-	elseif mcl_moon.get_moon_phase () == 0 then
-		texturelist = cat_full_moon_textures
-	end
+function cat:compute_textures()
+	-- TODO: Should remove check? variant *should* already be assigned, so this is just for safety
+	self:assign_variant_if_unassigned()
+	local variant_texture = cat_variants[self._cat_variant]
 
-	self.texture_list = texturelist
-	if not self._default_texture then
-		local r = pr:next (1, #texturelist)
-		self._default_texture = texturelist[r]
-	end
-	local texture = self._default_texture
 	if self.tamed then
 		local color = self._collar_color or "#FF0000"
-		texture = table.concat ({
-			texture,
-			"^(mobs_mc_cat_collar.png^[colorize:",
-			color,
-			":192)",
-		})
+		return {
+			table.concat ({
+				variant_texture,
+				"^(mobs_mc_cat_collar.png^[colorize:",
+				color,
+				":192)",
+			})
+		}
+	else
+		return {
+			variant_texture
+		}
 	end
-	self.base_texture = {
-		texture,
-	}
+end
+
+function cat:assign_variant_if_unassigned()
+	if not self._cat_variant then
+		-- Is the cat an old cat with a texture but no variant set?
+		if self._default_texture then
+			self._cat_variant = get_cat_variant_by_texture(self._default_texture)
+		else
+			-- Cat has no variant yet, assign the variant
+			local variant_pool = cat_default_variants
+			if self:any_witch_hut() then
+				variant_pool = cat_witch_hut_variants
+			else
+				variant_pool = cat_full_moon_variants
+			end
+
+			local r = pr:next(1, #variant_pool)
+			self._cat_variant = variant_pool[r]
+		end
+	end
+end
+
+function cat:update_textures()
+	self:assign_variant_if_unassigned()
+
+	self.base_texture = self:compute_textures()
 	self.base_mesh = self.initial_properties.mesh
 	self.base_size = self.initial_properties.visual_size
 	self.base_colbox = self.initial_properties.collisionbox
@@ -869,20 +913,19 @@ function cat:on_breed (parent2)
 	local child = mcl_mobs.spawn_child (self_pos, self.name)
 	if child then
 		local ent_c = child:get_luaentity ()
-		-- Use texture of one of the parents
+		-- Use variant of one of the parents
 		local p = math.random (1, 2)
 		if p == 1 then
-			ent_c.base_texture = self.base_texture
-			ent_c._default_texture = self._default_texture
+			ent_c._cat_variant = self._cat_variant
 			ent_c._collar_color = self._collar_color
 		else
-			ent_c.base_texture = parent2.base_texture
-			ent_c._default_texture = parent2._default_texture
+			ent_c._cat_variant = parent2._cat_variant
 			ent_c._collar_color = parent2._collar_color
 		end
-		ent_c:set_textures (ent_c.base_texture)
 		ent_c.tamed = true
 		ent_c.owner = self.owner
+		ent_c.base_texture = ent_c:compute_textures()
+		ent_c:set_textures(ent_c.base_texture)
 	end
 end
 
