@@ -249,21 +249,28 @@ mcl_achievements.register_achievement("mcl:skysTheLimit", {
 
 -- Smelting achivements: These are awarded when picking up an item from a furnace
 -- output. They are given in mcl_furnaces.
-awards.register_achievement("mcl:acquireIron", {
+mcl_achievements.register_achievement("mcl:acquireIron", {
 	title = S("Acquire Hardware"),
 	description = S("Take an iron ingot from a furnace's output slot.\nHint: To smelt an iron ingot, put a fuel (like coal) and iron ore into a furnace."),
 	icon = "default_steel_ingot.png",
 	type = "Advancement",
 	group = "Overworld",
+	subscribed = {"mcl:take_item_from_furnace"},
+	on_trackable = function (_, stack) return stack:get_name() == "mcl_core:iron_ingot" end
 })
 
 -- TODO: Award on obtaining (smelting? currently picking up is sufficient) mcl_fishing:fish_cooked or mcl_fishing:salmon_cooked
-awards.register_achievement("mcl:cookFish", {
+mcl_achievements.register_achievement("mcl:cookFish", {
 	title = S("Delicious Fish"),
 	description = S("Take any cooked fish after cooking it in a furnace, smoker, campfire or soul campfire.\nHint: Use a fishing rod to catch a fish and cook it in a furnace."),
 	icon = "mcl_fishing_fish_cooked.png",
 	type = "Advancement",
 	group = "Husbandry",
+	subscribed = {"mcl:take_item_from_furnace"},
+	on_trackable = function (_, stack)
+		local name = stack:get_name()
+		return name == "mcl_fishing:salmon_cooked" or name == "mcl_fishing:fish_cooked"
+	end
 })
 
 -- Other achievements triggered outside of mcl_achievements
@@ -408,7 +415,6 @@ awards.register_achievement("mcl:countryLode", {
 	group = "Nether",
 })
 
--- Triggered in mcl_smithing_table
 mcl_achievements.register_achievement("mcl:seriousDedication", {
 	title = S("Serious Dedication"),
 	description = S("Use a Netherite Ingot to upgrade a hoe, and then completely reevaluate your life choices."),
