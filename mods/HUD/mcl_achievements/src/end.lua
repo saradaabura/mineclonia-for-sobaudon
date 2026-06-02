@@ -1,0 +1,61 @@
+local S = core.get_translator(core.get_current_modname())
+
+-- TODO: The End root advancement
+
+-- TODO: Use trackables
+awards.register_achievement("mcl:freeTheEnd", {
+	title = S("Free the End"),
+	description = S("Kill the ender dragon. Good Luck!"),
+	icon = "(spawn_egg.png^[multiply:#252525)^(spawn_egg_overlay.png^[multiply:#b313c9)", -- TODO: Dragon Head Icon
+	type = "Advancement",
+	group = "End",
+})
+
+mcl_achievements.register_achievement("mcl:PickUpDragonEgg", {
+	title = S("The Next Generation"),
+	description = S("Hold the Dragon Egg.\nHint: Pick up the egg from the ground and have it in your inventory."),
+	icon = "mcl_end_dragon_egg.png",
+	type = "Goal",
+	group = "End",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, itemname) return itemname == "mcl_end:dragon_egg" end
+})
+
+-- TODO: Remote getaway
+
+
+-- TODO: Use trackables
+-- Triggered in mcl_end
+awards.register_achievement("mcl:theEndAgain", {
+	title = S("The End... Again..."),
+	description = S("Respawn the Ender Dragon."),
+	icon = "mcl_end_crystal_item.png",
+	type = "Goal",
+	group = "End",
+})
+
+if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
+	awards.register_achievement ("mcl:the_city_at_the_end_of_the_game", {
+		title = S ("The City at the End of the Game"),
+		description = S ("Go on in, what could happen?"),
+		icon = core.inventorycube ("mcl_end_purpur_block.png"),
+		type = "Advancement",
+		group = "Nether",
+		trigger = {
+			type = "structure",
+			structure = "mcl_end:end_city",
+		},
+	})
+end
+
+mcl_achievements.register_achievement("mcl:skysTheLimit", {
+	title = S("Sky's the Limit"),
+	description = S("Find the elytra and prepare to fly above and beyond!"),
+	icon = "mcl_armor_inv_elytra.png",
+	type = "Goal",
+	group = "End",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, itemname) return itemname == "mcl_armor:elytra" end
+})
+
+-- TODO: Great View From Up Here

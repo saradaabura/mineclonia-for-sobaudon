@@ -1,0 +1,285 @@
+local S = core.get_translator(core.get_current_modname())
+
+-- TODO: Root Adventure advancement
+
+-- TODO: Heart Transplanter (requires feature)
+
+-- TODO: Use trackables, should trigger upon kill (maybe it does)
+awards.register_achievement("mcl:voluntary_exile", {
+	title = S("Voluntary Exile"),
+	description = S("Kill a raid captain. Maybe consider staying away from the local villages for the time being..."),
+	icon = "mcl_potions_effect_bad_omen.png",
+	type = "Advancement",
+	group = "Adventure",
+	secret = true,
+})
+
+-- TODO: Use trackables
+-- Triggered in mcl_compass
+awards.register_achievement("mcl:countryLode", {
+	title = S("Country Lode, Take Me Home"),
+	description = S("Use a compass on a Lodestone."),
+	icon = "lodestone_side4.png",
+	type = "Advancement",
+	group = "Nether",
+})
+
+-- TODO: Is it a Bird?
+-- TODO: Is it a Balloon?
+-- TODO: Is it a Plane?
+
+-- TODO: Should this be kill as in final blow or kill assists?
+mcl_achievements.register_achievement("mcl:monsterHunter", {
+	title = S("Monster Hunter"),
+	description = S("Kill a monster."),
+	icon = "default_tool_steelsword.png",
+	type = "Advancement",
+	group = "Adventure",
+	subscribed = {"mcl:kill_entity"},
+	on_trackable = function (_, entity)
+		return entity.type == "monster"
+	end
+})
+
+local monsters_hunted_monsters = {
+	{"mobs_mc:blaze"},
+	{"mobs_mc:cave_spider"},
+	{"mobs_mc:creeper", "mobs_mc:creeper_charged"},
+	{"mobs_mc:baby_drowned","mobs_mc:drowned"},
+	{"mobs_mc:guardian_elder"},
+	{"mobs_mc:enderdragon"},
+	{"mobs_mc:enderman"},
+	{"mobs_mc:endermite"},
+	{"mobs_mc:evoker"},
+	{"mobs_mc:ghast"},
+	{"mobs_mc:guardian"},
+	{"mobs_mc:hoglin","mobs_mc:baby_hoglin"},
+	{"mobs_mc:husk","mobs_mc:baby_husk"},
+	{"mobs_mc:magma_cube_small","mobs_mc:magma_cube_big","mobs_mc:magma_cube_tiny"},
+	{"mobs_mc:piglin"},
+	{"mobs_mc:piglin_brute"},
+	{"mobs_mc:pillager"},
+	{"mobs_mc:ravager"},
+	{"mobs_mc:shulker"},
+	{"mobs_mc:silverfish"},
+	{"mobs_mc:skeleton"},
+	{"mobs_mc:slime_big","mobs_mc:slime_small","mobs_mc:slime_tiny"},
+	{"mobs_mc:spider"},
+	{"mobs_mc:stray"},
+	{"mobs_mc:vex"},
+	{"mobs_mc:vindicator"},
+	{"mobs_mc:witch"},
+	{"mobs_mc:wither"},
+	{"mobs_mc:witherskeleton"},
+	{"mobs_mc:zoglin","mobs_mc:baby_zoglin"},
+	{"mobs_mc:zombie","mobs_mc:baby_zombie"},
+	-- TODO: zombie horse (the mob exists but doesn't yet spawn naturally)
+	-- Also if it's added it needs either type monster, or to be manually checked for in the update function
+	-- {"mobs_mc:zombie_horse"},
+	{"mobs_mc:villager_zombie"},
+	{"mobs_mc:zombified_piglin"},
+}
+
+local function check_monsters_hunted(killed_monsters)
+	for _, mob_group in ipairs(monsters_hunted_monsters) do
+		local has_killed_mob_in_group = false
+		for _, mob in ipairs(mob_group) do
+			if killed_monsters[mob] then
+				has_killed_mob_in_group = true
+				break
+			end
+		end
+		if not has_killed_mob_in_group then
+			return false
+		end
+	end
+	return true
+end
+
+mcl_achievements.register_achievement("mcl:monstersHunted", {
+	title = S("Monsters Hunted"),
+	description = S("Kill one of every monster."),
+	icon = "default_tool_steelsword.png",
+	type = "Advancement",
+	group = "Adventure",
+	subscribed = {"mcl:kill_entity"},
+	initial_state = {},
+	on_trackable = function (_, entity, state)
+		if entity.type ~= "monster" then return end
+		state[entity.name] = true
+
+		core.debug(dump(state))
+		return check_monsters_hunted(state), state
+	end
+})
+
+-- TODO: The Power of Books (requires feature)
+
+-- TODO: Use trackables
+-- Triggered in mobs_mc
+awards.register_achievement("mcl:whatAdeal", {
+	title = S("What A Deal!"),
+	description = S("Successfully trade with a Villager."),
+	icon = "mcl_core_emerald.png",
+	type = "Advancement",
+	group = "Adventure",
+})
+
+-- TODO: Use trackables
+-- Triggered in mcl_smithing_table
+awards.register_achievement("mcl:trim", {
+	title = S("Crafting a New Look"),
+	description = S("Craft a trimmed armor at a Smithing Table"),
+	icon = "dune_armor_trim_smithing_template.png",
+	type = "Advancement",
+	group = "Adventure",
+})
+
+-- TODO: Use trackables
+awards.register_achievement("mcl:lots_of_trimming", {
+	title = S("Smithing with Style"),
+	description = S("Apply these smithing templates at least once: Spire, Snout, Rib, Ward, Silence, Vex, Tide, Wayfinder"),
+	icon = "silence_armor_trim_smithing_template.png",
+	type = "Advancement",
+	group = "Adventure",
+	on_unlock = function(name)
+		-- delete json that is no longer needed
+		core.get_player_by_name(name):get_meta():set_string("mcl_smithing_table:achievement_trims", "")
+	end,
+})
+
+-- TODO: Sticky Situation
+
+-- TODO: Ol' Betsy
+
+-- TODO: Surge Protector
+
+-- TODO: Caves & Cliffs
+
+-- TODO: Respecting the Remnants
+
+-- TODO: Sneak 100 (requires feature)
+
+-- TODO: Use trackables
+-- Triggered in mcl_beds
+awards.register_achievement("mcl:sweetDreams", {
+	title = S("Sweet Dreams"),
+	description = S("Sleep in a bed to change your respawn point."),
+	icon = "mcl_beds_bed_red_inv.png",
+	type = "Advancement",
+	group = "Adventure",
+})
+
+-- TODO: Use trackables
+awards.register_achievement("mcl:hero_of_the_village", {
+	title = S("Hero of the Village"),
+	description = S("Successfully defend a village from a raid"),
+	icon = "mcl_raids_hero_of_the_village_icon.png",
+	type = "Challenge",
+	group = "Adventure",
+	secret = true,
+	reward_xp = 100,
+})
+
+-- TODO: Use trackables
+awards.register_achievement ("mcl:a_throwaway_joke", {
+	title = S ("A Throwaway Joke"),
+	description = S ([[Throw a Trident at something.
+Note: Throwing away your only weapon is not a good idea.]]),
+	icon = "mcl_tridents_trident_item.png",
+	type = "Advancement",
+	group = "Overworld",
+})
+
+-- TODO: It Spreads
+
+-- TODO: Take aim
+
+-- TODO: Use trackables
+-- Triggered in mcl_totems
+awards.register_achievement("mcl:postMortal", {
+	title = S("Postmortal"),
+	description = S("Use a Totem of Undying to cheat death."),
+	icon = "mcl_totems_totem.png",
+	type = "Goal",
+	group = "Adventure",
+})
+
+-- TODO: Mob Kabob (requires feature)
+
+-- TODO: Hired Help
+
+-- TODO: Star Trader
+
+-- TODO: Two Birds, One Arrow (requires feature)
+
+-- TODO: Who's the pillager now?
+
+-- TODO: Arbalistic
+
+-- TODO: Careful Restoration
+
+-- TODO: Adventuring Time
+
+-- TODO: Sound of Music
+
+-- TODO: Light as a Rabbit
+
+-- TODO: Use trackables
+awards.register_achievement ("mcl:very_very_frightening", {
+	title = S ("Very Very Frightening"),
+	description = S ([[Strike a Villager with lightning.]]),
+	icon = "mcl_tridents_trident_item.png",
+	type = "Advancement",
+	group = "Overworld",
+})
+
+-- TODO: Use trackables
+-- Triggered in mobs_mc/skeleton+stray.lua
+awards.register_achievement("mcl:snipeSkeleton", {
+	title = S("Sniper Duel"),
+	-- TODO: The range should be 50, not 20. Nerfed because of reduced bow range
+	description = S("Kill a skeleton, wither skeleton or stray by bow and arrow from a distance of at least 20 meters."),
+	icon = "mcl_bows_bow.png",
+	type = "Challenge",
+	group = "Adventure",
+	reward_xp = 50,
+})
+
+-- TODO: Use trackables
+awards.register_achievement("mcl:bullseye", {
+	title = S("Bullseye"),
+	description = S("Hit the bullseye of a target block from at least 30 blocks away."),
+	icon = "mcl_target_target_side.png",
+	type = "Advancement",
+	group = "Overworld"
+})
+
+-- TODO: Isn't It Scute
+
+if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
+	awards.register_achievement ("mcl:mcl_trial_edition", {
+		title = S ("Mineclonia: Trial(s) edition"),
+		description = S ("Step foot in a Trial Chamber"),
+		icon = core.inventorycube ("mcl_vaults_vault_bottom.png"),
+		type = "Advancement",
+		group = "Adventure",
+		trigger = {
+			type = "structure",
+			structure = "mcl_levelgen:trial_chambers",
+		},
+	})
+end
+
+-- TODO: Crafters Crafting Crafters (requires feature)
+
+-- TODO: Lighten Up
+
+-- TODO: Who Needs Rockets?
+
+-- TODO: Under Lock and Key
+-- TODO: Revaulting
+
+-- TODO: Blowback (requires feature)
+
+-- TODO: Over-Overkill
