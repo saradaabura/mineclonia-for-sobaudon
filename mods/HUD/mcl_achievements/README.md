@@ -63,7 +63,7 @@ Because of how lua works:
 If no state is required, then one return value will suffice.
 If the achievement hasn't been unlocked, you can return nothing as nil is falsy
 
-### `mcl_achievements.notify_trackable(name, data)`
+### `mcl_achievements.notify_trackable(name, player, data)`
 
 Notify this mod that a trackable event has occurred.
 This calls `on_trackable` on all achievements subscribed to this event,
@@ -71,6 +71,7 @@ potentially unlocking advancements.
 
 Arguments:
 `name`: The technical name of the trackable event
+`player`: The player on whom to call the trackable event
 `data`: The data associated with this instance of the event.
 It can be of any type, but should be what the achievement `on_trackable`
 functions are expecting.
