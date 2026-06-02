@@ -245,10 +245,9 @@ mcl_achievements.register_achievement("mcl:skysTheLimit", {
 	group = "End",
 	subscribed = {"mcl:obtain_item"},
 	on_trackable = function(_, itemname) return itemname == "mcl_armor:elytra" end
-}) -- TODO: Make also unlock when moved to inventory, not just picking up from ground
+})
 
--- Smelting achivements: These are awarded when picking up an item from a furnace
--- output. They are given in mcl_furnaces.
+-- Smelting achivements: These are awarded when picking up an item from a furnace output
 mcl_achievements.register_achievement("mcl:acquireIron", {
 	title = S("Acquire Hardware"),
 	description = S("Take an iron ingot from a furnace's output slot.\nHint: To smelt an iron ingot, put a fuel (like coal) and iron ore into a furnace."),
@@ -259,7 +258,6 @@ mcl_achievements.register_achievement("mcl:acquireIron", {
 	on_trackable = function (_, stack) return stack:get_name() == "mcl_core:iron_ingot" end
 })
 
--- TODO: Award on obtaining (smelting? currently picking up is sufficient) mcl_fishing:fish_cooked or mcl_fishing:salmon_cooked
 mcl_achievements.register_achievement("mcl:cookFish", {
 	title = S("Delicious Fish"),
 	description = S("Take any cooked fish after cooking it in a furnace, smoker, campfire or soul campfire.\nHint: Use a fishing rod to catch a fish and cook it in a furnace."),
@@ -297,12 +295,90 @@ awards.register_achievement("mcl:snipeSkeleton", {
 
 --Triggered in mcl_mobs/physics.lua
 
-awards.register_achievement("mcl:monsterHunter", {
+
+
+mcl_achievements.register_achievement("mcl:monsterHunter", {
 	title = S("Monster Hunter"),
 	description = S("Kill a monster."),
 	icon = "default_tool_steelsword.png",
 	type = "Advancement",
 	group = "Adventure",
+	subscribed = {"mcl:kill_entity"},
+	on_trackable = function (_, entity)
+		return entity.type == "monster"
+	end
+})
+
+local monsters_hunted_monsters = {
+	{"mobs_mc:blaze"},
+	{"mobs_mc:cave_spider"},
+	{"mobs_mc:creeper", "mobs_mc:creeper_charged"},
+	{"mobs_mc:baby_drowned","mobs_mc:drowned"},
+	{"mobs_mc:guardian_elder"},
+	{"mobs_mc:enderdragon"},
+	{"mobs_mc:enderman"},
+	{"mobs_mc:endermite"},
+	{"mobs_mc:evoker"},
+	{"mobs_mc:ghast"},
+	{"mobs_mc:guardian"},
+	{"mobs_mc:hoglin","mobs_mc:baby_hoglin"},
+	{"mobs_mc:husk","mobs_mc:baby_husk"},
+	{"mobs_mc:magma_cube_small","mobs_mc:magma_cube_big","mobs_mc:magma_cube_tiny"},
+	{"mobs_mc:piglin"},
+	{"mobs_mc:piglin_brute"},
+	{"mobs_mc:pillager"},
+	{"mobs_mc:ravager"},
+	{"mobs_mc:shulker"},
+	{"mobs_mc:silverfish"},
+	{"mobs_mc:skeleton"},
+	{"mobs_mc:slime_big","mobs_mc:slime_small","mobs_mc:slime_tiny"},
+	{"mobs_mc:spider"},
+	{"mobs_mc:stray"},
+	{"mobs_mc:vex"},
+	{"mobs_mc:vindicator"},
+	{"mobs_mc:witch"},
+	{"mobs_mc:wither"},
+	{"mobs_mc:witherskeleton"},
+	{"mobs_mc:zoglin","mobs_mc:baby_zoglin"},
+	{"mobs_mc:zombie","mobs_mc:baby_zombie"},
+	-- TODO: zombie horse (the mob exists but doesn't yet spawn naturally)
+	-- Also if it's added it needs either type monster, or to be manually checked for in the update function
+	-- {"mobs_mc:zombie_horse"},
+	{"mobs_mc:villager_zombie"},
+	{"mobs_mc:zombified_piglin"},
+}
+
+local function check_monsters_hunted(killed_monsters)
+	for _, mob_group in ipairs(monsters_hunted_monsters) do
+		local has_killed_mob_in_group = false
+		for _, mob in ipairs(mob_group) do
+			if killed_monsters[mob] then
+				has_killed_mob_in_group = true
+				break
+			end
+		end
+		if not has_killed_mob_in_group then
+			return false
+		end
+	end
+	return true
+end
+
+mcl_achievements.register_achievement("mcl:monstersHunted", {
+	title = S("Monsters Hunted"),
+	description = S("Kill one of every monster."),
+	icon = "default_tool_steelsword.png",
+	type = "Advancement",
+	group = "Adventure",
+	subscribed = {"mcl:kill_entity"},
+	initial_state = {},
+	on_trackable = function (_, entity, state)
+		if entity.type ~= "monster" then return end
+		state[entity.name] = true
+
+		core.debug(dump(state))
+		return check_monsters_hunted(state), state
+	end
 })
 
 -- Triggered in mcl_portals

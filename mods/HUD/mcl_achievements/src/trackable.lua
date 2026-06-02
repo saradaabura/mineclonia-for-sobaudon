@@ -79,6 +79,7 @@ function omnitrigger_def.notify(trackable_name, player, details)
 	local data = data["mcl_omnitrigger"]
 
 	local subscribers = subscribers_by_trackable[trackable_name]
+	if subscribers == nil then return end
 	for _, advancement_name in ipairs(subscribers) do
 		local advancement_def = awards.registered_awards[advancement_name]--mcl_achievements.advancements[advancement_name]
 		local current_state = data[advancement_name]
@@ -108,3 +109,9 @@ core.register_on_player_inventory_action(
 		end
 	end
 )
+
+mcl_damage.register_on_death(function(obj, reason)
+	if reason.source and reason.source:is_player() then
+		mcl_achievements.notify_trackable("mcl:kill_entity", reason.source, obj:get_luaentity())
+	end
+end)
