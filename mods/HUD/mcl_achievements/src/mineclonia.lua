@@ -38,9 +38,9 @@ mcl_achievements.register_achievement("mcl:acquireIron", {
 	on_trackable = function (_, stack) return stack:get_name() == "mcl_core:iron_ingot" end
 })
 
--- TODO: Suit up
-mcl_achievements.register_achievement("mcl:suitUp", {
+mcl_achievements.register_achievement("mcl:ironArmor", {
 	title = S("Suit Up"),
+	-- TODO: Description
 	description = S("Protect yourself with some iron armor"),
 	icon = "mcl_armor_inv_chestplate_iron.png",
 	type = "Advancement",
@@ -52,6 +52,68 @@ mcl_achievements.register_achievement("mcl:suitUp", {
 			or name == "mcl_armor:chestplate_iron"
 			or name == "mcl_armor:leggings_iron"
 			or name == "mcl_armor:boots_iron"
+	end
+})
+
+mcl_achievements.register_achievement("mcl:diamondArmor", {
+	title = S("Cover Me with Diamonds"),
+	-- TODO: Description
+	description = S("DESCRIPTION IS TODO"),
+	icon = "mcl_armor_inv_chestplate_diamond.png",
+	type = "Advancement",
+	group = "Overworld",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function (_, stack)
+		local name = stack:get_name()
+		return name == "mcl_armor:helmet_diamond"
+			or name == "mcl_armor:chestplate_diamond"
+			or name == "mcl_armor:leggings_diamond"
+			or name == "mcl_armor:boots_diamond"
+	end
+})
+
+mcl_achievements.register_achievement("mcl:fullNetheriteArmor", {
+	title = S("Cover Me in Debris"),
+	-- TODO: Description
+	description = S("DESCRIPTION IS TODO"),
+	icon = "mcl_armor_inv_chestplate_netherite.png",
+	type = "Advancement",
+	group = "Overworld",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function (_, stack, _, player)
+		local name = stack:get_name()
+		local netherite_armor_pieces = {
+			"mcl_armor:helmet_netherite",
+			"mcl_armor:chestplate_netherite",
+			"mcl_armor:leggings_netherite",
+			"mcl_armor:boots_netherite",
+		}
+
+		-- First check that the new item is netherite armor, because that might be faster?
+		local item_is_netherite_armor = false
+		for _, armor_piece in ipairs(netherite_armor_pieces) do
+			if armor_piece == name then
+				item_is_netherite_armor = true
+				break
+			end
+		end
+		if not item_is_netherite_armor then return end
+
+		-- Check if all 4 pieces of netherite armor are in the inventory
+		local inv = player:get_inventory()
+		local valid_lists = {"armor", "main", "offhand"}
+		for _, armor_piece in ipairs(netherite_armor_pieces) do
+			local inv_contains_piece = false
+			for _, listname in ipairs(valid_lists) do
+				if inv:contains_item(listname, armor_piece) then
+					inv_contains_piece = true
+					break
+				end
+			end
+			if not inv_contains_piece then return end
+		end
+
+		return true
 	end
 })
 
@@ -88,7 +150,7 @@ mcl_achievements.register_achievement("mcl:obsidian", {
 	type = "Advancement",
 	group = "Overworld",
 	subscribed = {"mcl:obtain_item"},
-	on_trackable = function(_, itemname) return itemname == "mcl_core:obsidian" end,
+	on_trackable = function(_, stack) return stack:get_name() == "mcl_core:obsidian" end,
 })
 
 mcl_achievements.register_achievement("mcl:diamonds", {
@@ -97,7 +159,7 @@ mcl_achievements.register_achievement("mcl:diamonds", {
 	icon = "mcl_core_diamond_ore.png",
 	type = "Advancement",
 	subscribed = {"mcl:obtain_item"},
-	on_trackable = function(_, itemname) return itemname == "mcl_core:diamond" end
+	on_trackable = function(_, stack) return stack:get_name() == "mcl_core:diamond" end
 })
 
 
@@ -111,8 +173,6 @@ awards.register_achievement("mcl:buildNetherPortal", {
 	type = "Advancement",
 	group = "Overworld",
 })
-
--- TODO: Cover Me With Diamonds
 
 -- Triggered in mcl_enchanting
 -- TODO: Use trackable
