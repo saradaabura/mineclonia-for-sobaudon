@@ -437,6 +437,9 @@ core.register_entity(":__builtin:item", {
 	check_pickup_achievements = function(self, player)
 		local itemname = ItemStack(self.itemstring):get_name()
 		local playername = player:get_player_name()
+
+		mcl_achievements.notify_trackable("mcl:item_pickup", player, itemname)
+
 		for name,awardstable in pairs(registered_pickup_achievement) do
 			for k,award in pairs(awardstable) do
 				if itemname == name or core.get_item_group(itemname, name) ~= 0 then

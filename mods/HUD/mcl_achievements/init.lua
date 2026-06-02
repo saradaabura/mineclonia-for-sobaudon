@@ -1,5 +1,9 @@
 mcl_achievements = {}
 
+local modpath = core.get_modpath(core.get_current_modname()).."/src"
+dofile(modpath.."/trackable.lua")
+
+
 function mcl_achievements.award_unlocked(playername, awardname)
 	local unlocked = false
 	for _, aw in pairs(awards.get_award_states(playername)) do
@@ -16,6 +20,26 @@ end
 local non_pc_achievements = false
 
 local S = core.get_translator(core.get_current_modname())
+
+
+
+
+mcl_achievements.register_achievement("mcl:dirt", {
+	title = S("dirt!"),
+	description = S("Pick up a dirt from the floor."),
+	icon = "mcl_core_diamond_ore.png",
+	type = "Advancement",
+
+	subscribed = {"mcl:item_pickup"},
+	initial_state = nil,
+	on_trackable = function(trackable, player, itemname)
+		if itemname == "mcl_core:dirt" then
+			return true, nil
+		else
+			return false, nil
+		end
+	end
+})
 
 awards.register_on_unlock(function(name, def)
 	if def.reward_xp then
