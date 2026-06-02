@@ -86,52 +86,6 @@ mcl_achievements.register_achievement("mcl:diamondArmor", {
 	end
 })
 
-mcl_achievements.register_achievement("mcl:fullNetheriteArmor", {
-	title = S("Cover Me in Debris"),
-	-- TODO: Description
-	description = S("DESCRIPTION IS TODO"),
-	icon = "mcl_armor_inv_chestplate_netherite.png",
-	type = "Advancement",
-	group = "Overworld",
-	subscribed = {"mcl:obtain_item"},
-	on_trackable = function (_, stack, _, player)
-		local name = stack:get_name()
-		local netherite_armor_pieces = {
-			"mcl_armor:helmet_netherite",
-			"mcl_armor:chestplate_netherite",
-			"mcl_armor:leggings_netherite",
-			"mcl_armor:boots_netherite",
-		}
-
-		-- First check that the new item is netherite armor, because that might be faster?
-		local item_is_netherite_armor = false
-		for _, armor_piece in ipairs(netherite_armor_pieces) do
-			if name == armor_piece or name == armor_piece .. "_enchanted" then
-				item_is_netherite_armor = true
-				break
-			end
-		end
-		if not item_is_netherite_armor then return end
-
-		-- Check if all 4 pieces of netherite armor are in the inventory
-		local inv = player:get_inventory()
-		local valid_lists = {"armor", "main", "offhand"}
-		for _, armor_piece in ipairs(netherite_armor_pieces) do
-			local inv_contains_piece = false
-			for _, listname in ipairs(valid_lists) do
-				if inv:contains_item(listname, armor_piece) or inv:contains_item(listname, armor_piece .. "_enchanted") then
-					inv_contains_piece = true
-					core.debug("Got " .. armor_piece)
-					break
-				end
-			end
-			if not inv_contains_piece then return end
-		end
-
-		return true
-	end
-})
-
 -- TODO: I don't think this works as the obtain_item trackable won't detect picking up lava in a bucket
 mcl_achievements.register_achievement("mcl:hotStuff", {
 	title		= S("Hot Stuff"),
