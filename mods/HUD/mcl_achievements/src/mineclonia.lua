@@ -48,10 +48,17 @@ mcl_achievements.register_achievement("mcl:ironArmor", {
 	subscribed = {"mcl:obtain_item"},
 	on_trackable = function (_, stack)
 		local name = stack:get_name()
-		return name == "mcl_armor:helmet_iron"
-			or name == "mcl_armor:chestplate_iron"
-			or name == "mcl_armor:leggings_iron"
-			or name == "mcl_armor:boots_iron"
+		local iron_armor_pieces = {
+			"mcl_armor:helmet_iron",
+			"mcl_armor:chestplate_iron",
+			"mcl_armor:leggings_iron",
+			"mcl_armor:boots_iron",
+		}
+		for _, armor_piece in ipairs(iron_armor_pieces) do
+			if name == armor_piece or name == armor_piece .. "_enchanted" then
+				return true
+			end
+		end
 	end
 })
 
@@ -65,10 +72,17 @@ mcl_achievements.register_achievement("mcl:diamondArmor", {
 	subscribed = {"mcl:obtain_item"},
 	on_trackable = function (_, stack)
 		local name = stack:get_name()
-		return name == "mcl_armor:helmet_diamond"
-			or name == "mcl_armor:chestplate_diamond"
-			or name == "mcl_armor:leggings_diamond"
-			or name == "mcl_armor:boots_diamond"
+		local diamond_armor_pieces = {
+			"mcl_armor:helmet_diamond",
+			"mcl_armor:chestplate_diamond",
+			"mcl_armor:leggings_diamond",
+			"mcl_armor:boots_diamond",
+		}
+		for _, armor_piece in ipairs(diamond_armor_pieces) do
+			if name == armor_piece or name == armor_piece .. "_enchanted" then
+				return true
+			end
+		end
 	end
 })
 
@@ -92,7 +106,7 @@ mcl_achievements.register_achievement("mcl:fullNetheriteArmor", {
 		-- First check that the new item is netherite armor, because that might be faster?
 		local item_is_netherite_armor = false
 		for _, armor_piece in ipairs(netherite_armor_pieces) do
-			if armor_piece == name then
+			if name == armor_piece or name == armor_piece .. "_enchanted" then
 				item_is_netherite_armor = true
 				break
 			end
@@ -105,8 +119,9 @@ mcl_achievements.register_achievement("mcl:fullNetheriteArmor", {
 		for _, armor_piece in ipairs(netherite_armor_pieces) do
 			local inv_contains_piece = false
 			for _, listname in ipairs(valid_lists) do
-				if inv:contains_item(listname, armor_piece) then
+				if inv:contains_item(listname, armor_piece) or inv:contains_item(listname, armor_piece .. "_enchanted") then
 					inv_contains_piece = true
+					core.debug("Got " .. armor_piece)
 					break
 				end
 			end

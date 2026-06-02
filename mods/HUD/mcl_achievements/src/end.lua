@@ -18,7 +18,7 @@ mcl_achievements.register_achievement("mcl:PickUpDragonEgg", {
 	type = "Goal",
 	group = "End",
 	subscribed = {"mcl:obtain_item"},
-	on_trackable = function(_, itemname) return itemname == "mcl_end:dragon_egg" end
+	on_trackable = function(_, stack) return stack:get_name() == "mcl_end:dragon_egg" end
 })
 
 -- TODO: Remote getaway
@@ -55,7 +55,7 @@ mcl_achievements.register_achievement("mcl:skysTheLimit", {
 	type = "Goal",
 	group = "End",
 	subscribed = {"mcl:obtain_item"},
-	on_trackable = function(_, itemname) return itemname == "mcl_armor:elytra" end
+	on_trackable = function(_, stack) return stack:get_name() == "mcl_armor:elytra" or stack:get_name() == "mcl_armor:elytra_enchanted" end
 })
 
 -- TODO: Great View From Up Here
