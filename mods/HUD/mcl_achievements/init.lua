@@ -409,12 +409,16 @@ awards.register_achievement("mcl:countryLode", {
 })
 
 -- Triggered in mcl_smithing_table
-awards.register_achievement("mcl:seriousDedication", {
+mcl_achievements.register_achievement("mcl:seriousDedication", {
 	title = S("Serious Dedication"),
 	description = S("Use a Netherite Ingot to upgrade a hoe, and then completely reevaluate your life choices."),
 	icon = "farming_tool_netheritehoe.png",
 	type = "Challenge",
 	group = "Husbandry",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, itemname)
+		return itemname == "mcl_farming:hoe_netherite" or itemname == "mcl_farming:hoe_netherite_enchanted"
+	end
 })
 
 -- Triggered in mcl_brewing
