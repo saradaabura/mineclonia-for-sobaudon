@@ -154,8 +154,9 @@ mcl_achievements.register_achievement("mcl:seriousDedication", {
 	type = "Challenge",
 	group = "Husbandry",
 	subscribed = {"mcl:obtain_item"},
-	on_trackable = function(_, itemname)
-		return itemname == "mcl_farming:hoe_netherite" or itemname == "mcl_farming:hoe_netherite_enchanted"
+	on_trackable = function(_, stack)
+		local name = stack:get_name()
+		return name == "mcl_farming:hoe_netherite" or name == "mcl_farming:hoe_netherite_enchanted"
 	end
 })
 

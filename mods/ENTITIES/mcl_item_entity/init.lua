@@ -382,8 +382,7 @@ core.register_entity(":__builtin:item", {
 			return
 		end
 
-		local itemname = itemstack:get_name()
-		mcl_achievements.notify_trackable("mcl:obtain_item", player, itemname)
+		mcl_achievements.notify_trackable("mcl:obtain_item", player, itemstack)
 
 		if leftovers:get_count() < count then
 			-- play sound if something was picked up

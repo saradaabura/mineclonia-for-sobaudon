@@ -104,8 +104,9 @@ mcl_achievements.notify_trackable = omnitrigger_def.notify
 
 core.register_on_player_inventory_action(
 	function(player, action, inventory, inventory_info)
+		-- TODO: Maybe need move for crafting in 2x2
 		if action == "put" then
-			mcl_achievements.notify_trackable("mcl:obtain_item", player, inventory_info.stack:get_name())
+			mcl_achievements.notify_trackable("mcl:obtain_item", player, inventory_info.stack)
 		end
 	end
 )

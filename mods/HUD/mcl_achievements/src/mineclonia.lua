@@ -9,8 +9,8 @@ mcl_achievements.register_achievement("mcl:stoneAge", {
 	type = "Advancement",
 	group = "Overworld",
 	subscribed = {"mcl:obtain_item"},
-	on_trackable = function(_, itemname)
-		return core.get_item_group(itemname, "cobble") ~= 0
+	on_trackable = function(_, stack)
+		return core.get_item_group(stack:get_name(), "cobble") ~= 0
 	end
 })
 
@@ -39,6 +39,21 @@ mcl_achievements.register_achievement("mcl:acquireIron", {
 })
 
 -- TODO: Suit up
+mcl_achievements.register_achievement("mcl:suitUp", {
+	title = S("Suit Up"),
+	description = S("Protect yourself with some iron armor"),
+	icon = "mcl_armor_inv_chestplate_iron.png",
+	type = "Advancement",
+	group = "Overworld",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function (_, stack)
+		local name = stack:get_name()
+		return name == "mcl_armor:helmet_iron"
+			or name == "mcl_armor:chestplate_iron"
+			or name == "mcl_armor:leggings_iron"
+			or name == "mcl_armor:boots_iron"
+	end
+})
 
 -- TODO: I don't think this works as the obtain_item trackable won't detect picking up lava in a bucket
 mcl_achievements.register_achievement("mcl:hotStuff", {
@@ -48,7 +63,7 @@ mcl_achievements.register_achievement("mcl:hotStuff", {
 	type = "Advancement",
 	group = "Overworld",
 	subscribed = {"mcl:obtain_item"},
-	on_trackable = function(_, itemname) return itemname == "mcl_buckets:bucket_lava" end,
+	on_trackable = function(_, stack) return stack:get_name() == "mcl_buckets:bucket_lava" end,
 })
 
 awards.register_achievement("mcl:buildIronPickaxe", {

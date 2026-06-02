@@ -149,7 +149,7 @@ mcl_achievements.register_achievement("mcl:killCow", {
 	type = "Advancement",
 	group = "Adventure",
 	subscribed = {"mcl:obtain_item"},
-	on_trackable = function(_, itemname) return itemname == "mcl_mobitems:leather" end
+	on_trackable = function(_, stack) return stack:get_name() == "mcl_mobitems:leather" end
 })
 mcl_achievements.register_achievement("mcl:mineWood", {
 	title = S("Getting Wood"),
@@ -158,8 +158,8 @@ mcl_achievements.register_achievement("mcl:mineWood", {
 	type = "Advancement",
 	group = "Overworld",
 	subscribed = {"mcl:obtain_item"},
-	on_trackable = function(_, itemname)
-		return core.get_item_group(itemname, "tree") ~= 0
+	on_trackable = function(_, stack)
+		return core.get_item_group(stack:get_name(), "tree") ~= 0
 	end
 })
 
