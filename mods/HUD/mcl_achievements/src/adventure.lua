@@ -116,14 +116,25 @@ mcl_achievements.register_achievement("mcl:monstersHunted", {
 
 -- TODO: The Power of Books (requires feature)
 
--- TODO: Use trackables
--- Triggered in mobs_mc
-awards.register_achievement("mcl:whatAdeal", {
+mcl_achievements.register_achievement("mcl:whatAdeal", {
 	title = S("What A Deal!"),
 	description = S("Successfully trade with a Villager."),
 	icon = "mcl_core_emerald.png",
 	type = "Advancement",
 	group = "Adventure",
+	subscribed = {"mcl:villager_trade"},
+	on_trackable = function() return true end,
+})
+
+mcl_achievements.register_achievement("mcl:tradeHighUp", {
+	title = S("Star Trader"),
+	-- TODO: Description etc
+	description = S("Successfully trade with a Villager."),
+	icon = "mcl_core_emerald.png",
+	type = "Advancement",
+	group = "Adventure",
+	subscribed = {"mcl:villager_trade"},
+	on_trackable = function(_, _, _, player) return player:get_pos().y >= 319 end
 })
 
 -- TODO: Use trackables
@@ -220,8 +231,6 @@ mcl_achievements.register_achievement("mcl:summonIronGolem", {
 		core.debug(entity.name)
 		return entity.name == "mobs_mc:iron_golem" end,
 })
-
--- TODO: Star Trader
 
 -- TODO: Two Birds, One Arrow (requires feature)
 

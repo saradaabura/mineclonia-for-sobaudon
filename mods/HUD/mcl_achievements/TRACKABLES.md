@@ -11,3 +11,4 @@ This is a list of the vanilla trackable events in MCLA
 | `mcl:player_is_hurt` | A player is hurt | Table containing: {damage = damage amount in hp, reason = The `mcl_damage` reason} |
 | `mcl:change_dimension` | A dimension change is detected by `mcl_worlds.dimension_change` | Table containing { from = origin dimension, to = destination dimension } |
 | `mcl:summon_entity` | A player summons an entity such as iron/snow golem, wither or ender dragon. Currently somewhat inconsistent as to whether it is triggered for nearby players | The luaentitiy summoned |
+| `mcl:villager_trade` | A player trades with a villager or wandering trader | Table containing { villager = villager luaentity, stack = itemstack that player took out of the villager's inventory (TODO: Should be trade result) } |
