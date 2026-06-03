@@ -126,8 +126,16 @@ mcl_achievements.register_achievement("mcl:fullNetheriteArmor", {
 	end
 })
 
-
--- TODO: Spooky Scary Skeleton
+mcl_achievements.register_achievement("mcl:obtainWitherSkull", {
+	title = S("Spooky Scary Skeleton"),
+	-- TODO: Description, icon, type
+	description = S("Pick up a blaze rod from the floor."),
+	icon = "mcl_mobitems_blaze_rod.png",
+	type = "Advancement",
+	group = "Nether",
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, stack) return stack:get_name() == "mcl_heads:wither_skeleton" end
+})
 
 mcl_achievements.register_achievement("mcl:blazeRod", {
 	title = S("Into Fire"),
