@@ -5,4 +5,7 @@ This is a list of the vanilla trackable events in MCLA
 | `mcl:obtain_item`  | An item entity is picked up by a player, or the player moves an item from a different inventory into their own | Received itemstack |
 | `mcl:tame_animal` | An animal is tamed by the player | The luaentity of the tamed animal |
 | `mcl:take_item_from_furnace` | A player takes an item directly from the output slot of a furnace, smoker or blast furnace | The itemstack taken |
-| `mcl:kill_entity` | A player kills a mob or another player and gets kill credit for it | The luaentity of the killed entity |
+| `mcl:kill_entity` | A player kills a mob or another player and gets kill credit for it | Table containing: {entity = The luaentity of the killed entity, reason = The `mcl_damage` reason} |
+| `mcl:hurt_entity` | A player hurts a mob or another player | Table containing: {entity = The luaentity of the killed entity, damage = damage amount in hp, reason = The `mcl_damage` reason} |
+| `mcl:player_is_killed` | A player is killed | Table containing: {reason = The `mcl_damage` reason} |
+| `mcl:player_is_hurt` | A player is hurt | Table containing: {damage = damage amount in hp, reason = The `mcl_damage` reason} |

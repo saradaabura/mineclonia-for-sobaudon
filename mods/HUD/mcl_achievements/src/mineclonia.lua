@@ -111,6 +111,18 @@ awards.register_achievement("mcl:buildIronPickaxe", {
 })
 
 -- TODO: Not Today, Thank You
+mcl_achievements.register_achievement("mcl:blockProjectileWithShield", {
+	title		= S("Not Today, Thank You"),
+	-- TODO: Description
+	description	= S("Deflect a projectile with your shield"),
+	icon		= "mcl_shield_48.png",
+	type = "Advancement",
+	group = "Overworld",
+	subscribed = {"mcl:player_is_hurt"},
+	on_trackable = function(_, details)
+		core.debug(dump(details))
+	end,
+})
 
 mcl_achievements.register_achievement("mcl:obsidian", {
 	title		= S("Ice Bucket Challenge"),

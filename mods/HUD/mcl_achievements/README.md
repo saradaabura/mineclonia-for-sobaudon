@@ -23,7 +23,7 @@ could trigger trackable events on multiple players.
 A trackable event has two parts: the name of the event,
 and some data which is given when the event occurs.
 For example, the trackable event for obtaining an item has the name `"mcl:obtain_item"`
-and the associated data is the itemstring of the obtained item.
+and the associated data is the obtained itemstack.
 The data can be of any type, and the type is not checked,
 but the data associated with a particular trackable should be of a consistent format.
 

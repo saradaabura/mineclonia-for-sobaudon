@@ -36,8 +36,8 @@ mcl_achievements.register_achievement("mcl:monsterHunter", {
 	type = "Advancement",
 	group = "Adventure",
 	subscribed = {"mcl:kill_entity"},
-	on_trackable = function (_, entity)
-		return entity.type == "monster"
+	on_trackable = function (_, details)
+		return details.entity.type == "monster"
 	end
 })
 
@@ -104,7 +104,8 @@ mcl_achievements.register_achievement("mcl:monstersHunted", {
 	group = "Adventure",
 	subscribed = {"mcl:kill_entity"},
 	initial_state = {},
-	on_trackable = function (_, entity, state)
+	on_trackable = function (_, details, state)
+		local entity = details.entity
 		if entity.type ~= "monster" then return end
 		state[entity.name] = true
 

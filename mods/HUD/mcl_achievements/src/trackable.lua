@@ -113,6 +113,22 @@ core.register_on_player_inventory_action(
 
 mcl_damage.register_on_death(function(obj, reason)
 	if reason.source and reason.source:is_player() then
-		mcl_achievements.notify_trackable("mcl:kill_entity", reason.source, obj:get_luaentity())
+		mcl_achievements.notify_trackable("mcl:kill_entity", reason.source, {entity = obj:get_luaentity(), reason = reason})
+	end
+
+	if obj and obj:is_player() then
+		mcl_achievements.notify_trackable("mcl:player_is_killed", obj, {reason = reason})
+	end
+end)
+
+mcl_damage.register_on_damage(function(obj, damage, reason)
+	core.debug("Damage to: " .. mcl_util.get_object_name(obj))
+	if reason.source and reason.source:is_player() then
+		mcl_achievements.notify_trackable("mcl:hurt_entity", reason.source, {entity = obj:get_luaentity(), damage = damage, reason = reason})
+	end
+
+	if obj and obj:is_player() then
+		core.debug("Damage to player")
+		mcl_achievements.notify_trackable("mcl:player_is_hurt", obj, {damage = damage, reason = reason})
 	end
 end)
