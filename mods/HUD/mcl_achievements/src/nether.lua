@@ -1,16 +1,18 @@
 local S = core.get_translator(core.get_current_modname())
 
--- TODO: Make trackable
-awards.register_achievement("mcl:theNether", {
+-- TODO: Don't pop up on screen
+mcl_achievements.register_achievement("mcl:theNether", {
 	title = S("The Nether"),
 	description = S("Bring summer clothes.\nHint: Enter the Nether."),
 	icon = "mcl_nether_netherrack.png",
 	type = "Advancement",
 	group = "Nether",
+	subscribed = {"mcl:change_dimension"},
+	on_trackable = function(_, details) return details.to == "nether" end,
 })
 
 
--- TODO: Make trackable
+-- TODO: Make trackable (combat)
 awards.register_achievement ("mcl:return_to_sender", {
 	title = S ("Return to Sender"),
 	description = S ("Destroy a Ghast with a Fireball"),
@@ -74,7 +76,7 @@ mcl_achievements.register_achievement("mcl:whosCuttingOnions", {
 
 -- TODO: This Boat Has Legs
 
--- TODO: Uneasy Alliance
+-- TODO: Uneasy Alliance (combat)
 
 -- TODO: War Pigs
 
@@ -150,13 +152,14 @@ awards.register_achievement("mcl:notQuiteNineLives", {
 
 -- TODO: Hot Tourist Destinations
 
--- TODO: Use trackables
-awards.register_achievement("mcl:witheringHeights", {
+mcl_achievements.register_achievement("mcl:witheringHeights", {
 	title = S("Withering Heights"),
 	description = S("Summon the wither from the dead."),
 	icon = "mcl_mobitems_nether_star.png",
 	type = "Advancement",
 	group = "Nether",
+	subscribed = {"mcl:summon_entity"},
+	on_trackable = function (_, entity) return entity.name == "mobs_mc:wither" end
 })
 
 -- TODO: Use trackables

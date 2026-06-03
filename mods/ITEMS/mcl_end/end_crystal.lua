@@ -73,11 +73,6 @@ local function spawn_crystal(pos)
 	for o in core.objects_inside_radius(pos, 64) do
 		local l = o:get_luaentity()
 		if l and l.name == "mobs_mc:enderdragon" then return end
-		if not peaceful then
-			if o:is_player() then
-				awards.unlock(o:get_player_name(), "mcl:theEndAgain")
-			end
-		end
 	end
 	if mcl_end.resurrect_dragon (crystals[1].object:get_pos (),
 				     crystals[2].object:get_pos (),
@@ -533,7 +528,14 @@ local function tick_resurrection (dtime)
 			delete_end_crystals_at_position (c3)
 			delete_end_crystals_at_position (c4)
 			delete_beam_entities ()
-			core.add_entity (dragon_pos, "mobs_mc:enderdragon")
+			local dragon_obj = core.add_entity (dragon_pos, "mobs_mc:enderdragon")
+			local dragon_entity = dragon_obj and dragon_obj:get_luaentity()
+			if not dragon_entity then return end
+			for o in core.objects_inside_radius(dragon_pos, 192) do
+				if o:is_player() then
+					mcl_achievements.notify_trackable("mcl:summon_entity", o, dragon_entity)
+				end
+			end
 		else
 			resurrection_state.beam_target = dragon_pos
 			create_and_animate_beam_entities (c1, c2, c3, c4)

@@ -9,3 +9,5 @@ This is a list of the vanilla trackable events in MCLA
 | `mcl:hurt_entity` | A player hurts a mob or another player | Table containing: {entity = The luaentity of the killed entity, damage = damage amount in hp, reason = The `mcl_damage` reason} |
 | `mcl:player_is_killed` | A player is killed | Table containing: {reason = The `mcl_damage` reason} |
 | `mcl:player_is_hurt` | A player is hurt | Table containing: {damage = damage amount in hp, reason = The `mcl_damage` reason} |
+| `mcl:change_dimension` | A dimension change is detected by `mcl_worlds.dimension_change` | Table containing { from = origin dimension, to = destination dimension } |
+| `mcl:summon_entity` | A player summons an entity such as iron/snow golem, wither or ender dragon. Currently somewhat inconsistent as to whether it is triggered for nearby players | The luaentitiy summoned |

@@ -132,3 +132,12 @@ mcl_damage.register_on_damage(function(obj, damage, reason)
 		mcl_achievements.notify_trackable("mcl:player_is_hurt", obj, {damage = damage, reason = reason})
 	end
 end)
+
+mcl_worlds.register_on_dimension_change(function (player, dimension, prev_dimension)
+	mcl_achievements.notify_trackable("mcl:change_dimension", player, {to = dimension, from = prev_dimension})
+end)
+
+
+-- TODO: The mcl:summon_entity trigger should work in a radius of summoned entity,
+-- currently only does this for ender dragon
+-- TODO: (requires feature) mcl:summon_entity should work for copper golems

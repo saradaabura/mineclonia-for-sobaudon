@@ -208,7 +208,18 @@ awards.register_achievement("mcl:postMortal", {
 
 -- TODO: Mob Kabob (requires feature)
 
--- TODO: Hired Help
+mcl_achievements.register_achievement("mcl:summonIronGolem", {
+	title = S("Hired Help"),
+	-- TODO: Description & icon
+	description = S("Respawn the Ender Dragon."),
+	icon = "mcl_end_crystal_item.png",
+	type = "Goal",
+	group = "End",
+	subscribed = {"mcl:summon_entity"},
+	on_trackable = function(_, entity)
+		core.debug(entity.name)
+		return entity.name == "mobs_mc:iron_golem" end,
+})
 
 -- TODO: Star Trader
 

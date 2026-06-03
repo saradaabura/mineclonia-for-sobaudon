@@ -147,12 +147,14 @@ mcl_achievements.register_achievement("mcl:diamonds", {
 -- Triggered in mcl_portals
 -- TODO: Use trackable
 -- TODO: Should be awarded when the player enters the nether
-awards.register_achievement("mcl:buildNetherPortal", {
+mcl_achievements.register_achievement("mcl:enterNether", {
 	title = S("We Need to Go Deeper"),
-	description = S("Use obsidian and a fire starter to construct a Nether portal."),
+	description = S("Use obsidian and a fire starter to construct a Nether portal, then enter it"),
 	icon = "mcl_fire_flint_and_steel.png",
 	type = "Advancement",
 	group = "Overworld",
+	subscribed = {"mcl:change_dimension"},
+	on_trackable = function(_, details) return details.to == "nether" end,
 })
 
 -- Triggered in mcl_enchanting

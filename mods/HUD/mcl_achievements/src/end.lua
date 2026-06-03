@@ -24,14 +24,14 @@ mcl_achievements.register_achievement("mcl:PickUpDragonEgg", {
 -- TODO: Remote getaway
 
 
--- TODO: Use trackables
--- Triggered in mcl_end
-awards.register_achievement("mcl:theEndAgain", {
+mcl_achievements.register_achievement("mcl:theEndAgain", {
 	title = S("The End... Again..."),
 	description = S("Respawn the Ender Dragon."),
 	icon = "mcl_end_crystal_item.png",
 	type = "Goal",
 	group = "End",
+	subscribed = {"mcl:summon_entity"},
+	on_trackable = function(_, entity) return entity.name == "mobs_mc:enderdragon" end,
 })
 
 if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then

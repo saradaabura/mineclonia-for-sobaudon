@@ -50,9 +50,10 @@ local function wither_spawn(pos, player)
 				if not wither then return end
 				local wither_ent = wither:get_luaentity()
 				wither_ent._spawner = player:get_player_name()
-				for players in core.objects_inside_radius(pos, 20) do
-					if players:is_player() then
-						awards.unlock(players:get_player_name(), "mcl:witheringHeights")
+				-- TODO: Should be larger and cuboid
+				for player in core.objects_inside_radius(pos, 20) do
+					if player:is_player() then
+						mcl_achievements.notify_trackable("mcl:summon_entity", player, wither_ent)
 					end
 				end
 			end

@@ -228,6 +228,7 @@ function mobs_mc.check_snow_golem_summon(pos, player)
 			if obj then
 				summon_particles(obj)
 				local l = obj:get_luaentity()
+				mcl_achievements.notify_trackable("mcl:summon_entity", player, l)
 				if l and player then l._creator = player:get_player_name() end
 			end
 			break
