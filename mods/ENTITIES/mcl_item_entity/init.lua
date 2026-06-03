@@ -382,10 +382,12 @@ core.register_entity(":__builtin:item", {
 			return
 		end
 
-		mcl_achievements.notify_trackable("mcl:obtain_item", player, itemstack)
 
 		if leftovers:get_count() < count then
-			-- play sound if something was picked up
+			-- Something was picked up
+
+			mcl_achievements.notify_trackable("mcl:obtain_item", player, itemstack)
+
 			core.sound_play("item_drop_pickup", {
 				pos = player:get_pos(),
 				gain = 0.3,
