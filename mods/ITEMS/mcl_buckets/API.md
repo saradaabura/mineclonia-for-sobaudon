@@ -52,3 +52,18 @@ mcl_buckets.register_liquid({
 	groups = { dummy_group = 123 },
 })
 ```
+
+## `mcl_buckets.fill_bucket(player, wielditem, filled_bucket)`
+
+Take a bucket from the stack of empty buckets that a player is holding,
+and give them a filled bucket.
+
+Specifically, this is a wrapper over `mcl_util.replace_single_wielded_item`
+that also triggers the `mcl:fill_bucket` trackable.
+
+Arguments:
+- `player`: obvious
+- `wielditem`: the itemstack of empty buckets the player is holding (will be mutated)
+- `filled_bucket`: the itemstring or itemstack of the filled bucket which will be given to the player
+Returns:
+- The itemstack that the player's wielditem should be replaced with

@@ -162,7 +162,7 @@ awards.register_achievement("mcl:lots_of_trimming", {
 
 -- TODO: Sticky Situation
 
--- TODO: Ol' Betsy (combat)
+-- TODO: Ol' Betsy
 
 -- TODO: Surge Protector
 

@@ -145,22 +145,21 @@ end
 function tropical_fish:on_rightclick (clicker)
 	local bn = clicker:get_wielded_item():get_name()
 	if bn == "mcl_buckets:bucket_water" or bn == "mcl_buckets:bucket_river_water" then
-		if clicker:set_wielded_item("mcl_buckets:bucket_tropical_fish") then
-			local it = clicker:get_wielded_item()
-			local m = it:get_meta()
-			m:set_string("properties",core.serialize({
-				nametag = self:get_nametag (),
-				_default_mesh = self._default_mesh,
-				_default_texture = self._default_texture,
-				_base_color = self._base_color,
-				_pattern = self._pattern,
-				_pattern_color = self._pattern_color,
-				_type = self._type,
-			}))
-			clicker:set_wielded_item(it)
-			self:safe_remove()
-		end
-		awards.unlock(clicker:get_player_name(), "mcl:tacticalFishing")
+		-- TODO: Move to mcl_buckets/fishbuckets.lua
+		local it = ItemStack("mcl_buckets:bucket_tropical_fish")
+		local m = it:get_meta()
+		m:set_string("properties",core.serialize({
+			nametag = self:get_nametag (),
+			_default_mesh = self._default_mesh,
+			_default_texture = self._default_texture,
+			_base_color = self._base_color,
+			_pattern = self._pattern,
+			_pattern_color = self._pattern_color,
+			_type = self._type,
+		}))
+		self:safe_remove()
+		clicker:set_wielded_item(it)
+		mcl_achievements.notify_trackable("mcl:fill_bucket", clicker, it)
 	end
 end
 

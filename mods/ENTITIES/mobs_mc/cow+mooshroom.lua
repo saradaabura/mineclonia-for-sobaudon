@@ -78,17 +78,8 @@ function cow_def:on_rightclick (clicker)
 
 	local item = clicker:get_wielded_item()
 	if item:get_name() == "mcl_buckets:bucket_empty" and clicker:get_inventory() then
-		local inv = clicker:get_inventory()
-		inv:remove_item("main", "mcl_buckets:bucket_empty")
 		core.sound_play("mobs_mc_cow_milk", {pos=self.object:get_pos(), gain=0.6})
-		-- if room add bucket of milk to inventory, otherwise drop as item
-		if inv:room_for_item("main", {name = "mcl_mobitems:milk_bucket"}) then
-			clicker:get_inventory():add_item("main", "mcl_mobitems:milk_bucket")
-		else
-			local pos = self.object:get_pos()
-			pos.y = pos.y + 0.5
-			core.add_item(pos, {name = "mcl_mobitems:milk_bucket"})
-		end
+		clicker:set_wielded_item(mcl_buckets.fill_bucket(clicker, item, "mcl_mobitems:milk_bucket"))
 	end
 end
 
@@ -153,21 +144,11 @@ function mooshroom:on_rightclick (clicker)
 				item:add_wear(wear)
 				inv:set_stack("main", clicker:get_wield_index(), item)
 			end
-		-- Use an empty bucket to milk a cow
 		elseif item_name == "mcl_buckets:bucket_empty" then
-			local stack = ItemStack("mcl_mobitems:milk_bucket")
-
-			inv:remove_item("main", item_name)
-			core.sound_play("mobs_mc_cow_milk", {pos = obj_pos, gain = 0.6})
-
-			if inv:room_for_item("main", stack) then
-				inv:add_item("main", stack)
-			else
-				core.add_item(vector.offset(obj_pos, 0, 0.5, 0), stack)
-			end
+			core.sound_play("mobs_mc_cow_milk", {pos=self.object:get_pos(), gain=0.6})
+			clicker:set_wielded_item(mcl_buckets.fill_bucket(clicker, item, "mcl_mobitems:milk_bucket"))
 		-- Use a bowl to get a mushroom stew, or a suspicious stew if the mooshroom holds an effect
 		elseif item_name == "mcl_core:bowl" then
-			inv:remove_item("main", item_name)
 			core.sound_play("mobs_mc_cow_mushroom_stew", {pos = obj_pos, gain = 0.6})
 
 			local stack
@@ -178,11 +159,8 @@ function mooshroom:on_rightclick (clicker)
 				stack = ItemStack("mcl_mushrooms:mushroom_stew")
 			end
 
-			if inv:room_for_item("main", stack) then
-				inv:add_item("main", stack)
-			else
-				core.add_item(vector.offset(obj_pos, 0, 0.5, 0), stack)
-			end
+			clicker:set_wielded_item(mcl_util.replace_single_wielded_item(clicker, item, stack))
+
 		-- Use a small flower to give an effect to a brown mooshroom
 		elseif core.get_item_group(item_name, "sus_stew_ingredient") > 0 and is_brown_mooshroom then
 			if self._sus_ingredient_held then

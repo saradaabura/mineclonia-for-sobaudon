@@ -142,6 +142,7 @@ function mcl_furnaces.allow_metadata_inventory_put(pos, listname, index, stack, 
 	local inv = meta:get_inventory()
 	if listname == "fuel" then
 		-- Special case: empty bucket (not a fuel, but used for sponge drying)
+		-- TODO: Remove hardcoding
 		if stack:get_name() == "mcl_buckets:bucket_empty" then
 			return inv:get_stack(listname, index):get_count() == 0 and 1 or 0
 		end
@@ -177,6 +178,7 @@ function mcl_furnaces.allow_metadata_inventory_put(pos, listname, index, stack, 
 		if trg then
 			local stack1 = ItemStack(stack):take_item()
 			if inv:room_for_item(trg, stack) then
+				-- TODO: Remove hardcoding
 				if stack:get_name() == "mcl_buckets:bucket_empty" then
 					return inv:get_stack("fuel", 1):get_count() == 0 and 1 or 0
 				end
@@ -381,6 +383,7 @@ function mcl_furnaces.get_timer_function(node_normal, node_active, factor, group
 					inv:set_stack("src", 1, aftercooked.items[1])
 
 					-- Unique recipe: Pour water into empty bucket after cooking wet sponge successfully
+					-- TODO: Remove hardcoding
 					if inv:get_stack("fuel", 1):get_name() == "mcl_buckets:bucket_empty" then
 						if srclist[1]:get_name() == "mcl_sponges:sponge_wet" then
 							inv:set_stack("fuel", 1, "mcl_buckets:bucket_water")

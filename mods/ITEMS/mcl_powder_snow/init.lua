@@ -16,24 +16,13 @@ core.register_node("mcl_powder_snow:powder_snow", {
 	on_rightclick = function(pos, _, clicker, itemstack, pointed_thing)
 		if itemstack:get_name() ==  "mcl_buckets:bucket_empty" then
 			core.set_node(pos, {name = "air"})
-			if not core.is_creative_enabled(clicker:get_player_name()) then
-				if itemstack:get_count() == 1 then
-					itemstack = ItemStack("mcl_powder_snow:bucket_powder_snow")
-				else
-					local inv = clicker:get_inventory()
-					if inv:room_for_item("main", "mcl_powder_snow:bucket_powder_snow") then
-						inv:add_item("main", "mcl_powder_snow:bucket_powder_snow")
-					else
-						core.add_item(clicker:get_pos(), "mcl_powder_snow:bucket_powder_snow")
-					end
-					itemstack:take_item()
-				end
-			end
+			return mcl_buckets.fill_bucket(clicker, itemstack, "mcl_powder_snow:bucket_powder_snow")
 		elseif itemstack:get_definition().type == "node" then
+			-- TODO: Need something more general here, as you can't empty a bucket next to powdered snow (and possibly other restrictions)
 			core.item_place_node(itemstack, clicker, pointed_thing)
+			return itemstack
 		end
 
-		return itemstack
 	end,
 	_mcl_hardness = 0.1,
 	_mcl_silk_touch_drop = false,

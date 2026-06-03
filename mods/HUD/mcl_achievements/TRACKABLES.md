@@ -13,3 +13,4 @@ This is a list of the vanilla trackable events in MCLA
 | `mcl:summon_entity` | A player summons an entity such as iron/snow golem, wither or ender dragon. Currently somewhat inconsistent as to whether it is triggered for nearby players | The luaentitiy summoned |
 | `mcl:villager_trade` | A player trades with a villager or wandering trader | Table containing { villager = villager luaentity, stack = itemstack that player took out of the villager's inventory (TODO: Should be trade result) } |
 | `mcl:eat_item`  | The player eats an item via `core.do_item_eat` | Itemstack held while eating, before consuming the item |
+| `mcl:fill_bucket` | The player fills a bucket - this includes filling with liquids, and adds a fish to a filled bucket | The bucket's itemstack after filling |

@@ -96,9 +96,11 @@ local pufferfish = {
 function pufferfish:on_rightclick (clicker)
 	local bn = clicker:get_wielded_item ():get_name ()
 	if bn == "mcl_buckets:bucket_water" or bn == "mcl_buckets:bucket_river_water" then
-		self:safe_remove ()
-		clicker:set_wielded_item ("mcl_buckets:bucket_pufferfish")
-		awards.unlock (clicker:get_player_name (), "mcl:tacticalFishing")
+		-- TODO: Move to mcl_buckets/fishbuckets.lua
+		self:safe_remove()
+		local it = ItemStack("mcl_buckets:bucket_pufferfish")
+		clicker:set_wielded_item(it)
+		mcl_achievements.notify_trackable("mcl:fill_bucket", clicker, it)
 	end
 end
 

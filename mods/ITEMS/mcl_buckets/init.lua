@@ -37,25 +37,13 @@ local function place_liquid(pos, itemstring)
 	core.set_node(pos, {name=itemstring, param2=fullness})
 end
 
-local function give_bucket(new_bucket, itemstack, user)
-	local inv = user:get_inventory()
-	if core.is_creative_enabled(user:get_player_name()) then
-		--TODO: is a full bucket added if inv doesn't contain one?
-		return itemstack
-	else
-		if itemstack:get_count() == 1 then
-			return new_bucket
-		else
-			if inv:room_for_item("main", new_bucket) then
-				inv:add_item("main", new_bucket)
-			else
-				core.add_item(user:get_pos(), new_bucket)
-			end
-			itemstack:take_item()
-			return itemstack
-		end
-	end
+
+local function fill_bucket(player, wielditem, filled_bucket)
+	mcl_achievements.notify_trackable("mcl:fill_bucket", player, filled_bucket)
+	return mcl_util.replace_single_wielded_item(player, wielditem, filled_bucket)
 end
+
+mcl_buckets.fill_bucket = fill_bucket
 
 local pointable_sources = {}
 
@@ -83,6 +71,7 @@ local function get_extra_check(check, pos, user)
 	return result, take_bucket
 end
 
+-- TODO: Standardise like with mcl_buckets.fill_bucket
 local function get_bucket_drop(itemstack, user, take_bucket)
 	-- Handle bucket item and inventory stuff
 	if take_bucket and not core.is_creative_enabled(user:get_player_name()) then
@@ -173,17 +162,15 @@ local function on_place_bucket_empty(itemstack, user, pointed_thing)
 		return new_stack
 	end
 	if pointable_sources[node_name] then
+		-- TODO: Does this actually protect? It doesn't return early...
 		if core.is_protected(under, user:get_player_name()) then
 			core.record_protection_violation(under, user:get_player_name())
 		end
 		local liquid_def = mcl_buckets.liquids[node_name]
 		if liquid_def then
-			-- Fill bucket, but not in Creative Mode
-			if not core.is_creative_enabled(user:get_player_name()) then
-				new_bucket = ItemStack({name = liquid_def.bucketname})
-				if liquid_def.on_take then
-					liquid_def.on_take(user)
-				end
+			new_bucket = ItemStack({name = liquid_def.bucketname})
+			if liquid_def.on_take then
+				liquid_def.on_take(user)
 			end
 			core.set_node(under, {name="air"})
 			sound_take(node_name, under)
@@ -191,14 +178,14 @@ local function on_place_bucket_empty(itemstack, user, pointed_thing)
 			if doc.entry_exists("nodes", node_name) then
 				doc.mark_entry_as_revealed(user:get_player_name(), "nodes", node_name)
 			end
-			if new_bucket then
-				return give_bucket(new_bucket, itemstack, user)
-			end
+
+			return fill_bucket(user, itemstack, new_bucket)
 		end
 		return itemstack
 	else
+		-- TODO: What is this supposed to do? `new_bucket` is always false...
 		if new_bucket then
-			return give_bucket(new_bucket, itemstack, user)
+			return fill_bucket(user, itemstack, new_bucket)
 		end
 	end
 	return itemstack

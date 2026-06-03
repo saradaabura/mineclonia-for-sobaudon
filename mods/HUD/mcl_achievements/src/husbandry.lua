@@ -65,7 +65,6 @@ local function check_balanced_diet(foods_eaten)
 	return true
 end
 
--- TODO: Don't pop up on screen
 mcl_achievements.register_achievement("mcl:eatAllFoods", {
 	title = S("A Balanced Diet"),
 	-- TODO: Description etc
@@ -169,7 +168,7 @@ mcl_achievements.register_achievement("mcl:tameAllWolves", {
 	end
 })
 
--- TODO: Glow and Behold
+-- TODO: Glow and Behold (item used on node)
 
 
 -- TODO: Use trackables
@@ -194,7 +193,7 @@ awards.register_achievement("mcl:fishyBusiness", {
 
 -- TODO: A Seedy Place
 
--- TODO: Use trackables
+-- TODO: Use trackables (item used on node)
 -- Triggered in mcl_copper decaychains.lua
 -- TODO Add new triggers for using the crafting table
 -- to allow multiple targets for a single trigger.
@@ -207,7 +206,7 @@ awards.register_achievement("mcl:wax_on", {
 	group = "Husbandry",
 })
 
--- TODO: Use trackables
+-- TODO: Use trackables (item used on node)
 awards.register_achievement("mcl:wax_off", {
 	title = S("Wax Off"),
 	description = S("Scrape wax off of a copper block."),
@@ -216,13 +215,17 @@ awards.register_achievement("mcl:wax_off", {
 	group = "Husbandry",
 })
 
--- TODO: Use trackables
 awards.register_achievement("mcl:tacticalFishing", {
 	title = S("Tactical Fishing"),
 	description = S("Catch a fish... without a fishing rod!"),
+	-- TODO: Change icon?
 	icon = "pufferfish_bucket.png",
 	type = "Advancement",
 	group = "Husbandry",
+	subscribed = {"mcl:fill_bucket"},
+	on_trackable = function(_, stack)
+		return stack:get_definition()._mcl_buckets_fish ~= nil
+	end
 })
 
 

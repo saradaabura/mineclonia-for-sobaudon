@@ -126,6 +126,7 @@ core.register_node("mcl_mangrove:mangrove_roots", {
 		local n = itemstack:get_name():gsub("mcl_buckets:bucket_","")
 		n = "mcl_mangrove:"..n.."_logged_roots"
 		if core.registered_nodes[n] then
+			-- TODO: Standardise this similarly to mcl_buckets.fill_bucket
 			if not core.is_creative_enabled(placer:get_player_name()) then
 				itemstack:take_item()
 				local inv = placer:get_inventory()
@@ -335,9 +336,7 @@ local wlroots = {
 		n = "mcl_buckets:bucket_"..n:gsub("_logged_roots","")
 		if core.registered_items[n] then
 			core.swap_node(pointed_thing.under,{name="mcl_mangrove:mangrove_roots"})
-			itemstack:take_item()
-			local inv = placer:get_inventory()
-			inv:add_item("main",ItemStack(n))
+			return mcl_buckets.fill_bucket(placer, itemstack, n)
 		end
 		return itemstack
 	end
