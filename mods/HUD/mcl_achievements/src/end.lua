@@ -2,7 +2,7 @@ local S = core.get_translator(core.get_current_modname())
 
 -- TODO: The End root advancement
 
--- TODO: Use trackables
+-- TODO: Use trackables (combat)
 awards.register_achievement("mcl:freeTheEnd", {
 	title = S("Free the End"),
 	description = S("Kill the ender dragon. Good Luck!"),

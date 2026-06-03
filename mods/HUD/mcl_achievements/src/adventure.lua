@@ -162,7 +162,7 @@ awards.register_achievement("mcl:lots_of_trimming", {
 
 -- TODO: Sticky Situation
 
--- TODO: Ol' Betsy
+-- TODO: Ol' Betsy (combat)
 
 -- TODO: Surge Protector
 
@@ -203,9 +203,9 @@ Note: Throwing away your only weapon is not a good idea.]]),
 	group = "Overworld",
 })
 
--- TODO: It Spreads
+-- TODO: It Spreads (combat)
 
--- TODO: Take aim
+-- TODO: Take aim (combat)
 
 -- TODO: Use trackables
 -- Triggered in mcl_totems
@@ -217,7 +217,7 @@ awards.register_achievement("mcl:postMortal", {
 	group = "Adventure",
 })
 
--- TODO: Mob Kabob (requires feature)
+-- TODO: Mob Kabob (requires feature) (combat)
 
 mcl_achievements.register_achievement("mcl:summonIronGolem", {
 	title = S("Hired Help"),
@@ -234,9 +234,9 @@ mcl_achievements.register_achievement("mcl:summonIronGolem", {
 
 -- TODO: Two Birds, One Arrow (requires feature)
 
--- TODO: Who's the pillager now?
+-- TODO: Who's the pillager now? (combat)
 
--- TODO: Arbalistic
+-- TODO: Arbalistic (combat)
 
 -- TODO: Careful Restoration
 
@@ -244,7 +244,7 @@ mcl_achievements.register_achievement("mcl:summonIronGolem", {
 
 -- TODO: Sound of Music
 
--- TODO: Light as a Rabbit
+-- TODO: Light as a Rabbit (requires bugfix of leather boots not preventing powdered snow sinking)
 
 -- TODO: Use trackables
 awards.register_achievement ("mcl:very_very_frightening", {

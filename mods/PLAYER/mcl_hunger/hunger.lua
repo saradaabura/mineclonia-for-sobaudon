@@ -22,7 +22,8 @@ function core.do_item_eat(hunger_points, replace_with_item, itemstack, user, poi
 		def._mcl_eat_effect(itemstack, user)
 	end
 
-	local old_itemstack = itemstack
+	-- There doesn't seem to be a copy itemstack method, so this is to do that
+	local old_itemstack = itemstack:peek_item(65536)
 
 	if mcl_hunger.active and hunger_points then
 		mcl_hunger.saturate(playername, core.registered_items[itemname]._mcl_saturation or 0, false)
@@ -47,8 +48,9 @@ function core.do_item_eat(hunger_points, replace_with_item, itemstack, user, poi
 		end
 	end
 
+	-- TODO: Should this be moved to above? Currently callbacks can't cancel eating like in luanti
 	for _, callback in pairs(core.registered_on_item_eats) do
-		local result = callback(hunger_points, replace_with_item, itemstack, user, pointed_thing, old_itemstack)
+		local result = callback(hunger_points, replace_with_item, old_itemstack, user, pointed_thing)
 		if result then
 			return result
 		end

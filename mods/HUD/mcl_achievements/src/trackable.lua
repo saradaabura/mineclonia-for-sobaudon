@@ -137,6 +137,10 @@ mcl_worlds.register_on_dimension_change(function (player, dimension, prev_dimens
 	mcl_achievements.notify_trackable("mcl:change_dimension", player, {to = dimension, from = prev_dimension})
 end)
 
+core.register_on_item_eat(function(hunger_points, replace_with_item, itemstack, user, pointed_thing)
+	mcl_achievements.notify_trackable("mcl:eat_item", user, itemstack)
+end)
+
 
 -- TODO: The mcl:summon_entity trigger should work in a radius of summoned entity,
 -- currently only does this for ender dragon

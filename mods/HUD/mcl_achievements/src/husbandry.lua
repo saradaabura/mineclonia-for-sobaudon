@@ -1,6 +1,87 @@
 local S = core.get_translator(core.get_current_modname())
 
--- TODO: Husbandry root advancement
+-- TODO: Don't pop up on screen
+mcl_achievements.register_achievement("mcl:husbandry", {
+	title = S("Husbandry"),
+	-- TODO: Description etc
+	description = S("Eat something"),
+	icon = "mcl_honey_honey_bottle.png",
+	type = "Advancement",
+	group = "Husbandry",
+	subscribed = {"mcl:eat_item"},
+	on_trackable = function(_, stack)
+		core.debug(stack:get_name())
+		return true
+	end
+})
+
+local balanced_diet_foods = {
+	"mcl_core:apple",
+	"mcl_mushrooms:mushroom_stew",
+	"mcl_farming:bread",
+	"mcl_mobitems:porkchop",
+	"mcl_mobitems:cooked_porkchop",
+	"mcl_core:apple_gold",
+	"mcl_core:apple_gold_enchanted",
+	"mcl_fishing:fish_raw",
+	"mcl_fishing:salmon_raw",
+	"mcl_fishing:clownfish_raw",
+	"mcl_fishing:pufferfish_raw",
+	"mcl_fishing:fish_cooked",
+	"mcl_fishing:salmon_cooked",
+	"mcl_mobitems:beef",
+	"mcl_mobitems:cooked_beef",
+	"mcl_mobitems:chicken",
+	"mcl_mobitems:cooked_chicken",
+	"mcl_mobitems:rotten_flesh",
+	"mcl_mobitems:spider_eye",
+	"mcl_farming:carrot_item",
+	"mcl_farming:potato_item",
+	"mcl_farming:potato_item_baked",
+	"mcl_farming:potato_item_poison",
+	"mcl_farming:carrot_item_gold",
+	"mcl_farming:pumpkin_pie",
+	"mcl_mobitems:rabbit",
+	"mcl_mobitems:cooked_rabbit",
+	"mcl_mobitems:mutton",
+	"mcl_mobitems:cooked_mutton",
+	"mcl_end:chorus_fruit",
+	"mcl_farming:beetroot_item",
+	"mcl_farming:beetroot_soup",
+	"mcl_ocean:dried_kelp",
+	"mcl_sus_stew:stew",
+	"mcl_farming:sweet_berry",
+	"mcl_honey:honey_bottle",
+	"mcl_lush_caves:glow_berry",
+}
+
+local function check_balanced_diet(foods_eaten)
+	for _, food in ipairs(balanced_diet_foods) do
+		if not foods_eaten[food] then
+			core.debug("Haven't eaten " .. food)
+			return false
+		end
+	end
+	return true
+end
+
+-- TODO: Don't pop up on screen
+mcl_achievements.register_achievement("mcl:eatAllFoods", {
+	title = S("A Balanced Diet"),
+	-- TODO: Description etc
+	description = S("Eat everything"),
+	icon = "mcl_honey_honey_bottle.png",
+	type = "Advancement",
+	group = "Husbandry",
+	subscribed = {"mcl:eat_item"},
+	initial_state = {},
+	on_trackable = function(_, stack, state)
+		local name = stack:get_name()
+		state[name] = true
+
+		return check_balanced_diet(state), state
+	end
+})
 
 -- TODO: Stay Hydrated
 
