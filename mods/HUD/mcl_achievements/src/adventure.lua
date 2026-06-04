@@ -162,7 +162,7 @@ awards.register_achievement("mcl:lots_of_trimming", {
 
 -- TODO: Sticky Situation
 
--- TODO: Ol' Betsy
+-- TODO: Ol' Betsy (combat)
 
 -- TODO: Surge Protector
 
@@ -207,14 +207,14 @@ Note: Throwing away your only weapon is not a good idea.]]),
 
 -- TODO: Take aim (combat)
 
--- TODO: Use trackables
--- Triggered in mcl_totems
-awards.register_achievement("mcl:postMortal", {
+mcl_achievements.register_achievement("mcl:postMortal", {
 	title = S("Postmortal"),
 	description = S("Use a Totem of Undying to cheat death."),
 	icon = "mcl_totems_totem.png",
 	type = "Goal",
 	group = "Adventure",
+	subscribed = {"mcl:use_totem"},
+	on_trackable = function() return true end
 })
 
 -- TODO: Mob Kabob (requires feature) (combat)

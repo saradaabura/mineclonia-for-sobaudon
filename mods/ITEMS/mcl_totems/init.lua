@@ -47,6 +47,7 @@ mcl_damage.register_modifier(function(obj, damage, reason)
 				local ppos = obj:get_pos()
 
 				if obj:is_player () then
+					mcl_achievements.notify_trackable("mcl:use_totem", obj, wield)
 					if obj:get_breath() < 11 then
 						obj:set_breath(10)
 					end
@@ -59,7 +60,6 @@ mcl_damage.register_modifier(function(obj, damage, reason)
 							obj:set_wielded_item(wield)
 						end
 					end
-					awards.unlock(obj:get_player_name(), "mcl:postMortal")
 				else
 					entity.breath = math.max (entity.breath, 10)
 					entity:set_wielditem (ItemStack ())
