@@ -82,7 +82,7 @@ mcl_achievements.register_achievement("mcl:eatAllFoods", {
 	end
 })
 
--- TODO: Stay Hydrated
+-- TODO: Stay Hydrated (requires feature)
 
 -- TODO: Use trackables
 -- Triggered in mcl_beehives
@@ -227,9 +227,6 @@ awards.register_achievement("mcl:tacticalFishing", {
 		return stack:get_definition()._mcl_buckets_fish ~= nil
 	end
 })
-
-
--- TODO: A Balanced Diet
 
 mcl_achievements.register_achievement("mcl:seriousDedication", {
 	title = S("Serious Dedication"),

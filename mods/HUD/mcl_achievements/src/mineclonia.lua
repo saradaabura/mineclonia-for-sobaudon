@@ -167,13 +167,14 @@ awards.register_achievement("mcl:enchanter", {
 	group = "Overworld",
 })
 
--- TODO: Use trackable
-awards.register_achievement("mcl:zombie_doctor", {
+mcl_achievements.register_achievement("mcl:zombie_doctor", {
 	title = S("Zombie Doctor"),
 	description = S("Use a golden apple on a zombie villager under the Weakness effect; the advancement is granted when the zombie villager converts into a villager."),
 	icon = "mcl_core_apple_golden.png",
 	type = "Advancement",
 	group = "Overworld",
+	subscribed = {"mcl:cure_zombie_villager"},
+	on_trackable = function() return true end
 })
 
 if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then

@@ -14,4 +14,5 @@ This is a list of the vanilla trackable events in MCLA
 | `mcl:villager_trade` | A player trades with a villager or wandering trader | Table containing { villager = villager luaentity, stack = itemstack that player took out of the villager's inventory (TODO: Should be trade result) } |
 | `mcl:eat_item`  | The player eats an item via `core.do_item_eat` | Itemstack held while eating, before consuming the item |
 | `mcl:fill_bucket` | The player fills a bucket - this includes filling with liquids, and adds a fish to a filled bucket | The bucket's itemstack after filling |
-| `mcl:use_totem` | The player uses up a totem of undying when taking otherwise fatal damage | The itemstack of totems (TODO: Check that this is the stack before consumption) |
+| `mcl:use_totem` | The player uses up a totem of undying when taking otherwise fatal damage | The itemstack of totems |
+| `mcl:cure_zombie_villager` | A zombie villager which was fed a golden apple by the player turns into a villager | The villager luaentity (TODO: MC gives the villager and the zombie, not sure how to do that here) |

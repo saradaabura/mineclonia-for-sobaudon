@@ -269,8 +269,8 @@ function zombie_villager:do_custom (dtime)
 			local bb = vector.offset (self_pos, 4, 4, 4)
 			local nodes = core.find_nodes_in_area (aa, bb, CURE_ACCELERANTS)
 			if #nodes > 0 then
-				for i = 1, math.min (#nodes, 12) do
-					if pr:next (1, 10) < 3 then
+				for i = 1, math.min (#nodes, 14) do
+					if pr:next (1, 10) <= 3 then
 						dtime = dtime + 0.05
 					end
 				end
@@ -293,7 +293,11 @@ function zombie_villager:do_custom (dtime)
 					local villager = villager_obj:get_luaentity ()
 					villager:record_gossip (self._curer, "major_positive", 20)
 					villager:record_gossip (self._curer, "minor_positive", 25)
-					awards.unlock(self._curer, "mcl:zombie_doctor")
+					local curer_obj = core.get_player_by_name(self._curer)
+					if curer_obj then
+						-- TODO: MC passes the villager AND the zombie entities - is this even possible here?
+						mcl_achievements.notify_trackable("mcl:cure_zombie_villager", curer_obj, villager)
+					end
 				end
 				return false
 			end
