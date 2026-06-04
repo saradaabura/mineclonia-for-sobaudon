@@ -246,3 +246,38 @@ end
 function mcl_util.lcg_next (a, c, m, state)
 	return (a * state + c) % m
 end
+
+
+-- Check keys in a reference list have truthy values in a table
+-- Arguments:
+-- `reference`: an array, each element of which is a possible key of `tbl`
+-- `tbl`: a table, it may contain any keys but only those in `reference` will be checked
+-- Returns:
+-- boolean, true iff for all elements k of array `reference`, `tbl[k]` is truthy
+function mcl_util.check_keys_present(reference, tbl)
+	for _, required_key in ipairs(reference) do
+		if not tbl[required_key] then return false end
+	end
+	return true
+end
+
+-- Check keys in a reference list with possible alternative have truthy values in a table
+-- Similar to `mcl_util.check_keys_present` but each element of the reference list is an array, only one key of which is required
+-- Arguments:
+-- `reference`: an array of arrays; each element of each subarray is a possible key of `tbl`
+-- `tbl`: a table, it may contain any keys but only those in `reference` will be checked
+-- Returns:
+-- boolean, true iff for all elements `l` of array `reference`, there exists array element `k` of `l` such that `tbl[k]` is truthy
+function mcl_util.check_keys_present_alternatives(reference, tbl)
+	for _, acceptable_keys in ipairs(reference) do
+		local key_in_group_present = false
+		for _, key in ipairs(acceptable_keys) do
+			if tbl[key] then
+				key_in_group_present = true
+				break
+			end
+		end
+		if not key_in_group_present then return false end
+	end
+	return true
+end

@@ -80,22 +80,6 @@ local monsters_hunted_monsters = {
 	{"mobs_mc:zombified_piglin"},
 }
 
-local function check_monsters_hunted(killed_monsters)
-	for _, mob_group in ipairs(monsters_hunted_monsters) do
-		local has_killed_mob_in_group = false
-		for _, mob in ipairs(mob_group) do
-			if killed_monsters[mob] then
-				has_killed_mob_in_group = true
-				break
-			end
-		end
-		if not has_killed_mob_in_group then
-			return false
-		end
-	end
-	return true
-end
-
 mcl_achievements.register_achievement("mcl:monstersHunted", {
 	title = S("Monsters Hunted"),
 	description = S("Kill one of every monster."),
@@ -110,7 +94,7 @@ mcl_achievements.register_achievement("mcl:monstersHunted", {
 		state[entity.name] = true
 
 		core.debug(dump(state))
-		return check_monsters_hunted(state), state
+		return mcl_util.check_keys_present_alternatives(monsters_hunted_monsters, state), state
 	end
 })
 

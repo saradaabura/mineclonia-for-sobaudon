@@ -55,16 +55,6 @@ local balanced_diet_foods = {
 	"mcl_lush_caves:glow_berry",
 }
 
-local function check_balanced_diet(foods_eaten)
-	for _, food in ipairs(balanced_diet_foods) do
-		if not foods_eaten[food] then
-			core.debug("Haven't eaten " .. food)
-			return false
-		end
-	end
-	return true
-end
-
 mcl_achievements.register_achievement("mcl:eatAllFoods", {
 	title = S("A Balanced Diet"),
 	-- TODO: Description etc
@@ -78,7 +68,7 @@ mcl_achievements.register_achievement("mcl:eatAllFoods", {
 		local name = stack:get_name()
 		state[name] = true
 
-		return check_balanced_diet(state), state
+		return mcl_util.check_keys_present(balanced_diet_foods, state), state
 	end
 })
 
@@ -137,12 +127,7 @@ mcl_achievements.register_achievement("mcl:tameAllCats", {
 		if animal.name ~= "mobs_mc:cat" then return false, progress end
 		progress[animal._cat_variant] = true
 
-		-- Check whether the advancement has been completed
-		for variant_name, _ in pairs(mobs_mc.cat_variants) do
-			if not progress[variant_name] then return false, progress end
-		end
-
-		return true, progress
+		return mcl_util.check_keys_present(mobs_mc.cat_variants, progress), progress
 	end
 })
 
@@ -159,12 +144,7 @@ mcl_achievements.register_achievement("mcl:tameAllWolves", {
 		if animal.name ~= "mobs_mc:wolf" then return false, progress end
 		progress[animal._wolf_variant] = true
 
-		-- Check whether the advancement has been completed
-		for variant_name, _ in pairs(mobs_mc.wolf_variants) do
-			if not progress[variant_name] then return false, progress end
-		end
-
-		return true, progress
+		return mcl_util.check_keys_present(mobs_mc.wolf_variants, progress), progress
 	end
 })
 
