@@ -1,6 +1,17 @@
 local S = core.get_translator(core.get_current_modname())
 
--- TODO: The End root advancement
+-- TODO: Don't pop up on screen
+mcl_achievements.register_achievement("mcl:endRoot", {
+	-- TODO: Description etc
+	title = S("The End?"),
+	description = S("Or the beginning?\nHint: Enter an end portal."),
+	icon = "mcl_end_end_stone.png",
+	type = "Advancement",
+	group = "End",
+	subscribed = {"mcl:change_dimension"},
+	on_trackable = function(_, details)
+		return details.to == "end" end,
+})
 
 -- TODO: Use trackables (combat)
 awards.register_achievement("mcl:freeTheEnd", {

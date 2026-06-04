@@ -143,10 +143,6 @@ mcl_achievements.register_achievement("mcl:diamonds", {
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_core:diamond" end
 })
 
-
--- Triggered in mcl_portals
--- TODO: Use trackable
--- TODO: Should be awarded when the player enters the nether
 mcl_achievements.register_achievement("mcl:enterNether", {
 	title = S("We Need to Go Deeper"),
 	description = S("Use obsidian and a fire starter to construct a Nether portal, then enter it"),
@@ -191,11 +187,13 @@ if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
 	})
 end
 
--- TODO: Use trackable
-awards.register_achievement("mcl:enterEndPortal", {
+mcl_achievements.register_achievement("mcl:enterEndPortal", {
 	title = S("The End?"),
 	description = S("Or the beginning?\nHint: Enter an end portal."),
 	icon = "mcl_end_end_stone.png",
 	type = "Advancement",
 	group = "Overworld",
+	subscribed = {"mcl:change_dimension"},
+	on_trackable = function(_, details)
+		return details.to == "end" end,
 })

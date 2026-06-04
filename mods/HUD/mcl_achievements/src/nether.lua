@@ -86,7 +86,7 @@ mcl_achievements.register_achievement("mcl:fullNetheriteArmor", {
 	description = S("DESCRIPTION IS TODO"),
 	icon = "mcl_armor_inv_chestplate_netherite.png",
 	type = "Advancement",
-	group = "Overworld",
+	group = "Nether",
 	subscribed = {"mcl:obtain_item"},
 	on_trackable = function (_, stack, _, player)
 		local name = stack:get_name()
