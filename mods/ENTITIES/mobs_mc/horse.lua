@@ -8,12 +8,16 @@ local function attach_driver(self, clicker)
 		color="white", stay = 60,
 	})
 	self:attach(clicker)
+	mcl_mobs.update_charge_bar(clicker, 0, 0)
 end
 
 local function detach_driver(self)
 	if self.driver then
+		mcl_experience.update(self.driver)
+		mcl_mobs.remove_charge_bar(self.driver)
 		self:detach (self.driver, {x=0, y=0, z=0})
 	end
+
 
 	if self._selectionbox_overloaded then
 		self._selectionbox_overloaded = false
@@ -198,6 +202,7 @@ local horse = {
 	_horse_armor_stack = "",
 	_eats = true,
 	_csm_driving_enabled = true,
+	_jump_cooldown = 0,
 }
 
 function horse:on_spawn ()
@@ -713,13 +718,22 @@ end
 function horse:apply_driver_input (velocity, self_pos, moveresult, dtime)
 	mob_class.apply_driver_input (self, velocity, self_pos, moveresult, dtime)
 
+	local charge = self._jump_charge
 	self._jump = false
+
+	if self._jump_cooldown > 0 then
+		return
+	end
+
+	if self._saddle ~= "" then
+		mcl_mobs.update_charge_bar(self.driver, charge, 0)
+	end
+
 	local controls = self.driver:get_player_control ()
 	if controls.jump then
-		if self._jump_charge == nil then
+		if self._jump_charge == 0 then
 			self._jump_charge = 0.0
 		end
-		local charge = self._jump_charge
 		self._jump_charge = charge + dtime
 	end
 end
@@ -752,25 +766,34 @@ function horse:post_apply_driver_input (velocity, self_pos, moveresult, dtime)
 		v.y = scale * self.jump_height
 		self.object:set_velocity (v)
 		self._jump_charge = 0
+		self._jump_cooldown = 3.0
 	end
 end
 
 function horse:init_attachment_position ()
 	local vsize = self.object:get_properties().visual_size
 	self.driver_attach_at = {x = 0, y = 4.17, z = -1.75}
-	self.driver_eye_offset = {x = 0, y = 3, z = 0}
+	self.driver_eye_offset = {x = 0, y = 5, z = 0}
 	self.driver_scale = {x = 1/vsize.x, y = 1/vsize.y}
 end
 
 function horse:do_custom (dtime)
+	if self._jump_cooldown > 0 then
+		self._jump_cooldown = math.max(0, self._jump_cooldown - dtime)
+	end
+
+	mcl_mobs.update_charge_bar(self.driver, self._jump_charge, self._jump_cooldown)
+
 	if self.driver then
+		mcl_experience.remove_hud(self.driver)
 		local ctrl = self.driver:get_player_control ()
 		if ctrl and ctrl.sneak then
 			detach_driver (self)
 		end
 	else
 		detach_driver (self)
-		self._jump_charge = nil
+		self._jump_charge = 0
+		self._jump_cooldown = 0
 
 		if self._armor_inv_name then
 			core.remove_detached_inventory (self._armor_inv_name)
@@ -905,7 +928,7 @@ function horse:on_rightclick (clicker)
 	end
 
 	if not self.driver and self:allow_mount (clicker) then
-		self._jump_charge = nil
+		self._jump_charge = 0
 		attach_driver (self, clicker)
 	end
 end

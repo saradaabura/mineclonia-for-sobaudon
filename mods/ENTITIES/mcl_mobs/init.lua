@@ -295,6 +295,7 @@ end
 --api and helpers
 -- -- profiler
 -- dofile (path .. "/profiler.lua")
+dofile(path .. "/charge_bar.lua")
 -- effects: sounds and particles mostly
 dofile(path .. "/effects.lua")
 -- physics: involuntary mob movement - particularly falling and death
