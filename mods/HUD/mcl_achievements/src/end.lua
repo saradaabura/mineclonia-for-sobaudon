@@ -51,7 +51,7 @@ if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
 		description = S ("Go on in, what could happen?"),
 		icon = core.inventorycube ("mcl_end_purpur_block.png"),
 		type = "Advancement",
-		group = "Nether",
+		group = "End",
 		trigger = {
 			type = "structure",
 			structure = "mcl_end:end_city",

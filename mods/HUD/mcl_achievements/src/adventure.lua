@@ -144,7 +144,7 @@ awards.register_achievement("mcl:lots_of_trimming", {
 	end,
 })
 
--- TODO: Sticky Situation
+-- TODO: Sticky Situation (requires feature) - honey blocks don't appear to be sticky on the side
 
 -- TODO: Ol' Betsy (combat)
 
@@ -177,7 +177,7 @@ awards.register_achievement("mcl:hero_of_the_village", {
 	reward_xp = 100,
 })
 
--- TODO: Use trackables
+-- TODO: Use trackables (combat)
 awards.register_achievement ("mcl:a_throwaway_joke", {
 	title = S ("A Throwaway Joke"),
 	description = S ([[Throw a Trident at something.
@@ -355,7 +355,7 @@ awards.register_achievement("mcl:bullseye", {
 	group = "Overworld"
 })
 
--- TODO: Isn't It Scute
+-- TODO: Isn't It Scute (requires feature)
 
 if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
 	awards.register_achievement ("mcl:mcl_trial_edition", {

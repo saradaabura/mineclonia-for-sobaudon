@@ -1,5 +1,4 @@
 Debt:
-- Should advancement data be deleted and function no longer called after unlock?
 - Put wolf/cat variants under their definition `mobs_mc.wolf` and not `mobs_mc`
 - Make hot stuff an obtain item advancement by making `mcl:obtain_item` trigger when item is swapped (like a bucket)
 - Decide when `mcl:summon_entity` should have a direct summoner or just nearby players
@@ -11,7 +10,13 @@ Further:
 - Transfer all of the remaining advancements
 - Implement the new advancements
 - Make new advancement UI
+- Stop some advancements from triggering toast
 - Thereby remove dependency on awards, but add compat code (and rename to `mcl_advancements`)
+
+Considerations:
+- Should advancement data be deleted and function no longer called after unlock?
+- Cover Me in Debris has untested perhaps-useless optimisation
+- Should Monster Hunter count assists?
 
 Unrelated:
 - In creative mode with full inv, items should still be picked up
@@ -26,3 +31,70 @@ Unrelated:
 - Should lapis be consumed when enchanting in creative mode?
 - Does warped fungus on stick take durability damage?
 - More items should use `_mcl_eat_effect` instead of on eat callback
+
+Remaining advancements to do something with where the features are implemented
+- Mineclonia
+    - Mineclonia root
+    - Not Today, Thank You (combat)
+- Nether
+    - Return to Sender (combat)
+    - Subspace Bubble
+    - Oh Shiny
+    - This Boat Has Legs
+    - Uneasy Alliance (combat)
+    - War Pigs
+    - Not Quite "Nine" Lives
+    - Feels Like Home
+    - Hot Tourist Destinations (biomes)
+    - Local Brewery
+    - Bring Home the Beacon
+    - Beaconator
+    - A Furious Cocktail
+    - How Did We Get Here?
+- End
+    - Free the End (combat)
+    - Remote Getaway
+    - Great View From Up Here
+- Adventure
+    - Adventure Root
+    - Voluntary Exile (combat)
+    - Country Lode, Take Me Home
+    - Is it a Bird?
+    - Is it a Balloon?
+    - Is it a Plane?
+    - Crafting a New Look
+    - Smithing with Style
+    - Ol' Betsy (combat)
+    - Surge Protector
+    - Caves & Cliffs
+    - Respecting the Remnants
+    - Sweet Dreams
+    - Hero of the Village
+    - A Throwaway Joke (combat)
+    - It Spreads (combat)
+    - Take Aim (combat)
+    - Who's the Pillager Now? (combat)
+    - Careful Restoration
+    - Adventuring Time
+    - Sound of Music
+    - Very Very Frightening (combat)
+    - Sniper Duel (combat)
+    - Bullseye
+    - Lighten Up
+    - Who Needs Rockets?
+    - Under Lock and Key
+    - Revaulting
+    - Over-Overkill
+- Husbandry
+    - Bee Our Guest
+    - Total Beelocation
+    - The Parrots and the Bats
+    - Two by Two
+    - Best Friends Forever
+    - Glow and Behold
+    - Fishy Business
+    - A Seedy Place
+    - Wax On
+    - Wax Off
+    - The Cutest Predator
+    - The Healing Power of Friendship
