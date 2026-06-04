@@ -9,17 +9,19 @@ core.register_on_mods_loaded(function()
 end)
 
 function verify_achievement_definition(def)
-	local error_messages = {}
+	local function warn(message)
+		core.log("warning", "Error in definition of achievement '" .. name .. "': " .. message)
+	end
 
 	-- Check subscribed field
 	if def.subscribed == nil then
-		table.insert(error_messages, "Definition is lacking a `subscribed` field, which should be a list of trackable names")
+		warn("Definition is lacking a `subscribed` field, which should be a list of trackable names")
 	elseif type(def.subscribed) ~= "table" then
-		table.insert(error_messages, "Definition's `subscribed` field should be a list of strings, got type " .. type(def.subscribed))
+		warn("Definition's `subscribed` field should be a list of strings, got type " .. type(def.subscribed))
 	else
 		for _, trackable in ipairs(def.subscribed) do
 			if type(trackable) ~= "string" then
-				table.insert(error_messages, "Definition's `subscribed` field should only contain strings (trackable names), got element of type " .. type(trackable))
+				warn("Definition's `subscribed` field should only contain strings (trackable names), got element of type " .. type(trackable))
 				break
 			end
 		end
@@ -27,23 +29,13 @@ function verify_achievement_definition(def)
 
 	-- Check initial_state field
 	if def.initial_state ~= nil and not pcall(function () table.copy(def.initial_state) end) then
-		table.insert(error_messages, "Definition's `initial_state` field should be copyable with `table.copy` if it is non-nil")
+		warn("Definition's `initial_state` field should be copyable with `table.copy` if it is non-nil")
 	end
-
-	return error_messages
 end
 
 function mcl_achievements.register_achievement(name, def)
-	-- Check def is of correct format
-	local error_messages = verify_achievement_definition(def)
-	for _, message in ipairs(error_messages) do
-		core.debug("Error in definition of achievement '" .. name .. "': " .. message)
-	end
-	if #error_messages > 0 then
-		-- We don't error immediately so as to allow all bad definitions to be reported at once
-		encountered_loading_error = true
-		return
-	end
+	-- Send warning if def is not of correct format
+	verify_achievement_definition(def)
 
 	--trackable_spec.advancements[name] = def
 	for _, subscribed_trackable in ipairs(def.subscribed) do
