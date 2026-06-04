@@ -17,6 +17,9 @@ Considerations:
 - Should advancement data be deleted and function no longer called after unlock?
 - Cover Me in Debris has untested perhaps-useless optimisation
 - Should Monster Hunter count assists?
+- Add compat code to remove old player meta for smithing table?
+- Should advancement requirements be sets instead of arrays?
+- Should advancement requirements (e.g. use armor trim) be rescricted to only vanilla instances like in MC?
 
 Unrelated:
 - In creative mode with full inv, items should still be picked up
@@ -62,8 +65,6 @@ Remaining advancements to do something with where the features are implemented
     - Is it a Bird?
     - Is it a Balloon?
     - Is it a Plane?
-    - Crafting a New Look
-    - Smithing with Style
     - Ol' Betsy (combat)
     - Surge Protector
     - Caves & Cliffs

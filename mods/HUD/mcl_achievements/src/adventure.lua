@@ -121,27 +121,46 @@ mcl_achievements.register_achievement("mcl:tradeHighUp", {
 	on_trackable = function(_, _, _, player) return player:get_pos().y >= 319 end
 })
 
--- TODO: Use trackables
--- Triggered in mcl_smithing_table
-awards.register_achievement("mcl:trim", {
+mcl_achievements.register_achievement("mcl:trim", {
 	title = S("Crafting a New Look"),
 	description = S("Craft a trimmed armor at a Smithing Table"),
 	icon = "dune_armor_trim_smithing_template.png",
 	type = "Advancement",
 	group = "Adventure",
+	subscribed = {"mcl:use_smithing_table"},
+	on_trackable = function(_, details)
+		return mcl_armor.is_trimmed(details.output)
+	end
 })
 
--- TODO: Use trackables
-awards.register_achievement("mcl:lots_of_trimming", {
+local required_trims = {
+	"mcl_armor:spire",
+	"mcl_armor:snout",
+	"mcl_armor:rib",
+	"mcl_armor:ward",
+	"mcl_armor:silence",
+	"mcl_armor:vex",
+	"mcl_armor:tide",
+	"mcl_armor:wayfinder",
+}
+
+-- TODO: Should we remove old metadata added to player in relation to this advancement?
+-- If so, do using below:
+-- core.get_player_by_name(name):get_meta():set_string("mcl_smithing_table:achievement_trims", "")
+mcl_achievements.register_achievement("mcl:lots_of_trimming", {
 	title = S("Smithing with Style"),
 	description = S("Apply these smithing templates at least once: Spire, Snout, Rib, Ward, Silence, Vex, Tide, Wayfinder"),
 	icon = "silence_armor_trim_smithing_template.png",
 	type = "Advancement",
 	group = "Adventure",
-	on_unlock = function(name)
-		-- delete json that is no longer needed
-		core.get_player_by_name(name):get_meta():set_string("mcl_smithing_table:achievement_trims", "")
-	end,
+	subscribed = {"mcl:use_smithing_table"},
+	initial_state = {},
+	on_trackable = function(_, details, progress)
+		if not mcl_armor.is_trimmed(details.output) then return end
+
+		progress[details.template:get_name()] = true
+		return mcl_util.check_keys_present(required_trims, progress), progress
+	end
 })
 
 -- TODO: Sticky Situation (requires feature) - honey blocks don't appear to be sticky on the side

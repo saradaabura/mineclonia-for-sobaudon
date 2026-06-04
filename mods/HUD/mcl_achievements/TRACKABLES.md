@@ -17,3 +17,4 @@ This is a list of the vanilla trackable events in MCLA
 | `mcl:use_totem` | The player uses up a totem of undying when taking otherwise fatal damage | The itemstack of totems |
 | `mcl:cure_zombie_villager` | A zombie villager which was fed a golden apple by the player turns into a villager | The villager luaentity (TODO: MC gives the villager and the zombie, not sure how to do that here) |
 | `mcl:enchant_item` | A player uses an enchanting table to enchant an item | Table containing {stack = enchanted itemstack after enchanting, levels = the number of levels the player spent to enchant the item} |
+| `mcl:use_smithing_table` | A player takes an item from the output slot of a smithing table | Table containing {input = the itemstack in the `upgrade_item` slot, material = the itemstack in the `mineral` slot, template = the itemstack in the `template` slot, output = the itemstack taken from the `upgraded_item` slot } |

@@ -72,17 +72,6 @@ local formspec = table.concat({
 	"listring[current_player;main]",
 })
 
-local achievement_trims = {
-	["mcl_armor:spire"] = true,
-	["mcl_armor:snout"] = true,
-	["mcl_armor:rib"] = true,
-	["mcl_armor:ward"] = true,
-	["mcl_armor:silence"] = true,
-	["mcl_armor:vex"] = true,
-	["mcl_armor:tide"] = true,
-	["mcl_armor:wayfinder"] = true
-}
-
 function mcl_smithing_table.upgrade_trimmed(itemstack, trim_material, template)
 	local overlay = template:get_name():gsub("mcl_armor:","")
 	--trimming process
@@ -247,36 +236,15 @@ core.register_node("mcl_smithing_table:table", {
 		end
 
 		if listname == "upgraded_item" then
-			-- TODO: make epic sound
+			-- TODO: make epic sound (currently plays no sound)
 			core.sound_play("mcl_smithing_table_upgrade", { pos = pos, max_hear_distance = 16 })
 
-			if mcl_armor.is_trimmed(stack) then
-				local template_name = inv:get_stack("template", 1):get_name()
-				local playername = player:get_player_name()
-				awards.unlock(playername, "mcl:trim")
-
-				if not mcl_achievements.award_unlocked(playername, "mcl:lots_of_trimming") and achievement_trims[template_name] then
-					local meta = player:get_meta()
-					local used_achievement_trims = core.deserialize(meta:get_string("mcl_smithing_table:achievement_trims")) or {}
-					if not used_achievement_trims[template_name] then
-						used_achievement_trims[template_name] = true
-					end
-
-					local used_all = true
-					for name, _ in pairs(achievement_trims) do
-						if not used_achievement_trims[name] then
-							used_all = false
-							break
-						end
-					end
-
-					if used_all then
-						awards.unlock(playername, "mcl:lots_of_trimming")
-					else
-						meta:set_string("mcl_smithing_table:achievement_trims", core.serialize(used_achievement_trims))
-					end
-				end
-			end
+			mcl_achievements.notify_trackable("mcl:use_smithing_table", player, {
+				input = inv:get_stack("upgrade_item", 1),
+				material = inv:get_stack("mineral", 1),
+				template = inv:get_stack("template", 1),
+				output = stack
+			})
 
 			take_item("upgrade_item")
 			take_item("mineral")
