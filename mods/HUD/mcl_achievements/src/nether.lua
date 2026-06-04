@@ -158,7 +158,50 @@ awards.register_achievement("mcl:notQuiteNineLives", {
 
 -- TODO: Feels Like Home
 
--- TODO: Hot Tourist Destinations
+-- FIXME: This currently works but has the wrong logic, see "Adventuring Time"
+local required_nether_biomes = {
+	"BasaltDeltas",
+	"CrimsonForest",
+	"NetherWastes",
+	"SoulSandValley",
+	"WarpedForest"
+}
+local required_nether_biomes_expanded
+
+core.register_on_mods_loaded(function()
+	-- TODO: Is there an array map function, or a more efficient way to do this?
+	required_nether_biomes_expanded = {}
+	for _, biome_shortname in ipairs(required_nether_biomes) do
+		local expanded_biomes = mcl_biome_dispatch.build_biome_list({biome_shortname})
+		table.insert(required_nether_biomes_expanded, expanded_biomes)
+	end
+	core.debug(dump(required_nether_biomes_expanded))
+end)
+
+
+mcl_achievements.register_achievement("mcl:allNetherBiomes", {
+	title = S("Hot Tourist Destinations"),
+	-- TODO: Description, icon etc
+	description = S("Visit all nether biomes"),
+	icon = "mcl_mobitems_nether_star.png",
+	type = "Advancement",
+	group = "Nether",
+	subscribed = {"mcl:location"},
+	initial_state = {},
+	-- mcl_biome_dispatch.get_biome_name
+	on_trackable = function (_, location, progress)
+		local biome = mcl_biome_dispatch.get_biome_name(location)
+		-- TODO: Can biome ever be nil?
+		if not biome then return end
+		if not progress[biome] then
+			core.debug(progress)
+			core.debug(biome) end
+		progress[biome] = true
+
+		return mcl_util.check_keys_present_alternatives(required_nether_biomes_expanded, progress), progress
+	end
+
+})
 
 mcl_achievements.register_achievement("mcl:witheringHeights", {
 	title = S("Withering Heights"),

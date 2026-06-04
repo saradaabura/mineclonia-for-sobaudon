@@ -70,7 +70,9 @@ local omnitrigger_def = {
 	end,
 }
 function omnitrigger_def.notify(trackable_name, player, details)
-	core.debug("Notify: " .. trackable_name)
+	if trackable_name ~= "mcl:tick" and trackable_name ~= "mcl:location" then
+		core.debug("Notify: " .. trackable_name)
+	end
 	assert(player and player.is_player and player:is_player())
 	local player_name = player:get_player_name()
 	-- This doesn't seem to be part of documented api, but it is exposed
@@ -141,6 +143,14 @@ core.register_on_item_eat(function(hunger_points, replace_with_item, itemstack, 
 	mcl_achievements.notify_trackable("mcl:eat_item", user, itemstack)
 end)
 
+core.register_globalstep(function(dtime)
+	for _, player in ipairs(core.get_connected_players()) do
+		mcl_achievements.notify_trackable("mcl:tick", player, nil)
+
+		-- TODO: It is too performance-problematic that this is triggered so often?
+		mcl_achievements.notify_trackable("mcl:location", player, player:get_pos())
+	end
+end)
 
 -- TODO: The mcl:summon_entity trigger should work in a radius of summoned entity,
 -- currently only does this for ender dragon

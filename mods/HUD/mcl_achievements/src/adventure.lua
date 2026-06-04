@@ -224,7 +224,102 @@ mcl_achievements.register_achievement("mcl:summonIronGolem", {
 
 -- TODO: Careful Restoration
 
--- TODO: Adventuring Time
+-- FIXME: This advancement is unobtainable and even if it were wouldn't work
+-- Some of these required biomes are expanded to the empty array by mcl_biome_dispatch.build_biome_list
+-- Also, the mappings in that function aren't correct for this use case
+-- There are duplicate mappings e.g. ocean biomes are in the Ocean category and also the biome they are an ocean variant of
+-- There are no biomes "Beach" is mapped to, but beach variants are in every biome separately
+local required_overworld_biomes = {
+	"Mesa",
+	"BambooJungle",
+	"Beach",
+	"BirchForest",
+	"CherryGrove",
+	"ColdOcean",
+	"DarkForest",
+	"DeepColdOcean",
+	"DeepDark",
+	"DeepFrozenOcean",
+	"DeepLukewarmOcean",
+	"DeepOcean",
+	"Desert",
+	"DripstoneCaves",
+	"ErodedMesa",
+	"FlowerForest",
+	"Forest",
+	"FrozenOcean",
+	"FrozenPeaks",
+	"FrozenRiver",
+	"Grove",
+	"IceSpikes",
+	"JaggedPeaks",
+	"Jungle",
+	"LukewarmOcean",
+	"LushCaves",
+	"MangroveSwamp",
+	"Meadow",
+	"MushroomIslands",
+	"Ocean",
+	"OldGrowthBirchForest",
+	"OldGrowthPineTaiga",
+	"OldGrowthSpruceTaiga",
+	"PaleGarden",
+	"Plains",
+	"River",
+	"Savannah",
+	"SavannahPlateau",
+	"SnowyBeach",
+	"SnowyPlains",
+	"SnowySlopes",
+	"SnowyTaiga",
+	"SparseJungle",
+	"StonyPeaks",
+	"StonyShore",
+	"SunflowerPlains",
+	"Swamp",
+	"Taiga",
+	"WarmOcean",
+	"WindsweptForest",
+	"WindsweptGravellyHills",
+	"WindsweptHills",
+	"WindsweptSavannah",
+	"WoodedMesa",
+}
+local required_overworld_biomes_expanded
+
+core.register_on_mods_loaded(function()
+	-- TODO: Is there an array map function, or a more efficient way to do this?
+	required_overworld_biomes_expanded = {}
+	for _, biome_shortname in ipairs(required_overworld_biomes) do
+		local expanded_biomes = mcl_biome_dispatch.build_biome_list({biome_shortname})
+		table.insert(required_overworld_biomes_expanded, expanded_biomes)
+	end
+	core.debug(dump(required_overworld_biomes_expanded))
+end)
+
+mcl_achievements.register_achievement("mcl:allOverworldBiomes", {
+	title = S("Adventuring Time"),
+	-- TODO: Description, icon etc
+	description = S("Visit all overworld biomes"),
+	icon = "mcl_mobitems_nether_star.png",
+	type = "Advancement",
+	group = "Adventure",
+	subscribed = {"mcl:location"},
+	initial_state = {},
+	on_trackable = function (_, location, progress)
+		local biome = mcl_biome_dispatch.get_biome_name(location)
+		-- TODO: Can biome ever be nil?
+		if not biome then return end
+		if not progress[biome] then
+			core.debug(dump(progress))
+			core.debug(biome)
+		end
+		progress[biome] = true
+
+		return mcl_util.check_keys_present_alternatives(required_overworld_biomes_expanded, progress), progress
+	end
+
+})
 
 -- TODO: Sound of Music
 
