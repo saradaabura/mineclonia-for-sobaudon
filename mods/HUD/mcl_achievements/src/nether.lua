@@ -242,6 +242,87 @@ awards.register_achievement("mcl:maxed_beacon", {
 	group = "Nether",
 })
 
+local required_potion_effects = {
+	"fire_resistance",
+	"infested",
+	"invisibility",
+	"leaping",
+	"night_vision",
+	"oozing",
+	"poison",
+	"regeneration",
+	"resistance",
+	"slow_falling",
+	"slowness",
+	"swiftness",
+	"strength",
+	-- TODO: Water breathing
+	"weakness",
+	"weaving",
+	"wind_charged"
+}
 
--- TODO: A Furious Cocktail
--- TODO: How Did We Get Here?
+mcl_achievements.register_achievement("mcl:allPotionEffects", {
+	title = S("A Furious Cocktail"),
+	-- TODO: Description etc
+	description = S("Have all the potion effects at once"),
+	icon = "beacon_achievement_icon.png",
+	type = "Advancement",
+	group = "Nether",
+	subscribed = {"mcl:effects_changed"},
+	on_trackable = function(_, details)
+		core.debug(dump(details))
+
+		return mcl_util.check_keys_present(required_potion_effects, details.effects)
+	end
+})
+
+local required_all_effects = {
+	"absorption",
+	"bad_omen",
+	"blindness",
+	-- TODO: Breath of the Nautilus
+	"conduit_power",
+	"darkness",
+	"dolphin_grace",
+	"fatigue",
+	"fire_resistance",
+	"glowing",
+	"haste",
+	"hero_of_village",
+	"hunger",
+	"infested",
+	"invisibility",
+	"leaping",
+	"levitation",
+	"nausea",
+	"night_vision",
+	"oozing",
+	"poison",
+	-- TODO: Raid omen
+	"regeneration",
+	"resistance",
+	"slow_falling",
+	"slowness",
+	"strength",
+	"swiftness",
+	-- TODO: Trial omen
+	-- TODO: Water breathing
+	"weakness",
+	"weaving",
+	"wind_charged",
+	"withering",
+}
+
+mcl_achievements.register_achievement("mcl:allEffects", {
+	title = S("How Did We Get Here?"),
+	-- TODO: Description etc
+	description = S("Have all the effects at once"),
+	icon = "beacon_achievement_icon.png",
+	type = "Advancement",
+	group = "Nether",
+	subscribed = {"mcl:effects_changed"},
+	on_trackable = function(_, details)
+		return mcl_util.check_keys_present(required_all_effects, details.effects)
+	end
+})

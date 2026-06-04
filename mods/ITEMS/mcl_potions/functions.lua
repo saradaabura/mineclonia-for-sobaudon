@@ -1613,9 +1613,10 @@ core.register_globalstep(function(dtime)
 			end
 			if effect.after_end then effect.after_end(object) end
 			if object:is_player() then
-			local meta = object:get_meta()
-			meta:set_string("mcl_potions:_EF_"..name, "")
-			potions_set_hud(object)
+				local meta = object:get_meta()
+				meta:set_string("mcl_potions:_EF_"..name, "")
+				potions_set_hud(object)
+				mcl_achievements.notify_trackable("mcl:effects_changed", object, {effects = mcl_potions.all_effects(object)})
 			else
 			local ent = object:get_luaentity()
 			if ent then
@@ -1695,15 +1696,20 @@ function mcl_potions._reset_effects(object, set_hud)
 	end
 
 	local removed_effects = {}
+	local did_remove_effect = false
 	for name, effect in pairs(registered_effects) do
 		local val = EF[name][object]
-		if val and effect.on_end then
-			effect.on_end (object)
-		end
-		if val and val.spawner then
-		core.delete_particlespawner (val.spawner)
+		if val then
+			did_remove_effect = true
+			if effect.on_end then
+				effect.on_end (object)
+			end
+			if val.spawner then
+				core.delete_particlespawner (val.spawner)
+			end
 		end
 		if effect.after_end then table.insert(removed_effects, effect.after_end) end
+
 		mcl_serverplayer.remove_status_effect (object, name)
 	end
 	for _, tbl in pairs (item_speed_effects) do
@@ -1718,6 +1724,10 @@ function mcl_potions._reset_effects(object, set_hud)
 
 	if set_hud ~= false then
 		potions_set_hud(object)
+	end
+
+	if object:is_player() and did_remove_effect then
+		mcl_achievements.notify_trackable("mcl:effects_changed", object, {effects = mcl_potions.all_effects(object)})
 	end
 
 	local ent = object:get_luaentity ()
@@ -1944,6 +1954,7 @@ function mcl_potions.clear_effect(object, effectname)
 	end
 	if not object:is_player() then return end
 	potions_set_hud(object)
+	mcl_achievements.notify_trackable("mcl:effects_changed", object, {effects = mcl_potions.all_effects(object)})
 end
 
 core.register_on_leaveplayer( function(player)
@@ -2165,6 +2176,9 @@ function mcl_potions.give_effect(name, object, factor, duration, no_particles)
 			factor = factor or 0,
 			level = mcl_potions.get_effect_level (object, name),
 		})
+		if object:is_player() then
+			mcl_achievements.notify_trackable("mcl:effects_changed", object, {effects = mcl_potions.all_effects(object)})
+		end
 	else
 		local present = EF[name][object]
 		present.no_particles = no_particles

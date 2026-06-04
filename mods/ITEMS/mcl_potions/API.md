@@ -62,37 +62,41 @@ This section describes parts of the API related to defining and managing effects
 
 #### Internally registered effects
 You can't register effects going by these names, because they are already used:
-* `invisibility`
-* `poison`
-* `regeneration`
-* `strength`
-* `weakness`
-* `dolphin_grace`
-* `leaping`
-* `slow_falling`
-* `swiftness`
-* `slowness`
-* `levitation`
-* `night_vision`
-* `darkness`
-* `glowing`
-* `health_boost`
 * `absorption`
-* `fire_resistance`
-* `resistance`
-* `luck`
 * `bad_luck`
 * `bad_omen`
-* `hero_of_village`
-* `withering`
-* `frost`
 * `blindness`
-* `nausea`
-* `hunger`
-* `saturation`
-* `haste`
-* `fatigue`
 * `conduit_power`
+* `darkness`
+* `dolphin_grace`
+* `fatigue`
+* `fire_resistance`
+* `frost`
+* `glowing`
+* `haste`
+* `health_boost`
+* `hero_of_village`
+* `hunger`
+* `infested`
+* `invisibility`
+* `leaping`
+* `levitation`
+* `luck`
+* `nausea`
+* `night_vision`
+* `oozing`
+* `poison`
+* `regeneration`
+* `resistance`
+* `saturation`
+* `slow_falling`
+* `slowness`
+* `strength`
+* `swiftness`
+* `weakness`
+* `weaving`
+* `wind_charged`
+* `withering`
 
 #### Effect Definition
 ```lua

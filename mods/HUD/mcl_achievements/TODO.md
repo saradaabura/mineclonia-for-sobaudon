@@ -34,6 +34,7 @@ Unrelated:
 - Should lapis be consumed when enchanting in creative mode?
 - Does warped fungus on stick take durability damage?
 - More items should use `_mcl_eat_effect` instead of on eat callback
+- `mcl_potions` is annoying (instant health/harming should be effects and more)
 
 Remaining advancements to do something with where the features are implemented
 - Mineclonia
@@ -52,8 +53,6 @@ Remaining advancements to do something with where the features are implemented
     - Local Brewery
     - Bring Home the Beacon
     - Beaconator
-    - A Furious Cocktail
-    - How Did We Get Here?
 - End
     - Free the End (combat)
     - Remote Getaway
