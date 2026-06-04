@@ -15,6 +15,7 @@ Further:
 
 Unrelated:
 - In creative mode with full inv, items should still be picked up
+- Decide on bucket behaviour in creative mode
 - Standardise bucket empty code
 - Remove hardcoding of bucket behaviour in `mcl_furnaces`
 - Make zombie horses spawn naturally
@@ -22,3 +23,6 @@ Unrelated:
 - Fix knockback with shields
 - Decide whether eating callbacks should be able to cancel eating (`core.do_item_eat` override disables this)
 - Make `/findbiome` work in different dimensions
+- Should lapis be consumed when enchanting in creative mode?
+- Does warped fungus on stick take durability damage?
+- More items should use `_mcl_eat_effect` instead of on eat callback

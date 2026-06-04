@@ -76,7 +76,7 @@ end
 -- Otherwise, remove one item from the wielditem stack and attempt to add the replacement stack to player inventory
 -- If the player has no space in their inventory, drop the item at their feet
 -- ## Arguments
--- `player`: obvious
+-- `player`: player ObjectRef
 -- `wielditem`: The itemstack that the player is holding, one item of which will be removed. This will be mutated.
 -- `replacement_stack`: itemstring or itemstack to give the player. This will not be mutated.
 -- ## Returns

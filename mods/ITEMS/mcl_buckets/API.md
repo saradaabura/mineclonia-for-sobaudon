@@ -62,7 +62,7 @@ Specifically, this is a wrapper over `mcl_util.replace_single_wielded_item`
 that also triggers the `mcl:fill_bucket` trackable.
 
 Arguments:
-- `player`: obvious
+- `player`: player ObjectRef
 - `wielditem`: the itemstack of empty buckets the player is holding (will be mutated)
 - `filled_bucket`: the itemstring or itemstack of the filled bucket which will be given to the player
 Returns:

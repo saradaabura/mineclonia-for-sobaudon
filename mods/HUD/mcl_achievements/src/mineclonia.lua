@@ -153,14 +153,14 @@ mcl_achievements.register_achievement("mcl:enterNether", {
 	on_trackable = function(_, details) return details.to == "nether" end,
 })
 
--- Triggered in mcl_enchanting
--- TODO: Use trackable
-awards.register_achievement("mcl:enchanter", {
+mcl_achievements.register_achievement("mcl:enchanter", {
 	title = S("Enchanter"),
 	description = S("Enchant an item using an Enchantment Table."),
 	icon = "mcl_enchanting_book_enchanted.png",
 	type = "Advancement",
 	group = "Overworld",
+	subscribed = {"mcl:enchant_item"},
+	on_trackable = function() return true end,
 })
 
 mcl_achievements.register_achievement("mcl:zombie_doctor", {
