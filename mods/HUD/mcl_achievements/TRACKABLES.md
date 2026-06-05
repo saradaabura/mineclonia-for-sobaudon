@@ -24,3 +24,16 @@ This is a list of the vanilla trackable events in MCLA
 | `mcl:hero_of_the_village` | A raid ends in victory and the player killed at least one raider | nil |
 | `mcl:take_item_from_brewing_stand` | A player takes an item directly from an output (listname `stand`) slot of a brewing stand | The ItemStack taken |
 | `mcl:enter_end_gateway` | A player is teleported by an `mcl_portals:portal_gateway` node (TODO: (maybe) This is not in MC, they detect it with the possibly expensive checking whether the player has entered a node) | Table containing {from = the vector position of the origin gateway, to = the vector position of the destination} |
+| `mcl:using_item` | Triggered in multiple cases, from different parts of the MCLA code. The passed data contains the itemstack being used by the player (presumably the wielded item or offhand).
+The specific scenarios are:
+- Every globalstep when the player is eating (for a single globalstep if instant eat is enabled). Item: the food
+- Every globalstep when a player is charging a bow or crossbow, but not when shooting a crossbow. Item: the bow/crossbow (`mcl_bows` uses separate items for different charge states so this isn't really suitable for checking against / external use yet)
+- Every globalstep when a player is looking through a spyglass. Item: the spyglass
+
+TODO: Presumably extra stuff has to be done to make this work with the CSM
+TODO: Check whether the behaviour is standard at the first and last globalstep of using an item
+TODO: Should it run for crossbow shooting?
+TODO: Should it run for instant eating?
+TODO: Should using eyes of ender trigger this?
+| Table containing {stack = An ItemStack as described previously} |
+

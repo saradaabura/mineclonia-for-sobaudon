@@ -23,6 +23,8 @@ Considerations:
 - Should advancement requirements (e.g. use armor trim) be rescricted to only vanilla instances like in MC?
 - Should `mcl:construct_beacon` trigger when a beacon level decreases (does currently) or deactivates (doesn't currently)
 - Should we have a `mcl:enter_node` trackable that fires every tick? Currently the only vanilla achievement that would use this is Remote Getaway but this is currently implemented with custom `mcl:enter_gateway` trackable.
+- Can you get spyglass advancements while looking at target through a liquid? (here currently yes)
+- Should `mcl:using_item` behaviour be any different?
 
 Unrelated:
 - In creative mode with full inv, items should still be picked up
@@ -43,6 +45,8 @@ Unrelated:
     - Beacon activate sound plays when server restarts
     - If a beacon is blocked while the player is in the formspec, the beacon beam flashes upon activation
 - Maybe ominous bottle shouldn't be placeable in brewing stand
+- Should there be so much code duplication (and maybe data duplication, see `bow_index`) between bow and crossbow code?
+- Can we standardise all rightclick behaviour?
 
 Remaining advancements to do something with where the features are implemented:
 - Combat
@@ -96,9 +100,6 @@ Remaining advancements to do something with where the features are implemented:
         - Great View From Up Here
     - Adventure
         - Adventure Root
-        - Is it a Bird?
-        - Is it a Balloon?
-        - Is it a Plane?
         - Surge Protector
         - Caves & Cliffs
         - Careful Restoration (craft)

@@ -468,25 +468,48 @@ function mcl_util.call_on_rightclick(itemstack, player, pointed_thing)
 	end
 end
 
--- This function is essentially a wrapper around core.raycast to get the currently pointed at "pointed_thing"
--- The last "ignore" argument is either a table of nodename to ignore in the raycast or a func(pointed_thing) that
--- returns true if that position in the ray shall be discounted.
+-- Get the current pointed thing of a player
+-- Wrapper around `mcl_util.get_thing_in_sightline` that sets the maximum distance to search for
+-- based on the player's current wielded item or reach
+-- The arguments correspond exactly to those of `mcl_util.get_thing_in_sightline` with the same names
 function mcl_util.get_pointed_thing(player, objects, liquid, ignore)
-	local pos = vector.offset(player:get_pos(), 0, player:get_properties().eye_height, 0)
 	local def = player:get_wielded_item():get_definition()
 	local range = math.ceil(def and def.range or ItemStack():get_definition().range or tonumber(core.settings:get("mcl_hand_range")) or 4.5)
-	local look_dir = vector.multiply(player:get_look_dir(), range)
+	return mcl_util.get_thing_in_sightline(player, range, objects, liquid, ignore)
+end
+
+-- Finds the first pointable thing in the player's sightline with possible conditions
+-- This might not be as good as the `pointed_thing`s the engine gives because of server-client mismatch
+-- Uses core.raycast to find the first thing from the player's eyes in the direction they are looking
+-- 
+-- Arguments:
+-- `player`: The player `ObjectRef` on which to perform the calculation
+-- `max_distance`: The maximum distance to search along the sightline for,
+-- if there is nothing within this distance then this function returns nil
+-- `objects`: Whether to include objects in the checked things (is passed as-is to core.raycast)
+-- `liquids`: Whether to include liquid nodes in the checked things (is passed as-is to core.raycast)
+-- `ignore`: Can be a table or a function. If specified, for each thing found, it will be checked against `ignore`:
+--     - If this is a function, it should take the found thing (in `pointed_thing` format) and return true iff it should be ignored (and the search should continue)
+--     - If this is a table, it should be an array containing nodenames of nodes to be ignored (past which the search should continue
+-- Returns the first acceptable thing in `pointed_thing` format if one is found, otherwise `nil`
+-- TODO: Maybe this should be changed to return `{type = "nothing"}` if nothing is found
+function mcl_util.get_thing_in_sightline(player, max_distance, objects, liquid, ignore)
+	-- If a table is passed for `ignore`, express it as a function
+	if type(ignore) == "table" then
+		ignore = function(pointed_thing)
+			local pointed_node = pointed_thing.under and core.get_node(pointed_thing.under)
+			return pointed_node and table.indexof(ignore, pointed_node.name) ~= -1
+		end
+	end
+
+	local pos = vector.offset(player:get_pos(), 0, player:get_properties().eye_height, 0)
+	local look_dir = vector.multiply(player:get_look_dir(), max_distance)
 	local pos2 = vector.add(pos, look_dir)
 	local ray = core.raycast(pos, pos2, objects, liquid)
 
 	for pointed_thing in ray do
-		if pointed_thing.ref ~= player then
-			if not ignore or
-				(type(ignore) == "table" and table.indexof(ignore, core.get_node(pointed_thing.under).name) == -1) or
-				(type(ignore) == "function" and not ignore(pointed_thing))
-			then
-				return pointed_thing
-			end
+		if pointed_thing.ref ~= player and not (ignore and ignore(pointed_thing)) then
+			return pointed_thing
 		end
 	end
 end

@@ -110,6 +110,8 @@ local function check_eat(player)
 		begin_eating_state(player)
 	end
 
+	mcl_achievements.notify_trackable("mcl:using_item", player, {stack = itemstack})
+
 	local def = core.registered_items[itemname]
 	local hunger_points = core.get_item_group(itemname, "eatable")
 

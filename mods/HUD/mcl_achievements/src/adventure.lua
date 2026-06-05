@@ -24,9 +24,60 @@ awards.register_achievement("mcl:countryLode", {
 	group = "Nether",
 })
 
--- TODO: Is it a Bird?
--- TODO: Is it a Balloon?
--- TODO: Is it a Plane?
+-- Checks if the player is looking at an entity with the name `entity_name`
+-- Returns true iff the first thing in a raycast a distance of 100 nodes
+-- in the player's look direction (ignoring liquid nodes) is an object
+-- which has an associated luaentity with the name property equal to `entity_name`
+-- TODO: Should this ignore liquid nodes?
+local function is_looking_at_entity(player, entity_name)
+	local looked_at_thing = mcl_util.get_thing_in_sightline(player, 100, true, false, nil)
+	if looked_at_thing and looked_at_thing.type == "object" then
+		local looked_at_entity = looked_at_thing.ref:get_luaentity()
+		return looked_at_entity and looked_at_entity.name == entity_name
+	end
+end
+
+mcl_achievements.register_achievement("mcl:spyglass_at_parrot", {
+	title = S("Is It a Bird?"),
+	-- TODO: Description etc.
+	description = S("Look at a Parrot through a Spyglass"),
+	icon = "lodestone_side4.png",
+	type = "Advancement",
+	group = "Nether",
+	subscribed = {"mcl:using_item"},
+	on_trackable = function(_, details, _, player)
+		if not details.stack:get_name() == "mcl_spyglass:spyglass" then return end
+		return is_looking_at_entity(player, "mobs_mc:parrot")
+	end
+})
+
+mcl_achievements.register_achievement("mcl:spyglass_at_ghast", {
+	title = S("Is It a Balloon?"),
+	-- TODO: Description etc.
+	description = S("Look at a Ghast through a Spyglass"),
+	icon = "lodestone_side4.png",
+	type = "Advancement",
+	group = "Nether",
+	subscribed = {"mcl:using_item"},
+	on_trackable = function(_, details, _, player)
+		if not details.stack:get_name() == "mcl_spyglass:spyglass" then return end
+		return is_looking_at_entity(player, "mobs_mc:ghast")
+	end
+})
+
+mcl_achievements.register_achievement("mcl:spyglass_at_dragon", {
+	title = S("Is It a Plane?"),
+	-- TODO: Description etc.
+	description = S("Look at a the Ender Dragon through a Spyglass"),
+	icon = "lodestone_side4.png",
+	type = "Advancement",
+	group = "Nether",
+	subscribed = {"mcl:using_item"},
+	on_trackable = function(_, details, _, player)
+		if not details.stack:get_name() == "mcl_spyglass:spyglass" then return end
+		return is_looking_at_entity(player, "mobs_mc:dragon_piece")
+	end
+})
 
 -- TODO: Should this be kill as in final blow or kill assists?
 mcl_achievements.register_achievement("mcl:monsterHunter", {
