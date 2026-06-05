@@ -21,4 +21,4 @@ This is a list of the vanilla trackable events in MCLA
 | `mcl:effects_changed` | A player's status effects change | Table containing {effects = all effects on player, in format returned by `mcl_potions.all_effects`} (TODO: Effect source field) |
 | `mcl:construct_beacon` | A player is within a 20x14x20 cuboid centred on a beacon node when it realises that it has sky access and a pyramid where previously it had either no sky access or a different level of pyramid (TODO: Should this trigger when the beacon level decreases or when beacon deactivates?) | Table containing {level = the power level of the beacon (height of pyramid)} |
 | `mcl:lie_in_bed` | A player lies in a bed (not just sets spawn) | nil |
-
+| `mcl:hero_of_the_village` | A raid ends in victory and the player killed at least one raider | nil |

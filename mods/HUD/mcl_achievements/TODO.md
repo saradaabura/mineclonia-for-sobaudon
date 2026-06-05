@@ -100,7 +100,6 @@ Remaining advancements to do something with where the features are implemented:
         - Is it a Plane?
         - Surge Protector
         - Caves & Cliffs
-        - Hero of the Village
         - Careful Restoration (craft)
         - Bullseye
         - Who Needs Rockets?
