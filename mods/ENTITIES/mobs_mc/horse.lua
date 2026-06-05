@@ -766,7 +766,7 @@ function horse:post_apply_driver_input (velocity, self_pos, moveresult, dtime)
 		v.y = scale * self.jump_height
 		self.object:set_velocity (v)
 		self._jump_charge = 0
-		self._jump_cooldown = 3.0
+		self._jump_cooldown = 1.0
 	end
 end
 
