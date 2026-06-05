@@ -23,3 +23,4 @@ This is a list of the vanilla trackable events in MCLA
 | `mcl:lie_in_bed` | A player lies in a bed (not just sets spawn) | nil |
 | `mcl:hero_of_the_village` | A raid ends in victory and the player killed at least one raider | nil |
 | `mcl:take_item_from_brewing_stand` | A player takes an item directly from an output (listname `stand`) slot of a brewing stand | The ItemStack taken |
+| `mcl:enter_end_gateway` | A player is teleported by an `mcl_portals:portal_gateway` node (TODO: (maybe) This is not in MC, they detect it with the possibly expensive checking whether the player has entered a node) | Table containing {from = the vector position of the origin gateway, to = the vector position of the destination} |

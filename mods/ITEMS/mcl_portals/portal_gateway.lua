@@ -89,6 +89,10 @@ local function teleport(pos, obj)
 		dest_portal = core.string_to_pos(dest_str)
 	end
 
+	if obj:is_player() then
+		mcl_achievements.notify_trackable("mcl:enter_gateway", obj, {from = pos, to = dest_portal})
+	end
+
 	if not levelgen_enabled then
 		local minp = vector.subtract(dest_portal, vector.new(5, 40, 5))
 		local maxp = vector.add(dest_portal, vector.new(5, 10, 5))

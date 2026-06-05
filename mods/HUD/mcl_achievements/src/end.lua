@@ -32,8 +32,17 @@ mcl_achievements.register_achievement("mcl:PickUpDragonEgg", {
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_end:dragon_egg" end
 })
 
--- TODO: Remote getaway
-
+mcl_achievements.register_achievement("mcl:enter_end_gateway", {
+	title = S("Remote Getaway"),
+	-- TODO: Description etc
+	description = S("Travel to the Outer End"),
+	icon = "mcl_end_dragon_egg.png",
+	type = "Goal",
+	group = "End",
+	-- Currently implemented differently to MC via custom enter_gateway trackable
+	subscribed = {"mcl:enter_gateway"},
+	on_trackable = function() return true end
+})
 
 mcl_achievements.register_achievement("mcl:theEndAgain", {
 	title = S("The End... Again..."),

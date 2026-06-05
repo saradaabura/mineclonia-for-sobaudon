@@ -22,6 +22,7 @@ Considerations:
 - Should advancement requirements be sets instead of arrays?
 - Should advancement requirements (e.g. use armor trim) be rescricted to only vanilla instances like in MC?
 - Should `mcl:construct_beacon` trigger when a beacon level decreases (does currently) or deactivates (doesn't currently)
+- Should we have a `mcl:enter_node` trackable that fires every tick? Currently the only vanilla achievement that would use this is Remote Getaway but this is currently implemented with custom `mcl:enter_gateway` trackable.
 
 Unrelated:
 - In creative mode with full inv, items should still be picked up
@@ -62,6 +63,8 @@ Remaining advancements to do something with where the features are implemented:
         - Very Very Frightening (combat)
         - Sniper Duel (combat)
 - Use item on node
+    - Nether
+        - Not Quite "Nine" Lives
     - Adventure
         - Country Lode, Take Me Home
         - Respecting the Remnants (use item on node)
@@ -86,12 +89,10 @@ Remaining advancements to do something with where the features are implemented:
         - Oh Shiny
         - This Boat Has Legs
         - War Pigs
-        - Not Quite "Nine" Lives
         - Feels Like Home
         - Bring Home the Beacon
         - Beaconator
     - End
-        - Remote Getaway
         - Great View From Up Here
     - Adventure
         - Adventure Root
