@@ -22,3 +22,4 @@ This is a list of the vanilla trackable events in MCLA
 | `mcl:construct_beacon` | A player is within a 20x14x20 cuboid centred on a beacon node when it realises that it has sky access and a pyramid where previously it had either no sky access or a different level of pyramid (TODO: Should this trigger when the beacon level decreases or when beacon deactivates?) | Table containing {level = the power level of the beacon (height of pyramid)} |
 | `mcl:lie_in_bed` | A player lies in a bed (not just sets spawn) | nil |
 | `mcl:hero_of_the_village` | A raid ends in victory and the player killed at least one raider | nil |
+| `mcl:take_item_from_brewing_stand` | A player takes an item directly from an output (listname `stand`) slot of a brewing stand | The ItemStack taken |

@@ -213,14 +213,19 @@ mcl_achievements.register_achievement("mcl:witheringHeights", {
 	on_trackable = function (_, entity) return entity.name == "mobs_mc:wither" end
 })
 
--- TODO: Use trackables
--- Triggered in mcl_brewing
-awards.register_achievement("mcl:localBrewery", {
+mcl_achievements.register_achievement("mcl:localBrewery", {
 	title = S("Local Brewery"),
+	-- TODO: Description
 	description = S("Brew a Potion.\nHint: Take a potion or glass bottle out of the brewing stand."),
 	icon = "mcl_potions_potion_overlay.png^[colorize:#F82423:"..tostring(127).."^mcl_potions_potion_bottle.png",
 	type = "Advancement",
 	group = "Nether",
+	subscribed = {"mcl:take_item_from_brewing_stand"},
+	on_trackable = function(_, stack)
+		core.debug(stack:to_string())
+		-- To match MC, we accept any item taken (e.g. empty bottle) not just potions
+		return true
+	end
 })
 
 mcl_achievements.register_achievement("mcl:beacon", {
@@ -231,8 +236,8 @@ mcl_achievements.register_achievement("mcl:beacon", {
 	group = "Nether",
 	subscribed = {"mcl:construct_beacon"},
 	on_trackable = function (_, details)
-		core.debug(details.level)
-		return details.level >= 1 end
+		return details.level >= 1
+	end
 })
 
 mcl_achievements.register_achievement("mcl:maxed_beacon", {

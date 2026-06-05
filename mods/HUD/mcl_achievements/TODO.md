@@ -41,6 +41,7 @@ Unrelated:
 - Beacon code could probably be refactored and includes bugs:
     - Beacon activate sound plays when server restarts
     - If a beacon is blocked while the player is in the formspec, the beacon beam flashes upon activation
+- Maybe ominous bottle shouldn't be placeable in brewing stand
 
 Remaining advancements to do something with where the features are implemented:
 - Combat
@@ -87,7 +88,6 @@ Remaining advancements to do something with where the features are implemented:
         - War Pigs
         - Not Quite "Nine" Lives
         - Feels Like Home
-        - Local Brewery
         - Bring Home the Beacon
         - Beaconator
     - End
