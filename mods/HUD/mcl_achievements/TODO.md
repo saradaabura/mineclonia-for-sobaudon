@@ -3,6 +3,7 @@ Debt:
 - Make hot stuff an obtain item advancement by making `mcl:obtain_item` trigger when item is swapped (like a bucket)
 - Decide when `mcl:summon_entity` should have a direct summoner or just nearby players
 - Get Adventuring Time to work
+- Put beacon checking in a better place so that it works when a beacon is replaced in the same place
 
 Further:
 - Understand/standardise damage and knockback so that the combat trackables can work
@@ -20,6 +21,7 @@ Considerations:
 - Add compat code to remove old player meta for smithing table?
 - Should advancement requirements be sets instead of arrays?
 - Should advancement requirements (e.g. use armor trim) be rescricted to only vanilla instances like in MC?
+- Should `mcl:construct_beacon` trigger when a beacon level decreases (does currently) or deactivates (doesn't currently)
 
 Unrelated:
 - In creative mode with full inv, items should still be picked up
@@ -35,6 +37,10 @@ Unrelated:
 - Does warped fungus on stick take durability damage?
 - More items should use `_mcl_eat_effect` instead of on eat callback
 - `mcl_potions` is annoying (instant health/harming should be effects and more)
+- Absorption heart increasing bug
+- Beacon code could probably be refactored and includes bugs:
+    - Beacon activate sound plays when server restarts
+    - If a beacon is blocked while the player is in the formspec, the beacon beam flashes upon activation
 
 Remaining advancements to do something with where the features are implemented
 - Mineclonia
@@ -67,23 +73,23 @@ Remaining advancements to do something with where the features are implemented
     - Ol' Betsy (combat)
     - Surge Protector
     - Caves & Cliffs
-    - Respecting the Remnants
+    - Respecting the Remnants (use item on node)
     - Sweet Dreams
     - Hero of the Village
     - A Throwaway Joke (combat)
     - It Spreads (combat)
     - Take Aim (combat)
     - Who's the Pillager Now? (combat)
-    - Careful Restoration
-    - Adventuring Time
-    - Sound of Music
+    - Careful Restoration (craft)
+    - Adventuring Time (biomes)
+    - Sound of Music (biomes)
     - Very Very Frightening (combat)
     - Sniper Duel (combat)
     - Bullseye
-    - Lighten Up
+    - Lighten Up (use item on node)
     - Who Needs Rockets?
-    - Under Lock and Key
-    - Revaulting
+    - Under Lock and Key (use item on node)
+    - Revaulting (use item on node)
     - Over-Overkill
 - Husbandry
     - Bee Our Guest
@@ -91,10 +97,10 @@ Remaining advancements to do something with where the features are implemented
     - The Parrots and the Bats
     - Two by Two
     - Best Friends Forever
-    - Glow and Behold
+    - Glow and Behold (use item on node)
     - Fishy Business
     - A Seedy Place
-    - Wax On
-    - Wax Off
+    - Wax On (use item on node)
+    - Wax Off (use item on node)
     - The Cutest Predator
     - The Healing Power of Friendship

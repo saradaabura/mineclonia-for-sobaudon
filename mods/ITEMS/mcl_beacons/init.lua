@@ -65,7 +65,8 @@ end
 
 local function create_beacon_beam(pos)
 	local meta = core.get_meta(pos)
-	if meta:get_int("power_level") == 0 then
+	local power_level = meta:get_int("power_level")
+	if power_level == 0 then
 		remove_beacon_beam(pos)
 		return
 	end
@@ -238,16 +239,30 @@ local function apply_effects_to_all_players(pos)
 	if power_level == 0 then return end
 	if old_power_level ~= power_level then
 		meta:set_string("formspec", generate_beacon_formspec(meta, pos))
+
+		-- TODO: This is a weird place to do this, maybe the beacon code should be refactored
+		-- This is half the size of the cuboid in which the trackable is triggered on players
+		local trigger_trackable_range = vector.new(10, 7, 10)
+
+		local min_pos = vector.subtract(pos, trigger_trackable_range)
+		local max_pos = vector.add(pos, trigger_trackable_range)
+		for o in core.objects_in_area(min_pos, max_pos) do
+			if o:is_player() then
+				mcl_achievements.notify_trackable("mcl:construct_beacon", o, {level = power_level})
+			end
+		end
 	end
 
 	if effect_level == 2 and power_level < 4 then --no need to run loops when beacon is in an invalid setup :P
 		return
 	end
 
+	-- TODO: Return early if no effect selected?
 	local beacon_distance = (power_level + 1) * 10
 
 	for player in mcl_util.connected_players(pos, beacon_distance) do
 		if vector.distance(pos, player:get_pos()) <= beacon_distance then
+			-- TODO: Why is this being run inside the loop????
 			if not clear_obstructed_beam (pos) then
 				if effect_string and effect_string ~= "" then
 					effect_player (effect_string, pos, power_level, effect_level, player)

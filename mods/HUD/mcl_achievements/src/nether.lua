@@ -223,23 +223,26 @@ awards.register_achievement("mcl:localBrewery", {
 	group = "Nether",
 })
 
--- TODO: Use trackables
---Triggered in mcl_beacons
-awards.register_achievement("mcl:beacon", {
+mcl_achievements.register_achievement("mcl:beacon", {
 	title = S("Bring Home the Beacon"),
 	description = S("Use a beacon."),
 	icon = "beacon_achievement_icon.png",
 	type = "Advancement",
 	group = "Nether",
+	subscribed = {"mcl:construct_beacon"},
+	on_trackable = function (_, details)
+		core.debug(details.level)
+		return details.level >= 1 end
 })
 
--- TODO: Use trackables
-awards.register_achievement("mcl:maxed_beacon", {
+mcl_achievements.register_achievement("mcl:maxed_beacon", {
 	title = S("Beaconator"),
 	description = S("Use a fully powered beacon."),
 	icon = "beacon_achievement_icon.png",
 	type = "Goal",
 	group = "Nether",
+	subscribed = {"mcl:construct_beacon"},
+	on_trackable = function (_, details) return details.level >= 4 end
 })
 
 local required_potion_effects = {
