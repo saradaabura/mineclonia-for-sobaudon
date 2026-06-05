@@ -42,65 +42,76 @@ Unrelated:
     - Beacon activate sound plays when server restarts
     - If a beacon is blocked while the player is in the formspec, the beacon beam flashes upon activation
 
-Remaining advancements to do something with where the features are implemented
-- Mineclonia
-    - Mineclonia root
-    - Not Today, Thank You (combat)
-- Nether
-    - Return to Sender (combat)
-    - Subspace Bubble
-    - Oh Shiny
-    - This Boat Has Legs
-    - Uneasy Alliance (combat)
-    - War Pigs
-    - Not Quite "Nine" Lives
-    - Feels Like Home
-    - Hot Tourist Destinations (biomes)
-    - Local Brewery
-    - Bring Home the Beacon
-    - Beaconator
-- End
-    - Free the End (combat)
-    - Remote Getaway
-    - Great View From Up Here
-- Adventure
-    - Adventure Root
-    - Voluntary Exile (combat)
-    - Country Lode, Take Me Home
-    - Is it a Bird?
-    - Is it a Balloon?
-    - Is it a Plane?
-    - Ol' Betsy (combat)
-    - Surge Protector
-    - Caves & Cliffs
-    - Respecting the Remnants (use item on node)
-    - Sweet Dreams
-    - Hero of the Village
-    - A Throwaway Joke (combat)
-    - It Spreads (combat)
-    - Take Aim (combat)
-    - Who's the Pillager Now? (combat)
-    - Careful Restoration (craft)
-    - Adventuring Time (biomes)
-    - Sound of Music (biomes)
-    - Very Very Frightening (combat)
-    - Sniper Duel (combat)
-    - Bullseye
-    - Lighten Up (use item on node)
-    - Who Needs Rockets?
-    - Under Lock and Key (use item on node)
-    - Revaulting (use item on node)
-    - Over-Overkill
-- Husbandry
-    - Bee Our Guest
-    - Total Beelocation
-    - The Parrots and the Bats
-    - Two by Two
-    - Best Friends Forever
-    - Glow and Behold (use item on node)
-    - Fishy Business
-    - A Seedy Place
-    - Wax On (use item on node)
-    - Wax Off (use item on node)
-    - The Cutest Predator
-    - The Healing Power of Friendship
+Remaining advancements to do something with where the features are implemented:
+- Combat
+    - Mineclonia
+        - Not Today, Thank You (combat)
+    - Nether
+        - Return to Sender (combat)
+        - Uneasy Alliance (combat)
+    - End
+        - Free the End (combat)
+    - Adventure
+        - Voluntary Exile (combat)
+        - Ol' Betsy (combat)
+        - A Throwaway Joke (combat)
+        - It Spreads (combat)
+        - Take Aim (combat)
+        - Who's the Pillager Now? (combat)
+        - Very Very Frightening (combat)
+        - Sniper Duel (combat)
+- Use item on node
+    - Adventure
+        - Country Lode, Take Me Home
+        - Respecting the Remnants (use item on node)
+        - Lighten Up (use item on node)
+        - Under Lock and Key (use item on node)
+        - Revaulting (use item on node)
+    - Husbandry
+        - Glow and Behold (use item on node)
+        - Wax On (use item on node)
+        - Wax Off (use item on node)
+- Biomes
+    - Nether
+        - Hot Tourist Destinations (biomes)
+    - Adventure
+        - Adventuring Time (biomes)
+        - Sound of Music (biomes)
+- Other
+    - Mineclonia
+        - Mineclonia root
+    - Nether
+        - Subspace Bubble
+        - Oh Shiny
+        - This Boat Has Legs
+        - War Pigs
+        - Not Quite "Nine" Lives
+        - Feels Like Home
+        - Local Brewery
+        - Bring Home the Beacon
+        - Beaconator
+    - End
+        - Remote Getaway
+        - Great View From Up Here
+    - Adventure
+        - Adventure Root
+        - Is it a Bird?
+        - Is it a Balloon?
+        - Is it a Plane?
+        - Surge Protector
+        - Caves & Cliffs
+        - Hero of the Village
+        - Careful Restoration (craft)
+        - Bullseye
+        - Who Needs Rockets?
+        - Over-Overkill
+    - Husbandry
+        - Bee Our Guest
+        - Total Beelocation
+        - The Parrots and the Bats
+        - Two by Two
+        - Best Friends Forever
+        - Fishy Business
+        - A Seedy Place
+        - The Cutest Predator
+        - The Healing Power of Friendship

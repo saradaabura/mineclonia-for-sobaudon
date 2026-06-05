@@ -175,14 +175,14 @@ mcl_achievements.register_achievement("mcl:lots_of_trimming", {
 
 -- TODO: Sneak 100 (requires feature)
 
--- TODO: Use trackables
--- Triggered in mcl_beds
-awards.register_achievement("mcl:sweetDreams", {
+mcl_achievements.register_achievement("mcl:sweetDreams", {
 	title = S("Sweet Dreams"),
 	description = S("Sleep in a bed to change your respawn point."),
 	icon = "mcl_beds_bed_red_inv.png",
 	type = "Advancement",
 	group = "Adventure",
+	subscribed = {"mcl:lie_in_bed"},
+	on_trackable = function() return true end
 })
 
 -- TODO: Use trackables

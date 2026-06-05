@@ -20,3 +20,5 @@ This is a list of the vanilla trackable events in MCLA
 | `mcl:use_smithing_table` | A player takes an item from the output slot of a smithing table | Table containing {input = the itemstack in the `upgrade_item` slot, material = the itemstack in the `mineral` slot, template = the itemstack in the `template` slot, output = the itemstack taken from the `upgraded_item` slot } |
 | `mcl:effects_changed` | A player's status effects change | Table containing {effects = all effects on player, in format returned by `mcl_potions.all_effects`} (TODO: Effect source field) |
 | `mcl:construct_beacon` | A player is within a 20x14x20 cuboid centred on a beacon node when it realises that it has sky access and a pyramid where previously it had either no sky access or a different level of pyramid (TODO: Should this trigger when the beacon level decreases or when beacon deactivates?) | Table containing {level = the power level of the beacon (height of pyramid)} |
+| `mcl:lie_in_bed` | A player lies in a bed (not just sets spawn) | nil |
+
