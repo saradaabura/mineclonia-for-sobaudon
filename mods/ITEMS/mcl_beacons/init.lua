@@ -1,8 +1,9 @@
-mcl_beacons = {}
-
 local S = core.get_translator(core.get_current_modname())
 
 local beacon_beam_height = 300
+
+-- Used to share functions between files of this mod
+local beacons_shared = {}
 
 -- ============================================================================
 -- BEAM ALGORITHMS
@@ -204,7 +205,7 @@ local function get_stored_power_level(beacon_pos)
 	local meta = core.get_meta(beacon_pos)
 	return meta:get_int("power_level")
 end
-mcl_beacons.get_stored_power_level = get_stored_power_level
+beacons_shared.get_stored_power_level = get_stored_power_level
 
 local function set_stored_power_level(beacon_pos, power_level)
 	local meta = core.get_meta(beacon_pos)
@@ -280,7 +281,7 @@ function before_remove_beacon(pos)
 	if power_level > 0 then
 		play_beacon_deactivate(pos)
 	end
-	mcl_beacons.formspec.close_player_formspecs(pos)
+	beacons_shared.formspec.close_player_formspecs(pos)
 end
 
 -- ============================================================================
@@ -314,12 +315,12 @@ local primary_effects = {
 	leaping = 2,
 	strength = 3,
 }
-mcl_beacons.primary_effects = primary_effects
+beacons_shared.primary_effects = primary_effects
 
 local secondary_effects = {
 	regeneration = true
 }
-mcl_beacons.secondary_effects = secondary_effects
+beacons_shared.secondary_effects = secondary_effects
 
 local function get_stored_selection(pos)
 	local meta = core.get_meta(pos)
@@ -329,7 +330,7 @@ local function get_stored_selection(pos)
 		secondary_effect = meta:get("secondary_effect")
 	}
 end
-mcl_beacons.get_stored_selection = get_stored_selection
+beacons_shared.get_stored_selection = get_stored_selection
 
 local function set_stored_selection(pos, selection)
 	local meta = core.get_meta(pos)
@@ -423,7 +424,7 @@ local function is_valid_selection(selection, power_level)
 	end
 end
 
-function mcl_beacons.try_update_and_apply_selection(selection, pos)
+function beacons_shared.try_update_and_apply_selection(selection, pos)
 	-- Re-check that beacon is active
 	local power_level = update_beacon_activeness(pos)
 	if is_valid_selection(selection, power_level) then
@@ -438,9 +439,11 @@ end
 -- TOP-LEVEL CODE
 -- ============================================================================
 
+-- Import the other files of this mod; pass them the beacons_shared table
+-- which they will read and add functions to
 local modpath = core.get_modpath(core.get_current_modname())
-dofile(modpath .. "/inventory.lua")
-dofile(modpath .. "/formspec.lua")
+dofile(modpath .. "/inventory.lua")(beacons_shared)
+dofile(modpath .. "/formspec.lua")(beacons_shared)
 
 local function update_beacon(pos)
 	local power_level = update_beacon_activeness(pos)
@@ -480,7 +483,7 @@ core.register_node("mcl_beacons:beacon", {
 	on_construct = update_beacon,
 	on_destruct = before_remove_beacon,
 	on_rightclick = function(pos, _, clicker, _, _)
-		mcl_beacons.formspec.open_beacon_formspec(clicker, pos)
+		beacons_shared.formspec.open_beacon_formspec(clicker, pos)
 	end,
 	light_source = 14,
 	groups = {handy=1, deco_block=1},
@@ -560,6 +563,8 @@ local function add_group(item, group)
 		})
 	end
 end
+
+mcl_beacons = {}
 
 function mcl_beacons.register_beaconblock (itemstring)
 	mcl_util.log_deprecated_call("error", "[mcl_beacons] use the \"beacon_block\" item group instead!")

@@ -1,9 +1,16 @@
+local inventory = {}
+
+local beacons_shared
+
+-- This function is returned below
+local function share_functions(main_beacons_shared)
+	beacons_shared = main_beacons_shared
+	beacons_shared.inventory = inventory
+end
+
 -- ============================================================================
 -- BEACON FORMSPEC INVENTORY
 -- ============================================================================
-
-local inventory = {}
-mcl_beacons.inventory = inventory
 
 local BEACON_LISTNAME = "beacon_fuel"
 
@@ -102,10 +109,13 @@ core.register_on_player_inventory_action(function(player, action, inv, inv_info)
 		) then
 			-- Either the fuel slot was empty and is now full,
 			-- or was full and is now empty
-			mcl_beacons.formspec.refresh_beacon_formspec(player)
+			beacons_shared.formspec.refresh_beacon_formspec(player)
 		end
 	end
 end)
 
 core.register_on_leaveplayer(inventory.refund_stack)
 core.register_on_joinplayer(inventory.refund_stack)
+
+-- Return the function from the top of the file which will initialise local variables
+return share_functions
