@@ -1,10 +1,6 @@
-local S = core.get_translator(core.get_current_modname())
-local C = core.colorize
-local F = core.formspec_escape
-
-
 mcl_beacons = {}
 
+local S = core.get_translator(core.get_current_modname())
 
 local beacon_beam_height = 300
 
@@ -91,9 +87,9 @@ local function create_beam(pos, load_ignores)
 	return true
 end
 
-function remove_beam(pos, remove_height)
+function remove_beam(pos)
 	local offset = 1
-	while offset <= remove_height do
+	while offset <= beacon_beam_height do
 		local current_pos = vector.offset(pos, 0, offset, 0)
 		local node = core.get_node(current_pos)
 		local node_type = get_node_type(node.name)
@@ -232,7 +228,7 @@ local function update_beacon_activeness(pos)
 				-- The beam was recently blocked
 				set_stored_power_level(pos, 0)
 				on_change_power_level(pos, stored_level, 0)
-				remove_beam(pos, beacon_beam_height)
+				remove_beam(pos)
 				play_beacon_deactivate(pos)
 				return 0
 			end
@@ -251,7 +247,7 @@ local function update_beacon_activeness(pos)
 				local sky_access = create_beam(pos, true)
 				if not sky_access then
 					-- The unlikely (impossible?) event that sky access has been lost since we checked
-					remove_beam(pos, beacon_beam_height)
+					remove_beam(pos)
 					return 0
 				end
 
@@ -268,7 +264,7 @@ local function update_beacon_activeness(pos)
 			-- If there is a beacon below us, this might be removing part of its beam, but it will soon replace it
 			set_stored_power_level(pos, 0)
 			on_change_power_level(pos, stored_level, 0)
-			remove_beam(pos, beacon_beam_height)
+			remove_beam(pos)
 			play_beacon_deactivate(pos)
 		end
 		-- If stored_level == 0 then don't do anything related to the beam,
@@ -279,7 +275,7 @@ local function update_beacon_activeness(pos)
 end
 
 function before_remove_beacon(pos)
-	remove_beam(pos, beacon_beam_height)
+	remove_beam(pos)
 	local power_level = get_stored_power_level(pos)
 	if power_level > 0 then
 		play_beacon_deactivate(pos)

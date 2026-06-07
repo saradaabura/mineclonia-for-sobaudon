@@ -50,7 +50,7 @@ local function drop_stack(player, stack)
 	local p = vector.offset(pos, 0, 1.2, 0)
 	p.x = p.x + (math.random(1, 3) * 0.2)
 	p.z = p.z + (math.random(1, 3) * 0.2)
-	local obj = core.add_item(p, itemstack)
+	local obj = core.add_item(p, stack)
 	if obj then
 		v.x = v.x * 4
 		v.y = v.y * 4 + 2
@@ -81,7 +81,7 @@ end
 core.register_allow_player_inventory_action(function(player, action, inv, inv_info)
 	if action == "move" then
 		if inv_info.to_list == BEACON_LISTNAME then
-			stack = inv:get_stack(inv_info.from_list, inv_info.from_index)
+			local stack = inv:get_stack(inv_info.from_list, inv_info.from_index)
 			if core.get_item_group(stack:get_name(), "beacon_fuel") > 0 then
 				return stack:get_count()
 			else
