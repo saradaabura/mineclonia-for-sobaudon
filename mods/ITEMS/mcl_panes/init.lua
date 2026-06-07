@@ -156,6 +156,7 @@ function mcl_panes.register_pane(name, def)
 		_mcl_blast_resistance = def._mcl_blast_resistance,
 		_mcl_hardness = def._mcl_hardness,
 		_mcl_silk_touch_drop = def._mcl_silk_touch_drop and {node_name_flat},
+		_color = def._color,
 		on_construct = function(pos)
 			update_pane(pos)
 		end,
@@ -180,6 +181,7 @@ function mcl_panes.register_pane(name, def)
 		_mcl_blast_resistance = def._mcl_blast_resistance,
 		_mcl_hardness = def._mcl_hardness,
 		_mcl_silk_touch_drop = def._mcl_silk_touch_drop and {node_name_flat},
+		_color = def._color,
 		on_construct = function(pos)
 			update_pane(pos)
 		end
