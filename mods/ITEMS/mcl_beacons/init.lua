@@ -78,7 +78,9 @@ local function create_beam(pos, load_ignores)
 		elseif node_type == BEAM then
 			-- If there is a beam but it's the wrong colour, set it to the correct colour
 			if node.param2 ~= current_beam_color then
-				core.set_node(current_pos, {name = "mcl_beacons:beacon_beam", param2 = current_beam_color})
+				-- Use swap_node so as not to call the beam's on_destruct which tries to update the whole beam
+				-- Would persist any of the beam's node meta to the beacon beam (why would there be any?)
+				core.swap_node(current_pos, {name = "mcl_beacons:beacon_beam", param2 = current_beam_color})
 			end
 		elseif node_type == BLOCK then
 			return false
@@ -102,7 +104,9 @@ function remove_beam(pos, remove_height)
 			core.get_voxel_manip():read_from_map(current_pos, current_pos)
 			offset = offset - 1
 		elseif node_type == BEAM then
-			core.set_node(current_pos, {name = "air"})
+			-- Use swap_node so as not to call the beam's on_destruct which tries to update the whole beam
+			-- Would persist any of the beam's node meta to the air (why would there be any?)
+			core.swap_node(current_pos, {name = "air"})
 		end -- if node is AIR | PASS_THROUGH | BLOCK, do nothing
 
 		offset = offset + 1
@@ -450,6 +454,24 @@ local function update_beacon(pos)
 	end
 end
 
+-- Called after a player places a node in the path of a beacon beam
+local function after_beam_destruct(beam_pos)
+	-- Try to find an active beacon below the beam and update it
+	for offset = -1, -beacon_beam_height, -1 do
+		local current_pos = vector.offset(beam_pos, 0, offset, 0)
+		local node = get_node_force(current_pos)
+		if node.name == "mcl_beacons:beacon" and get_stored_power_level(current_pos) > 0 then
+			-- There is an active beacon, update it
+			update_beacon(current_pos)
+			return
+		end
+	end
+
+	-- We didn't find a beacon which was the source of this beam
+	-- This should only be reachable if the beam was placed manually
+	-- Let it be
+end
+
 core.register_node("mcl_beacons:beacon", {
 	description = S("Beacon"),
 	drawtype = "mesh",
@@ -488,6 +510,7 @@ core.register_node("mcl_beacons:beacon_beam", {
 	_mcl_hardness = 1200,
 	paramtype2 = "color",
 	palette = "mcl_dyes_palette.png",
+	after_destruct = after_beam_destruct,
 	buildable_to = true,
 })
 
