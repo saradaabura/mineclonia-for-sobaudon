@@ -306,7 +306,7 @@ function formspec.open_beacon_formspec(player, beacon_pos)
 	show_beacon_formspec(player, beacon_pos, selection)
 end
 
-function update_all_player_formspecs(pos)
+function formspec.update_all_player_formspecs(pos)
 	for playername, details in pairs(ongoing_selections) do
 		if details.pos == pos then
 			local player = core.get_player_by_name(playername)

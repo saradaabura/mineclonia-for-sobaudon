@@ -5,6 +5,58 @@ local beacon_beam_height = 300
 -- Used to share functions between files of this mod
 local beacons_shared = {}
 
+-- The primary and secondary effects given by beacons
+-- For more information, see the SELECTING EFFECTS section below
+-- If modifying these, be aware that they are also hardcoded in formspec.lua
+local primary_effects = {
+	swiftness = 1,
+	haste = 1,
+	resistance = 2,
+	leaping = 2,
+	strength = 3,
+}
+beacons_shared.primary_effects = primary_effects
+
+local secondary_effects = {
+	regeneration = true
+}
+beacons_shared.secondary_effects = secondary_effects
+
+-- ============================================================================
+-- BEACON NODE META
+-- ============================================================================
+
+local function get_stored_power_level(beacon_pos)
+	local meta = core.get_meta(beacon_pos)
+	return meta:get_int("power_level")
+end
+beacons_shared.get_stored_power_level = get_stored_power_level
+
+local function set_stored_power_level(beacon_pos, power_level)
+	local meta = core.get_meta(beacon_pos)
+	return meta:set_int("power_level", power_level)
+end
+
+-- Get the effect selection (see below for explanation)
+local function get_stored_selection(pos)
+	local meta = core.get_meta(pos)
+	return {
+		effect = meta:get("effect"),
+		effect_level = meta:get_int("effect_level"),
+		secondary_effect = meta:get("secondary_effect")
+	}
+end
+beacons_shared.get_stored_selection = get_stored_selection
+
+-- Set the effect selection (see below for explanation)
+local function set_stored_selection(pos, selection)
+	local meta = core.get_meta(pos)
+	meta:set_string("effect", selection.effect)
+	meta:set_int("effect_level", selection.effect_level)
+	meta:set_string("secondary_effect", selection.secondary_effect)
+end
+
+
 -- ============================================================================
 -- BEAM ALGORITHMS
 -- ============================================================================
@@ -88,7 +140,7 @@ local function create_beam(pos, load_ignores)
 	return true
 end
 
-function remove_beam(pos)
+local function remove_beam(pos)
 	local offset = 1
 	while offset <= beacon_beam_height do
 		local current_pos = vector.offset(pos, 0, offset, 0)
@@ -122,13 +174,11 @@ end
 local beacon_sounds = {}
 
 local function play_beacon_activate(pos)
-	-- Stop any active humming sound
-	local hash = core.hash_node_position(pos)
-	local previous_sound = beacon_sounds[hash]
-	if previous_sound then core.sound_stop(previous_sound) end
-
 	-- Play activate sound
 	core.sound_play("mcl_beacons_activate", {pos=pos, gain=1.0, max_hear_distance=16})
+
+	-- Start humming sound
+	play_beacon_idle(pos)
 end
 
 local function play_beacon_deactivate(pos)
@@ -142,6 +192,11 @@ local function play_beacon_deactivate(pos)
 end
 
 -- Play the beacon idle sound and cancel the previous one if it is ongoing
+-- The sound is about 3s long, so this should be called every 3s (by the ABM).
+-- The reason that this isn't longer is that if a sound is played but the player
+-- is out of range, they won't be able to hear it even if they get closer.
+-- So we have to restart the sound often so that players coming close to
+-- the beacon can hear it.
 local function play_beacon_idle(pos)
 	local hash = core.hash_node_position(pos)
 	local previous_sound = beacon_sounds[hash]
@@ -155,15 +210,341 @@ local function play_beacon_idle(pos)
 end
 
 -- ============================================================================
+-- GIVING EFFECTS TO PLAYERS AND POSITION STORAGE
+-- ============================================================================
+
+-- ## How beacons give effects to players
+-- Beacons give effects to players up to 300 nodes above them.
+-- If we just used an ABM on beacon nodes, this wouldn't work because
+-- most of the time ABMs aren't run 300 nodes away from the player.
+-- Therefore, we instead maintain a way to find all the beacons a player is
+-- near, even if they aren't currently loaded
+--
+-- Specifically, at runtime, we keep the following:
+--
+-- `beacon_areastore`: an AreaStore containing regions around active beacons in which
+-- players should be given effects.
+-- Each region's data is a stringified hash of the beacon position
+local beacon_areastore = AreaStore()
+
+-- `areastore_ids`: Table mapping position hashes to ids or regions in the AreaStore
+local areastore_ids = {}
+
+-- `power_levels`: Table mapping position hashes to stored power levels
+local power_levels = {}
+
+-- `beacon_positions`: Table mapping position hashes to positions
+-- (yes ik it sounds crazy but we need a set of active beacon positions somehow)
+local beacon_positions = {}
+
+-- The location of active beacons is stored in mod storage
+local storage = core.get_mod_storage()
+
+local function get_effect_area_corners(pos, power_level)
+	local effect_distance = (power_level + 1) * 10
+	-- The effects are applied in a cuboid which stretches
+	-- `effect_distance` from the beacon in x and z directions
+	-- and from `effect_distance` below the beacon to `beacon_beam_height` above it
+	local min_pos = vector.offset(pos, -effect_distance, -effect_distance, -effect_distance)
+	local max_pos = vector.offset(pos, effect_distance, beacon_beam_height, effect_distance)
+	return min_pos, max_pos
+end
+
+local function load_beacon_positions()
+	local data = storage:get_string("beacon_data")
+	if data == "" then return end
+	local data_string = core.decompress(data, "zstd")
+	local positions_powers_list = core.deserialize(data_string, true)
+	if positions_powers_list == nil then
+		core.log("warning", "[mcl_beacons] Saved beacon position data was invalid, beacon positions will not be loaded and existing data will be overwritten")
+		return
+	end
+	for _, position_power in ipairs(positions_powers_list) do
+		local pos, power_level = unpack(position_power)
+		local hash = core.hash_node_position(pos)
+		local min_pos, max_pos = get_effect_area_corners(pos, power_level)
+		local area_id = beacon_areastore:insert_area(min_pos, max_pos, string.format("%d", hash))
+		areastore_ids[hash] = area_id
+		beacon_positions[hash] = pos
+		power_levels[hash] = power_level
+	end
+end
+load_beacon_positions()
+
+local function save_beacon_positions()
+	local positions_powers_list = {}
+	for hash, pos in pairs(beacon_positions) do
+		local power_level = power_levels[hash]
+		table.insert(positions_powers_list, {pos, power_level})
+	end
+	local data_string = core.serialize(positions_powers_list)
+	local data = core.compress(data_string, "zstd")
+	storage:set_string("beacon_data", data)
+end
+
+-- Save the beacon positions on server shutdown
+core.register_on_shutdown(save_beacon_positions)
+
+-- We need to write the beacon position data to storage so that it can
+-- be recovered, but buffer the writing otherwise this could get slow if
+-- there are too many writes.
+local MINIMUM_BEACON_SAVE_INTERVAL = 1 -- seconds
+
+-- This variable is nil if there are no outstanding beacon changes,
+-- otherwise the time in seconds since the last change
+local time_since_beacon_change
+local function on_stored_positions_change()
+	time_since_beacon_change = math.max(0, time_since_beacon_change)
+end
+
+core.register_globalstep(function(dtime)
+	if time_since_beacon_change then
+		time_since_beacon_change = time_since_beacon_change + dtime
+		if time_since_beacon_change >= MINIMUM_BEACON_SAVE_INTERVAL then
+			save_beacon_positions()
+			time_since_beacon_change = nil
+		end
+	end
+end)
+
+-- Updates an active beacon position in the areastore
+-- This is called if there is a beacon at `pos` with positive `power_level`
+-- If the beacon pos is already stored in the areastore,
+-- update it to the new power level.
+-- Otherwise, insert it
+-- Don't call this if power level is 0 or everything will break
+local function update_tracking(pos, power_level)
+	local hash = core.hash_node_position(pos)
+	local old_area_id = areastore_ids[hash]
+
+	-- If this pos doesn't exist yet, insert it
+	if not old_area_id then
+		local min_pos, max_pos = get_effect_area_corners(pos, power_level)
+		local area_id = beacon_areastore:insert_area(min_pos, max_pos, string.format("%d", hash))
+		areastore_ids[hash] = area_id
+		beacon_positions[hash] = pos
+		power_levels[hash] = power_level
+		on_stored_positions_change()
+		return
+	end
+
+	-- Otherwise, only change anything if the power level has changed
+	if power_levels[hash] ~= power_level then
+		beacon_areastore:remove_area(old_area_id)
+		local min_pos, max_pos = get_effect_area_corners(pos, power_level)
+		local area_id = beacon_areastore:insert_area(min_pos, max_pos, string.format("%d", hash))
+		areastore_ids[hash] = area_id
+		power_levels[hash] = power_level
+		on_stored_positions_change()
+	end
+end
+
+-- Removes a beacon position from the areastore
+local function remove_from_tracking(pos)
+	local hash = core.hash_node_position(pos)
+	local area_id = areastore_ids[hash]
+	if not area_id then return end
+	power_levels[hash] = nil
+	areastore_ids[hash] = nil
+	beacon_positions[hash] = nil
+	beacon_areastore:remove_area(area_id)
+	on_stored_positions_change()
+end
+
+-- Given the effect selection and beacon power level,
+-- get the effect which should actually be given to players.
+-- If the power level is too low, the effects are downgraded
+-- as described above
+-- Returns: table mapping effects to tables {level = <number>, duration = <number>}
+-- For information on what an effect selection is, see the SELECTING EFFECTS section below
+local function get_actual_effects(selection, power_level)
+	local effect = selection.effect
+	local ideal_effect_level = selection.effect_level
+	local secondary_effect = selection.secondary_effect
+
+	local duration = (power_level * 2) + 9
+
+	local actual_effects = {}
+	if secondary_effect and power_level == 4 then
+		actual_effects[secondary_effect] = {
+			level = 1,
+			duration = duration
+		}
+	end
+	if effect then
+		local actual_effect_level
+		if ideal_effect_level == 2 and power_level == 4 then
+			actual_effect_level = 2
+		else
+			local required_level = primary_effects[effect]
+			if required_level and required_level <= power_level then
+				actual_effect_level = 1
+			end
+		end
+		if actual_effect_level then
+			actual_effects[effect] = {
+				level = actual_effect_level,
+				duration = duration
+			}
+		end
+	end
+
+	return actual_effects
+end
+
+-- Uses the regions in the beacon areastore to give
+-- effects to all players in range of a beacon
+local function apply_all_beacon_effects()
+	local beacons_with_nearby_players = {}
+	local nearby_beacons_by_player = {}
+	for _, player in ipairs(core.get_connected_players()) do
+		local player_pos = player:get_pos()
+		-- Get regions player is in and their associated data
+		local effect_regions = beacon_areastore:get_areas_for_pos(player_pos, false, true)
+		local nearby_beacons = {}
+		for _, table_data in pairs(effect_regions) do
+			local hash = tonumber(table_data.data)
+			beacons_with_nearby_players[hash] = true
+			table.insert(nearby_beacons, hash)
+		end
+		nearby_beacons_by_player[player] = nearby_beacons
+	end
+
+	-- Calculate the effects to apply for beacons with nearby players
+	local effects_by_beacon = {}
+	for hash, _ in pairs(beacons_with_nearby_players) do
+		local beacon_pos = beacon_positions[hash]
+		local power_level = get_stored_power_level(beacon_pos)
+		local selection = get_stored_selection(beacon_pos)
+		effects_by_beacon[hash] = get_actual_effects(selection, power_level)
+	end
+
+	-- For each player, apply effects to them
+	for player, nearby_beacons in pairs(nearby_beacons_by_player) do
+		-- FIXME: At the moment, mcl_potions doesn't support "effect shadowing"
+		-- This is where a player has an effect at a higher level when
+		-- an effect at a lower level is applied to them for a longer duration
+		-- With effect shadowing, once the higher-level effect expires,
+		-- the lower-level effect should be active for the rest of its duration.
+		-- At the moment, mcl_potions just cancels the lower-level effect.
+		-- The effect shadowing version of the code is commented out below,
+		-- followed by the current code
+
+		-- The correct version of the code once effect shadowing exists (untested)
+		--[[
+		-- Table mapping effect name to table mapping level to duration
+		local all_effects = {}
+
+		for _, hash in ipairs(nearby_beacons) do
+			local effects = effects_by_beacons[hash]
+			for name, details in pairs(effects) do
+				local durations_by_level = all_effects[name]
+				if not durations_by_level then
+					durations_by_level = {}
+					all_effects[name] = durations_by_level
+				end
+				durations_by_level[details.level] = math.max(
+					details.duration,
+					durations_by_level[details.level]
+				)
+			end
+		end
+
+		-- Give the calculated effects to the player
+		for effect, durations_by_level in pairs(all_effects) do
+			for level, duration in pairs(durations_by_level) do
+				mcl_potions.give_effect_by_level(effect, player, level, duration, true)
+			end
+		end
+		]]
+
+		-- Current non-effect-shadowing code
+		-- While inconsistent with MC, this makes the implementation below a
+		-- little simpler as we only need to apply each effect at the highest level
+
+		-- Table mapping effect name to table with keys "level" and "duration"
+		local all_effects = {}
+
+		for _, hash in ipairs(nearby_beacons) do
+			local effects = effects_by_beacon[hash]
+			-- Because of the lack of effect shadowing, this is just
+			-- an algorithm to apply the details with the max of level (or duration if tied)
+			for name, details in pairs(effects) do
+				local current_effect_details = all_effects[name]
+				if not current_effect_details
+					or current_effect_details.level < details.level
+					or (current_effect_details.level == details.level
+					and current_effect_details.duration < details.duration)
+				then
+					all_effects[name] = details
+				end
+			end
+		end
+
+		-- Give the effects to the player
+		for effect, details in pairs(all_effects) do
+			-- FIXME: In MC, beacons cause semitransparent particles to be emitted
+			-- mcl_potions currently only allows particles or no particles
+			-- For now, we'll use no particles, otherwise the particles could get annoying
+			mcl_potions.give_effect_by_level(effect, player, details.level, details.duration, true)
+		end
+	end
+end
+
+-- Give effects to players near a single beacon
+-- Used to give effects immediately when the effect selection is changed
+local function apply_effects_from_one_beacon(beacon_pos)
+	local hash = core.hash_node_position(beacon_pos)
+	local area_id = areastore_ids[hash]
+	-- Get corners of effect area
+	local effect_area = beacon_areastore:get_area(area_id, true)
+	local min_pos = effect_area.min
+	local max_pos = effect_area.max
+
+	local power_level = get_stored_power_level(beacon_pos)
+	local selection = get_stored_selection(beacon_pos)
+	local actual_effects = get_actual_effects(selection, power_level)
+
+	for _, player in ipairs(core.get_connected_players()) do
+		if vector.in_area(player:get_pos(), min_pos, max_pos) then
+			for name, details in pairs(actual_effects) do
+				mcl_potions.give_effect_by_level(name, player, details.level, details.duration, true)
+			end
+		end
+	end
+end
+
+-- This is the main globalstep that periodically applies effects to players
+local APPLY_EFFECT_INTERVAL = 4
+local time_since_apply_effect = 0
+core.register_globalstep(function(dtime)
+	time_since_apply_effect = time_since_apply_effect + dtime
+	if time_since_apply_effect >= APPLY_EFFECT_INTERVAL then
+		-- No need to catch up on applying effects, set timer to 0
+		time_since_apply_effect = 0
+		apply_all_beacon_effects()
+	end
+end)
+
+-- ============================================================================
 -- BEACON ACTIVATION/DEACTIVATION
 -- ============================================================================
+
+local function get_node_force(pos)
+	core.load_area(pos)
+	return core.get_node(pos)
+end
 
 local function get_pyramid_size(pos)
 	for y_offset = 1,4 do
 		local block_y = pos.y - y_offset
 		for block_x = (pos.x-y_offset),(pos.x+y_offset) do
 			for block_z = (pos.z-y_offset),(pos.z+y_offset) do
-				if core.get_item_group(core.get_node(vector.new(block_x, block_y, block_z)).name, "beacon_block") == 0 then
+				-- Have to use get_node_force otherwise the beacon could
+				-- mysteriously change its power level if only some of the
+				-- pyramid is loaded
+				local nodename = get_node_force(vector.new(block_x, block_y, block_z)).name
+				if core.get_item_group(nodename, "beacon_block") == 0 then
 					return y_offset - 1
 				end
 			end
@@ -172,24 +553,19 @@ local function get_pyramid_size(pos)
 	return 4
 end
 
--- TODO: Is a utility function for this already defined?
-local function get_node_force(pos)
-	local node = core.get_node(pos)
-	if node.name ~= "ignore" then return node end
-	-- If it wasn't loaded, load it
-	core.get_voxel_manip():read_from_map(pos, pos)
-	return core.get_node(pos)
-end
-
 local function on_change_power_level(pos, old_level, new_level)
-	-- The beacon's power level has changed - award nearby player the beacon achievements
+	-- If the power level has changed, we need to update
+	-- the formspecs of any players looking at this beacon
+	beacons_shared.update_all_player_formspecs(pos)
+
 	if new_level == 0 then return end
-
+	-- The beacon's power level has changed - award nearby player the beacon achievements
+	
 	-- This is half the size of the cuboid in which the trackable is triggered on players
-	local trigger_trackable_range = vector.new(10, 7, 10)
+	local trigger_achievement_range = vector.new(10, 7, 10)
 
-	local min_pos = vector.subtract(pos, trigger_trackable_range)
-	local max_pos = vector.add(pos, trigger_trackable_range)
+	local min_pos = vector.subtract(pos, trigger_achievement_range)
+	local max_pos = vector.add(pos, trigger_achievement_range)
 	for _, player in ipairs(core.get_connected_players()) do
 		if vector.in_area(player:get_pos(), min_pos, max_pos) then
 			local playername = player:get_player_name()
@@ -201,20 +577,17 @@ local function on_change_power_level(pos, old_level, new_level)
 	end
 end
 
-local function get_stored_power_level(beacon_pos)
-	local meta = core.get_meta(beacon_pos)
-	return meta:get_int("power_level")
-end
-beacons_shared.get_stored_power_level = get_stored_power_level
-
-local function set_stored_power_level(beacon_pos, power_level)
-	local meta = core.get_meta(beacon_pos)
-	return meta:set_int("power_level", power_level)
-end
-
 local function update_beacon_activeness(pos)
 	local node = get_node_force(pos)
-	if node.name ~= "mcl_beacons:beacon" then return 0 end
+	if node.name ~= "mcl_beacons:beacon" then
+		-- We are trying to update a beacon that doesn't exist
+		-- Let's assume it's been removed by some strange means
+		-- We should clear up after it
+		remove_from_tracking(pos)
+		remove_beam(pos)
+		beacons_shared.formspec.close_player_formspecs(pos)
+		return 0
+	end
 	local meta = core.get_meta(pos)
 	local stored_level = meta:get_int("power_level") -- correctly returns 0 (i.e. unpowered) if the key doesn't exist
 	local pyramid_size = get_pyramid_size(pos)
@@ -228,6 +601,7 @@ local function update_beacon_activeness(pos)
 			if not has_sky_access then
 				-- The beam was recently blocked
 				set_stored_power_level(pos, 0)
+				remove_from_tracking(pos)
 				on_change_power_level(pos, stored_level, 0)
 				remove_beam(pos)
 				play_beacon_deactivate(pos)
@@ -237,6 +611,7 @@ local function update_beacon_activeness(pos)
 			-- Ok, we still have sky access - we just need to check if the beacon has changed size
 			if pyramid_size ~= stored_level then
 				set_stored_power_level(pos, pyramid_size)
+				update_tracking(pos, pyramid_size)
 				on_change_power_level(pos, stored_level, pyramid_size)
 			end
 			return pyramid_size
@@ -254,6 +629,7 @@ local function update_beacon_activeness(pos)
 
 				-- Activate the beacon!
 				set_stored_power_level(pos, pyramid_size)
+				update_tracking(pos, pyramid_size)
 				on_change_power_level(pos, 0, pyramid_size)
 				play_beacon_activate(pos)
 				return pyramid_size
@@ -264,6 +640,7 @@ local function update_beacon_activeness(pos)
 			-- The beacon was active, but it isn't any more
 			-- If there is a beacon below us, this might be removing part of its beam, but it will soon replace it
 			set_stored_power_level(pos, 0)
+			remove_from_tracking(pos)
 			on_change_power_level(pos, stored_level, 0)
 			remove_beam(pos)
 			play_beacon_deactivate(pos)
@@ -275,8 +652,9 @@ local function update_beacon_activeness(pos)
 	end
 end
 
-function before_remove_beacon(pos)
+local function before_remove_beacon(pos)
 	remove_beam(pos)
+	remove_from_tracking(pos)
 	local power_level = get_stored_power_level(pos)
 	if power_level > 0 then
 		play_beacon_deactivate(pos)
@@ -285,9 +663,10 @@ function before_remove_beacon(pos)
 end
 
 -- ============================================================================
--- EFFECTS (SELECTION AND CONFERRING TO PLAYERS)
+-- SELECTING EFFECTS
 -- ============================================================================
 
+-- This section controls how the effect selection of a beacon can be changed.
 -- ## Explanation of effect selections
 -- The effects that a beacon should give players are specified in its effect selection
 -- An effect selection is a table with the following keys
@@ -307,104 +686,6 @@ end
 -- 		This will only be fulfilled if the power_level is 4, otherwise it will try only to give `effect` at level 1
 --
 -- Setting a beacon's meta manually so that it has a level 2 effect and secondary effect will grant both to players
-
-local primary_effects = {
-	swiftness = 1,
-	haste = 1,
-	resistance = 2,
-	leaping = 2,
-	strength = 3,
-}
-beacons_shared.primary_effects = primary_effects
-
-local secondary_effects = {
-	regeneration = true
-}
-beacons_shared.secondary_effects = secondary_effects
-
-local function get_stored_selection(pos)
-	local meta = core.get_meta(pos)
-	return {
-		effect = meta:get("effect"),
-		effect_level = meta:get_int("effect_level"),
-		secondary_effect = meta:get("secondary_effect")
-	}
-end
-beacons_shared.get_stored_selection = get_stored_selection
-
-local function set_stored_selection(pos, selection)
-	local meta = core.get_meta(pos)
-	meta:set_string("effect", selection.effect)
-	meta:set_int("effect_level", selection.effect_level)
-	meta:set_string("secondary_effect", selection.secondary_effect)
-end
-
--- Given the effect selection and beacon power level,
--- get the effect which should actually be given to players.
--- If the power level is too low, the effects are downgraded
--- as described above
--- Returns: table mapping effects to level
-local function get_actual_effects(selection, power_level)
-	local effect = selection.effect
-	local ideal_effect_level = selection.effect_level
-	local secondary_effect = selection.secondary_effect
-
-	local actual_effects = {}
-	if secondary_effect and power_level == 4 then
-		actual_effects[secondary_effect] = 1
-	end
-	if effect then
-		local actual_effect_level
-		if ideal_effect_level == 2 and power_level == 4 then
-			actual_effect_level = 2
-		else
-			local required_level = primary_effects[effect]
-			if required_level and required_level <= power_level then
-				actual_effect_level = 1
-			end
-		end
-		if actual_effect_level then
-			actual_effects[effect] = actual_effect_level
-		end
-	end
-
-	return actual_effects
-end
-
--- Apply effects to all players near beacon node at `pos`
--- If there isn't a beacon node at `pos`, do nothing
-local function apply_effects(pos)
-	local power_level = get_stored_power_level(pos)
-	if power_level == 0 then return end
-	local selection = get_stored_selection(pos)
-
-	-- If the beacon is no longer powered at the right level,
-	-- we have to downgrade the effects accordingly
-	local actual_effects = get_actual_effects(selection, power_level)
-
-	-- If no effects are to be applied, return early
-	if not next(actual_effects) then return end
-
-	local effect_distance = (power_level + 1) * 10
-	-- The effects are applied in a cuboid which stretches
-	-- `effect_distance` from the beacon in x and z directions
-	-- and from `effect_distance` below the beacon to `beacon_beam_height` above it
-	local min_pos = vector.offset(pos, -effect_distance, -effect_distance, -effect_distance)
-	local max_pos = vector.offset(pos, effect_distance, beacon_beam_height, effect_distance)
-
-	local effect_duration = (power_level * 2) + 9
-
-	for _, player in ipairs(core.get_connected_players()) do
-		if vector.in_area(player:get_pos(), min_pos, max_pos) then
-			for effect, level in pairs(actual_effects) do
-				-- FIXME: In MC, beacons cause semitransparent particles to be emitted
-				-- mcl_potions currently only allows particles or no particles
-				-- For now, we'll use no particles, otherwise the particles could get annoying
-				mcl_potions.give_effect_by_level(effect, player, level, effect_duration, true)
-			end
-		end
-	end
-end
 
 local function is_valid_selection(selection, power_level)
 	local effect = selection.effect
@@ -429,8 +710,9 @@ function beacons_shared.try_update_and_apply_selection(selection, pos)
 	local power_level = update_beacon_activeness(pos)
 	if is_valid_selection(selection, power_level) then
 		set_stored_selection(pos, selection)
-		-- Apply effects immediately instead of waiting for the next ABM tick
-		apply_effects(pos)
+		-- Apply effects from this beacon immediately instead of
+		-- waiting for the next time they are globally applied
+		apply_effects_from_one_beacon(pos)
 		return true
 	else return false end
 end
@@ -445,13 +727,63 @@ local modpath = core.get_modpath(core.get_current_modname())
 dofile(modpath .. "/inventory.lua")(beacons_shared)
 dofile(modpath .. "/formspec.lua")(beacons_shared)
 
-local function update_beacon(pos)
-	local power_level = update_beacon_activeness(pos)
-	if power_level > 0 then
-		apply_effects(pos)
-		play_beacon_idle(pos)
+
+-- One of the impacts of keeping a separate record of the beacon positions
+-- is that we have to be very careful that it stays correct with the actual positions of beacons
+
+-- The way we will do this is:
+-- 	1) For each stored beacon position, if it's in a loaded block,
+-- 	check that there is actually an active beacon there (`check_missing_beacons`)
+-- 	This prevents stored beacon positions that don't actually exist
+-- 	2) For each actual beacon node in the world, if it's in an active block,
+-- 	update its activeness (also do this on load)
+-- 	This prevents any existing beacons from not being stored,
+-- 	and updates the power level of active beacons
+
+-- Part (1) of above
+local function check_missing_beacons()
+	for _, pos in pairs(beacon_positions) do
+		local nodename = core.get_node(pos).name
+		if nodename == "ignore" or nodename == "beacon" then return end
+
+		-- The node is no longer a beacon
+		update_beacon_activeness(pos)
 	end
 end
+
+local MISSING_BEACONS_CHECK_INTERVAL = 3
+local time_since_missing_beacons_check = 0
+core.register_globalstep(function(dtime)
+	time_since_missing_beacons_check = time_since_missing_beacons_check + dtime
+	if time_since_missing_beacons_check >= MISSING_BEACONS_CHECK_INTERVAL then
+		-- No need to "catch up" on missing beacon checks, so set to 0
+		time_since_missing_beacons_check = 0
+		check_missing_beacons()
+	end
+end)
+
+-- Part (2) of above
+-- The ABM also plays the beacon's idle sound if it's active
+core.register_lbm({
+	label="Update beacon activeness",
+	name="mcl_beacons:update_beacons",
+	nodenames = {"mcl_beacons:beacon"},
+	run_at_every_load = true,
+	action = update_beacon_activeness,
+})
+
+core.register_abm({
+	label="Update beacon activeness and play idle beacon sounds",
+	nodenames = {"mcl_beacons:beacon"},
+	interval = 3,
+	chance = 1,
+	action = function(pos)
+		local power_level = update_beacon_activeness(pos)
+		if power_level > 0 then
+			play_beacon_idle(pos)
+		end
+	end,
+})
 
 -- Called after a player places a node in the path of a beacon beam
 local function after_beam_destruct(beam_pos)
@@ -461,7 +793,7 @@ local function after_beam_destruct(beam_pos)
 		local node = get_node_force(current_pos)
 		if node.name == "mcl_beacons:beacon" and get_stored_power_level(current_pos) > 0 then
 			-- There is an active beacon, update it
-			update_beacon(current_pos)
+			update_beacon_activeness(current_pos)
 			return
 		end
 	end
@@ -480,7 +812,7 @@ core.register_node("mcl_beacons:beacon", {
 	paramtype = "light",
 	is_ground_content = false,
 	use_texture_alpha = "clip",
-	on_construct = update_beacon,
+	on_construct = update_beacon_activeness,
 	on_destruct = before_remove_beacon,
 	on_rightclick = function(pos, _, clicker, _, _)
 		beacons_shared.formspec.open_beacon_formspec(clicker, pos)
@@ -521,14 +853,6 @@ core.register_craft({
 		{"mcl_core:obsidian", "mcl_core:obsidian", "mcl_core:obsidian"}
 	}
 })
-
-core.register_abm{
-	label="apply beacon effects to players",
-	nodenames = {"mcl_beacons:beacon"},
-	interval = 3,
-	chance = 1,
-	action = update_beacon,
-}
 
 -- ============================================================================
 -- COMPAT
