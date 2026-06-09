@@ -173,6 +173,24 @@ end
 -- and that the idle sound stops immediately when the beacon is deactivated
 local beacon_sounds = {}
 
+-- Play the beacon idle sound and cancel the previous one if it is ongoing
+-- The sound is about 3s long, so this should be called every 3s (by the ABM).
+-- The reason that this isn't longer is that if a sound is played but the player
+-- is out of range, they won't be able to hear it even if they get closer.
+-- So we have to restart the sound often so that players coming close to
+-- the beacon can hear it.
+local function play_beacon_idle(pos)
+	local hash = core.hash_node_position(pos)
+	local previous_sound = beacon_sounds[hash]
+	if previous_sound then core.sound_stop(previous_sound) end
+	beacon_sounds[hash] = core.sound_play("mcl_beacons_beam_idle", {
+		pos = pos,
+		gain = 0.1,
+		max_hear_distance = 7,
+		loop = false,
+	})
+end
+
 local function play_beacon_activate(pos)
 	-- Play activate sound
 	core.sound_play("mcl_beacons_activate", {pos=pos, gain=1.0, max_hear_distance=16})
@@ -191,23 +209,6 @@ local function play_beacon_deactivate(pos)
 	core.sound_play("mcl_beacons_deactivate", {pos=pos, gain=1.0, max_hear_distance=16})
 end
 
--- Play the beacon idle sound and cancel the previous one if it is ongoing
--- The sound is about 3s long, so this should be called every 3s (by the ABM).
--- The reason that this isn't longer is that if a sound is played but the player
--- is out of range, they won't be able to hear it even if they get closer.
--- So we have to restart the sound often so that players coming close to
--- the beacon can hear it.
-local function play_beacon_idle(pos)
-	local hash = core.hash_node_position(pos)
-	local previous_sound = beacon_sounds[hash]
-	if previous_sound then core.sound_stop(previous_sound) end
-	beacon_sounds[hash] = core.sound_play("mcl_beacons_beam_idle", {
-		pos = pos,
-		gain = 0.1,
-		max_hear_distance = 7,
-		loop = false,
-	})
-end
 
 -- ============================================================================
 -- GIVING EFFECTS TO PLAYERS AND POSITION STORAGE
@@ -560,7 +561,7 @@ local function on_change_power_level(pos, old_level, new_level)
 
 	if new_level == 0 then return end
 	-- The beacon's power level has changed - award nearby player the beacon achievements
-	
+
 	-- This is half the size of the cuboid in which the trackable is triggered on players
 	local trigger_achievement_range = vector.new(10, 7, 10)
 
