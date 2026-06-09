@@ -295,7 +295,7 @@ local MINIMUM_BEACON_SAVE_INTERVAL = 1 -- seconds
 -- otherwise the time in seconds since the last change
 local time_since_beacon_change
 local function on_stored_positions_change()
-	time_since_beacon_change = math.max(0, time_since_beacon_change)
+	time_since_beacon_change = time_since_beacon_change or 0
 end
 
 core.register_globalstep(function(dtime)
@@ -446,7 +446,7 @@ local function apply_all_beacon_effects()
 				end
 				durations_by_level[details.level] = math.max(
 					details.duration,
-					durations_by_level[details.level]
+					durations_by_level[details.level] or 0
 				)
 			end
 		end
@@ -557,7 +557,7 @@ end
 local function on_change_power_level(pos, old_level, new_level)
 	-- If the power level has changed, we need to update
 	-- the formspecs of any players looking at this beacon
-	beacons_shared.update_all_player_formspecs(pos)
+	beacons_shared.formspec.update_all_player_formspecs(pos)
 
 	if new_level == 0 then return end
 	-- The beacon's power level has changed - award nearby player the beacon achievements
