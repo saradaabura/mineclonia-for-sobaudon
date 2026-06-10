@@ -255,7 +255,7 @@ local function load_beacon_positions()
 	local data = storage:get_string("beacon_data")
 	if data == "" then return end
 	local data_string = core.decompress(data, "zstd")
-	local positions_powers_list = core.deserialize(data_string, true)
+	local positions_powers_list = core.parse_json(data_string, nil, true)
 	if positions_powers_list == nil then
 		core.log("warning", "[mcl_beacons] Saved beacon position data was invalid, beacon positions will not be loaded and existing data will be overwritten")
 		return
@@ -278,7 +278,7 @@ local function save_beacon_positions()
 		local power_level = power_levels[hash]
 		table.insert(positions_powers_list, {pos, power_level})
 	end
-	local data_string = core.serialize(positions_powers_list)
+	local data_string = core.write_json(positions_powers_list)
 	local data = core.compress(data_string, "zstd")
 	storage:set_string("beacon_data", data)
 end
@@ -291,19 +291,23 @@ core.register_on_shutdown(save_beacon_positions)
 -- there are too many writes.
 local MINIMUM_BEACON_SAVE_INTERVAL = 1 -- seconds
 
--- This variable is nil if there are no outstanding beacon changes,
--- otherwise the time in seconds since the last change
-local time_since_beacon_change
+-- This variable is nil if the beacon data hasn't been saved in the last
+-- MINIMUM_BEACON_SAVE_INTERVAL seconds, otherwise it is the time since
+-- the last save
+local time_since_save
 local function on_stored_positions_change()
-	time_since_beacon_change = time_since_beacon_change or 0
+	-- Only save if we haven't done so too recently
+	if time_since_save == nil then
+		save_beacon_positions()
+	end
+	time_since_save = 0
 end
 
 core.register_globalstep(function(dtime)
-	if time_since_beacon_change then
-		time_since_beacon_change = time_since_beacon_change + dtime
-		if time_since_beacon_change >= MINIMUM_BEACON_SAVE_INTERVAL then
-			save_beacon_positions()
-			time_since_beacon_change = nil
+	if time_since_save then
+		time_since_save = time_since_save + dtime
+		if time_since_save >= MINIMUM_BEACON_SAVE_INTERVAL then
+			time_since_save = nil
 		end
 	end
 end)
@@ -612,9 +616,14 @@ local function update_beacon_activeness(pos)
 			-- Ok, we still have sky access - we just need to check if the beacon has changed size
 			if pyramid_size ~= stored_level then
 				set_stored_power_level(pos, pyramid_size)
-				update_tracking(pos, pyramid_size)
 				on_change_power_level(pos, stored_level, pyramid_size)
 			end
+
+			-- Update the beacon position information. If everything is going well, this would only need to be done
+			-- if the pyramid_size ~= stored_level, but it is quite cheap to do and this will fix
+			-- any issues with saved beacon position data caused by server crashes
+			update_tracking(pos, pyramid_size)
+
 			return pyramid_size
 		else
 			-- There is a valid beacon pyramid, but our stored level is 0
