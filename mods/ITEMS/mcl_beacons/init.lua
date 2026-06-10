@@ -131,8 +131,7 @@ local function create_beam(pos, load_ignores)
 	-- TODO: Currently we can only have beacon beams the same colour as the stained glass types
 	-- but in MC the colour is continuous and RGB values are averaged each time the beam passes through stained glass
 	local current_beam_color = 0 -- The beacon beam param2 value corresponding to the current beam colour
-	local offset = 1
-	while offset <= beacon_beam_height do
+	for offset = 1, beacon_beam_height do
 		local current_pos = vector.offset(pos, 0, offset, 0)
 		local node = core.get_node(current_pos)
 		local node_type = get_node_type(node.name)
@@ -156,8 +155,6 @@ local function create_beam(pos, load_ignores)
 		elseif node_type == BLOCK then
 			return false
 		end
-
-		offset = offset + 1
 	end
 	return true
 end
@@ -167,8 +164,7 @@ local function remove_beam(pos)
 	local beam_top = vector.offset(pos, 0, beacon_beam_height, 0)
 	core.load_area(pos, beam_top)
 
-	local offset = 1
-	while offset <= beacon_beam_height do
+	for offset = 1, beacon_beam_height do
 		local current_pos = vector.offset(pos, 0, offset, 0)
 		local node = core.get_node(current_pos)
 		local node_type = get_node_type(node.name)
@@ -778,7 +774,7 @@ dofile(modpath .. "/formspec.lua")(beacons_shared)
 local function check_missing_beacons()
 	for _, pos in pairs(beacon_positions) do
 		local nodename = core.get_node(pos).name
-		if nodename == "ignore" or nodename == "beacon" then return end
+		if nodename == "ignore" or nodename == "mcl_beacons:beacon" then return end
 
 		-- The node is no longer a beacon
 		beacons_shared.update_beacon_activeness(pos)
