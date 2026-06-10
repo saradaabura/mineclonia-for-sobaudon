@@ -97,15 +97,37 @@ local function get_beam_color(nodename)
 end
 
 local function check_sky_access(pos)
+	-- The sky should be loaded in order to check all of the nodes
+	local beam_top = vector.offset(pos, 0, beacon_beam_height, 0)
+	core.load_area(pos, beam_top)
 	for offset = 1, beacon_beam_height do
 		local node = core.get_node(vector.offset(pos, 0, offset, 0))
 		local node_type = get_node_type(node.name)
-		if node_type == BLOCK then return false end
+		if node_type == BLOCK then
+			return false
+		elseif node_type == IGNORE then
+			-- We loaded the area but it's still ignore
+			-- presumably this means it's not generated yet
+			-- Emerge it and update the beacon once it's ready
+			core.emerge_area(pos, beam_top, function(_, action, calls_remaining)
+				if action == core.EMERGE_ERRORED then
+					core.log("warning", "[mcl_beacons] Got error while emerging beacon beam area")
+				elseif calls_remaining == 0 then
+					beacons_shared.update_beacon_activeness(pos)
+				end
+			end)
+			return false
+		end
 	end
 	return true
 end
 
 local function create_beam(pos, load_ignores)
+	if load_ignores then
+		-- The sky should be loaded in order to check all of the nodes
+		local beam_top = vector.offset(pos, 0, beacon_beam_height, 0)
+		core.load_area(pos, beam_top)
+	end
 	-- TODO: Currently we can only have beacon beams the same colour as the stained glass types
 	-- but in MC the colour is continuous and RGB values are averaged each time the beam passes through stained glass
 	local current_beam_color = 0 -- The beacon beam param2 value corresponding to the current beam colour
@@ -118,9 +140,9 @@ local function create_beam(pos, load_ignores)
 		if node_type == AIR then
 			core.set_node(current_pos, {name = "mcl_beacons:beacon_beam", param2 = current_beam_color})
 		elseif node_type == IGNORE and load_ignores then
-			-- Load this node and don't increase the height for the next iteration
-			core.get_voxel_manip():read_from_map(current_pos, current_pos)
-			offset = offset - 1
+			-- Since we loaded the blocks, IGNORE should mean that the block isn't generated
+			-- This shouldn't happen since check_sky_access would emerge the beam area if it didn't exist
+			-- If we're in some freak deleteblocks race condition, then
 		elseif node_type == PASS_THROUGH then
 			-- Change beam colour if this node is a colour changer
 			current_beam_color = get_beam_color(node.name) or current_beam_color
@@ -141,22 +163,26 @@ local function create_beam(pos, load_ignores)
 end
 
 local function remove_beam(pos)
+	-- The sky should be loaded in order to check all of the nodes
+	local beam_top = vector.offset(pos, 0, beacon_beam_height, 0)
+	core.load_area(pos, beam_top)
+
 	local offset = 1
 	while offset <= beacon_beam_height do
 		local current_pos = vector.offset(pos, 0, offset, 0)
 		local node = core.get_node(current_pos)
 		local node_type = get_node_type(node.name)
 
-		if node_type == IGNORE then
-			-- We should really load this as otherwise it might just stay there
-			-- Load this node and don't increase the height for the next iteration
-			core.get_voxel_manip():read_from_map(current_pos, current_pos)
-			offset = offset - 1
-		elseif node_type == BEAM then
+		if node_type == BEAM then
 			-- Use swap_node so as not to call the beam's on_destruct which tries to update the whole beam
 			-- Would persist any of the beam's node meta to the air (why would there be any?)
 			core.swap_node(current_pos, {name = "air"})
-		end -- if node is AIR | PASS_THROUGH | BLOCK, do nothing
+		end
+		-- if node is AIR | IGNORE | PASS_THROUGH | BLOCK, do nothing
+		-- What is the node_type was IGNORE?
+		-- Since we loaded the area, that would mean the map isn't generated there yet,
+		-- which should only happen if the blocks have been deleted after the beacon beam was placed.
+		-- In that case, we don't need to do anything
 
 		offset = offset + 1
 	end
@@ -535,20 +561,17 @@ end)
 -- BEACON ACTIVATION/DEACTIVATION
 -- ============================================================================
 
-local function get_node_force(pos)
-	core.load_area(pos)
-	return core.get_node(pos)
-end
-
 local function get_pyramid_size(pos)
+	local pyramid_min = vector.offset(pos, -4, -4, -4)
+	local pyramid_max = vector.offset(pos, 4, 0, 4)
+	core.load_area(pyramid_min, pyramid_max)
 	for y_offset = 1,4 do
 		local block_y = pos.y - y_offset
 		for block_x = (pos.x-y_offset),(pos.x+y_offset) do
 			for block_z = (pos.z-y_offset),(pos.z+y_offset) do
-				-- Have to use get_node_force otherwise the beacon could
-				-- mysteriously change its power level if only some of the
-				-- pyramid is loaded
-				local nodename = get_node_force(vector.new(block_x, block_y, block_z)).name
+				local nodename = core.get_node(vector.new(block_x, block_y, block_z)).name
+				-- If nodename is ignore, this means that the mapblock hasn't yet been generated
+				-- So we can assume it doesn't have a beacon pyramid in it
 				if core.get_item_group(nodename, "beacon_block") == 0 then
 					return y_offset - 1
 				end
@@ -582,8 +605,9 @@ local function on_change_power_level(pos, old_level, new_level)
 	end
 end
 
-local function update_beacon_activeness(pos)
-	local node = get_node_force(pos)
+function beacons_shared.update_beacon_activeness(pos)
+	core.load_area(pos)
+	local node = core.get_node(pos)
 	if node.name ~= "mcl_beacons:beacon" then
 		-- We are trying to update a beacon that doesn't exist
 		-- Let's assume it's been removed by some strange means
@@ -717,7 +741,7 @@ end
 
 function beacons_shared.try_update_and_apply_selection(selection, pos)
 	-- Re-check that beacon is active
-	local power_level = update_beacon_activeness(pos)
+	local power_level = beacons_shared.update_beacon_activeness(pos)
 	if is_valid_selection(selection, power_level) then
 		set_stored_selection(pos, selection)
 		-- Apply effects from this beacon immediately instead of
@@ -757,7 +781,7 @@ local function check_missing_beacons()
 		if nodename == "ignore" or nodename == "beacon" then return end
 
 		-- The node is no longer a beacon
-		update_beacon_activeness(pos)
+		beacons_shared.update_beacon_activeness(pos)
 	end
 end
 
@@ -779,7 +803,7 @@ core.register_lbm({
 	name="mcl_beacons:update_beacons",
 	nodenames = {"mcl_beacons:beacon"},
 	run_at_every_load = true,
-	action = update_beacon_activeness,
+	action = beacons_shared.update_beacon_activeness,
 })
 
 core.register_abm({
@@ -788,7 +812,7 @@ core.register_abm({
 	interval = 3,
 	chance = 1,
 	action = function(pos)
-		local power_level = update_beacon_activeness(pos)
+		local power_level = beacons_shared.update_beacon_activeness(pos)
 		if power_level > 0 then
 			play_beacon_idle(pos)
 		end
@@ -798,18 +822,31 @@ core.register_abm({
 -- Called after a player places a node in the path of a beacon beam
 local function after_beam_destruct(beam_pos)
 	-- Try to find an active beacon below the beam and update it
+	local search_lowest = vector.offset(beam_pos, 0, -beacon_beam_height, 0)
+	core.load_area(search_lowest, beam_pos)
+	local got_ignore = false
 	for offset = -1, -beacon_beam_height, -1 do
 		local current_pos = vector.offset(beam_pos, 0, offset, 0)
-		local node = get_node_force(current_pos)
+		local node = core.get_node(current_pos)
 		if node.name == "mcl_beacons:beacon" and get_stored_power_level(current_pos) > 0 then
 			-- There is an active beacon, update it
-			update_beacon_activeness(current_pos)
+			beacons_shared.update_beacon_activeness(current_pos)
 			return
+		elseif node.name == "ignore" then
+			got_ignore = true
 		end
 	end
 
-	-- We didn't find a beacon which was the source of this beam
-	-- This should only be reachable if the beam was placed manually
+	-- If there was an ignore and no beacon, the mapblock
+	-- containing the beacon has been deleted
+	-- We should remove any beam nodes, which are between -beacon_beam_height and beacon_beam_height of `beam_pos`
+	if got_ignore then
+		remove_beam(search_lowest)
+		remove_beam(beam_pos)
+	end
+
+	-- Otherwise, we just didn't find a beacon which was the source of this beam
+	-- This should only be the case if the beam was placed manually
 	-- Let it be
 end
 
@@ -822,7 +859,7 @@ core.register_node("mcl_beacons:beacon", {
 	paramtype = "light",
 	is_ground_content = false,
 	use_texture_alpha = "clip",
-	on_construct = update_beacon_activeness,
+	on_construct = beacons_shared.update_beacon_activeness,
 	on_destruct = before_remove_beacon,
 	on_rightclick = function(pos, _, clicker, _, _)
 		beacons_shared.formspec.open_beacon_formspec(clicker, pos)
