@@ -76,6 +76,11 @@ local function remove_bobber(player, object)
 	end
 end
 
+--default values for the function mcl_fishing.fish
+local fish_values = {85, 84.8, 84.7, 84.5}
+local junk_values = {10, 8.1, 6.1, 4.2}
+local xp = math.random(1,6)
+
 function mcl_fishing.fish(itemstack, player, pointed_thing)
 	if pointed_thing and pointed_thing.type == "node" then
 		-- Call on_rightclick if the pointed node defines it
@@ -107,8 +112,6 @@ function mcl_fishing.fish(itemstack, player, pointed_thing)
 			local items
 			local pr = PcgRandom(os.time() * math.random(1, 100))
 			local r = pr:next(1, 100)
-			local fish_values = {85, 84.8, 84.7, 84.5}
-			local junk_values = {10, 8.1, 6.1, 4.2}
 			local luck_of_the_sea = math.min(mcl_enchanting.get_enchantment(itemstack, "luck_of_the_sea"), 3)
 			local index = luck_of_the_sea + 1
 			local fish_value = fish_values[index]
@@ -137,7 +140,7 @@ function mcl_fishing.fish(itemstack, player, pointed_thing)
 				core.add_item(pos, item)
 			end
 
-			mcl_experience.throw_xp(pos, math.random(1,6))
+			mcl_experience.throw_xp(pos, xp)
 
 			if not core.is_creative_enabled(player:get_player_name()) then
 				local idef = itemstack:get_definition()
