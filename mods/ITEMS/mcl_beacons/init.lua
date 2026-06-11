@@ -137,7 +137,9 @@ local function create_beam(pos, load_ignores)
 		local node_type = get_node_type(node.name)
 
 		if node_type == AIR then
-			core.set_node(current_pos, {name = "mcl_beacons:beacon_beam", param2 = current_beam_color})
+			-- Use swap_node so as not to trigger liquid updates
+			-- Would persist any of the air's node meta to the beacon beam (why would there be any?)
+			core.swap_node(current_pos, {name = "mcl_beacons:beacon_beam", param2 = current_beam_color})
 		elseif node_type == IGNORE and load_ignores then
 			-- Since we loaded the blocks, IGNORE should mean that the block isn't generated
 			-- This shouldn't happen since check_sky_access would emerge the beam area if it didn't exist
