@@ -888,16 +888,19 @@ core.register_node("mcl_beacons:beacon", {
 	_configures_formspec = true,
 })
 
-local beam_tile = {name="beacon_beam_animated.png", animation = {type = "vertical_frames", aspect_w = 32, aspect_h = 32, length = 1.0}}
 core.register_node("mcl_beacons:beacon_beam", {
-	tiles = {nil, nil, beam_tile, beam_tile, beam_tile, beam_tile},
-	drawtype = "nodebox",
-	node_box = {
-		type = "fixed",
-		fixed = {
-			{-0.1250, -0.5000, -0.1250, 0.1250, 0.5000, 0.1250}
+	drawtype = "mesh",
+	mesh = "beam.obj",
+	use_texture_alpha = "clip",
+	tiles = {{
+		name="beacon_beam_animated.png",
+		animation = {
+			type = "vertical_frames",
+			aspect_w = 96,
+			aspect_h = 32,
+			length = 1
 		}
-	},
+	}},
 	pointable= false,
 	light_source = core.LIGHT_MAX,
 	walkable = false,
