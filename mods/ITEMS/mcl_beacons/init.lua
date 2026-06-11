@@ -128,9 +128,9 @@ local function create_beam(pos, load_ignores)
 		local beam_top = vector.offset(pos, 0, beacon_beam_height, 0)
 		core.load_area(pos, beam_top)
 	end
-	-- TODO: Currently we can only have beacon beams the same colour as the stained glass types
-	-- but in MC the colour is continuous and RGB values are averaged each time the beam passes through stained glass
-	local current_beam_color = 0 -- The beacon beam param2 value corresponding to the current beam colour
+
+	-- The beacon beam param2 value corresponding to the current beam colour
+	local current_beam_color = nil
 	for offset = 1, beacon_beam_height do
 		local current_pos = vector.offset(pos, 0, offset, 0)
 		local node = core.get_node(current_pos)
@@ -139,20 +139,38 @@ local function create_beam(pos, load_ignores)
 		if node_type == AIR then
 			-- Use swap_node so as not to trigger liquid updates
 			-- Would persist any of the air's node meta to the beacon beam (why would there be any?)
-			core.swap_node(current_pos, {name = "mcl_beacons:beacon_beam", param2 = current_beam_color})
+			core.swap_node(current_pos, {name = "mcl_beacons:beacon_beam", param2 = current_beam_color or 0})
 		elseif node_type == IGNORE and load_ignores then
 			-- Since we loaded the blocks, IGNORE should mean that the block isn't generated
 			-- This shouldn't happen since check_sky_access would emerge the beam area if it didn't exist
-			-- If we're in some freak deleteblocks race condition, then
+			-- If we're in some freak deleteblocks race condition, then it should sort itself out soon enough
 		elseif node_type == PASS_THROUGH then
 			-- Change beam colour if this node is a colour changer
-			current_beam_color = get_beam_color(node.name) or current_beam_color
+			local node_color = get_beam_color(node.name)
+			if node_color then
+				-- The palette has 256 values; the beacon's param2 should be:
+				-- 16 * <dye palette index of second last stained glass> + <dye palette index of last stained glass>
+				-- if there have been multiple pieces of stained glass,
+				-- 17 * <dye palette index of last stained glass>
+				-- if there has only been one, or 0 if there have been none
+				-- TODO: Currently we can only have beacon beams with colour depending on last two stained glass colours
+				-- but in MC the colour is continuous and RGB values are averaged each time the beam passes through stained glass
+				if current_beam_color then
+					current_beam_color = node_color + 16 * math.fmod(current_beam_color, 16)
+				else
+					current_beam_color = node_color * 17
+				end
+			end
 		elseif node_type == BEAM then
 			-- If there is a beam but it's the wrong colour, set it to the correct colour
 			if node.param2 ~= current_beam_color then
 				-- Use swap_node so as not to call the beam's on_destruct which tries to update the whole beam
 				-- Would persist any of the beam's node meta to the beacon beam (why would there be any?)
-				core.swap_node(current_pos, {name = "mcl_beacons:beacon_beam", param2 = current_beam_color})
+				core.swap_node(current_pos, {name = "mcl_beacons:beacon_beam", param2 = current_beam_color or 0})
+
+				-- Since the beam colour changed, we should load the rest of it so that we can change the colour of the whole beam
+				local beam_top = vector.offset(pos, 0, beacon_beam_height, 0)
+				core.load_area(current_pos, beam_top)
 			end
 		elseif node_type == BLOCK then
 			return false
@@ -870,8 +888,9 @@ core.register_node("mcl_beacons:beacon", {
 	_configures_formspec = true,
 })
 
+local beam_tile = {name="beacon_beam_animated.png", animation = {type = "vertical_frames", aspect_w = 32, aspect_h = 32, length = 1.0}}
 core.register_node("mcl_beacons:beacon_beam", {
-	tiles = {"blank.png^[noalpha^[colorize:#b8bab9"},
+	tiles = {nil, nil, beam_tile, beam_tile, beam_tile, beam_tile},
 	drawtype = "nodebox",
 	node_box = {
 		type = "fixed",
@@ -882,10 +901,11 @@ core.register_node("mcl_beacons:beacon_beam", {
 	pointable= false,
 	light_source = core.LIGHT_MAX,
 	walkable = false,
-	groups = {not_in_creative_inventory=1},
+	drop = "",
+	groups = {not_in_creative_inventory=1, dig_by_water=1, destroy_by_lava=1},
 	_mcl_hardness = 1200,
 	paramtype2 = "color",
-	palette = "mcl_dyes_palette.png",
+	palette ="beam_palette.png",
 	after_destruct = after_beam_destruct,
 	buildable_to = true,
 })
