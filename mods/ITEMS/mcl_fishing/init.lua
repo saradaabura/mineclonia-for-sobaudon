@@ -76,7 +76,12 @@ local function remove_bobber(player, object)
 	end
 end
 
-local function fish(itemstack, player, pointed_thing)
+--default values for the function fish
+local fish_values = {85, 84.8, 84.7, 84.5}
+local junk_values = {10, 8.1, 6.1, 4.2}
+local xp = math.random(1,6)
+
+function mcl_fishing.fish(itemstack, player, pointed_thing)
 	if pointed_thing and pointed_thing.type == "node" then
 		-- Call on_rightclick if the pointed node defines it
 		local rc = mcl_util.call_on_rightclick(itemstack, player, pointed_thing)
@@ -84,11 +89,7 @@ local function fish(itemstack, player, pointed_thing)
 	end
 	local pos = player:get_pos()
 
-	local durability = 65
-	local unbreaking = mcl_enchanting.get_enchantment(itemstack, "unbreaking")
-	if unbreaking > 0 then
-		durability = durability * (unbreaking + 1)
-	end
+	local durability = mcl_util.calculate_durability(itemstack)
 
 	--Check for bobber if so handle.
 	if bobbers[player] then
@@ -141,11 +142,11 @@ local function fish(itemstack, player, pointed_thing)
 				core.add_item(pos, item)
 			end
 
-			mcl_experience.throw_xp(pos, math.random(1,6))
+			mcl_experience.throw_xp(pos, xp)
 
 			if not core.is_creative_enabled(player:get_player_name()) then
 				local idef = itemstack:get_definition()
-				itemstack:add_wear(65535/durability) -- 65 uses
+				itemstack:add_wear(65535/durability)
 				if itemstack:get_count() == 0 and idef.sound and idef.sound.breaks then
 					core.sound_play(idef.sound.breaks, {pos=player:get_pos(), gain=0.5}, true)
 				end
