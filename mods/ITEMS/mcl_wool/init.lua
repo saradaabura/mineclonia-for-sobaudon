@@ -94,7 +94,7 @@ for color,colordef in pairs(mcl_dyes.colors) do
 
 	--bedrock (and java until 1.20-pre1) carpet dying recipe
 	--[[core.register_craft({
-		output = "mcl_wool:"..color.."carpet 6",
+		output = "mcl_wool:"..color.."carpet 8",
 		recipe = {
 			{"mcl_wool:white_carpet", "mcl_wool:white_carpet", "mcl_wool:white_carpet"}
 			{"mcl_wool:white_carpet", "mcl_dyes:"..color, "mcl_wool:white_carpet"}
