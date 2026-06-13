@@ -84,13 +84,19 @@ awards.register_achievement("mcl:bee_our_guest", {
 	group = "Husbandry",
 })
 
--- TODO: Use trackables
-awards.register_achievement("mcl:total_beelocation", {
+mcl_achievements.register_achievement("mcl:total_beelocation", {
 	title = S("Total Beelocation"),
 	description = S("Move a bee nest, with 3 bees inside, using a silk touch enchanted tool."),
 	icon = "mcl_beehives_bee_nest_front_honey.png",
 	type = "Advancement",
 	group = "Husbandry",
+	subscribed = {"mcl:dig_bee_nest"},
+	on_trackable = function(_, details)
+		-- TODO: Should only trigger when there are 3 bees inside
+		-- currently this doesn't mean anything as there are no bees
+		return mcl_enchanting.has_enchantment(details.wielditem, "silk_touch")
+		and details.wielditem:get_name() ~= "mcl_enchanting:book_enchanted"
+	end
 })
 
 -- TODO: The Parrots and the Bats

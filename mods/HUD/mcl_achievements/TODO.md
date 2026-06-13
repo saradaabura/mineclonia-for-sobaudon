@@ -76,6 +76,7 @@ Remaining advancements to do something with where the features are implemented:
         - Under Lock and Key (use item on node)
         - Revaulting (use item on node)
     - Husbandry
+        - Bee Our Guest
         - Glow and Behold (use item on node)
         - Wax On (use item on node)
         - Wax Off (use item on node)
@@ -107,8 +108,6 @@ Remaining advancements to do something with where the features are implemented:
         - Who Needs Rockets?
         - Over-Overkill
     - Husbandry
-        - Bee Our Guest
-        - Total Beelocation
         - The Parrots and the Bats
         - Two by Two
         - Best Friends Forever

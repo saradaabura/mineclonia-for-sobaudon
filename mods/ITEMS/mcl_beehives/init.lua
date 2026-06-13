@@ -59,13 +59,16 @@ local dig_hive = function(pos, node, _, digger)
 	local is_creative = core.is_creative_enabled(digger:get_player_name())
 	local inv = digger:get_inventory()
 
+	if digger:is_player() then
+		mcl_achievements.notify_trackable("mcl:dig_bee_nest", digger, {node = node.name, wielditem = wield_item})
+	end
+
 	if beehive then
 		if not is_creative then
 			if not silk_touch then
 				mcl_util.deal_damage(digger, 10, {type = "mob"})
 				core.add_item(pos, "mcl_beehives:beehive")
 			else
-
 				core.add_item(pos, node.name)
 			end
 		elseif is_creative and inv:room_for_item("main", "mcl_beehives:beehive") and not inv:contains_item("main", "mcl_beehives:beehive") then
@@ -74,7 +77,6 @@ local dig_hive = function(pos, node, _, digger)
 	elseif beenest then
 		if not is_creative then
 			if silk_touch and wield_item:get_name() ~= "mcl_enchanting:book_enchanted" then
-				awards.unlock(digger:get_player_name(), "mcl:total_beelocation")
 				core.add_item(pos, node.name)
 			else
 				mcl_util.deal_damage(digger, 10, {type = "mob"})

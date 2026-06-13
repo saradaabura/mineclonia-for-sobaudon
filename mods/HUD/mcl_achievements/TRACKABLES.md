@@ -36,4 +36,7 @@ TODO: Should it run for crossbow shooting?
 TODO: Should it run for instant eating?
 TODO: Should using eyes of ender trigger this?
 | Table containing {stack = An ItemStack as described previously} |
+| `mcl:dig_bee_nest` | A player digs a bee hive or bee nest | Table containing: { node = the name of the node dug, wielditem = the ItemStack the player was holding while they dug the hive }
+TODO: Internal node names used
+|
 
