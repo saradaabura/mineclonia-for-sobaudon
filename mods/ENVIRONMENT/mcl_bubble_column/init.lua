@@ -92,7 +92,7 @@ local function remove_column(pos)
 end
 
 local function on_water_construct(pos)
-	core.debug("water construct")
+	--core.debug("water construct")
 	-- If the position below is a column, copy it
 	local below_pos = vector.offset(pos, 0, -1, 0)
 	local below_nodename = core.get_node(below_pos).name
@@ -209,6 +209,70 @@ core.register_globalstep(function(dtime)
 	end
 end)
 
+local collisionbox_cache = {}
+function get_collisionbox(obj)
+	local cache = collisionbox_cache[obj]
+	if cache then
+		return cache[1], cache[2]
+	else
+		local box = obj:get_properties().collisionbox
+		local minp, maxp = vector.new(box[1], box[2], box[3]), vector.new(box[4], box[5], box[6])
+		collisionbox_cache[obj] = {minp, maxp}
+		return minp, maxp
+	end
+end
+
+function get_touching_nodes(obj, nodenames, storage)
+	local pos = obj:get_pos()
+	local minp, maxp = mcl_burning.get_collisionbox(obj, true, storage)
+	local nodes = core.find_nodes_in_area(vector.add(pos, minp), vector.add(pos, maxp), nodenames)
+	return nodes
+end
+
+function get_bubble_column_collisions(obj)
+	local touching_up = false
+	local touching_down = false
+
+	local minp, maxp = get_collisionbox(obj)
+	local pos = obj:get_pos()
+	minp = vector.ceil(vector.add(pos, minp))
+	maxp = vector.floor(vector.add(pos, maxp))
+	for x = minp.x, maxp.x do
+		for y = minp.y, maxp.y do
+			for z = minp.z, maxp.z do
+				local pos = vector.new(x, y, z)
+				local hash = core.hash_node_position(pos)
+				local direction = columns[hash]
+				if direction == DIR_UP then
+					touching_up = true
+				elseif direction == DIR_DOWN then
+					touching_down = true
+				end
+			end
+		end
+	end
+	return touching_up, touching_down
+end
+
+core.register_globalstep(function(dtime)
+	for _, player in ipairs(core.get_connected_players()) do
+		-- Are they touching any bubble column?
+		local touching_up, touching_down = get_bubble_column_collisions(player)
+
+		local current_y_vel = player:get_velocity().y
+		-- If the player's velocity hasn't updated yet, don't try to add more velocity
+
+		if touching_up and touching_down then
+			-- Maybe just allow the player to swim?
+		elseif touching_up then
+			local add_vel = math.min(2.6, math.max(0, 13.6 - current_y_vel))
+			player:add_velocity(vector.new(0, add_vel, 0))
+		elseif touching_down then
+			local add_vel = math.min(0, math.max(-1, -6 - current_y_vel))
+			player:add_velocity(vector.new(0, add_vel, 0))
+		end
+	end
+end)
 
 mcl_player.register_globalstep_slow(function(player)
 	-- Check if head in bubble column to give air
@@ -220,17 +284,9 @@ mcl_player.register_globalstep_slow(function(player)
 	if not direction then return end
 
 	-- Player is in a bubble column, should regenerate air
-	core.debug("Regen air")
+	--core.debug("Regen air")
 	-- FIXME: This is slightly too slow, should be +1.25
 	-- because we are also drowning in the water
 	player:set_breath(player:get_breath() + 1)
 end)
 
-
-local log_timer = 0
-core.register_globalstep(function(dtime)
-	log_timer = log_timer + dtime
-	if log_timer > 1 then
-		log_timer = 0
-	end
-end)
