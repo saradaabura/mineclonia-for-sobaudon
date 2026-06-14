@@ -4,7 +4,7 @@ local positions_by_hash = {}
 local particlespawners = {}
 
 local DIR_UP = 1
-local DIR_DOWN = -1
+local DIR_DOWN = 2
 
 local PARTICLE_RATE = 10
 local PARTICLES_INTERVAL = 3
@@ -54,16 +54,18 @@ local function initialize_column_node(hash, pos, direction)
 	columns[hash] = direction
 	positions_by_hash[hash] = pos
 	refresh_particlespawner(hash, pos, direction)
-	local meta = core.get_meta(pos)
-	meta:set_int("bubble", direction)
+	local node = core.get_node(pos)
+	node.param2 = direction
+	core.swap_node(pos, node)
 end
 
 local function delete_column_node(hash, pos)
 	columns[hash] = nil
 	positions_by_hash[hash] = nil
 	stop_particlespawner(hash)
-	local meta = core.get_meta(pos)
-	meta:set_string("bubble", "")
+	local node = core.get_node(pos)
+	node.param2 = 0
+	core.swap_node(pos, node)
 end
 
 local function is_water_source(name)
@@ -92,7 +94,6 @@ local function remove_column(pos)
 end
 
 local function on_water_construct(pos)
-	--core.debug("water construct")
 	-- If the position below is a column, copy it
 	local below_pos = vector.offset(pos, 0, -1, 0)
 	local below_nodename = core.get_node(below_pos).name
@@ -170,20 +171,22 @@ inject_construct_destruct(
 	on_water_destruct
 )
 
--- TODO: This is somewhat expensive, from profiling
--- it seems to take up around 1% of time when loading oceans
 core.register_lbm({
-	label = "Load bubble columns from node meta",
+	label = "Load bubble columns from param2",
 	name = "mcl_bubble_column:column",
 	nodenames = {"mcl_core:water_source", "mclx_core:river_water_source"},
 	run_at_every_load = true,
-	action = function(pos)
-		local direction = core.get_meta(pos):get_int("bubble")
-		if direction ~= 0 then
-			local hash = core.hash_node_position(pos)
-			columns[hash] = direction
-			positions_by_hash[hash] = pos
-			refresh_particlespawner(hash, pos, direction)
+	bulk_action = function(pos_list)
+		local minpos = pos_list[1]:divide(16):floor():multiply(16)
+		local maxpos = minpos:add(15)
+		local vmanip = VoxelManip(minpos, maxpos)
+		for _, pos in ipairs(pos_list) do
+			local direction = vmanip:get_node_at(pos).param2
+			if direction ~= 0 then
+				-- There is a bubble column
+				local hash = core.hash_node_position(pos)
+				initialize_column_node(hash, pos, direction)
+			end
 		end
 	end
 })
@@ -290,3 +293,6 @@ mcl_player.register_globalstep_slow(function(player)
 	player:set_breath(player:get_breath() + 1)
 end)
 
+
+-- To test with a singlenode world
+core.register_alias("mapgen_singlenode", "mcl_core:water_source")
