@@ -2,6 +2,7 @@ mcl_bubble_column = {}
 local columns = {}
 local positions_by_hash = {}
 local particlespawners = {}
+local columns_by_block = nil
 
 local DIR_UP = 1
 local DIR_DOWN = 2
@@ -10,6 +11,37 @@ local PARTICLE_RATE = 10
 local PARTICLES_INTERVAL = 3
 local PARTICLE_VELOCITY = 1
 local PARTICLES_PROTRUSION = 0.3
+
+local storage = core.get_mod_storage()
+
+local function save_mapblock_counts()
+	core.debug(dump(columns_by_block))
+	local json = core.serialize(columns_by_block)
+	local compressed = core.compress(json, "zstd")
+	storage:set_string("column_mapblocks", compressed)
+end
+
+local function load_mapblock_counts()
+	columns_by_block = {}
+	local compressed = storage:get_string("column_mapblocks")
+	if compressed == "" then
+		return
+	end
+	local json = core.decompress(compressed, "zstd")
+	if not json then
+		core.log("warning", "[mcl_bubble_column] Bubble column mapblocks data was invalid (invalid zstd) - will be overwritten")
+		return
+	end
+	columns_by_block = core.deserialize(json, nil, true)
+	if not columns_by_block then
+		core.log("warning", "[mcl_bubble_column] Bubble column mapblocks data was invalid (invalid json) - will be overwritten")
+		columns_by_block = {}
+	end
+
+	core.debug("Loaded counts")
+	core.debug(dump(columns_by_block))
+end
+load_mapblock_counts()
 
 local function add_particlespawner(pos, direction)
 	local velocity
@@ -50,6 +82,10 @@ local function refresh_particlespawner(hash, pos, direction)
 	particlespawners[hash] = add_particlespawner(pos, direction)
 end
 
+local function get_mapblock_hash(pos)
+	return core.hash_node_position(pos:divide(16):floor():multiply(16))
+end
+
 local function initialize_column_node(hash, pos, direction)
 	columns[hash] = direction
 	positions_by_hash[hash] = pos
@@ -57,6 +93,9 @@ local function initialize_column_node(hash, pos, direction)
 	local node = core.get_node(pos)
 	node.param2 = direction
 	core.swap_node(pos, node)
+	local mapblock_hash = get_mapblock_hash(pos)
+	local num_columns = columns_by_block[mapblock_hash] or 0
+	columns_by_block[mapblock_hash] = num_columns + 1
 end
 
 local function delete_column_node(hash, pos)
@@ -66,10 +105,39 @@ local function delete_column_node(hash, pos)
 	local node = core.get_node(pos)
 	node.param2 = 0
 	core.swap_node(pos, node)
+	local blockhash = get_mapblock_hash(pos)
+	local num_columns = columns_by_block[blockhash]
+	assert(num_columns and num_columns >= 0) -- TODO: could this go wrong?
+	if num_columns == 1 then
+		columns_by_block[blockhash] = nil
+	else
+		columns_by_block[blockhash] = num_columns - 1
+	end
 end
 
 local function is_water_source(name)
 	return name == "mcl_core:water_source" or name == "mclx_core:river_water_source"
+end
+
+local function maybe_wrap(original, injected)
+	if original then
+		return function(pos)
+			injected(pos)
+			original(pos)
+		end
+	else
+		return injected
+	end
+end
+
+local function inject_construct_destruct(name, construct, destruct)
+	local def = core.registered_nodes[name]
+	local new_construct = maybe_wrap(def.on_construct, construct)
+	local new_destruct = maybe_wrap(def.on_destruct, destruct)
+	core.override_item(name, {
+		on_construct = new_construct,
+		after_destruct = new_destruct
+	})
 end
 
 local function create_column(pos, direction)
@@ -82,6 +150,7 @@ local function create_column(pos, direction)
 		initialize_column_node(hash, pos, direction)
 		pos = vector.offset(pos, 0, 1, 0)
 	end
+	save_mapblock_counts()
 end
 
 local function remove_column(pos)
@@ -91,7 +160,28 @@ local function remove_column(pos)
 		pos = vector.offset(pos, 0, 1, 0)
 		hash = core.hash_node_position(pos)
 	end
+	save_mapblock_counts()
 end
+
+inject_construct_destruct(
+	"mcl_nether:magma",
+	function(pos)
+		create_column(vector.offset(pos, 0, 1, 0), DIR_DOWN)
+	end,
+	function(pos)
+		remove_column(vector.offset(pos, 0, 1, 0))
+	end
+)
+
+inject_construct_destruct(
+	"mcl_nether:soul_sand",
+	function(pos)
+		create_column(vector.offset(pos, 0, 1, 0), DIR_UP)
+	end,
+	function(pos)
+		remove_column(vector.offset(pos, 0, 1, 0))
+	end
+)
 
 local function on_water_construct(pos)
 	-- If the position below is a column, copy it
@@ -118,47 +208,6 @@ local function on_water_destruct(pos)
 	end
 end
 
-local function maybe_wrap(original, injected)
-	if original then
-		return function(pos)
-			injected(pos)
-			original(pos)
-		end
-	else
-		return injected
-	end
-end
-
-local function inject_construct_destruct(name, construct, destruct)
-	local def = core.registered_nodes[name]
-	local new_construct = maybe_wrap(def.on_construct, construct)
-	local new_destruct = maybe_wrap(def.on_destruct, destruct)
-	core.override_item(name, {
-		on_construct = new_construct,
-		after_destruct = new_destruct
-	})
-end
-
-inject_construct_destruct(
-	"mcl_nether:magma",
-	function(pos)
-		create_column(vector.offset(pos, 0, 1, 0), DIR_DOWN)
-	end,
-	function(pos)
-		remove_column(vector.offset(pos, 0, 1, 0))
-	end
-)
-
-inject_construct_destruct(
-	"mcl_nether:soul_sand",
-	function(pos)
-		create_column(vector.offset(pos, 0, 1, 0), DIR_UP)
-	end,
-	function(pos)
-		remove_column(vector.offset(pos, 0, 1, 0))
-	end
-)
-
 inject_construct_destruct(
 	"mcl_core:water_source",
 	on_water_construct,
@@ -178,16 +227,29 @@ core.register_lbm({
 	run_at_every_load = true,
 	bulk_action = function(pos_list)
 		local minpos = pos_list[1]:divide(16):floor():multiply(16)
+		local blockhash = core.hash_node_position(minpos)
+		if not columns_by_block[blockhash] then return end
 		local maxpos = minpos:add(15)
 		local vmanip = VoxelManip(minpos, maxpos)
+
+		local found_columns = 0
 		for _, pos in ipairs(pos_list) do
 			local direction = vmanip:get_node_at(pos).param2
 			if direction ~= 0 then
 				-- There is a bubble column
 				local hash = core.hash_node_position(pos)
-				initialize_column_node(hash, pos, direction)
+				columns[hash] = direction
+				positions_by_hash[hash] = pos
+				refresh_particlespawner(hash, pos, direction)
+				found_columns = found_columns + 1
 			end
 		end
+		if found_columns == 0 then
+			columns_by_block[blockhash] = nil
+		else
+			columns_by_block[blockhash] = found_columns
+		end
+		save_mapblock_counts()
 	end
 })
 
@@ -287,7 +349,6 @@ mcl_player.register_globalstep_slow(function(player)
 	if not direction then return end
 
 	-- Player is in a bubble column, should regenerate air
-	--core.debug("Regen air")
 	-- FIXME: This is slightly too slow, should be +1.25
 	-- because we are also drowning in the water
 	player:set_breath(player:get_breath() + 1)
