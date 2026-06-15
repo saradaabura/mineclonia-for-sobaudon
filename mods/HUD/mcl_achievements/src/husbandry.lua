@@ -201,7 +201,13 @@ awards.register_achievement("mcl:wax_off", {
 	group = "Husbandry",
 })
 
-awards.register_achievement("mcl:tacticalFishing", {
+local fish_list = {
+	"salmon",
+	"cod",
+	"pufferfish",
+	"tropical_fish"
+}
+mcl_achievements.register_achievement("mcl:tacticalFishing", {
 	title = S("Tactical Fishing"),
 	description = S("Catch a fish... without a fishing rod!"),
 	-- TODO: Change icon?
@@ -210,7 +216,8 @@ awards.register_achievement("mcl:tacticalFishing", {
 	group = "Husbandry",
 	subscribed = {"mcl:fill_bucket"},
 	on_trackable = function(_, stack)
-		return stack:get_definition()._mcl_buckets_fish ~= nil
+		local fish = stack:get_definition()._mcl_buckets_fish
+		return fish and table.indexof(fish_list, fish) ~= -1
 	end
 })
 
@@ -227,13 +234,16 @@ mcl_achievements.register_achievement("mcl:seriousDedication", {
 	end
 })
 
--- TODO: Use trackables
-awards.register_achievement("mcl:cutestPredator", {
+mcl_achievements.register_achievement("mcl:cutestPredator", {
 	title = S("The Cutest Predator"),
 	description = S("Catch an Axolotl with a bucket!"),
 	icon = "axolotl_bucket.png",
 	type = "Advancement",
 	group = "Husbandry",
+	subscribed = {"mcl:fill_bucket"},
+	on_trackable = function(_, stack)
+		return stack:get_name() == "mcl_buckets:bucket_axolotl"
+	end,
 })
 
 -- TODO: The Healing Power of Friendship

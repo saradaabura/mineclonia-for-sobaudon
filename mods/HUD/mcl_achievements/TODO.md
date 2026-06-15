@@ -112,6 +112,5 @@ Remaining advancements to do something with where the features are implemented:
         - Two by Two
         - Best Friends Forever
         - Fishy Business
-        - A Seedy Place
-        - The Cutest Predator
+        - A Seedy Place (place item)
         - The Healing Power of Friendship
