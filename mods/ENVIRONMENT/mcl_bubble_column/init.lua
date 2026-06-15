@@ -258,6 +258,7 @@ local function is_bubble_column(pos)
 	local hash = core.hash_node_position(pos)
 	return columns[hash]
 end
+mcl_bubble_column.is_bubble_column = is_bubble_column
 
 -- Create bubble particles at column positions
 -- TODO: Make particles good
@@ -300,8 +301,8 @@ function get_bubble_column_collisions(obj)
 
 	local minp, maxp = get_collisionbox(obj)
 	local pos = obj:get_pos()
-	minp = vector.ceil(vector.add(pos, minp))
-	maxp = vector.floor(vector.add(pos, maxp))
+	minp = vector.round(vector.add(pos, minp))
+	maxp = vector.round(vector.add(pos, maxp))
 	for x = minp.x, maxp.x do
 		for y = minp.y, maxp.y do
 			for z = minp.z, maxp.z do
