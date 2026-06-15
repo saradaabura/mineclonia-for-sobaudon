@@ -276,10 +276,6 @@ local areastore_ids = {}
 -- `power_levels`: Table mapping position hashes to stored power levels
 local power_levels = {}
 
--- `beacon_positions`: Table mapping position hashes to positions
--- (yes ik it sounds crazy but we need a set of active beacon positions somehow)
-local beacon_positions = {}
-
 -- The location of active beacons is stored in mod storage
 local storage = core.get_mod_storage()
 
@@ -308,7 +304,6 @@ local function load_beacon_positions()
 		local min_pos, max_pos = get_effect_area_corners(pos, power_level)
 		local area_id = beacon_areastore:insert_area(min_pos, max_pos, string.format("%d", hash))
 		areastore_ids[hash] = area_id
-		beacon_positions[hash] = pos
 		power_levels[hash] = power_level
 	end
 end
@@ -316,8 +311,8 @@ load_beacon_positions()
 
 local function save_beacon_positions()
 	local positions_powers_list = {}
-	for hash, pos in pairs(beacon_positions) do
-		local power_level = power_levels[hash]
+	for hash, power_level in pairs(power_levels) do
+		local pos = core.get_position_from_hash(hash)
 		table.insert(positions_powers_list, {pos, power_level})
 	end
 	local data_string = core.write_json(positions_powers_list)
@@ -369,7 +364,6 @@ local function update_tracking(pos, power_level)
 		local min_pos, max_pos = get_effect_area_corners(pos, power_level)
 		local area_id = beacon_areastore:insert_area(min_pos, max_pos, string.format("%d", hash))
 		areastore_ids[hash] = area_id
-		beacon_positions[hash] = pos
 		power_levels[hash] = power_level
 		on_stored_positions_change()
 		return
@@ -393,7 +387,6 @@ local function remove_from_tracking(pos)
 	if not area_id then return end
 	power_levels[hash] = nil
 	areastore_ids[hash] = nil
-	beacon_positions[hash] = nil
 	beacon_areastore:remove_area(area_id)
 	on_stored_positions_change()
 end
@@ -460,7 +453,7 @@ local function apply_all_beacon_effects()
 	-- Calculate the effects to apply for beacons with nearby players
 	local effects_by_beacon = {}
 	for hash, _ in pairs(beacons_with_nearby_players) do
-		local beacon_pos = beacon_positions[hash]
+		local beacon_pos = core.get_position_from_hash(hash)
 		local power_level = get_stored_power_level(beacon_pos)
 		local selection = get_stored_selection(beacon_pos)
 		effects_by_beacon[hash] = get_actual_effects(selection, power_level)
@@ -792,7 +785,8 @@ dofile(modpath .. "/formspec.lua")(beacons_shared)
 
 -- Part (1) of above
 local function check_missing_beacons()
-	for _, pos in pairs(beacon_positions) do
+	for hash, _ in pairs(power_levels) do
+		local pos = core.get_position_from_hash(hash)
 		local nodename = core.get_node(pos).name
 		if nodename == "ignore" or nodename == "mcl_beacons:beacon" then return end
 
