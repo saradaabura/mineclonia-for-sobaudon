@@ -51,9 +51,9 @@ beacons_shared.get_stored_selection = get_stored_selection
 -- Set the effect selection (see below for explanation)
 local function set_stored_selection(pos, selection)
 	local meta = core.get_meta(pos)
-	meta:set_string("effect", selection.effect)
-	meta:set_int("effect_level", selection.effect_level)
-	meta:set_string("secondary_effect", selection.secondary_effect)
+	meta:set_string("effect", selection.effect or "")
+	meta:set_int("effect_level", selection.effect_level or "")
+	meta:set_string("secondary_effect", selection.secondary_effect or "")
 end
 
 
@@ -199,8 +199,6 @@ local function remove_beam(pos)
 		-- Since we loaded the area, that would mean the map isn't generated there yet,
 		-- which should only happen if the blocks have been deleted after the beacon beam was placed.
 		-- In that case, we don't need to do anything
-
-		offset = offset + 1
 	end
 	return true
 end
