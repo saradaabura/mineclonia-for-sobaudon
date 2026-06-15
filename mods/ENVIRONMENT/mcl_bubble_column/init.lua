@@ -1,6 +1,5 @@
 mcl_bubble_column = {}
 local columns = {}
-local positions_by_hash = {}
 local particlespawners = {}
 local columns_by_block = nil
 
@@ -88,7 +87,6 @@ end
 
 local function initialize_column_node(hash, pos, direction)
 	columns[hash] = direction
-	positions_by_hash[hash] = pos
 	refresh_particlespawner(hash, pos, direction)
 	local node = core.get_node(pos)
 	node.param2 = direction
@@ -100,7 +98,6 @@ end
 
 local function delete_column_node(hash, pos)
 	columns[hash] = nil
-	positions_by_hash[hash] = nil
 	stop_particlespawner(hash)
 	local node = core.get_node(pos)
 	node.param2 = 0
@@ -239,7 +236,6 @@ core.register_lbm({
 				-- There is a bubble column
 				local hash = core.hash_node_position(pos)
 				columns[hash] = direction
-				positions_by_hash[hash] = pos
 				refresh_particlespawner(hash, pos, direction)
 				found_columns = found_columns + 1
 			end
@@ -269,7 +265,7 @@ core.register_globalstep(function(dtime)
 	if time_since_particles > PARTICLES_INTERVAL then
 		time_since_particles = 0
 		for hash, direction in pairs(columns) do
-			local pos = positions_by_hash[hash]
+			local pos = core.get_position_from_hash(hash)
 			refresh_particlespawner(hash, pos, direction)
 		end
 	end
