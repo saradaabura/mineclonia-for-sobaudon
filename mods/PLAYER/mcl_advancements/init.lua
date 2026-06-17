@@ -22,7 +22,7 @@ mcl_advancements.register_advancement("test2", {
 	on_trackable = function() return math.random(1, 10) < 2 end,
 	title = "Lucky Advancement",
 	icon = "mcl_potions_effect_luck.png",
-	type = "goal",
+	type = "challenge",
 })
 
 core.register_chatcommand("at", {
@@ -32,7 +32,22 @@ core.register_chatcommand("at", {
     func = function(name)
 	local player = core.get_player_by_name(name)
 	if not player then return end
+	mcl_advancements.clear_advancements(player)
 	mcl_advancements.notify_trackable("testtrigger", player, nil)
+	return true
+    end,
+})
+core.register_chatcommand("am", {
+    privs = {
+        debug = true,
+    },
+    func = function(name)
+	local player = core.get_player_by_name(name)
+	if not player then return end
+	for i=1,13 do
+		mcl_advancements.clear_advancements(player)
+		mcl_advancements.notify_trackable("testtrigger", player, nil)
+	end
 	return true
     end,
 })

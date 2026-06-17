@@ -138,6 +138,11 @@ function toaster_class:update(player, dtime)
 					time = 0,
 					initial_offsets = initial_offsets
 				}
+				local playername = player:get_player_name()
+				core.sound_play("awards_ui_toast_in", {to_player=playername})
+				if queue[1].sound then
+					core.sound_play(queue[1].sound, {to_player=playername})
+				end
 				if self.is_animated then
 					set_animated_position(player, initial_offsets, 0)
 				end
@@ -149,9 +154,11 @@ end
 
 local function show_advancement_toast(toaster, details)
 	local notification_title
+	local sound
 	local type = details.type
 	if type == "challenge" then
 		notification_title = "Challenge Complete!"
+		sound = "awards_challenge_complete"
 	elseif type == "goal" then
 		notification_title = "Goal Reached!"
 	else -- task
@@ -160,7 +167,8 @@ local function show_advancement_toast(toaster, details)
 	toaster:enqueue({
 		icon = details.icon,
 		title = notification_title,
-		subtitle = details.title
+		subtitle = details.title,
+		sound = sound,
 	})
 end
 
@@ -183,7 +191,7 @@ local function on_unlock(player, advancement_id, advancement_def)
 		mcl_serverplayer.send_advancement_notify(player, {
 			icon = advancement_def.icon,
 			title = advancement_def.title,
-			type = advancement_def.type
+			type = advancement_def.type,
 		})
 	else
 		core.debug("Sending server adv")
