@@ -95,7 +95,7 @@ end)
 -- Modchannel message definitions.
 -----------------------------------------------------------------------
 
-local MAX_PROTO_VERSION = 13
+local MAX_PROTO_VERSION = 15
 
 -- Serverbound messages.
 local SERVERBOUND_HELLO = 'aa'
@@ -139,6 +139,7 @@ local CLIENTBOUND_PLAYER_VITALS = 'AR'
 local CLIENTBOUND_EFFECT_CTRL = 'AS' -- Protocol version 2.
 local CLIENTBOUND_TRIDENT_CTRL = 'AT' -- Protocol version 4.
 local CLIENTBOUND_BIOME_DATA = 'AU' -- Protocol version 6.
+local CLIENTBOUND_ADVANCEMENT_NOTIFY = 'AZ'
 
 local MAX_PAYLOAD = 65533
 
@@ -310,6 +311,13 @@ function mcl_serverplayer.send_biome_data (player, index, meta)
 	modchannels[player]:send_all (table.concat {
 		CLIENTBOUND_BIOME_DATA,
 		tostring (#index), ",", index, meta,
+	})
+end
+
+function mcl_serverplayer.send_advancement_notify(player, tbl)
+	local payload = core.write_json(tbl)
+	modchannels[player]:send_all (table.concat {
+		CLIENTBOUND_ADVANCEMENT_NOTIFY, payload
 	})
 end
 
