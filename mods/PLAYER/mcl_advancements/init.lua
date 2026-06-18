@@ -69,3 +69,19 @@ core.register_chatcommand("advclear", {
 	return true
     end,
 })
+
+
+core.register_chatcommand("advgrant", {
+    privs = {
+        debug = true,
+    },
+    func = function(name, param)
+	local player = core.get_player_by_name(name)
+	if not player then return end
+	if not mcl_advancements.get_definition(param) then
+		return false, "Not an advancement: " .. param
+	end
+	mcl_advancements.force_unlock(player, param)
+	return true
+    end,
+})

@@ -5,7 +5,6 @@
 ---@field title string
 ---@field type "challenge"|"goal"|"task"
 
-
 -- FIXME: Unfortunately, luals typing doesn't seem to be powerful enough
 -- to infer the type of on_trackable's state argument from the value of initial_state
 -- (if AdvancementDef is written as a union of stateless and stateful AdvancementDef)
@@ -38,6 +37,9 @@ local subscribers_by_trackable = {}
 ---@type UnlockCallback[]
 local registered_on_unlock = {}
 
+--- Register an advancement
+--- For information about the advancement definition format, see API.md
+---
 ---@param name string
 ---@param def AdvancementDef
 function mcl_advancements.register_advancement(name, def)
@@ -55,6 +57,13 @@ function mcl_advancements.register_advancement(name, def)
 	registered_advancements[name] = def
 end
 
+--- Register a callback to run whenever a player unlocks an advancement
+--- The callback will receive three arguments:
+--- 	- the ObjectRef of the player
+--- 	- the id of the advancement unlocked
+--- 	- the definition of the advancement unlocked
+--- Its return value is not checked
+---
 ---@param callback UnlockCallback
 function mcl_advancements.register_on_unlock(callback)
 	table.insert(registered_on_unlock, callback)
@@ -117,6 +126,12 @@ local function update_advancement_on_trackable(trackable, advancement, player, c
 
 end
 
+--- Notify mcl_advancements that a trackable event has occurred
+--- This calls `on_trackable` for all subscribed advancements
+--- The `context` argument should be of a type specific to the value
+--- of `trackable`; that is to say, it should be of the same type as
+--- any other calls of this function with the same value of `trackable`
+---
 ---@param trackable string
 ---@param player userdata
 ---@param context any
@@ -134,11 +149,62 @@ function mcl_advancements.notify_trackable(trackable, player, context)
 	end
 end
 
+--- Clear all advancements for a player
 ---@param player userdata
----@return nil
 function mcl_advancements.clear_advancements(player)
 	all_progress[player] = {}
 	save_player_progress(player)
+end
+
+--- Return the definition table for an advancement, or nil if
+--- there is no such registered advancement
+---@param advancement_id string
+---@return AdvancementDef|nil
+function mcl_advancements.get_definition(advancement_id)
+	return registered_advancements[advancement_id]
+end
+
+--- Check if a player has unlocked a given advancement
+--- Returns false if the advancement isn't registered,
+--- or the player hasn't unlocked it, otherwise true
+---@param player userdata
+---@param advancement_id string
+function mcl_advancements.is_unlocked(player, advancement_id)
+	local advancement_progress = all_progress[player][advancement_id]
+	return advancement_progress and advancement_progress.unlocked
+end
+
+--- Unlock an advancement for a player
+--- Returns true if this advancement was not previously unlocked
+---
+---@param player userdata
+---@param advancement_id string Must be a registered advancement
+---@return boolean newly_unlocked
+function mcl_advancements.force_unlock(player, advancement_id)
+	local advancement_def = registered_advancements[advancement_id]
+	local player_progress = all_progress[player]
+	local advancement_progress = player_progress[advancement_id]
+	if not advancement_progress then
+		player_progress[advancement_id] = {
+			unlocked = true,
+			state = nil
+		}
+	else
+		if advancement_progress.unlocked then return false end
+		advancement_progress.unlocked = true
+	end
+	on_advancement_unlock(player, advancement_id, advancement_def)
+	return true
+end
+
+--- Revoke an advancement from a given player
+--- If they have not yet unlocked the advancement,
+--- resets any progress made towards unlocking it.
+---
+--- @param player userdata
+--- @param advancement_id string
+function mcl_advancements.revoke(player, advancement_id)
+	all_progress[player][advancement_id] = nil
 end
 
 core.register_on_joinplayer(load_player_progress)
