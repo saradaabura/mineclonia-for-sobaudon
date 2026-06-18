@@ -16,7 +16,7 @@
 ---@generic State
 ---@class AdvancementDef
 ---@field parent string|nil
----@field display AdvancementDisplayDef
+---@field display? AdvancementDisplayDef optional
 ---@field subscribed string[]
 ---@field initial_state? State
 ---@field on_trackable
@@ -71,9 +71,9 @@ local function check_and_populate_defaults(name, def)
 		warn("Definition's `on_trackable` field should be a string (parent advancement name) or nil, got type " .. type(def.parent))
 	end
 
-	if type(def.display) ~= "table" then
-		warn("Definition's `display` field should be a table, got type " .. type(def.display))
-	else
+	if def.display ~= nil and type(def.display) ~= "table" then
+		warn("Definition's `display` field should be an optional table, got type " .. type(def.display))
+	elseif def.display ~= nil then
 		local display = def.display
 		if type(display.title) ~= "string" then
 			warn("Definition's `display.title` field should be a string, got type " .. type(display.title))

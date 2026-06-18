@@ -3,7 +3,7 @@ local S = core.get_translator(core.get_current_modname())
 
 local function announce_advancement_to_chat(player, advancement_id, advancement_def)
 	local display = advancement_def.display
-	if not display.announce_to_chat then return end
+	if not display or not display.announce_to_chat then return end
 	local title = display.title
 	local name = player:get_player_name()
 

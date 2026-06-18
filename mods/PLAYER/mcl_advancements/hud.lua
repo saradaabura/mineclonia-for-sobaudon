@@ -185,7 +185,7 @@ end
 
 local function on_unlock(player, advancement_id, advancement_def)
 	local display = advancement_def.display
-	if not display.show_toast then return end
+	if not display or not display.show_toast then return end
 	if uses_csm_advancements(player) then
 		core.debug("Sending CSM adv")
 		mcl_serverplayer.send_advancement_notify(player, {
