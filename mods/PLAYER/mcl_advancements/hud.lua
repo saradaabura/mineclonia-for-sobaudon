@@ -184,17 +184,18 @@ local function ensure_toaster(player)
 end
 
 local function on_unlock(player, advancement_id, advancement_def)
-	if not advancement_def.show_toast then return end
+	local display = advancement_def.display
+	if not display.show_toast then return end
 	if uses_csm_advancements(player) then
 		core.debug("Sending CSM adv")
 		mcl_serverplayer.send_advancement_notify(player, {
-			icon = advancement_def.icon,
-			title = advancement_def.title,
-			type = advancement_def.type,
+			icon = display.icon,
+			title = display.title,
+			type = display.type,
 		})
 	else
 		core.debug("Sending server adv")
-		show_advancement_toast(toasters[player], advancement_def)
+		show_advancement_toast(toasters[player], display)
 	end
 end
 

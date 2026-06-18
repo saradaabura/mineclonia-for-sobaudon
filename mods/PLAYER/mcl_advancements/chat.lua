@@ -2,12 +2,13 @@ local announce_advancements = core.settings:get_bool("mcl_showAdvancementMessage
 local S = core.get_translator(core.get_current_modname())
 
 local function announce_advancement_to_chat(player, advancement_id, advancement_def)
-	if not advancement_def.announce_to_chat then return end
-	local title = advancement_def.title
+	local display = advancement_def.display
+	if not display.announce_to_chat then return end
+	local title = display.title
 	local name = player:get_player_name()
 
 	local text
-	local adv_type = advancement_def.type
+	local adv_type = display.type
 	if adv_type == "challenge" then
 		text = S("@1 has completed the challenge @2", name, core.colorize(mcl_colors.DARK_PURPLE, "[" .. title .. "]"))
 	elseif adv_type == "goal" then

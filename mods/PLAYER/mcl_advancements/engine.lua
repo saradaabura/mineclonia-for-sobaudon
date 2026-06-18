@@ -5,6 +5,14 @@
 ---@field title string
 ---@field type "challenge"|"goal"|"task"
 
+
+-- FIXME: Unfortunately, luals typing doesn't seem to be powerful enough
+-- to infer the type of on_trackable's state argument from the value of initial_state
+-- (if AdvancementDef is written as a union of stateless and stateful AdvancementDef)
+-- I'm leaving it like this for now but luals might support this in the future
+-- In order to avoid "need check nil" warnings, advancement registrants must
+-- currently annotate their on_trackable with `param state <expected type>`
+
 ---@generic State
 ---@class AdvancementDef
 ---@field parent string|nil
@@ -38,6 +46,11 @@ function mcl_advancements.register_advancement(name, def)
 		table.insert(subscription_table, name)
 		subscribers_by_trackable[subscribed_trackable] = subscription_table
 	end
+
+	-- Add defaults
+	local display = def.display
+	if display.show_toast == nil then display.show_toast = true end
+	if display.announce_to_chat == nil then display.announce_to_chat = true end
 
 	registered_advancements[name] = def
 end
@@ -108,6 +121,9 @@ end
 ---@param player userdata
 ---@param context any
 function mcl_advancements.notify_trackable(trackable, player, context)
+	if trackable ~= "mcl:tick" and trackable ~= "mcl:location" then
+		core.debug(trackable)
+	end
 	assert(player and player.is_player and player:is_player())
 	local player_progress = all_progress[player]
 
