@@ -1,14 +1,35 @@
--- Advancement progress table:
--- {
--- 	unlocked: boolean
---	state: anything
--- }
+---@generic State
+---@alias OnTrackable
+---| fun(trackable: string, context: any, state: State, player: userdata): boolean, State
+---| fun(trackable: string, context: any, state: nil, player: userdata): boolean
+
+---@class AdvancementDef
+---@field subscribed string[]
+---@field on_trackable OnTrackable
+---@field show_toast? boolean
+---@field announce_to_chat? boolean
+---@field icon string
+---@field title string
+---@field type "challenge"|"goal"|"task"
+---@field parent string|nil
+
+---@alias ProgressEntry {unlocked: boolean, state: any}
+
+---@type table<userdata, table<string, ProgressEntry>>
 local all_progress = {}
 
+---@type table<string, AdvancementDef>
 local registered_advancements = {}
+
+---@type table<string, string[]>
 local subscribers_by_trackable = {}
+
+---@alias UnlockCallback fun(player: userdata, advancement_id: string, advancement_def: AdvancementDef)
+---@type UnlockCallback[]
 local registered_on_unlock = {}
 
+---@param name string
+---@param def AdvancementDef
 function mcl_advancements.register_advancement(name, def)
 	for _, subscribed_trackable in ipairs(def.subscribed) do
 		local subscription_table = subscribers_by_trackable[subscribed_trackable] or {}
@@ -19,6 +40,7 @@ function mcl_advancements.register_advancement(name, def)
 	registered_advancements[name] = def
 end
 
+---@param callback UnlockCallback
 function mcl_advancements.register_on_unlock(callback)
 	table.insert(registered_on_unlock, callback)
 end
@@ -51,6 +73,11 @@ local function on_advancement_unlock(player, advancement_id, advancement_def)
 	end
 end
 
+---@param trackable string
+---@param advancement string
+---@param player userdata
+---@param context any
+---@param player_progress table<string, ProgressEntry>
 local function update_advancement_on_trackable(trackable, advancement, player, context, player_progress)
 	local current_progress = player_progress[advancement]
 	local advancement_def = registered_advancements[advancement]
@@ -75,6 +102,9 @@ local function update_advancement_on_trackable(trackable, advancement, player, c
 
 end
 
+---@param trackable string
+---@param player userdata
+---@param context any
 function mcl_advancements.notify_trackable(trackable, player, context)
 	assert(player and player.is_player and player:is_player())
 	local player_progress = all_progress[player]
@@ -86,6 +116,8 @@ function mcl_advancements.notify_trackable(trackable, player, context)
 	end
 end
 
+---@param player userdata
+---@return nil
 function mcl_advancements.clear_advancements(player)
 	all_progress[player] = {}
 	save_player_progress(player)
