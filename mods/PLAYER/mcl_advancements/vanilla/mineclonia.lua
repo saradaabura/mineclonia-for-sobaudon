@@ -62,6 +62,7 @@ mcl_advancements.register_advancement("mcl:ironArmor", {
 				return true
 			end
 		end
+		return false
 	end
 })
 
@@ -87,6 +88,7 @@ mcl_advancements.register_advancement("mcl:diamondArmor", {
 				return true
 			end
 		end
+		return false
 	end
 })
 

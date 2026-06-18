@@ -47,8 +47,8 @@ mcl_advancements.register_advancement("mcl:spyglass_at_parrot", {
 	},
 	subscribed = {"mcl:using_item"},
 	on_trackable = function(_, details, _, player)
-		if not details.stack:get_name() == "mcl_spyglass:spyglass" then return end
-		return is_looking_at_entity(player, "mobs_mc:parrot")
+		return details.stack:get_name() == "mcl_spyglass:spyglass"
+		and is_looking_at_entity(player, "mobs_mc:parrot")
 	end
 })
 
@@ -62,8 +62,8 @@ mcl_advancements.register_advancement("mcl:spyglass_at_ghast", {
 	},
 	subscribed = {"mcl:using_item"},
 	on_trackable = function(_, details, _, player)
-		if not details.stack:get_name() == "mcl_spyglass:spyglass" then return end
-		return is_looking_at_entity(player, "mobs_mc:ghast")
+		return details.stack:get_name() == "mcl_spyglass:spyglass"
+		and is_looking_at_entity(player, "mobs_mc:ghast")
 	end
 })
 
@@ -77,8 +77,8 @@ mcl_advancements.register_advancement("mcl:spyglass_at_dragon", {
 	},
 	subscribed = {"mcl:using_item"},
 	on_trackable = function(_, details, _, player)
-		if not details.stack:get_name() == "mcl_spyglass:spyglass" then return end
-		return is_looking_at_entity(player, "mobs_mc:dragon_piece")
+		return details.stack:get_name() == "mcl_spyglass:spyglass"
+		and is_looking_at_entity(player, "mobs_mc:dragon_piece")
 	end
 })
 
@@ -146,7 +146,7 @@ mcl_advancements.register_advancement("mcl:monstersHunted", {
 	initial_state = {},
 	on_trackable = function (_, details, state)
 		local entity = details.entity
-		if entity.type ~= "monster" then return end
+		if entity.type ~= "monster" then return false, state end
 		state[entity.name] = true
 
 		core.debug(dump(state))
@@ -216,7 +216,7 @@ mcl_advancements.register_advancement("mcl:lots_of_trimming", {
 	subscribed = {"mcl:use_smithing_table"},
 	initial_state = {},
 	on_trackable = function(_, details, progress)
-		if not mcl_armor.is_trimmed(details.output) then return end
+		if not mcl_armor.is_trimmed(details.output) then return false, progress end
 
 		progress[details.template:get_name()] = true
 		return mcl_util.check_keys_present(required_trims, progress), progress
@@ -391,10 +391,11 @@ mcl_advancements.register_advancement("mcl:allOverworldBiomes", {
 	},
 	subscribed = {"mcl:location"},
 	initial_state = {},
+	---@param progress table
 	on_trackable = function (_, location, progress)
 		local biome = mcl_biome_dispatch.get_biome_name(location)
 		-- TODO: Can biome ever be nil?
-		if not biome then return end
+		if not biome then return false, progress end
 		if not progress[biome] then
 			core.debug(dump(progress))
 			core.debug(biome)

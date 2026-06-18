@@ -109,7 +109,7 @@ mcl_advancements.register_advancement("mcl:fullNetheriteArmor", {
 				break
 			end
 		end
-		if not item_is_netherite_armor then return end
+		if not item_is_netherite_armor then return false end
 
 		-- Check if all 4 pieces of netherite armor are in the inventory
 		local inv = player:get_inventory()
@@ -123,7 +123,7 @@ mcl_advancements.register_advancement("mcl:fullNetheriteArmor", {
 					break
 				end
 			end
-			if not inv_contains_piece then return end
+			if not inv_contains_piece then return false end
 		end
 
 		return true
