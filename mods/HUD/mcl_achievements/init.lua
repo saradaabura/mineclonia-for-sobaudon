@@ -3,12 +3,6 @@ mcl_achievements = {}
 local modpath = core.get_modpath(core.get_current_modname()).."/src"
 dofile(modpath.."/trackable.lua")
 
-dofile(modpath.."/mineclonia.lua")
-dofile(modpath.."/nether.lua")
-dofile(modpath.."/end.lua")
-dofile(modpath.."/adventure.lua")
-dofile(modpath.."/husbandry.lua")
-
 function mcl_achievements.award_unlocked(playername, awardname)
 	local unlocked = false
 	for _, aw in pairs(awards.get_award_states(playername)) do

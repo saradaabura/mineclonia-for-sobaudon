@@ -213,7 +213,7 @@ end
 function mcl_furnaces.on_metadata_inventory_take(pos, listname, _, stack, player)
 	-- Award smelting achievements
 	if listname == "dst" then
-		mcl_achievements.notify_trackable("mcl:take_item_from_furnace", player, stack)
+		mcl_advancements.notify_trackable("mcl:take_item_from_furnace", player, stack)
 		mcl_furnaces.give_xp(pos, player)
 	end
 	mcl_redstone.update_comparators(pos)

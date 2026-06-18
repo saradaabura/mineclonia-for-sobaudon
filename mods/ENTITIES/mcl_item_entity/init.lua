@@ -386,7 +386,7 @@ core.register_entity(":__builtin:item", {
 		if leftovers:get_count() < count then
 			-- Something was picked up
 
-			mcl_achievements.notify_trackable("mcl:obtain_item", player, itemstack)
+			mcl_advancements.notify_trackable("mcl:obtain_item", player, itemstack)
 
 			core.sound_play("item_drop_pickup", {
 				pos = player:get_pos(),

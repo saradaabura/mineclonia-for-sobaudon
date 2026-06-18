@@ -1,13 +1,14 @@
 local S = core.get_translator(core.get_current_modname())
 
 -- TODO: Don't pop up on screen
-mcl_achievements.register_achievement("mcl:husbandry", {
-	title = S("Husbandry"),
-	-- TODO: Description etc
-	description = S("Eat something"),
-	icon = "mcl_honey_honey_bottle.png",
-	type = "Advancement",
-	group = "Husbandry",
+mcl_advancements.register_advancement("mcl:husbandry", {
+	display = {
+		title = S("Husbandry"),
+		-- TODO: Description etc
+		description = S("Eat something"),
+		icon = "mcl_honey_honey_bottle.png",
+		type = "task",
+	},
 	subscribed = {"mcl:eat_item"},
 	on_trackable = function(_, stack)
 		core.debug(stack:get_name())
@@ -55,13 +56,15 @@ local balanced_diet_foods = {
 	"mcl_lush_caves:glow_berry",
 }
 
-mcl_achievements.register_achievement("mcl:eatAllFoods", {
-	title = S("A Balanced Diet"),
-	-- TODO: Description etc
-	description = S("Eat everything"),
-	icon = "mcl_honey_honey_bottle.png",
-	type = "Advancement",
-	group = "Husbandry",
+mcl_advancements.register_advancement("mcl:eatAllFoods", {
+	display = {
+		title = S("A Balanced Diet"),
+		-- TODO: Description etc
+		description = S("Eat everything"),
+		icon = "mcl_honey_honey_bottle.png",
+		type = "task",
+		group = "Husbandry",
+	},
 	subscribed = {"mcl:eat_item"},
 	initial_state = {},
 	on_trackable = function(_, stack, state)
@@ -84,12 +87,14 @@ awards.register_achievement("mcl:bee_our_guest", {
 	group = "Husbandry",
 })
 
-mcl_achievements.register_achievement("mcl:total_beelocation", {
-	title = S("Total Beelocation"),
-	description = S("Move a bee nest, with 3 bees inside, using a silk touch enchanted tool."),
-	icon = "mcl_beehives_bee_nest_front_honey.png",
-	type = "Advancement",
-	group = "Husbandry",
+mcl_advancements.register_advancement("mcl:total_beelocation", {
+	display = {
+		title = S("Total Beelocation"),
+		description = S("Move a bee nest, with 3 bees inside, using a silk touch enchanted tool."),
+		icon = "mcl_beehives_bee_nest_front_honey.png",
+		type = "task",
+		group = "Husbandry",
+	},
 	subscribed = {"mcl:dig_bee_nest"},
 	on_trackable = function(_, details)
 		-- TODO: Should only trigger when there are 3 bees inside
@@ -109,24 +114,26 @@ mcl_achievements.register_achievement("mcl:total_beelocation", {
 
 -- TODO: Should only trigger on specific animals
 -- TODO: Update all the images and descriptions
-mcl_achievements.register_achievement("mcl:tameAnimal", {
-	title		= S("Best Friends Forever"),
-	description	= S("Tame an animal using food"),
-	icon		= "default_cobble.png",
-	type = "Advancement",
-	group = "Overworld",
+mcl_advancements.register_advancement("mcl:tameAnimal", {
+	display = {
+		title		= S("Best Friends Forever"),
+		description	= S("Tame an animal using food"),
+		icon		= "default_cobble.png",
+		type = "task",
+	},
 	subscribed = {"mcl:tame_animal"},
 	on_trackable = function()
 		return true -- Taming any animal works
 	end
 })
 
-mcl_achievements.register_achievement("mcl:tameAllCats", {
-	title		= S("A Complete Catalogue"),
-	description	= S("Tame all Cat variants"),
-	icon		= "default_cobble.png",
-	type = "Advancement",
-	group = "Overworld",
+mcl_advancements.register_advancement("mcl:tameAllCats", {
+	display = {
+		title		= S("A Complete Catalogue"),
+		description	= S("Tame all Cat variants"),
+		icon		= "default_cobble.png",
+		type = "task",
+	},
 	subscribed = {"mcl:tame_animal"},
 	initial_state = {},
 	on_trackable = function(_, animal, progress)
@@ -138,12 +145,13 @@ mcl_achievements.register_achievement("mcl:tameAllCats", {
 })
 
 -- TODO: icon
-mcl_achievements.register_achievement("mcl:tameAllWolves", {
-	title		= S("The Whole Pack"),
-	description	= S("Tame all Wolf variants"),
-	icon		= "default_cobble.png",
-	type = "Advancement",
-	group = "Overworld",
+mcl_advancements.register_advancement("mcl:tameAllWolves", {
+	display = {
+		title		= S("The Whole Pack"),
+		description	= S("Tame all Wolf variants"),
+		icon		= "default_cobble.png",
+		type = "task",
+	},
 	subscribed = {"mcl:tame_animal"},
 	initial_state = {},
 	on_trackable = function(_, animal, progress)
@@ -207,13 +215,14 @@ local fish_list = {
 	"pufferfish",
 	"tropical_fish"
 }
-mcl_achievements.register_achievement("mcl:tacticalFishing", {
-	title = S("Tactical Fishing"),
-	description = S("Catch a fish... without a fishing rod!"),
-	-- TODO: Change icon?
-	icon = "pufferfish_bucket.png",
-	type = "Advancement",
-	group = "Husbandry",
+mcl_advancements.register_advancement("mcl:tacticalFishing", {
+	display = {
+		title = S("Tactical Fishing"),
+		description = S("Catch a fish... without a fishing rod!"),
+		-- TODO: Change icon?
+		icon = "pufferfish_bucket.png",
+		type = "task",
+	},
 	subscribed = {"mcl:fill_bucket"},
 	on_trackable = function(_, stack)
 		local fish = stack:get_definition()._mcl_buckets_fish
@@ -221,12 +230,13 @@ mcl_achievements.register_achievement("mcl:tacticalFishing", {
 	end
 })
 
-mcl_achievements.register_achievement("mcl:seriousDedication", {
-	title = S("Serious Dedication"),
-	description = S("Use a Netherite Ingot to upgrade a hoe, and then completely reevaluate your life choices."),
-	icon = "farming_tool_netheritehoe.png",
-	type = "Challenge",
-	group = "Husbandry",
+mcl_advancements.register_advancement("mcl:seriousDedication", {
+	display = {
+		title = S("Serious Dedication"),
+		description = S("Use a Netherite Ingot to upgrade a hoe, and then completely reevaluate your life choices."),
+		icon = "farming_tool_netheritehoe.png",
+		type = "challenge",
+	},
 	subscribed = {"mcl:obtain_item"},
 	on_trackable = function(_, stack)
 		local name = stack:get_name()
@@ -234,12 +244,13 @@ mcl_achievements.register_achievement("mcl:seriousDedication", {
 	end
 })
 
-mcl_achievements.register_achievement("mcl:cutestPredator", {
-	title = S("The Cutest Predator"),
-	description = S("Catch an Axolotl with a bucket!"),
-	icon = "axolotl_bucket.png",
-	type = "Advancement",
-	group = "Husbandry",
+mcl_advancements.register_advancement("mcl:cutestPredator", {
+	display = {
+		title = S("The Cutest Predator"),
+		description = S("Catch an Axolotl with a bucket!"),
+		icon = "axolotl_bucket.png",
+		type = "task",
+	},
 	subscribed = {"mcl:fill_bucket"},
 	on_trackable = function(_, stack)
 		return stack:get_name() == "mcl_buckets:bucket_axolotl"

@@ -1,12 +1,13 @@
 local S = core.get_translator(core.get_current_modname())
 
 -- TODO: Don't pop up on screen
-mcl_achievements.register_achievement("mcl:theNether", {
-	title = S("The Nether"),
-	description = S("Bring summer clothes.\nHint: Enter the Nether."),
-	icon = "mcl_nether_netherrack.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:theNether", {
+	display = {
+		title = S("The Nether"),
+		description = S("Bring summer clothes.\nHint: Enter the Nether."),
+		icon = "mcl_nether_netherrack.png",
+		type = "task",
+	},
 	subscribed = {"mcl:change_dimension"},
 	on_trackable = function(_, details) return details.to == "nether" end,
 })
@@ -50,24 +51,26 @@ if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
 end
 
 
-mcl_achievements.register_achievement("mcl:hiddenInTheDepths", {
-	title = S("Hidden in the Depths"),
-	description = S("Pick up an Ancient Debris from the floor."),
-	icon = "mcl_nether_ancient_debris_side.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:hiddenInTheDepths", {
+	display = {
+		title = S("Hidden in the Depths"),
+		description = S("Pick up an Ancient Debris from the floor."),
+		icon = "mcl_nether_ancient_debris_side.png",
+		type = "task",
+	},
 	subscribed = {"mcl:obtain_item"},
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_nether:ancient_debris" end
 })
 
 -- TODO: Subspace bubble
 
-mcl_achievements.register_achievement("mcl:whosCuttingOnions", {
-	title = S("Who is Cutting Onions?"),
-	description = S("Pick up a crying obsidian from the floor."),
-	icon = "default_obsidian.png^mcl_core_crying_obsidian.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:whosCuttingOnions", {
+	display = {
+		title = S("Who is Cutting Onions?"),
+		description = S("Pick up a crying obsidian from the floor."),
+		icon = "default_obsidian.png^mcl_core_crying_obsidian.png",
+		type = "task",
+	},
 	subscribed = {"mcl:obtain_item"},
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_core:crying_obsidian" end
 })
@@ -80,13 +83,14 @@ mcl_achievements.register_achievement("mcl:whosCuttingOnions", {
 
 -- TODO: War Pigs
 
-mcl_achievements.register_achievement("mcl:fullNetheriteArmor", {
-	title = S("Cover Me in Debris"),
-	-- TODO: Description
-	description = S("DESCRIPTION IS TODO"),
-	icon = "mcl_armor_inv_chestplate_netherite.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:fullNetheriteArmor", {
+	display = {
+		title = S("Cover Me in Debris"),
+		-- TODO: Description
+		description = S("DESCRIPTION IS TODO"),
+		icon = "mcl_armor_inv_chestplate_netherite.png",
+		type = "task",
+	},
 	subscribed = {"mcl:obtain_item"},
 	on_trackable = function (_, stack, _, player)
 		local name = stack:get_name()
@@ -126,23 +130,25 @@ mcl_achievements.register_achievement("mcl:fullNetheriteArmor", {
 	end
 })
 
-mcl_achievements.register_achievement("mcl:obtainWitherSkull", {
-	title = S("Spooky Scary Skeleton"),
-	-- TODO: Description, icon, type
-	description = S("Pick up a blaze rod from the floor."),
-	icon = "mcl_mobitems_blaze_rod.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:obtainWitherSkull", {
+	display = {
+		title = S("Spooky Scary Skeleton"),
+		-- TODO: Description, icon, type
+		description = S("Pick up a blaze rod from the floor."),
+		icon = "mcl_mobitems_blaze_rod.png",
+		type = "task",
+	},
 	subscribed = {"mcl:obtain_item"},
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_heads:wither_skeleton" end
 })
 
-mcl_achievements.register_achievement("mcl:blazeRod", {
-	title = S("Into Fire"),
-	description = S("Pick up a blaze rod from the floor."),
-	icon = "mcl_mobitems_blaze_rod.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:blazeRod", {
+	display = {
+		title = S("Into Fire"),
+		description = S("Pick up a blaze rod from the floor."),
+		icon = "mcl_mobitems_blaze_rod.png",
+		type = "task",
+	},
 	subscribed = {"mcl:obtain_item"},
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_mobitems:blaze_rod" end
 })
@@ -175,24 +181,24 @@ core.register_on_mods_loaded(function()
 		local expanded_biomes = mcl_biome_dispatch.build_biome_list({biome_shortname})
 		table.insert(required_nether_biomes_expanded, expanded_biomes)
 	end
-	core.debug(dump(required_nether_biomes_expanded))
 end)
 
 
-mcl_achievements.register_achievement("mcl:allNetherBiomes", {
-	title = S("Hot Tourist Destinations"),
-	-- TODO: Description, icon etc
-	description = S("Visit all nether biomes"),
-	icon = "mcl_mobitems_nether_star.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:allNetherBiomes", {
+	display = {
+		title = S("Hot Tourist Destinations"),
+		-- TODO: Description, icon etc
+		description = S("Visit all nether biomes"),
+		icon = "mcl_mobitems_nether_star.png",
+		type = "task",
+	},
 	subscribed = {"mcl:location"},
 	initial_state = {},
-	-- mcl_biome_dispatch.get_biome_name
+	---@param progress table
 	on_trackable = function (_, location, progress)
 		local biome = mcl_biome_dispatch.get_biome_name(location)
 		-- TODO: Can biome ever be nil?
-		if not biome then return end
+		if not biome then return false end
 		if not progress[biome] then
 			core.debug(progress)
 			core.debug(biome) end
@@ -203,23 +209,25 @@ mcl_achievements.register_achievement("mcl:allNetherBiomes", {
 
 })
 
-mcl_achievements.register_achievement("mcl:witheringHeights", {
-	title = S("Withering Heights"),
-	description = S("Summon the wither from the dead."),
-	icon = "mcl_mobitems_nether_star.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:witheringHeights", {
+	display = {
+		title = S("Withering Heights"),
+		description = S("Summon the wither from the dead."),
+		icon = "mcl_mobitems_nether_star.png",
+		type = "task",
+	},
 	subscribed = {"mcl:summon_entity"},
 	on_trackable = function (_, entity) return entity.name == "mobs_mc:wither" end
 })
 
-mcl_achievements.register_achievement("mcl:localBrewery", {
-	title = S("Local Brewery"),
-	-- TODO: Description
-	description = S("Brew a Potion.\nHint: Take a potion or glass bottle out of the brewing stand."),
-	icon = "mcl_potions_potion_overlay.png^[colorize:#F82423:"..tostring(127).."^mcl_potions_potion_bottle.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:localBrewery", {
+	display = {
+		title = S("Local Brewery"),
+		-- TODO: Description
+		description = S("Brew a Potion.\nHint: Take a potion or glass bottle out of the brewing stand."),
+		icon = "mcl_potions_potion_overlay.png^[colorize:#F82423:"..tostring(127).."^mcl_potions_potion_bottle.png",
+		type = "task",
+	},
 	subscribed = {"mcl:take_item_from_brewing_stand"},
 	on_trackable = function(_, stack)
 		core.debug(stack:to_string())
@@ -228,24 +236,26 @@ mcl_achievements.register_achievement("mcl:localBrewery", {
 	end
 })
 
-mcl_achievements.register_achievement("mcl:beacon", {
-	title = S("Bring Home the Beacon"),
-	description = S("Use a beacon."),
-	icon = "beacon_achievement_icon.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:beacon", {
+	display = {
+		title = S("Bring Home the Beacon"),
+		description = S("Use a beacon."),
+		icon = "beacon_achievement_icon.png",
+		type = "task",
+	},
 	subscribed = {"mcl:construct_beacon"},
 	on_trackable = function (_, details)
 		return details.level >= 1
 	end
 })
 
-mcl_achievements.register_achievement("mcl:maxed_beacon", {
-	title = S("Beaconator"),
-	description = S("Use a fully powered beacon."),
-	icon = "beacon_achievement_icon.png",
-	type = "Goal",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:maxed_beacon", {
+	display = {
+		title = S("Beaconator"),
+		description = S("Use a fully powered beacon."),
+		icon = "beacon_achievement_icon.png",
+		type = "goal",
+	},
 	subscribed = {"mcl:construct_beacon"},
 	on_trackable = function (_, details) return details.level >= 4 end
 })
@@ -270,13 +280,14 @@ local required_potion_effects = {
 	"wind_charged"
 }
 
-mcl_achievements.register_achievement("mcl:allPotionEffects", {
-	title = S("A Furious Cocktail"),
-	-- TODO: Description etc
-	description = S("Have all the potion effects at once"),
-	icon = "beacon_achievement_icon.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:allPotionEffects", {
+	display = {
+		title = S("A Furious Cocktail"),
+		-- TODO: Description etc
+		description = S("Have all the potion effects at once"),
+		icon = "beacon_achievement_icon.png",
+		type = "task",
+	},
 	subscribed = {"mcl:effects_changed"},
 	on_trackable = function(_, details)
 		core.debug(dump(details))
@@ -322,13 +333,14 @@ local required_all_effects = {
 	"withering",
 }
 
-mcl_achievements.register_achievement("mcl:allEffects", {
-	title = S("How Did We Get Here?"),
-	-- TODO: Description etc
-	description = S("Have all the effects at once"),
-	icon = "beacon_achievement_icon.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:allEffects", {
+	display = {
+		title = S("How Did We Get Here?"),
+		-- TODO: Description etc
+		description = S("Have all the effects at once"),
+		icon = "beacon_achievement_icon.png",
+		type = "task",
+	},
 	subscribed = {"mcl:effects_changed"},
 	on_trackable = function(_, details)
 		return mcl_util.check_keys_present(required_all_effects, details.effects)

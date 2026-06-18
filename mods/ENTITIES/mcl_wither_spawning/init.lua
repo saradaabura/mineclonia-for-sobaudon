@@ -53,7 +53,7 @@ local function wither_spawn(pos, player)
 				-- TODO: Should be larger and cuboid
 				for player in core.objects_inside_radius(pos, 20) do
 					if player:is_player() then
-						mcl_achievements.notify_trackable("mcl:summon_entity", player, wither_ent)
+						mcl_advancements.notify_trackable("mcl:summon_entity", player, wither_ent)
 					end
 				end
 			end

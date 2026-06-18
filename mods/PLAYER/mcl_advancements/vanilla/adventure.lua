@@ -37,13 +37,14 @@ local function is_looking_at_entity(player, entity_name)
 	end
 end
 
-mcl_achievements.register_achievement("mcl:spyglass_at_parrot", {
-	title = S("Is It a Bird?"),
-	-- TODO: Description etc.
-	description = S("Look at a Parrot through a Spyglass"),
-	icon = "lodestone_side4.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:spyglass_at_parrot", {
+	display = {
+		title = S("Is It a Bird?"),
+		-- TODO: Description etc.
+		description = S("Look at a Parrot through a Spyglass"),
+		icon = "lodestone_side4.png",
+		type = "task",
+	},
 	subscribed = {"mcl:using_item"},
 	on_trackable = function(_, details, _, player)
 		if not details.stack:get_name() == "mcl_spyglass:spyglass" then return end
@@ -51,13 +52,14 @@ mcl_achievements.register_achievement("mcl:spyglass_at_parrot", {
 	end
 })
 
-mcl_achievements.register_achievement("mcl:spyglass_at_ghast", {
-	title = S("Is It a Balloon?"),
-	-- TODO: Description etc.
-	description = S("Look at a Ghast through a Spyglass"),
-	icon = "lodestone_side4.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:spyglass_at_ghast", {
+	display = {
+		title = S("Is It a Balloon?"),
+		-- TODO: Description etc.
+		description = S("Look at a Ghast through a Spyglass"),
+		icon = "lodestone_side4.png",
+		type = "task",
+	},
 	subscribed = {"mcl:using_item"},
 	on_trackable = function(_, details, _, player)
 		if not details.stack:get_name() == "mcl_spyglass:spyglass" then return end
@@ -65,13 +67,14 @@ mcl_achievements.register_achievement("mcl:spyglass_at_ghast", {
 	end
 })
 
-mcl_achievements.register_achievement("mcl:spyglass_at_dragon", {
-	title = S("Is It a Plane?"),
-	-- TODO: Description etc.
-	description = S("Look at a the Ender Dragon through a Spyglass"),
-	icon = "lodestone_side4.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:spyglass_at_dragon", {
+	display = {
+		title = S("Is It a Plane?"),
+		-- TODO: Description etc.
+		description = S("Look at a the Ender Dragon through a Spyglass"),
+		icon = "lodestone_side4.png",
+		type = "task",
+	},
 	subscribed = {"mcl:using_item"},
 	on_trackable = function(_, details, _, player)
 		if not details.stack:get_name() == "mcl_spyglass:spyglass" then return end
@@ -80,12 +83,13 @@ mcl_achievements.register_achievement("mcl:spyglass_at_dragon", {
 })
 
 -- TODO: Should this be kill as in final blow or kill assists?
-mcl_achievements.register_achievement("mcl:monsterHunter", {
-	title = S("Monster Hunter"),
-	description = S("Kill a monster."),
-	icon = "default_tool_steelsword.png",
-	type = "Advancement",
-	group = "Adventure",
+mcl_advancements.register_advancement("mcl:monsterHunter", {
+	display = {
+		title = S("Monster Hunter"),
+		description = S("Kill a monster."),
+		icon = "default_tool_steelsword.png",
+		type = "task",
+	},
 	subscribed = {"mcl:kill_entity"},
 	on_trackable = function (_, details)
 		return details.entity.type == "monster"
@@ -131,12 +135,13 @@ local monsters_hunted_monsters = {
 	{"mobs_mc:zombified_piglin"},
 }
 
-mcl_achievements.register_achievement("mcl:monstersHunted", {
-	title = S("Monsters Hunted"),
-	description = S("Kill one of every monster."),
-	icon = "default_tool_steelsword.png",
-	type = "Advancement",
-	group = "Adventure",
+mcl_advancements.register_advancement("mcl:monstersHunted", {
+	display = {
+		title = S("Monsters Hunted"),
+		description = S("Kill one of every monster."),
+		icon = "default_tool_steelsword.png",
+		type = "task",
+	},
 	subscribed = {"mcl:kill_entity"},
 	initial_state = {},
 	on_trackable = function (_, details, state)
@@ -151,33 +156,36 @@ mcl_achievements.register_achievement("mcl:monstersHunted", {
 
 -- TODO: The Power of Books (requires feature)
 
-mcl_achievements.register_achievement("mcl:whatAdeal", {
-	title = S("What A Deal!"),
-	description = S("Successfully trade with a Villager."),
-	icon = "mcl_core_emerald.png",
-	type = "Advancement",
-	group = "Adventure",
+mcl_advancements.register_advancement("mcl:whatAdeal", {
+	display = {
+		title = S("What A Deal!"),
+		description = S("Successfully trade with a Villager."),
+		icon = "mcl_core_emerald.png",
+		type = "task",
+	},
 	subscribed = {"mcl:villager_trade"},
 	on_trackable = function() return true end,
 })
 
-mcl_achievements.register_achievement("mcl:tradeHighUp", {
-	title = S("Star Trader"),
-	-- TODO: Description etc
-	description = S("Successfully trade with a Villager."),
-	icon = "mcl_core_emerald.png",
-	type = "Advancement",
-	group = "Adventure",
+mcl_advancements.register_advancement("mcl:tradeHighUp", {
+	display = {
+		title = S("Star Trader"),
+		-- TODO: Description etc
+		description = S("Successfully trade with a Villager."),
+		icon = "mcl_core_emerald.png",
+		type = "task",
+	},
 	subscribed = {"mcl:villager_trade"},
 	on_trackable = function(_, _, _, player) return player:get_pos().y >= 319 end
 })
 
-mcl_achievements.register_achievement("mcl:trim", {
-	title = S("Crafting a New Look"),
-	description = S("Craft a trimmed armor at a Smithing Table"),
-	icon = "dune_armor_trim_smithing_template.png",
-	type = "Advancement",
-	group = "Adventure",
+mcl_advancements.register_advancement("mcl:trim", {
+	display = {
+		title = S("Crafting a New Look"),
+		description = S("Craft a trimmed armor at a Smithing Table"),
+		icon = "dune_armor_trim_smithing_template.png",
+		type = "task",
+	},
 	subscribed = {"mcl:use_smithing_table"},
 	on_trackable = function(_, details)
 		return mcl_armor.is_trimmed(details.output)
@@ -198,12 +206,13 @@ local required_trims = {
 -- TODO: Should we remove old metadata added to player in relation to this advancement?
 -- If so, do using below:
 -- core.get_player_by_name(name):get_meta():set_string("mcl_smithing_table:achievement_trims", "")
-mcl_achievements.register_achievement("mcl:lots_of_trimming", {
-	title = S("Smithing with Style"),
-	description = S("Apply these smithing templates at least once: Spire, Snout, Rib, Ward, Silence, Vex, Tide, Wayfinder"),
-	icon = "silence_armor_trim_smithing_template.png",
-	type = "Advancement",
-	group = "Adventure",
+mcl_advancements.register_advancement("mcl:lots_of_trimming", {
+	display = {
+		title = S("Smithing with Style"),
+		description = S("Apply these smithing templates at least once: Spire, Snout, Rib, Ward, Silence, Vex, Tide, Wayfinder"),
+		icon = "silence_armor_trim_smithing_template.png",
+		type = "task",
+	},
 	subscribed = {"mcl:use_smithing_table"},
 	initial_state = {},
 	on_trackable = function(_, details, progress)
@@ -226,23 +235,25 @@ mcl_achievements.register_achievement("mcl:lots_of_trimming", {
 
 -- TODO: Sneak 100 (requires feature)
 
-mcl_achievements.register_achievement("mcl:sweetDreams", {
-	title = S("Sweet Dreams"),
-	description = S("Sleep in a bed to change your respawn point."),
-	icon = "mcl_beds_bed_red_inv.png",
-	type = "Advancement",
-	group = "Adventure",
+mcl_advancements.register_advancement("mcl:sweetDreams", {
+	display = {
+		title = S("Sweet Dreams"),
+		description = S("Sleep in a bed to change your respawn point."),
+		icon = "mcl_beds_bed_red_inv.png",
+		type = "task",
+	},
 	subscribed = {"mcl:lie_in_bed"},
 	on_trackable = function() return true end
 })
 
 -- TODO: Untested
-mcl_achievements.register_achievement("mcl:hero_of_the_village", {
-	title = S("Hero of the Village"),
-	description = S("Successfully defend a village from a raid"),
-	icon = "mcl_raids_hero_of_the_village_icon.png",
-	type = "Challenge",
-	group = "Adventure",
+mcl_advancements.register_advancement("mcl:hero_of_the_village", {
+	display = {
+		title = S("Hero of the Village"),
+		description = S("Successfully defend a village from a raid"),
+		icon = "mcl_raids_hero_of_the_village_icon.png",
+		type = "challenge",
+	},
 	subscribed = {"mcl:hero_of_the_village"},
 	on_trackable = function() return true end,
 	secret = true,
@@ -263,25 +274,27 @@ Note: Throwing away your only weapon is not a good idea.]]),
 
 -- TODO: Take aim (combat)
 
-mcl_achievements.register_achievement("mcl:postMortal", {
-	title = S("Postmortal"),
-	description = S("Use a Totem of Undying to cheat death."),
-	icon = "mcl_totems_totem.png",
-	type = "Goal",
-	group = "Adventure",
+mcl_advancements.register_advancement("mcl:postMortal", {
+	display = {
+		title = S("Postmortal"),
+		description = S("Use a Totem of Undying to cheat death."),
+		icon = "mcl_totems_totem.png",
+		type = "goal",
+	},
 	subscribed = {"mcl:use_totem"},
 	on_trackable = function() return true end
 })
 
 -- TODO: Mob Kabob (requires feature) (combat)
 
-mcl_achievements.register_achievement("mcl:summonIronGolem", {
-	title = S("Hired Help"),
-	-- TODO: Description & icon
-	description = S("Respawn the Ender Dragon."),
-	icon = "mcl_end_crystal_item.png",
-	type = "Goal",
-	group = "End",
+mcl_advancements.register_advancement("mcl:summonIronGolem", {
+	display = {
+		title = S("Hired Help"),
+		-- TODO: Description & icon
+		description = S("Respawn the Ender Dragon."),
+		icon = "mcl_end_crystal_item.png",
+		type = "goal",
+	},
 	subscribed = {"mcl:summon_entity"},
 	on_trackable = function(_, entity)
 		core.debug(entity.name)
@@ -366,16 +379,16 @@ core.register_on_mods_loaded(function()
 		local expanded_biomes = mcl_biome_dispatch.build_biome_list({biome_shortname})
 		table.insert(required_overworld_biomes_expanded, expanded_biomes)
 	end
-	core.debug(dump(required_overworld_biomes_expanded))
 end)
 
-mcl_achievements.register_achievement("mcl:allOverworldBiomes", {
-	title = S("Adventuring Time"),
-	-- TODO: Description, icon etc
-	description = S("Visit all overworld biomes"),
-	icon = "mcl_mobitems_nether_star.png",
-	type = "Advancement",
-	group = "Adventure",
+mcl_advancements.register_advancement("mcl:allOverworldBiomes", {
+	display = {
+		title = S("Adventuring Time"),
+		-- TODO: Description, icon etc
+		description = S("Visit all overworld biomes"),
+		icon = "mcl_mobitems_nether_star.png",
+		type = "task",
+	},
 	subscribed = {"mcl:location"},
 	initial_state = {},
 	on_trackable = function (_, location, progress)

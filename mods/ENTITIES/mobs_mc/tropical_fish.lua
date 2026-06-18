@@ -159,7 +159,7 @@ function tropical_fish:on_rightclick (clicker)
 		}))
 		self:safe_remove()
 		clicker:set_wielded_item(it)
-		mcl_achievements.notify_trackable("mcl:fill_bucket", clicker, it)
+		mcl_advancements.notify_trackable("mcl:fill_bucket", clicker, it)
 	end
 end
 

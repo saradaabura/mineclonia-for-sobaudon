@@ -39,7 +39,7 @@ end
 
 
 local function fill_bucket(player, wielditem, filled_bucket)
-	mcl_achievements.notify_trackable("mcl:fill_bucket", player, filled_bucket)
+	mcl_advancements.notify_trackable("mcl:fill_bucket", player, filled_bucket)
 	return mcl_util.replace_single_wielded_item(player, wielditem, filled_bucket)
 end
 

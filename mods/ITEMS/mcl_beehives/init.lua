@@ -60,7 +60,7 @@ local dig_hive = function(pos, node, _, digger)
 	local inv = digger:get_inventory()
 
 	if digger:is_player() then
-		mcl_achievements.notify_trackable("mcl:dig_bee_nest", digger, {node = node.name, wielditem = wield_item})
+		mcl_advancements.notify_trackable("mcl:dig_bee_nest", digger, {node = node.name, wielditem = wield_item})
 	end
 
 	if beehive then

@@ -90,7 +90,7 @@ local function teleport(pos, obj)
 	end
 
 	if obj:is_player() then
-		mcl_achievements.notify_trackable("mcl:enter_gateway", obj, {from = pos, to = dest_portal})
+		mcl_advancements.notify_trackable("mcl:enter_gateway", obj, {from = pos, to = dest_portal})
 	end
 
 	if not levelgen_enabled then

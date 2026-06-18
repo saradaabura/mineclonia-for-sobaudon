@@ -239,7 +239,7 @@ core.register_node("mcl_smithing_table:table", {
 			-- TODO: make epic sound (currently plays no sound)
 			core.sound_play("mcl_smithing_table_upgrade", { pos = pos, max_hear_distance = 16 })
 
-			mcl_achievements.notify_trackable("mcl:use_smithing_table", player, {
+			mcl_advancements.notify_trackable("mcl:use_smithing_table", player, {
 				input = inv:get_stack("upgrade_item", 1),
 				material = inv:get_stack("mineral", 1),
 				template = inv:get_stack("template", 1),

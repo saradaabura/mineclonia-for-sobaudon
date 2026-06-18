@@ -618,7 +618,7 @@ function mobs_mc.check_iron_golem_summon(pos, player)
 			local o = core.add_entity(place, "mobs_mc:iron_golem")
 			if o then
 				local l = o:get_luaentity()
-				mcl_achievements.notify_trackable("mcl:summon_entity", player, l)
+				mcl_advancements.notify_trackable("mcl:summon_entity", player, l)
 				if l and player then l._creator = player:get_player_name() end
 			end
 			break

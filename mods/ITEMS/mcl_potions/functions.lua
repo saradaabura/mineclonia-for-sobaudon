@@ -1616,7 +1616,7 @@ core.register_globalstep(function(dtime)
 				local meta = object:get_meta()
 				meta:set_string("mcl_potions:_EF_"..name, "")
 				potions_set_hud(object)
-				mcl_achievements.notify_trackable("mcl:effects_changed", object, {effects = mcl_potions.all_effects(object)})
+				mcl_advancements.notify_trackable("mcl:effects_changed", object, {effects = mcl_potions.all_effects(object)})
 			else
 			local ent = object:get_luaentity()
 			if ent then
@@ -1727,7 +1727,7 @@ function mcl_potions._reset_effects(object, set_hud)
 	end
 
 	if object:is_player() and did_remove_effect then
-		mcl_achievements.notify_trackable("mcl:effects_changed", object, {effects = mcl_potions.all_effects(object)})
+		mcl_advancements.notify_trackable("mcl:effects_changed", object, {effects = mcl_potions.all_effects(object)})
 	end
 
 	local ent = object:get_luaentity ()
@@ -1954,7 +1954,7 @@ function mcl_potions.clear_effect(object, effectname)
 	end
 	if not object:is_player() then return end
 	potions_set_hud(object)
-	mcl_achievements.notify_trackable("mcl:effects_changed", object, {effects = mcl_potions.all_effects(object)})
+	mcl_advancements.notify_trackable("mcl:effects_changed", object, {effects = mcl_potions.all_effects(object)})
 end
 
 core.register_on_leaveplayer( function(player)
@@ -2177,7 +2177,7 @@ function mcl_potions.give_effect(name, object, factor, duration, no_particles)
 			level = mcl_potions.get_effect_level (object, name),
 		})
 		if object:is_player() then
-			mcl_achievements.notify_trackable("mcl:effects_changed", object, {effects = mcl_potions.all_effects(object)})
+			mcl_advancements.notify_trackable("mcl:effects_changed", object, {effects = mcl_potions.all_effects(object)})
 		end
 	else
 		local present = EF[name][object]

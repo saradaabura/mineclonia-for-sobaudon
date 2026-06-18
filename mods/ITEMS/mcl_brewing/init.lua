@@ -319,7 +319,7 @@ local function allow_take (pos, listname, _, stack, player)
 		return 0
 	else
 		if listname == "stand" then
-			mcl_achievements.notify_trackable("mcl:take_item_from_brewing_stand", player, stack)
+			mcl_advancements.notify_trackable("mcl:take_item_from_brewing_stand", player, stack)
 		end
 		return stack:get_count()
 	end

@@ -715,7 +715,7 @@ function mcl_enchanting.handle_formspec_fields(player, formname, fields)
 		core.sound_play("mcl_enchanting_enchant", { to_player = name, gain = 5.0 })
 		mcl_enchanting.reset_table_slots(player)
 		mcl_enchanting.show_enchanting_formspec(player)
-		mcl_achievements.notify_trackable("mcl:enchant_item", player, {stack = itemstack, levels = button_pressed})
+		mcl_advancements.notify_trackable("mcl:enchant_item", player, {stack = itemstack, levels = button_pressed})
 	end
 end
 

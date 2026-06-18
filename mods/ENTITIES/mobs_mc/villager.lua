@@ -497,7 +497,7 @@ function inv_class:on_take (listname, index, stack, player)
 			}, true)
 			entity:complete_transaction (self, player, trade_id)
 			-- TODO: This only shows the taken item, but should show the full itemstack the villager trades to
-			mcl_achievements.notify_trackable("mcl:villager_trade", player, {villager = self, stack = stack})
+			mcl_advancements.notify_trackable("mcl:villager_trade", player, {villager = self, stack = stack})
 			entity:update_offer (self, player, trade_id, false)
 			entity:show_trade_formspec (player, trade_id)
 		else

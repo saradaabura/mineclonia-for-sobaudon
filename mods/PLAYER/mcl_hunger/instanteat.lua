@@ -24,7 +24,7 @@ local function use(itemstack, player, pointed_thing)
 	end
 
 	-- TODO: Should this trackable be triggered when instanteat is on?
-	mcl_achievements.notify_trackable("mcl:using_item", player, {stack = itemstack})
+	mcl_advancements.notify_trackable("mcl:using_item", player, {stack = itemstack})
 
 	local def = core.registered_items[itemname]
 	local hunger_points = core.get_item_group(itemname, "eatable")

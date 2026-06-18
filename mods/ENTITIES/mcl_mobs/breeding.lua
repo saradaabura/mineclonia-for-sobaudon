@@ -28,7 +28,7 @@ function mob_class:just_tame (self_pos, owner)
 	self.owner = owner:get_player_name ()
 	mcl_mobs.effect ({x = x, y = self_pos.y + 0.7, z = z},
 		5, "heart.png", 2, 4, 2.0, 0.1)
-	mcl_achievements.notify_trackable("mcl:tame_animal", owner, self)
+	mcl_advancements.notify_trackable("mcl:tame_animal", owner, self)
 
 end
 
@@ -55,7 +55,7 @@ function mob_class:feed_tame (clicker, heal, breed, tame, notake, tamechance)
 				mcl_mobs.effect ({x = x, y = pos.y + 0.7, z = z},
 					5, "heart.png", 2, 4, 2.0, 0.1)
 				-- TODO: Wolf doesn't use this, is wolf impl existing code duplication?
-				mcl_achievements.notify_trackable("mcl:tame_animal", clicker, self)
+				mcl_advancements.notify_trackable("mcl:tame_animal", clicker, self)
 			else
 				mcl_mobs.effect ({x = x, y = pos.y + 0.7, z = z},
 					math.random (7),

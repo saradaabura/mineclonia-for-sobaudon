@@ -248,7 +248,7 @@ local function apply_effects_to_all_players(pos)
 		local max_pos = vector.add(pos, trigger_trackable_range)
 		for o in core.objects_in_area(min_pos, max_pos) do
 			if o:is_player() then
-				mcl_achievements.notify_trackable("mcl:construct_beacon", o, {level = power_level})
+				mcl_advancements.notify_trackable("mcl:construct_beacon", o, {level = power_level})
 			end
 		end
 	end

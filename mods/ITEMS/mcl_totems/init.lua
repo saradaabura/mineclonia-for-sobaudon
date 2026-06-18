@@ -47,7 +47,7 @@ mcl_damage.register_modifier(function(obj, damage, reason)
 				local ppos = obj:get_pos()
 
 				if obj:is_player () then
-					mcl_achievements.notify_trackable("mcl:use_totem", obj, wield)
+					mcl_advancements.notify_trackable("mcl:use_totem", obj, wield)
 					if obj:get_breath() < 11 then
 						obj:set_breath(10)
 					end

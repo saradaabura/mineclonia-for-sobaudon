@@ -74,7 +74,7 @@ function salmon:on_rightclick (clicker)
 		self:safe_remove()
 		local it = ItemStack("mcl_buckets:bucket_salmon")
 		clicker:set_wielded_item(it)
-		mcl_achievements.notify_trackable("mcl:fill_bucket", clicker, it)
+		mcl_advancements.notify_trackable("mcl:fill_bucket", clicker, it)
 	end
 end
 

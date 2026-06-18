@@ -1,13 +1,14 @@
 local S = core.get_translator(core.get_current_modname())
 
 -- TODO: Don't pop up on screen
-mcl_achievements.register_achievement("mcl:endRoot", {
-	-- TODO: Description etc
-	title = S("The End?"),
-	description = S("Or the beginning?\nHint: Enter an end portal."),
-	icon = "mcl_end_end_stone.png",
-	type = "Advancement",
-	group = "End",
+mcl_advancements.register_advancement("mcl:endRoot", {
+	display = {
+		-- TODO: Description etc
+		title = S("The End?"),
+		description = S("Or the beginning?\nHint: Enter an end portal."),
+		icon = "mcl_end_end_stone.png",
+		type = "task",
+	},
 	subscribed = {"mcl:change_dimension"},
 	on_trackable = function(_, details)
 		return details.to == "end" end,
@@ -22,34 +23,37 @@ awards.register_achievement("mcl:freeTheEnd", {
 	group = "End",
 })
 
-mcl_achievements.register_achievement("mcl:PickUpDragonEgg", {
-	title = S("The Next Generation"),
-	description = S("Hold the Dragon Egg.\nHint: Pick up the egg from the ground and have it in your inventory."),
-	icon = "mcl_end_dragon_egg.png",
-	type = "Goal",
-	group = "End",
+mcl_advancements.register_advancement("mcl:PickUpDragonEgg", {
+	display = {
+		title = S("The Next Generation"),
+		description = S("Hold the Dragon Egg.\nHint: Pick up the egg from the ground and have it in your inventory."),
+		icon = "mcl_end_dragon_egg.png",
+		type = "goal",
+	},
 	subscribed = {"mcl:obtain_item"},
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_end:dragon_egg" end
 })
 
-mcl_achievements.register_achievement("mcl:enter_end_gateway", {
-	title = S("Remote Getaway"),
-	-- TODO: Description etc
-	description = S("Travel to the Outer End"),
-	icon = "mcl_end_dragon_egg.png",
-	type = "Goal",
-	group = "End",
+mcl_advancements.register_advancement("mcl:enter_end_gateway", {
+	display = {
+		title = S("Remote Getaway"),
+		-- TODO: Description etc
+		description = S("Travel to the Outer End"),
+		icon = "mcl_end_dragon_egg.png",
+		type = "goal",
+	},
 	-- Currently implemented differently to MC via custom enter_gateway trackable
 	subscribed = {"mcl:enter_gateway"},
 	on_trackable = function() return true end
 })
 
-mcl_achievements.register_achievement("mcl:theEndAgain", {
-	title = S("The End... Again..."),
-	description = S("Respawn the Ender Dragon."),
-	icon = "mcl_end_crystal_item.png",
-	type = "Goal",
-	group = "End",
+mcl_advancements.register_advancement("mcl:theEndAgain", {
+	display = {
+		title = S("The End... Again..."),
+		description = S("Respawn the Ender Dragon."),
+		icon = "mcl_end_crystal_item.png",
+		type = "goal",
+	},
 	subscribed = {"mcl:summon_entity"},
 	on_trackable = function(_, entity) return entity.name == "mobs_mc:enderdragon" end,
 })
@@ -68,12 +72,13 @@ if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
 	})
 end
 
-mcl_achievements.register_achievement("mcl:skysTheLimit", {
-	title = S("Sky's the Limit"),
-	description = S("Find the elytra and prepare to fly above and beyond!"),
-	icon = "mcl_armor_inv_elytra.png",
-	type = "Goal",
-	group = "End",
+mcl_advancements.register_advancement("mcl:skysTheLimit", {
+	display = {
+		title = S("Sky's the Limit"),
+		description = S("Find the elytra and prepare to fly above and beyond!"),
+		icon = "mcl_armor_inv_elytra.png",
+		type = "goal",
+	},
 	subscribed = {"mcl:obtain_item"},
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_armor:elytra" or stack:get_name() == "mcl_armor:elytra_enchanted" end
 })

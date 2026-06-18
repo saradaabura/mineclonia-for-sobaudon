@@ -533,7 +533,7 @@ local function tick_resurrection (dtime)
 			if not dragon_entity then return end
 			for o in core.objects_inside_radius(dragon_pos, 192) do
 				if o:is_player() then
-					mcl_achievements.notify_trackable("mcl:summon_entity", o, dragon_entity)
+					mcl_advancements.notify_trackable("mcl:summon_entity", o, dragon_entity)
 				end
 			end
 		else

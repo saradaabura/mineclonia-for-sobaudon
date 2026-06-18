@@ -416,7 +416,7 @@ controls.register_on_hold(function(player, key)
 			player:set_wielded_item(wielditem)
 
 			-- TODO: This sends the internal crossbow charge state items, which is confusing
-			mcl_achievements.notify_trackable("mcl:using_item", player, {stack = wielditem})
+			mcl_advancements.notify_trackable("mcl:using_item", player, {stack = wielditem})
 
 			-- Slow player down when using bow
 			playerphysics.add_physics_factor(player, "speed", "mcl_bows:use_crossbow", PLAYER_USE_CROSSBOW_SPEED)
@@ -426,7 +426,7 @@ controls.register_on_hold(function(player, key)
 		if player:get_wield_index() == bow_index[name] then
 
 			-- TODO: This sends the internal crossbow charge state items, which is confusing
-			mcl_achievements.notify_trackable("mcl:using_item", player, {stack = wielditem})
+			mcl_advancements.notify_trackable("mcl:using_item", player, {stack = wielditem})
 
 			if type(bow_load[name]) == "number" then
 				if wielditem:get_name() == "mcl_bows:crossbow_0" and core.get_us_time() - bow_load[name] >= BOW_CHARGE_TIME_HALF then

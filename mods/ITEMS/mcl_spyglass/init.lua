@@ -78,7 +78,7 @@ controls.register_on_hold(function(player, key)
 	if wielditem:get_name() == "mcl_spyglass:spyglass"
 	and spyglass_block[player] == nil then
 		playerphysics.set_absolute_fov(player, 8)
-		mcl_achievements.notify_trackable("mcl:using_item", player, {stack = wielditem})
+		mcl_advancements.notify_trackable("mcl:using_item", player, {stack = wielditem})
 		if spyglass_scope[player] == nil then
 			add_scope(player)
 		end

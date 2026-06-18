@@ -296,7 +296,7 @@ function zombie_villager:do_custom (dtime)
 					local curer_obj = core.get_player_by_name(self._curer)
 					if curer_obj then
 						-- TODO: MC passes the villager AND the zombie entities - is this even possible here?
-						mcl_achievements.notify_trackable("mcl:cure_zombie_villager", curer_obj, villager)
+						mcl_advancements.notify_trackable("mcl:cure_zombie_villager", curer_obj, villager)
 					end
 				end
 				return false
