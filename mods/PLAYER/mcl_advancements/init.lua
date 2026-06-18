@@ -1,13 +1,9 @@
 mcl_advancements = {}
-local shared = {}
-
-
 
 local modpath = core.get_modpath(core.get_current_modname())
-assert(loadfile(modpath .. "/engine.lua"))(shared)
-assert(loadfile(modpath .. "/hud.lua"))(shared)
-
-shared.enable_toasts()
+dofile(modpath .. "/engine.lua")
+dofile(modpath .. "/hud.lua")
+dofile(modpath .. "/chat.lua")
 
 mcl_advancements.register_advancement("test", {
 	subscribed = {"testtrigger"},
@@ -15,6 +11,8 @@ mcl_advancements.register_advancement("test", {
 	title = "Test Advancement",
 	icon = "axolotl_bucket.png",
 	type = "task",
+	announce_to_chat = true,
+	show_toast = true,
 })
 
 mcl_advancements.register_advancement("test2", {
@@ -23,6 +21,8 @@ mcl_advancements.register_advancement("test2", {
 	title = "Lucky Advancement",
 	icon = "mcl_potions_effect_luck.png",
 	type = "challenge",
+	announce_to_chat = true,
+	show_toast = true,
 })
 
 core.register_chatcommand("at", {

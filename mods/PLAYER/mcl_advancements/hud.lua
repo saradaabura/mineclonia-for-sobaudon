@@ -1,8 +1,6 @@
-local shared = ...
-
-
 local animated_toasters = core.settings:get_bool("mcl_advancements_animated_toaster", true)
 
+local S = core.get_translator(core.get_current_modname())
 
 -- DUPLICATED IN MCL_LOCALPLAYER
 
@@ -157,12 +155,12 @@ local function show_advancement_toast(toaster, details)
 	local sound
 	local type = details.type
 	if type == "challenge" then
-		notification_title = "Challenge Complete!"
+		notification_title = core.colorize("#fc86fc", S("Challenge Complete!"))
 		sound = "awards_challenge_complete"
 	elseif type == "goal" then
-		notification_title = "Goal Reached!"
+		notification_title = core.colorize("#ffff00", S("Goal Reached!"))
 	else -- task
-		notification_title = "Advancement Made!"
+		notification_title = core.colorize("#ffff00", S("Advancement Made!"))
 	end
 	toaster:enqueue({
 		icon = details.icon,
@@ -186,6 +184,7 @@ local function ensure_toaster(player)
 end
 
 local function on_unlock(player, advancement_id, advancement_def)
+	if not advancement_def.show_toast then return end
 	if uses_csm_advancements(player) then
 		core.debug("Sending CSM adv")
 		mcl_serverplayer.send_advancement_notify(player, {
@@ -200,9 +199,7 @@ local function on_unlock(player, advancement_id, advancement_def)
 end
 
 
-function shared.enable_toasts()
-
-
+local function enable_toasts()
 	core.register_on_joinplayer(function(player)
 		ensure_toaster(player)
 	end)
@@ -219,6 +216,8 @@ function shared.enable_toasts()
 
 	mcl_advancements.register_on_unlock(on_unlock)
 end
+
+enable_toasts()
 
 core.register_chatcommand("notif", {
     privs = {
