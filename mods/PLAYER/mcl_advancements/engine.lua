@@ -1,10 +1,11 @@
 ---@class AdvancementDisplayDef
----@field show_toast? boolean default true
----@field announce_to_chat? boolean default true
 ---@field icon string required
 ---@field description string required
 ---@field title string required
 ---@field type "challenge"|"goal"|"task" default "task"
+---@field show_toast? boolean default true
+---@field announce_to_chat? boolean default true
+---@field hidden? boolean default false
 
 -- FIXME: Unfortunately, luals typing doesn't seem to be powerful enough
 -- to infer the type of on_trackable's state argument from the value of initial_state
@@ -105,6 +106,12 @@ local function check_and_populate_defaults(name, def)
 			display.announce_to_chat = true
 		elseif type(display.announce_to_chat) ~= "boolean" then
 			warn("Definition's `display.announce_to_chat` field should be an optional boolean, got type " .. type(display.announce_to_chat))
+		end
+
+		if display.hidden == nil then
+			display.hidden = false
+		elseif type(display.hidden) ~= "boolean" then
+			warn("Definition's `display.hidden` field should be an optional boolean, got type " .. type(display.hidden))
 		end
 	end
 end
