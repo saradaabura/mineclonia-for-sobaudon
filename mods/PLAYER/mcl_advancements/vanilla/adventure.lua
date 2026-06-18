@@ -257,7 +257,9 @@ mcl_advancements.register_advancement("mcl:hero_of_the_village", {
 	subscribed = {"mcl:hero_of_the_village"},
 	on_trackable = function() return true end,
 	secret = true,
-	reward_xp = 100,
+	rewards = {
+		experience = 100
+	},
 })
 
 -- TODO: Use trackables (combat)

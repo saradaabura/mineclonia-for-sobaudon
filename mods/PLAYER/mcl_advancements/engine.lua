@@ -7,6 +7,10 @@
 ---@field announce_to_chat? boolean default true
 ---@field hidden? boolean default false
 
+---@class AdvancementRewards
+---@field experience? number
+---@field func? fun(player: userdata, advancement_id: string)
+
 -- FIXME: Unfortunately, luals typing doesn't seem to be powerful enough
 -- to infer the type of on_trackable's state argument from the value of initial_state
 -- (if AdvancementDef is written as a union of stateless and stateful AdvancementDef)
@@ -23,6 +27,7 @@
 ---@field on_trackable
 ---| fun(trackable: string, context: any, state: State, player: userdata): boolean, State
 ---| fun(trackable: string, context: any, state: nil, player: userdata): boolean
+---@field rewards? AdvancementRewards
 
 ---@alias ProgressEntry {unlocked: boolean, state: any}
 
@@ -114,6 +119,20 @@ local function check_and_populate_defaults(name, def)
 			warn("Definition's `display.hidden` field should be an optional boolean, got type " .. type(display.hidden))
 		end
 	end
+
+	if def.rewards ~= nil and type(def.rewards) ~= "table" then
+		warn("Definition's `rewards` field should be an optional table, got type " .. type(def.rewards))
+	elseif def.rewards ~= nil then
+		local rewards = def.rewards
+
+		if rewards.experience and type(rewards.experience) ~= "number" then
+			warn("Definition's `rewards.experience` field should be an optional number, got type " .. type(rewards.experience))
+		end
+
+		if rewards.func and type(rewards.func) ~= "function" then
+			warn("Definition's `rewards.func` field should be an optional function, got type " .. type(rewards.func))
+		end
+	end
 end
 
 --- Register an advancement
@@ -167,7 +186,20 @@ local function load_player_progress(player)
 	all_progress[player] = progress
 end
 
+local function give_rewards(player, advancement_id, advancement_def)
+	local rewards = advancement_def.rewards
+	if not rewards then return end
+	if rewards.experience then
+		mcl_experience.throw_xp(player:get_pos(), rewards.experience)
+	end
+
+	if rewards.func then
+		rewards.func(player, advancement_id)
+	end
+end
+
 local function on_advancement_unlock(player, advancement_id, advancement_def)
+	give_rewards(player, advancement_id, advancement_def)
 	for _, callback in ipairs(registered_on_unlock) do
 		callback(player, advancement_id, advancement_def)
 	end
