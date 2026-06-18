@@ -1,9 +1,10 @@
 ---@class AdvancementDisplayDef
----@field show_toast? boolean
----@field announce_to_chat? boolean
----@field icon string
----@field title string
----@field type "challenge"|"goal"|"task"
+---@field show_toast? boolean default true
+---@field announce_to_chat? boolean default true
+---@field icon string required
+---@field description string required
+---@field title string required
+---@field type "challenge"|"goal"|"task" default "task"
 
 -- FIXME: Unfortunately, luals typing doesn't seem to be powerful enough
 -- to infer the type of on_trackable's state argument from the value of initial_state
@@ -37,23 +38,91 @@ local subscribers_by_trackable = {}
 ---@type UnlockCallback[]
 local registered_on_unlock = {}
 
+-- Check that `def` is a valid advancement definition
+-- and set any unspecified values to the defaults
+local function check_and_populate_defaults(name, def)
+	local function warn(message)
+		core.log("warning", "[mcl_advancements] Error in definition of advancement '" .. name .. "': " .. message)
+	end
+
+	-- Check the `subscribed` field
+	if type(def.subscribed) ~= "table" then
+		warn("Definition's `subscribed` field should be an array of strings, got type " .. type(def.subscribed))
+	else
+		for _, trackable in ipairs(def.subscribed) do
+			if type(trackable) ~= "string" then
+				warn("Definition's `subscribed` field should only contain strings (trackable names), got element of type " .. type(trackable))
+				break
+			end
+		end
+	end
+
+	if type(def.on_trackable) ~= "function" then
+		warn("Definition's `on_trackable` field should be a function, got type " .. type(def.on_trackable))
+	end
+
+	-- Check initial_state field
+	if def.initial_state ~= nil and not pcall(function () table.copy(def.initial_state) end) then
+		warn("Definition's `initial_state` field should be copyable with `table.copy` if it is non-nil")
+	end
+
+	if def.parent ~= nil and type(def.parent) ~= "string" then
+		-- TODO: Check for missing parents & circular refs after mods loaded
+		warn("Definition's `on_trackable` field should be a string (parent advancement name) or nil, got type " .. type(def.parent))
+	end
+
+	if type(def.display) ~= "table" then
+		warn("Definition's `display` field should be a table, got type " .. type(def.display))
+	else
+		local display = def.display
+		if type(display.title) ~= "string" then
+			warn("Definition's `display.title` field should be a string, got type " .. type(display.title))
+		end
+
+		if type(display.description) ~= "string" then
+			warn("Definition's `display.description` field should be a string, got type " .. type(display.description))
+		end
+
+		if type(display.icon) ~= "string" then
+			warn("Definition's `display.icon` field should be a texture string, got type " .. type(display.icon))
+		end
+
+		if display.type == nil then
+			display.type = "task"
+		elseif type(display.type) ~= "string" then
+			warn("Definition's `display.type` field should be \"task\", \"goal\" or \"challenge\", got type " .. type(display.type))
+		elseif display.type ~= "task" and display.type ~= "goal" and display.type ~= "challenge" then
+			warn("Definition's `display.type` field should be \"task\", \"goal\" or \"challenge\", got " .. type(display.type))
+		end
+
+		if display.show_toast == nil then
+			display.show_toast = true
+		elseif type(display.show_toast) ~= "boolean" then
+			warn("Definition's `display.show_toast` field should be an optional boolean, got type " .. type(display.show_toast))
+		end
+
+		if display.announce_to_chat == nil then
+			display.announce_to_chat = true
+		elseif type(display.announce_to_chat) ~= "boolean" then
+			warn("Definition's `display.announce_to_chat` field should be an optional boolean, got type " .. type(display.announce_to_chat))
+		end
+	end
+end
+
 --- Register an advancement
 --- For information about the advancement definition format, see API.md
 ---
 ---@param name string
 ---@param def AdvancementDef
 function mcl_advancements.register_advancement(name, def)
+	-- Add defaults
+	check_and_populate_defaults(name, def)
+
 	for _, subscribed_trackable in ipairs(def.subscribed) do
 		local subscription_table = subscribers_by_trackable[subscribed_trackable] or {}
 		table.insert(subscription_table, name)
 		subscribers_by_trackable[subscribed_trackable] = subscription_table
 	end
-
-	-- Add defaults
-	local display = def.display
-	if display.show_toast == nil then display.show_toast = true end
-	if display.announce_to_chat == nil then display.announce_to_chat = true end
-
 	registered_advancements[name] = def
 end
 
