@@ -1,17 +1,19 @@
----@generic State
----@alias OnTrackable
----| fun(trackable: string, context: any, state: State, player: userdata): boolean, State
----| fun(trackable: string, context: any, state: nil, player: userdata): boolean
-
----@class AdvancementDef
----@field subscribed string[]
----@field on_trackable OnTrackable
+---@class AdvancementDisplayDef
 ---@field show_toast? boolean
 ---@field announce_to_chat? boolean
 ---@field icon string
 ---@field title string
 ---@field type "challenge"|"goal"|"task"
+
+---@generic State
+---@class AdvancementDef
 ---@field parent string|nil
+---@field display AdvancementDisplayDef
+---@field subscribed string[]
+---@field initial_state? State
+---@field on_trackable
+---| fun(trackable: string, context: any, state: State, player: userdata): boolean, State
+---| fun(trackable: string, context: any, state: nil, player: userdata): boolean
 
 ---@alias ProgressEntry {unlocked: boolean, state: any}
 

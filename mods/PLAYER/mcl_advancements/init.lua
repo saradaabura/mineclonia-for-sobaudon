@@ -8,21 +8,25 @@ dofile(modpath .. "/chat.lua")
 mcl_advancements.register_advancement("test", {
 	subscribed = {"testtrigger"},
 	on_trackable = function() return true end,
-	title = "Test Advancement",
-	icon = "axolotl_bucket.png",
-	type = "task",
-	announce_to_chat = true,
-	show_toast = true,
+	display = {
+		title = "Test Advancement",
+		icon = "axolotl_bucket.png",
+		type = "task",
+		announce_to_chat = true,
+		show_toast = true,
+	},
 })
 
 mcl_advancements.register_advancement("test2", {
 	subscribed = {"testtrigger"},
 	on_trackable = function() return math.random(1, 10) < 2 end,
-	title = "Lucky Advancement",
-	icon = "mcl_potions_effect_luck.png",
-	type = "challenge",
-	announce_to_chat = true,
-	show_toast = true,
+	display = {
+		title = "Lucky Advancement",
+		icon = "mcl_potions_effect_luck.png",
+		type = "challenge",
+		announce_to_chat = true,
+		show_toast = true,
+	},
 })
 
 core.register_chatcommand("at", {
