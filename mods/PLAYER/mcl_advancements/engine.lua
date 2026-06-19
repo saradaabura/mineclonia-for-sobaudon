@@ -1,3 +1,5 @@
+local shared = ...
+
 ---@class AdvancementDisplayDef
 ---@field icon string required
 ---@field description string required
@@ -151,6 +153,60 @@ function mcl_advancements.register_advancement(name, def)
 	end
 	registered_advancements[name] = def
 end
+
+local function create_advancement_hierarchies()
+	local parent_by_child = {}
+	local children_by_parent = {}
+	local hierarchies = {}
+
+	local function get_children(parent)
+		local children = children_by_parent[parent]
+		if not children then
+			children = {}
+			children_by_parent[parent] = children
+		end
+		return children
+	end
+
+	-- Build a tree, with roots in `hierachies`
+	for name, def in pairs(registered_advancements) do
+		local parent = def.parent
+		if parent then
+			parent_by_child[name] = parent
+
+			get_children(parent)[name] = get_children(name)
+		else
+			hierarchies[name] = get_children(name)
+		end
+	end
+
+	for child, parent in pairs(parent_by_child) do
+		-- Check that there were no circular references
+		local ancestor = parent
+		while ancestor ~= nil do
+			if ancestor == child then
+				error("Circular reference detected while loading advancement: " .. parent)
+			end
+
+			ancestor = parent_by_child[ancestor]
+		end
+
+		-- Check that there are no undefined parents
+		-- These will show up as values in parent_by_child
+		-- which don't have a parent themselves, but
+		-- which aren't at the root level of hierarchies
+		if parent_by_child[parent] == nil and hierarchies[parent] == nil then
+			error("Undefined parent advancement: parent " .. parent .. " of advancement " .. child)
+		end
+	end
+
+	shared.advancement_hierarchies = hierarchies
+	core.debug(dump(hierarchies))
+end
+
+core.register_on_mods_loaded(function()
+	create_advancement_hierarchies()
+end)
 
 --- Register a callback to run whenever a player unlocks an advancement
 --- The callback will receive three arguments:

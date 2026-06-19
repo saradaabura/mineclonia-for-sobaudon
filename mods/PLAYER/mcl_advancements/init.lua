@@ -1,7 +1,9 @@
 mcl_advancements = {}
 
+local shared = {}
+
 local modpath = core.get_modpath(core.get_current_modname())
-dofile(modpath .. "/engine.lua")
+assert(loadfile(modpath .. "/engine.lua"))(shared)
 dofile(modpath .. "/hud.lua")
 dofile(modpath .. "/chat.lua")
 dofile(modpath .. "/default_trackables.lua")
