@@ -4,7 +4,7 @@ local shared = ...
 ---@field icon string required
 ---@field description string required
 ---@field title string required
----@field type "challenge"|"goal"|"task" default "task"
+---@field type? "challenge"|"goal"|"task" default "task"
 ---@field show_toast? boolean default true
 ---@field announce_to_chat? boolean default true
 ---@field hidden? boolean default false
