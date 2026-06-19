@@ -14,35 +14,48 @@ mcl_advancements.register_advancement("mcl:nether/root", {
 
 
 -- TODO: Make trackable (combat)
-awards.register_achievement ("mcl:nether/return_ghast_fireball", {
-	title = S ("Return to Sender"),
-	description = S ("Destroy a Ghast with a Fireball"),
-	icon = "mcl_fire_fire_charge.png",
-	type = "Advancement",
-	group = "Nether",
-	reward_xp = 50,
+mcl_advancements.register_advancement("mcl:nether/return_ghast_fireball", {
+	display = {
+		title = S ("Return to Sender"),
+		description = S ("Destroy a Ghast with a Fireball"),
+		icon = "mcl_fire_fire_charge.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end,
+	rewards = {
+		experience = 50
+	}
 })
 
 
 if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
-	awards.register_achievement ("mcl:nether/enter_bastion", {
-		title = S ("Those Were The Days"),
-		description = S ("Enter a Bastion Remnant"),
-		icon = core.inventorycube ("mcl_blackstone_top.png"),
-		type = "Advancement",
-		group = "Nether",
+	mcl_advancements.register_advancement("mcl:nether/enter_bastion", {
+		display = {
+			title = S ("Those Were The Days"),
+			description = S ("Enter a Bastion Remnant"),
+			icon = core.inventorycube ("mcl_blackstone_top.png"),
+			type = "task",
+		},
+		subscribed = {},
+		on_trackable = function() return false end,
+		-- TODO: Use trackable
 		trigger = {
 			type = "structure",
 			structure = "mcl_levelgen:bastion_remnant",
 		},
 	})
 
-	awards.register_achievement ("mcl:nether/enter_fortress", {
-		title = S ("A Terrible Fortress"),
-		description = S ("Break your way into a Nether Fortress"),
-		icon = core.inventorycube ("mcl_nether_nether_brick.png"),
-		type = "Advancement",
-		group = "Nether",
+	mcl_advancements.register_advancement("mcl:nether/enter_fortress", {
+		display = {
+			title = S ("A Terrible Fortress"),
+			description = S ("Break your way into a Nether Fortress"),
+			icon = core.inventorycube ("mcl_nether_nether_brick.png"),
+			type = "task",
+		},
+		subscribed = {},
+		on_trackable = function() return false end,
+		-- TODO: Use trackable
 		trigger = {
 			type = "structure",
 			structure = "mcl_levelgen:nether_fortress",
@@ -154,12 +167,15 @@ mcl_advancements.register_advancement("mcl:nether/blaze_rod", {
 })
 
 -- TODO: Use trackables
-awards.register_achievement("mcl:nether/charge_respawn_anchor", {
-	title = S('Not Quite "Nine" Lives'),
-	description = S("Charge a Respawn Anchor to the maximum."),
-	icon = "respawn_anchor_side4.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:nether/charge_respawn_anchor", {
+	display = {
+		title = S('Not Quite "Nine" Lives'),
+		description = S("Charge a Respawn Anchor to the maximum."),
+		icon = "respawn_anchor_side4.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end
 })
 
 -- TODO: Feels Like Home

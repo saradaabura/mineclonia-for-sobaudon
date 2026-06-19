@@ -166,10 +166,11 @@ function dragon:restore_portal ()
 	end
 
 	-- Free The End Advancement
+	-- TODO: unhardcode (use trackables)
 	local self_pos = self.object:get_pos ()
-	for players in core.objects_inside_radius (self_pos, 64) do
-		if players:is_player () then
-			awards.unlock (players:get_player_name (), "mcl:freeTheEnd")
+	for object in core.objects_inside_radius (self_pos, 64) do
+		if object:is_player() then
+			mcl_advancements.force_unlock(object, "mcl:end/kill_dragon")
 		end
 	end
 end

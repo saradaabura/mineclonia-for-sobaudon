@@ -186,8 +186,8 @@ function ghast:on_die (pos, mcl_reason)
 		if luaentity and luaentity.name == "mobs_mc:fireball" then
 			local source = mcl_reason.source
 			if source and source:is_player () then
-				awards.unlock (source:get_player_name (),
-					       "mcl:return_to_sender")
+				-- TODO: unhardcode (use trackables)
+				mcl_advancements.force_unlock(source, "mcl:nether/return_ghast_fireball")
 			end
 		end
 	end

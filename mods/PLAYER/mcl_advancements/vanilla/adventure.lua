@@ -16,23 +16,29 @@ mcl_advancements.register_advancement("mcl:adventure/root", {
 -- TODO: Heart Transplanter (requires feature)
 
 -- TODO: Use trackables, should trigger upon kill (maybe it does)
-awards.register_achievement("mcl:adventure/kill_raid_captain", {
-	title = S("Voluntary Exile"),
-	description = S("Kill a raid captain. Maybe consider staying away from the local villages for the time being..."),
-	icon = "mcl_potions_effect_bad_omen.png",
-	type = "Advancement",
-	group = "Adventure",
-	secret = true,
+mcl_advancements.register_advancement("mcl:adventure/kill_raid_captain", {
+	display = {
+		title = S("Voluntary Exile"),
+		description = S("Kill a raid captain. Maybe consider staying away from the local villages for the time being..."),
+		icon = "mcl_potions_effect_bad_omen.png",
+		type = "task",
+		hidden = true
+	},
+	subscribed = {},
+	on_trackable = function() return false end
 })
 
 -- TODO: Use trackables
 -- Triggered in mcl_compass
-awards.register_achievement("mcl:adventure/use_lodestone", {
-	title = S("Country Lode, Take Me Home"),
-	description = S("Use a compass on a Lodestone."),
-	icon = "lodestone_side4.png",
-	type = "Advancement",
-	group = "Nether",
+mcl_advancements.register_advancement("mcl:adventure/use_lodestone", {
+	display = {
+		title = S("Country Lode, Take Me Home"),
+		description = S("Use a compass on a Lodestone."),
+		icon = "lodestone_side4.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end
 })
 
 -- Checks if the player is looking at an entity with the name `entity_name`
@@ -274,13 +280,16 @@ mcl_advancements.register_advancement("mcl:adventure/hero_of_the_village", {
 })
 
 -- TODO: Use trackables (combat)
-awards.register_achievement ("mcl:adventure/throw_trident", {
-	title = S ("A Throwaway Joke"),
-	description = S ([[Throw a Trident at something.
-Note: Throwing away your only weapon is not a good idea.]]),
-	icon = "mcl_tridents_trident_item.png",
-	type = "Advancement",
-	group = "Overworld",
+mcl_advancements.register_advancement("mcl:adventure/throw_trident", {
+	display = {
+		title = S ("A Throwaway Joke"),
+		description = S ([[Throw a Trident at something.
+	Note: Throwing away your only weapon is not a good idea.]]),
+		icon = "mcl_tridents_trident_item.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end
 })
 
 -- TODO: It Spreads (combat)
@@ -425,45 +434,60 @@ mcl_advancements.register_advancement("mcl:adventure/all_overworld_biomes", {
 -- TODO: Light as a Rabbit (requires bugfix of leather boots not preventing powdered snow sinking)
 
 -- TODO: Use trackables
-awards.register_achievement ("mcl:adventure/strike_villager_with_lightning", {
-	title = S ("Very Very Frightening"),
-	description = S ([[Strike a Villager with lightning.]]),
-	icon = "mcl_tridents_trident_item.png",
-	type = "Advancement",
-	group = "Overworld",
+mcl_advancements.register_advancement("mcl:adventure/strike_villager_with_lightning", {
+	display = {
+		title = S ("Very Very Frightening"),
+		description = S ([[Strike a Villager with lightning.]]),
+		icon = "mcl_tridents_trident_item.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end
 })
 
 -- TODO: Use trackables
 -- TODO: Should only be skeleton
 -- Triggered in mobs_mc/skeleton+stray.lua
-awards.register_achievement("mcl:adventure/snipe_skeleton", {
-	title = S("Sniper Duel"),
-	-- TODO: The range should be 50, not 20. Nerfed because of reduced bow range
-	description = S("Kill a skeleton, wither skeleton or stray by bow and arrow from a distance of at least 20 meters."),
-	icon = "mcl_bows_bow.png",
-	type = "Challenge",
-	group = "Adventure",
-	reward_xp = 50,
+mcl_advancements.register_advancement("mcl:adventure/snipe_skeleton", {
+	display = {
+		title = S("Sniper Duel"),
+		-- TODO: The range should be 50, not 20. Nerfed because of reduced bow range
+		description = S("Kill a skeleton, wither skeleton or stray by bow and arrow from a distance of at least 20 meters."),
+		icon = "mcl_bows_bow.png",
+		type = "challenge",
+	},
+	subscribed = {},
+	on_trackable = function() return false end,
+	rewards = {
+		experience = 50
+	}
 })
 
 -- TODO: Use trackables
-awards.register_achievement("mcl:adventure/bullseye", {
-	title = S("Bullseye"),
-	description = S("Hit the bullseye of a target block from at least 30 blocks away."),
-	icon = "mcl_target_target_side.png",
-	type = "Advancement",
-	group = "Overworld"
+mcl_advancements.register_advancement("mcl:adventure/bullseye", {
+	display = {
+		title = S("Bullseye"),
+		description = S("Hit the bullseye of a target block from at least 30 blocks away."),
+		icon = "mcl_target_target_side.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end
 })
 
 -- TODO: Isn't It Scute (requires feature)
 
 if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
-	awards.register_achievement ("mcl:adventure/enter_trial_chamber", {
-		title = S ("Mineclonia: Trial(s) edition"),
-		description = S ("Step foot in a Trial Chamber"),
-		icon = core.inventorycube ("mcl_vaults_vault_bottom.png"),
-		type = "Advancement",
-		group = "Adventure",
+	mcl_advancements.register_advancement("mcl:adventure/enter_trial_chamber", {
+		display = {
+			title = S("Mineclonia: Trial(s) edition"),
+			description = S("Step foot in a Trial Chamber"),
+			icon = core.inventorycube("mcl_vaults_vault_bottom.png"),
+			type = "task",
+		},
+		subscribed = {},
+		on_trackable = function() return false end,
+		-- TODO: Use trackable
 		trigger = {
 			type = "structure",
 			structure = "mcl_levelgen:trial_chambers",

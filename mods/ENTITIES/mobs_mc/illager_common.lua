@@ -165,8 +165,8 @@ function patrolling_mob:on_die (pos, mcl_reason)
 	if self._raidcaptain
 		and mcl_reason
 		and mcl_reason.type == "player" then
-		local playername = mcl_reason.source:get_player_name ()
-		awards.unlock (playername, "mcl:voluntary_exile")
+		-- TODO: unhardcode (use trackables)
+		mcl_advancements.force_unlock(mcl_reason.source, "mcl:adventure/kill_raid_captain")
 	end
 
 	-- TODO

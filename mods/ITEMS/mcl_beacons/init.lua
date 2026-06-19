@@ -389,10 +389,10 @@ local function apply_beacon_formspec (pos, _, fields, sender)
 			end
 		end
 		if successful then
+			mcl_advancements.force_unlock(sender, "mcl:nether/construct_beacon")
 			if power_level == 4 then
-				awards.unlock(sender_name, "mcl:maxed_beacon")
+				mcl_advancements.force_unlock(sender, "mcl:nether/construct_full_beacon")
 			end
-			awards.unlock(sender_name, "mcl:beacon")
 
 			if apply_cost then
 				input:take_item ()

@@ -15,12 +15,15 @@ mcl_advancements.register_advancement("mcl:end/root", {
 })
 
 -- TODO: Use trackables (combat)
-awards.register_achievement("mcl:end/kill_dragon", {
-	title = S("Free the End"),
-	description = S("Kill the ender dragon. Good Luck!"),
-	icon = "(spawn_egg.png^[multiply:#252525)^(spawn_egg_overlay.png^[multiply:#b313c9)", -- TODO: Dragon Head Icon
-	type = "Advancement",
-	group = "End",
+mcl_advancements.register_advancement("mcl:end/kill_dragon", {
+	display = {
+		title = S("Free the End"),
+		description = S("Kill the ender dragon. Good Luck!"),
+		icon = "(spawn_egg.png^[multiply:#252525)^(spawn_egg_overlay.png^[multiply:#b313c9)", -- TODO: Dragon Head Icon
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end
 })
 
 mcl_advancements.register_advancement("mcl:end/dragon_egg", {
@@ -59,12 +62,16 @@ mcl_advancements.register_advancement("mcl:end/respawn_dragon", {
 })
 
 if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
-	awards.register_achievement ("mcl:end/enter_end_city", {
-		title = S ("The City at the End of the Game"),
-		description = S ("Go on in, what could happen?"),
-		icon = core.inventorycube ("mcl_end_purpur_block.png"),
-		type = "Advancement",
-		group = "End",
+	mcl_advancements.register_advancement("mcl:end/enter_end_city", {
+		display = {
+			title = S ("The City at the End of the Game"),
+			description = S ("Go on in, what could happen?"),
+			icon = core.inventorycube ("mcl_end_purpur_block.png"),
+			type = "task",
+		},
+		subscribed = {},
+		on_trackable = function() return false end,
+		-- TODO: Use trackable
 		trigger = {
 			type = "structure",
 			structure = "mcl_end:end_city",

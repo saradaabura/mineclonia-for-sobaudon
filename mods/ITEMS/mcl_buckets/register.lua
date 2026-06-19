@@ -14,7 +14,8 @@ mcl_buckets.register_liquid({
 	source_take = {"mcl_core:lava_source", "mcl_nether:nether_lava_source"},
 	on_take = function(user)
 		if user and user:is_player() then
-			awards.unlock(user:get_player_name(), "mcl:hotStuff")
+			-- TODO: unhardcode
+			mcl_advancements.force_unlock(user, "mcl:story/lava_bucket")
 		end
 	end,
 	bucketname = "mcl_buckets:bucket_lava",

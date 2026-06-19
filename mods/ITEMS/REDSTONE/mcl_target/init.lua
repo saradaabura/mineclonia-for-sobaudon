@@ -35,7 +35,8 @@ local function check_achievement(pos, arrow, signal)
 	local rel = vector.subtract(shooter_pos, pos)
 	local dist = calculate_dist(rel.x, rel.z)
 	if math.floor(dist) >= ACHIEVEMENT_DISTANCE then
-		awards.unlock(shooter:get_player_name(), "mcl:bullseye")
+		-- TODO: unhardcode (use trackables)
+		mcl_advancements.force_unlock(shooter, "mcl:adventure/bullseye")
 	end
 end
 

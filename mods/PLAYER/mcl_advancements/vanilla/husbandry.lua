@@ -79,12 +79,15 @@ mcl_advancements.register_advancement("mcl:husbandry/eat_all_foods", {
 
 -- TODO: Use trackables
 -- Triggered in mcl_beehives
-awards.register_achievement("mcl:husbandry/safely_collect_honey", {
-	title = S("Bee Our Guest"),
-	description = S("Use a campfire to collect a bottle of honey from a beehive without aggrivating the bees inside."),
-	icon = "mcl_honey_honey_bottle.png",
-	type = "Advancement",
-	group = "Husbandry",
+mcl_advancements.register_advancement("mcl:husbandry/safely_collect_honey", {
+	display = {
+		title = S("Bee Our Guest"),
+		description = S("Use a campfire to collect a bottle of honey from a beehive without aggrivating the bees inside."),
+		icon = "mcl_honey_honey_bottle.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end
 })
 
 mcl_advancements.register_advancement("mcl:husbandry/silk_touch_nest", {
@@ -162,17 +165,30 @@ mcl_advancements.register_advancement("mcl:husbandry/tame_all_wolves", {
 	end
 })
 
--- TODO: Glow and Behold (item used on node)
-
+-- TODO: Use trackables
+-- TODO: Should trigger when glow ink sac used on sign
+mcl_advancements.register_advancement("mcl:husbandry/make_sign_glow", {
+	display = {
+		title = S("Glow and Behold!"),
+		description = S("Craft a glow item frame."),
+		icon = "mcl_itemframes_glow_item_frame.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end
+})
 
 -- TODO: Use trackables
 -- Triggered in mcl_fishing
-awards.register_achievement("mcl:husbandry/reel_in_fish", {
-	title = S("Fishy Business"),
-	description = S("Catch a fish.\nHint: Catch a fish, salmon, clownfish, or pufferfish."),
-	icon = "mcl_fishing_fishing_rod.png",
-	type = "Advancement",
-	group = "Husbandry",
+mcl_advancements.register_advancement("mcl:husbandry/reel_in_fish", {
+	display = {
+		title = S("Fishy Business"),
+		description = S("Catch a fish.\nHint: Catch a fish, salmon, clownfish, or pufferfish."),
+		icon = "mcl_fishing_fishing_rod.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end
 })
 
 -- TODO: Bukkit Bukkit (requires feature)
@@ -192,21 +208,27 @@ awards.register_achievement("mcl:husbandry/reel_in_fish", {
 -- TODO Add new triggers for using the crafting table
 -- to allow multiple targets for a single trigger.
 -- Allow adding secondary crafting triggers here.
-awards.register_achievement("mcl:husbandry/wax_on", {
-	title = S("Wax On"),
-	description = S("Apply honeycomb to a copper block to protect it from the elements."),
-	icon = "mcl_honey_honeycomb.png",
-	type = "Advancement",
-	group = "Husbandry",
+mcl_advancements.register_advancement("mcl:husbandry/wax_on", {
+	display = {
+		title = S("Wax On"),
+		description = S("Apply honeycomb to a copper block to protect it from the elements."),
+		icon = "mcl_honey_honeycomb.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end
 })
 
 -- TODO: Use trackables (item used on node)
-awards.register_achievement("mcl:husbandry/wax_off", {
-	title = S("Wax Off"),
-	description = S("Scrape wax off of a copper block."),
-	icon = "default_tool_stoneaxe.png",
-	type = "Advancement",
-	group = "Husbandry",
+mcl_advancements.register_advancement("mcl:husbandry/wax_off", {
+	display = {
+		title = S("Wax Off"),
+		description = S("Scrape wax off of a copper block."),
+		icon = "default_tool_stoneaxe.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end
 })
 
 local fish_list = {

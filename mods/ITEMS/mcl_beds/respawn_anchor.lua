@@ -27,7 +27,7 @@ local function rightclick(pos, node, clicker, itemstack)
 		core.chat_send_player(player_name, S("New respawn position set!"))
 		mcl_spawn.set_spawn_pos(clicker, pos, nil)
 		if charge_level == 4 then
-			awards.unlock(player_name, "mcl:notQuiteNineLives")
+			mcl_advancements.force_unlock(clicker, "mcl:nether/charge_respawn_anchor")
 		end
 	end
 	-- returning the old itemstack here would result in it still being in hand *after* death

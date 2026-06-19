@@ -31,17 +31,22 @@ mcl_advancements.register_advancement("mcl:story/cobble", {
 })
 
 
-awards.register_achievement("mcl:story/stone_pickaxe", {
-	title = S("Getting an Upgrade"),
-	description = S("Craft a stone pickaxe using sticks and cobblestone."),
-	icon = "default_tool_stonepick.png",
+mcl_advancements.register_advancement("mcl:story/stone_pickaxe", {
+	display = {
+		title = S("Getting an Upgrade"),
+		description = S("Craft a stone pickaxe using sticks and cobblestone."),
+		icon = "default_tool_stonepick.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end,
+	-- TODO: Use trackable
+	-- TODO: should be obtain item not craft
 	trigger = {
 		type = "craft",
 		item = "mcl_tools:pick_stone",
 		target = 1
 	},
-	type = "Advancement",
-	group = "Overworld",
 })
 
 mcl_advancements.register_advancement("mcl:story/iron_ingot", {
@@ -119,17 +124,22 @@ mcl_advancements.register_advancement("mcl:story/lava_bucket", {
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_buckets:bucket_lava" end,
 })
 
-awards.register_achievement("mcl:story/iron_pickaxe", {
-	title = S("Isn't It Iron Pick"),
-	description = S("Craft a iron pickaxe using sticks and iron."),
-	icon = "default_tool_steelpick.png",
+mcl_advancements.register_advancement("mcl:story/iron_pickaxe", {
+	display = {
+		title = S("Isn't It Iron Pick"),
+		description = S("Craft a iron pickaxe using sticks and iron."),
+		icon = "default_tool_steelpick.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end,
+	-- TODO: Use trackable
+	-- TODO: should be obtain item not craft
 	trigger = {
 		type = "craft",
 		item = "mcl_tools:pick_iron",
 		target = 1
 	},
-	type = "Advancement",
-	group = "Overworld",
 })
 
 -- TODO: Not Today, Thank You
@@ -203,12 +213,16 @@ mcl_advancements.register_advancement("mcl:story/cure_zombie_villager", {
 })
 
 if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
-	awards.register_achievement ("mcl:story/enter_stronghold", {
-		title = S ("Eye Spy"),
-		description = S ("Follow an Eye of Ender"),
-		icon = "mcl_end_ender_eye.png",
-		type = "Advancement",
-		group = "Overworld",
+	mcl_advancements.register_advancement("mcl:story/enter_stronghold", {
+		display = {
+			title = S ("Eye Spy"),
+			description = S ("Follow an Eye of Ender"),
+			icon = "mcl_end_ender_eye.png",
+			type = "task",
+		},
+		subscribed = {},
+		on_trackable = function() return false end,
+		-- TODO: Use trackable
 		trigger = {
 			type = "structure",
 			structure = "mcl_levelgen:stronghold",

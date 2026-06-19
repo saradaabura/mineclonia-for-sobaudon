@@ -252,7 +252,9 @@ function skeleton:on_die (pos, mcl_reason)
 		local source = mcl_reason.source
 		if source:is_player ()
 			and vector.distance (pos, source:get_pos ()) > 20 then
-			awards.unlock(source:get_player_name (), "mcl:snipeSkeleton")
+			-- TODO: should only work for skeletons
+			-- TODO: unhardcode (use trackables)
+			mcl_advancements.force_unlock(source, "mcl:adventure/snipe_skeleton")
 		end
 	end
 end

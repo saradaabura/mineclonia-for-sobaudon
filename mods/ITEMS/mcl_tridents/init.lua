@@ -423,7 +423,10 @@ function trident_entity:on_step (dtime, moveresult)
 			end
 			if mcl_util.deal_damage (object, damage, mcl_reason) then
 				if mcl_reason.source:is_player () then
-					awards.unlock (self._shooter, "mcl:a_throwaway_joke");
+					local shooter = core.get_player_by_name(self._shooter)
+					if shooter then
+						mcl_advancements.force_unlock(self._shooter, "mcl:adventure/throw_trident")
+					end
 				end
 				-- Utilize different methods of applying knockback for consistency.
 				if entity and entity.is_mob then
@@ -444,7 +447,10 @@ function trident_entity:on_step (dtime, moveresult)
 				mcl_lightning.strike (vector.offset (object_pos, 0, 1, 0), true)
 				if object_type == "mobs_mc:villager"
 					and mcl_reason.source:is_player () then
-					awards.unlock (self._shooter, "mcl:very_very_frightening")
+					local shooter = core.get_player_by_name(self._shooter)
+					if shooter then
+						mcl_advancements.force_unlock(shooter, "mcl:adventure/strike_villager_with_lightning")
+					end
 				end
 				core.sound_play("mcl_tridents_channeling", {
 					pos = object_pos, gain = 1,

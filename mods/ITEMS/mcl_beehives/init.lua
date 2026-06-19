@@ -34,7 +34,7 @@ local honey_harvest = function(pos, node, player, itemstack)
 					itemstack:take_item()
 				end
 				if campfire[1] then
-					awards.unlock(player:get_player_name(), "mcl:bee_our_guest")
+					mcl_advancements.force_unlock(player, "mcl:husbandry/safely_harvest_honey")
 				end
 			end
 		else --Must be shears

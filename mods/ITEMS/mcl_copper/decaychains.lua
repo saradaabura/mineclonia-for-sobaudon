@@ -152,7 +152,8 @@ local function register_unpreserve(nodename,od,def)
 	end
 	nd[def.unpreserve_callback]  = function(itemstack, clicker, pointed_thing)
 		if pointed_thing then
-			awards.unlock(clicker:get_player_name(), "mcl:wax_off")
+			-- TODO: unhardcode (use trackables)
+			mcl_advancements.force_unlock(clicker, "mcl:wax_off")
 			return unpreserve(itemstack, clicker, pointed_thing)
 		end
 		return itemstack
@@ -243,7 +244,8 @@ local function register_preserve(nodename,def,chaindef)
 							itemstack:take_item()
 						end
 					end
-					awards.unlock(placer:get_player_name(), "mcl:wax_on")
+					-- TODO: unhardcode (use trackables)
+					mcl_advancements.force_unlock(placer, "mcl:wax_on")
 				end
 			else
 				local rc = mcl_util.call_on_rightclick(itemstack, placer, pointed_thing)
