@@ -4,6 +4,7 @@ local modpath = core.get_modpath(core.get_current_modname())
 dofile(modpath .. "/engine.lua")
 dofile(modpath .. "/hud.lua")
 dofile(modpath .. "/chat.lua")
+dofile(modpath .. "/gui.lua")
 dofile(modpath .. "/default_trackables.lua")
 dofile(modpath .. "/vanilla/init.lua")
 
