@@ -1,7 +1,7 @@
 local S = core.get_translator(core.get_current_modname())
 
 -- TODO: Don't pop up on screen
-mcl_advancements.register_advancement("mcl:husbandry", {
+mcl_advancements.register_advancement("mcl:husbandry/root", {
 	display = {
 		title = S("Husbandry"),
 		-- TODO: Description etc
@@ -56,7 +56,7 @@ local balanced_diet_foods = {
 	"mcl_lush_caves:glow_berry",
 }
 
-mcl_advancements.register_advancement("mcl:eatAllFoods", {
+mcl_advancements.register_advancement("mcl:husbandry/eat_all_foods", {
 	display = {
 		title = S("A Balanced Diet"),
 		-- TODO: Description etc
@@ -79,7 +79,7 @@ mcl_advancements.register_advancement("mcl:eatAllFoods", {
 
 -- TODO: Use trackables
 -- Triggered in mcl_beehives
-awards.register_achievement("mcl:bee_our_guest", {
+awards.register_achievement("mcl:husbandry/safely_collect_honey", {
 	title = S("Bee Our Guest"),
 	description = S("Use a campfire to collect a bottle of honey from a beehive without aggrivating the bees inside."),
 	icon = "mcl_honey_honey_bottle.png",
@@ -87,7 +87,7 @@ awards.register_achievement("mcl:bee_our_guest", {
 	group = "Husbandry",
 })
 
-mcl_advancements.register_advancement("mcl:total_beelocation", {
+mcl_advancements.register_advancement("mcl:husbandry/silk_touch_nest", {
 	display = {
 		title = S("Total Beelocation"),
 		description = S("Move a bee nest, with 3 bees inside, using a silk touch enchanted tool."),
@@ -114,7 +114,7 @@ mcl_advancements.register_advancement("mcl:total_beelocation", {
 
 -- TODO: Should only trigger on specific animals
 -- TODO: Update all the images and descriptions
-mcl_advancements.register_advancement("mcl:tameAnimal", {
+mcl_advancements.register_advancement("mcl:husbandry/tame_animal", {
 	display = {
 		title		= S("Best Friends Forever"),
 		description	= S("Tame an animal using food"),
@@ -127,7 +127,7 @@ mcl_advancements.register_advancement("mcl:tameAnimal", {
 	end
 })
 
-mcl_advancements.register_advancement("mcl:tameAllCats", {
+mcl_advancements.register_advancement("mcl:husbandry/tame_all_cats", {
 	display = {
 		title		= S("A Complete Catalogue"),
 		description	= S("Tame all Cat variants"),
@@ -145,7 +145,7 @@ mcl_advancements.register_advancement("mcl:tameAllCats", {
 })
 
 -- TODO: icon
-mcl_advancements.register_advancement("mcl:tameAllWolves", {
+mcl_advancements.register_advancement("mcl:husbandry/tame_all_wolves", {
 	display = {
 		title		= S("The Whole Pack"),
 		description	= S("Tame all Wolf variants"),
@@ -167,7 +167,7 @@ mcl_advancements.register_advancement("mcl:tameAllWolves", {
 
 -- TODO: Use trackables
 -- Triggered in mcl_fishing
-awards.register_achievement("mcl:fishyBusiness", {
+awards.register_achievement("mcl:husbandry/reel_in_fish", {
 	title = S("Fishy Business"),
 	description = S("Catch a fish.\nHint: Catch a fish, salmon, clownfish, or pufferfish."),
 	icon = "mcl_fishing_fishing_rod.png",
@@ -192,7 +192,7 @@ awards.register_achievement("mcl:fishyBusiness", {
 -- TODO Add new triggers for using the crafting table
 -- to allow multiple targets for a single trigger.
 -- Allow adding secondary crafting triggers here.
-awards.register_achievement("mcl:wax_on", {
+awards.register_achievement("mcl:husbandry/wax_on", {
 	title = S("Wax On"),
 	description = S("Apply honeycomb to a copper block to protect it from the elements."),
 	icon = "mcl_honey_honeycomb.png",
@@ -201,7 +201,7 @@ awards.register_achievement("mcl:wax_on", {
 })
 
 -- TODO: Use trackables (item used on node)
-awards.register_achievement("mcl:wax_off", {
+awards.register_achievement("mcl:husbandry/wax_off", {
 	title = S("Wax Off"),
 	description = S("Scrape wax off of a copper block."),
 	icon = "default_tool_stoneaxe.png",
@@ -215,7 +215,7 @@ local fish_list = {
 	"pufferfish",
 	"tropical_fish"
 }
-mcl_advancements.register_advancement("mcl:tacticalFishing", {
+mcl_advancements.register_advancement("mcl:husbandry/catch_fish_in_bucket", {
 	display = {
 		title = S("Tactical Fishing"),
 		description = S("Catch a fish... without a fishing rod!"),
@@ -230,7 +230,7 @@ mcl_advancements.register_advancement("mcl:tacticalFishing", {
 	end
 })
 
-mcl_advancements.register_advancement("mcl:seriousDedication", {
+mcl_advancements.register_advancement("mcl:husbandry/netherite_hoe", {
 	display = {
 		title = S("Serious Dedication"),
 		description = S("Use a Netherite Ingot to upgrade a hoe, and then completely reevaluate your life choices."),
@@ -244,7 +244,7 @@ mcl_advancements.register_advancement("mcl:seriousDedication", {
 	end
 })
 
-mcl_advancements.register_advancement("mcl:cutestPredator", {
+mcl_advancements.register_advancement("mcl:husbandry/catch_axolotl_in_bucket", {
 	display = {
 		title = S("The Cutest Predator"),
 		description = S("Catch an Axolotl with a bucket!"),

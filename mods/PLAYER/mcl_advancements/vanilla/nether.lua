@@ -1,7 +1,7 @@
 local S = core.get_translator(core.get_current_modname())
 
 -- TODO: Don't pop up on screen
-mcl_advancements.register_advancement("mcl:theNether", {
+mcl_advancements.register_advancement("mcl:nether/root", {
 	display = {
 		title = S("The Nether"),
 		description = S("Bring summer clothes.\nHint: Enter the Nether."),
@@ -14,7 +14,7 @@ mcl_advancements.register_advancement("mcl:theNether", {
 
 
 -- TODO: Make trackable (combat)
-awards.register_achievement ("mcl:return_to_sender", {
+awards.register_achievement ("mcl:nether/return_ghast_fireball", {
 	title = S ("Return to Sender"),
 	description = S ("Destroy a Ghast with a Fireball"),
 	icon = "mcl_fire_fire_charge.png",
@@ -25,7 +25,7 @@ awards.register_achievement ("mcl:return_to_sender", {
 
 
 if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
-	awards.register_achievement ("mcl:those_were_the_days", {
+	awards.register_achievement ("mcl:nether/enter_bastion", {
 		title = S ("Those Were The Days"),
 		description = S ("Enter a Bastion Remnant"),
 		icon = core.inventorycube ("mcl_blackstone_top.png"),
@@ -37,7 +37,7 @@ if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
 		},
 	})
 
-	awards.register_achievement ("mcl:a_terrible_fortress", {
+	awards.register_achievement ("mcl:nether/enter_fortress", {
 		title = S ("A Terrible Fortress"),
 		description = S ("Break your way into a Nether Fortress"),
 		icon = core.inventorycube ("mcl_nether_nether_brick.png"),
@@ -51,7 +51,7 @@ if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
 end
 
 
-mcl_advancements.register_advancement("mcl:hiddenInTheDepths", {
+mcl_advancements.register_advancement("mcl:nether/ancient_debris", {
 	display = {
 		title = S("Hidden in the Depths"),
 		description = S("Pick up an Ancient Debris from the floor."),
@@ -64,7 +64,7 @@ mcl_advancements.register_advancement("mcl:hiddenInTheDepths", {
 
 -- TODO: Subspace bubble
 
-mcl_advancements.register_advancement("mcl:whosCuttingOnions", {
+mcl_advancements.register_advancement("mcl:nether/crying_obsidian", {
 	display = {
 		title = S("Who is Cutting Onions?"),
 		description = S("Pick up a crying obsidian from the floor."),
@@ -83,7 +83,7 @@ mcl_advancements.register_advancement("mcl:whosCuttingOnions", {
 
 -- TODO: War Pigs
 
-mcl_advancements.register_advancement("mcl:fullNetheriteArmor", {
+mcl_advancements.register_advancement("mcl:nether/full_netherite_armor", {
 	display = {
 		title = S("Cover Me in Debris"),
 		-- TODO: Description
@@ -130,7 +130,7 @@ mcl_advancements.register_advancement("mcl:fullNetheriteArmor", {
 	end
 })
 
-mcl_advancements.register_advancement("mcl:obtainWitherSkull", {
+mcl_advancements.register_advancement("mcl:nether/wither_skeleton_skull", {
 	display = {
 		title = S("Spooky Scary Skeleton"),
 		-- TODO: Description, icon, type
@@ -142,7 +142,7 @@ mcl_advancements.register_advancement("mcl:obtainWitherSkull", {
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_heads:wither_skeleton" end
 })
 
-mcl_advancements.register_advancement("mcl:blazeRod", {
+mcl_advancements.register_advancement("mcl:nether/blaze_rod", {
 	display = {
 		title = S("Into Fire"),
 		description = S("Pick up a blaze rod from the floor."),
@@ -154,7 +154,7 @@ mcl_advancements.register_advancement("mcl:blazeRod", {
 })
 
 -- TODO: Use trackables
-awards.register_achievement("mcl:notQuiteNineLives", {
+awards.register_achievement("mcl:nether/charge_respawn_anchor", {
 	title = S('Not Quite "Nine" Lives'),
 	description = S("Charge a Respawn Anchor to the maximum."),
 	icon = "respawn_anchor_side4.png",
@@ -184,7 +184,7 @@ core.register_on_mods_loaded(function()
 end)
 
 
-mcl_advancements.register_advancement("mcl:allNetherBiomes", {
+mcl_advancements.register_advancement("mcl:nether/all_nether_biomes", {
 	display = {
 		title = S("Hot Tourist Destinations"),
 		-- TODO: Description, icon etc
@@ -209,7 +209,7 @@ mcl_advancements.register_advancement("mcl:allNetherBiomes", {
 
 })
 
-mcl_advancements.register_advancement("mcl:witheringHeights", {
+mcl_advancements.register_advancement("mcl:nether/summon_wither", {
 	display = {
 		title = S("Withering Heights"),
 		description = S("Summon the wither from the dead."),
@@ -220,7 +220,7 @@ mcl_advancements.register_advancement("mcl:witheringHeights", {
 	on_trackable = function (_, entity) return entity.name == "mobs_mc:wither" end
 })
 
-mcl_advancements.register_advancement("mcl:localBrewery", {
+mcl_advancements.register_advancement("mcl:nether/use_brewing_stand", {
 	display = {
 		title = S("Local Brewery"),
 		-- TODO: Description
@@ -236,7 +236,7 @@ mcl_advancements.register_advancement("mcl:localBrewery", {
 	end
 })
 
-mcl_advancements.register_advancement("mcl:beacon", {
+mcl_advancements.register_advancement("mcl:nether/construct_beacon", {
 	display = {
 		title = S("Bring Home the Beacon"),
 		description = S("Use a beacon."),
@@ -249,7 +249,7 @@ mcl_advancements.register_advancement("mcl:beacon", {
 	end
 })
 
-mcl_advancements.register_advancement("mcl:maxed_beacon", {
+mcl_advancements.register_advancement("mcl:nether/construct_full_beacon", {
 	display = {
 		title = S("Beaconator"),
 		description = S("Use a fully powered beacon."),
@@ -280,7 +280,7 @@ local required_potion_effects = {
 	"wind_charged"
 }
 
-mcl_advancements.register_advancement("mcl:allPotionEffects", {
+mcl_advancements.register_advancement("mcl:nether/all_potions", {
 	display = {
 		title = S("A Furious Cocktail"),
 		-- TODO: Description etc
@@ -333,7 +333,7 @@ local required_all_effects = {
 	"withering",
 }
 
-mcl_advancements.register_advancement("mcl:allEffects", {
+mcl_advancements.register_advancement("mcl:nether/all_effects", {
 	display = {
 		title = S("How Did We Get Here?"),
 		-- TODO: Description etc

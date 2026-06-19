@@ -1,11 +1,22 @@
 local S = core.get_translator(core.get_current_modname())
 
--- TODO: Root Adventure advancement
+mcl_advancements.register_advancement("mcl:adventure/root", {
+	display = {
+		-- TODO: desc etc.
+		title = S("Adventure"),
+		description = S("Adventure, exploration and combat"),
+		icon = "default_tool_steelsword.png",
+		type = "task",
+	},
+	subscribed = {"mcl:kill_entity", "mcl:player_is_killed"},
+	on_trackable = function () return true end
+})
+
 
 -- TODO: Heart Transplanter (requires feature)
 
 -- TODO: Use trackables, should trigger upon kill (maybe it does)
-awards.register_achievement("mcl:voluntary_exile", {
+awards.register_achievement("mcl:adventure/kill_raid_captain", {
 	title = S("Voluntary Exile"),
 	description = S("Kill a raid captain. Maybe consider staying away from the local villages for the time being..."),
 	icon = "mcl_potions_effect_bad_omen.png",
@@ -16,7 +27,7 @@ awards.register_achievement("mcl:voluntary_exile", {
 
 -- TODO: Use trackables
 -- Triggered in mcl_compass
-awards.register_achievement("mcl:countryLode", {
+awards.register_achievement("mcl:adventure/use_lodestone", {
 	title = S("Country Lode, Take Me Home"),
 	description = S("Use a compass on a Lodestone."),
 	icon = "lodestone_side4.png",
@@ -37,7 +48,7 @@ local function is_looking_at_entity(player, entity_name)
 	end
 end
 
-mcl_advancements.register_advancement("mcl:spyglass_at_parrot", {
+mcl_advancements.register_advancement("mcl:adventure/spyglass_at_parrot", {
 	display = {
 		title = S("Is It a Bird?"),
 		-- TODO: Description etc.
@@ -52,7 +63,7 @@ mcl_advancements.register_advancement("mcl:spyglass_at_parrot", {
 	end
 })
 
-mcl_advancements.register_advancement("mcl:spyglass_at_ghast", {
+mcl_advancements.register_advancement("mcl:adventure/spyglass_at_ghast", {
 	display = {
 		title = S("Is It a Balloon?"),
 		-- TODO: Description etc.
@@ -67,7 +78,7 @@ mcl_advancements.register_advancement("mcl:spyglass_at_ghast", {
 	end
 })
 
-mcl_advancements.register_advancement("mcl:spyglass_at_dragon", {
+mcl_advancements.register_advancement("mcl:adventure/spyglass_at_dragon", {
 	display = {
 		title = S("Is It a Plane?"),
 		-- TODO: Description etc.
@@ -83,7 +94,7 @@ mcl_advancements.register_advancement("mcl:spyglass_at_dragon", {
 })
 
 -- TODO: Should this be kill as in final blow or kill assists?
-mcl_advancements.register_advancement("mcl:monsterHunter", {
+mcl_advancements.register_advancement("mcl:adventure/kill_monster", {
 	display = {
 		title = S("Monster Hunter"),
 		description = S("Kill a monster."),
@@ -135,7 +146,7 @@ local monsters_hunted_monsters = {
 	{"mobs_mc:zombified_piglin"},
 }
 
-mcl_advancements.register_advancement("mcl:monstersHunted", {
+mcl_advancements.register_advancement("mcl:adventure/kill_all_monsters", {
 	display = {
 		title = S("Monsters Hunted"),
 		description = S("Kill one of every monster."),
@@ -156,7 +167,7 @@ mcl_advancements.register_advancement("mcl:monstersHunted", {
 
 -- TODO: The Power of Books (requires feature)
 
-mcl_advancements.register_advancement("mcl:whatAdeal", {
+mcl_advancements.register_advancement("mcl:adventure/trade", {
 	display = {
 		title = S("What A Deal!"),
 		description = S("Successfully trade with a Villager."),
@@ -167,7 +178,7 @@ mcl_advancements.register_advancement("mcl:whatAdeal", {
 	on_trackable = function() return true end,
 })
 
-mcl_advancements.register_advancement("mcl:tradeHighUp", {
+mcl_advancements.register_advancement("mcl:adventure/trade_high_up", {
 	display = {
 		title = S("Star Trader"),
 		-- TODO: Description etc
@@ -179,7 +190,7 @@ mcl_advancements.register_advancement("mcl:tradeHighUp", {
 	on_trackable = function(_, _, _, player) return player:get_pos().y >= 319 end
 })
 
-mcl_advancements.register_advancement("mcl:trim", {
+mcl_advancements.register_advancement("mcl:adventure/trim_armor", {
 	display = {
 		title = S("Crafting a New Look"),
 		description = S("Craft a trimmed armor at a Smithing Table"),
@@ -206,7 +217,7 @@ local required_trims = {
 -- TODO: Should we remove old metadata added to player in relation to this advancement?
 -- If so, do using below:
 -- core.get_player_by_name(name):get_meta():set_string("mcl_smithing_table:achievement_trims", "")
-mcl_advancements.register_advancement("mcl:lots_of_trimming", {
+mcl_advancements.register_advancement("mcl:adventure/trim_with_rarer_trims", {
 	display = {
 		title = S("Smithing with Style"),
 		description = S("Apply these smithing templates at least once: Spire, Snout, Rib, Ward, Silence, Vex, Tide, Wayfinder"),
@@ -235,7 +246,7 @@ mcl_advancements.register_advancement("mcl:lots_of_trimming", {
 
 -- TODO: Sneak 100 (requires feature)
 
-mcl_advancements.register_advancement("mcl:sweetDreams", {
+mcl_advancements.register_advancement("mcl:adventure/sleep_in_bed", {
 	display = {
 		title = S("Sweet Dreams"),
 		description = S("Sleep in a bed to change your respawn point."),
@@ -247,7 +258,7 @@ mcl_advancements.register_advancement("mcl:sweetDreams", {
 })
 
 -- TODO: Untested
-mcl_advancements.register_advancement("mcl:hero_of_the_village", {
+mcl_advancements.register_advancement("mcl:adventure/hero_of_the_village", {
 	display = {
 		title = S("Hero of the Village"),
 		description = S("Successfully defend a village from a raid"),
@@ -263,7 +274,7 @@ mcl_advancements.register_advancement("mcl:hero_of_the_village", {
 })
 
 -- TODO: Use trackables (combat)
-awards.register_achievement ("mcl:a_throwaway_joke", {
+awards.register_achievement ("mcl:adventure/throw_trident", {
 	title = S ("A Throwaway Joke"),
 	description = S ([[Throw a Trident at something.
 Note: Throwing away your only weapon is not a good idea.]]),
@@ -276,7 +287,7 @@ Note: Throwing away your only weapon is not a good idea.]]),
 
 -- TODO: Take aim (combat)
 
-mcl_advancements.register_advancement("mcl:postMortal", {
+mcl_advancements.register_advancement("mcl:adventure/use_totem", {
 	display = {
 		title = S("Postmortal"),
 		description = S("Use a Totem of Undying to cheat death."),
@@ -289,7 +300,7 @@ mcl_advancements.register_advancement("mcl:postMortal", {
 
 -- TODO: Mob Kabob (requires feature) (combat)
 
-mcl_advancements.register_advancement("mcl:summonIronGolem", {
+mcl_advancements.register_advancement("mcl:adventure/summon_iron_golem", {
 	display = {
 		title = S("Hired Help"),
 		-- TODO: Description & icon
@@ -383,7 +394,7 @@ core.register_on_mods_loaded(function()
 	end
 end)
 
-mcl_advancements.register_advancement("mcl:allOverworldBiomes", {
+mcl_advancements.register_advancement("mcl:adventure/all_overworld_biomes", {
 	display = {
 		title = S("Adventuring Time"),
 		-- TODO: Description, icon etc
@@ -414,7 +425,7 @@ mcl_advancements.register_advancement("mcl:allOverworldBiomes", {
 -- TODO: Light as a Rabbit (requires bugfix of leather boots not preventing powdered snow sinking)
 
 -- TODO: Use trackables
-awards.register_achievement ("mcl:very_very_frightening", {
+awards.register_achievement ("mcl:adventure/strike_villager_with_lightning", {
 	title = S ("Very Very Frightening"),
 	description = S ([[Strike a Villager with lightning.]]),
 	icon = "mcl_tridents_trident_item.png",
@@ -423,8 +434,9 @@ awards.register_achievement ("mcl:very_very_frightening", {
 })
 
 -- TODO: Use trackables
+-- TODO: Should only be skeleton
 -- Triggered in mobs_mc/skeleton+stray.lua
-awards.register_achievement("mcl:snipeSkeleton", {
+awards.register_achievement("mcl:adventure/snipe_skeleton", {
 	title = S("Sniper Duel"),
 	-- TODO: The range should be 50, not 20. Nerfed because of reduced bow range
 	description = S("Kill a skeleton, wither skeleton or stray by bow and arrow from a distance of at least 20 meters."),
@@ -435,7 +447,7 @@ awards.register_achievement("mcl:snipeSkeleton", {
 })
 
 -- TODO: Use trackables
-awards.register_achievement("mcl:bullseye", {
+awards.register_achievement("mcl:adventure/bullseye", {
 	title = S("Bullseye"),
 	description = S("Hit the bullseye of a target block from at least 30 blocks away."),
 	icon = "mcl_target_target_side.png",
@@ -446,7 +458,7 @@ awards.register_achievement("mcl:bullseye", {
 -- TODO: Isn't It Scute (requires feature)
 
 if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
-	awards.register_achievement ("mcl:mcl_trial_edition", {
+	awards.register_achievement ("mcl:adventure/enter_trial_chamber", {
 		title = S ("Mineclonia: Trial(s) edition"),
 		description = S ("Step foot in a Trial Chamber"),
 		icon = core.inventorycube ("mcl_vaults_vault_bottom.png"),

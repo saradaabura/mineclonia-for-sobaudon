@@ -1,7 +1,7 @@
 local S = core.get_translator(core.get_current_modname())
 
 -- TODO: Don't pop up on screen
-mcl_advancements.register_advancement("mcl:endRoot", {
+mcl_advancements.register_advancement("mcl:end/root", {
 	display = {
 		-- TODO: Description etc
 		title = S("The End?"),
@@ -15,7 +15,7 @@ mcl_advancements.register_advancement("mcl:endRoot", {
 })
 
 -- TODO: Use trackables (combat)
-awards.register_achievement("mcl:freeTheEnd", {
+awards.register_achievement("mcl:end/kill_dragon", {
 	title = S("Free the End"),
 	description = S("Kill the ender dragon. Good Luck!"),
 	icon = "(spawn_egg.png^[multiply:#252525)^(spawn_egg_overlay.png^[multiply:#b313c9)", -- TODO: Dragon Head Icon
@@ -23,7 +23,7 @@ awards.register_achievement("mcl:freeTheEnd", {
 	group = "End",
 })
 
-mcl_advancements.register_advancement("mcl:PickUpDragonEgg", {
+mcl_advancements.register_advancement("mcl:end/dragon_egg", {
 	display = {
 		title = S("The Next Generation"),
 		description = S("Hold the Dragon Egg.\nHint: Pick up the egg from the ground and have it in your inventory."),
@@ -34,7 +34,7 @@ mcl_advancements.register_advancement("mcl:PickUpDragonEgg", {
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_end:dragon_egg" end
 })
 
-mcl_advancements.register_advancement("mcl:enter_end_gateway", {
+mcl_advancements.register_advancement("mcl:end/enter_end_gateway", {
 	display = {
 		title = S("Remote Getaway"),
 		-- TODO: Description etc
@@ -47,7 +47,7 @@ mcl_advancements.register_advancement("mcl:enter_end_gateway", {
 	on_trackable = function() return true end
 })
 
-mcl_advancements.register_advancement("mcl:theEndAgain", {
+mcl_advancements.register_advancement("mcl:end/respawn_dragon", {
 	display = {
 		title = S("The End... Again..."),
 		description = S("Respawn the Ender Dragon."),
@@ -59,7 +59,7 @@ mcl_advancements.register_advancement("mcl:theEndAgain", {
 })
 
 if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
-	awards.register_achievement ("mcl:the_city_at_the_end_of_the_game", {
+	awards.register_achievement ("mcl:end/enter_end_city", {
 		title = S ("The City at the End of the Game"),
 		description = S ("Go on in, what could happen?"),
 		icon = core.inventorycube ("mcl_end_purpur_block.png"),
@@ -72,7 +72,7 @@ if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
 	})
 end
 
-mcl_advancements.register_advancement("mcl:skysTheLimit", {
+mcl_advancements.register_advancement("mcl:end/elytra", {
 	display = {
 		title = S("Sky's the Limit"),
 		description = S("Find the elytra and prepare to fly above and beyond!"),

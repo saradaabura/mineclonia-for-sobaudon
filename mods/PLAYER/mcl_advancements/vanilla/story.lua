@@ -1,8 +1,23 @@
 local S = core.get_translator(core.get_current_modname())
 
--- TODO: Mineclonia root advancement
+mcl_advancements.register_advancement("mcl:story/root", {
+	display = {
+		title		= S("Mineclonia"),
+		description	= S("TODO"),
+		icon		= core.inventorycube(
+			"mcl_core_grass_block_top.png^[multiply:#597d2a",
+			"default_dirt.png^(mcl_core_grass_block_side_overlay.png^[multiply:#597d2a)",
+			"default_dirt.png^(mcl_core_grass_block_side_overlay.png^[multiply:#597d2a)"
+		) .. "^[resize:16x16",
+		type = "task",
+	},
+	subscribed = {"mcl:obtain_item"},
+	on_trackable = function(_, stack)
+		return stack:get_name() == "mcl_crafting_table:crafting_table"
+	end,
+})
 
-mcl_advancements.register_advancement("mcl:stoneAge", {
+mcl_advancements.register_advancement("mcl:story/cobble", {
 	display = {
 		title		= S("Stone Age"),
 		description	= S("Mine a stone with new pickaxe."),
@@ -16,7 +31,7 @@ mcl_advancements.register_advancement("mcl:stoneAge", {
 })
 
 
-awards.register_achievement("mcl:buildBetterPickaxe", {
+awards.register_achievement("mcl:story/stone_pickaxe", {
 	title = S("Getting an Upgrade"),
 	description = S("Craft a stone pickaxe using sticks and cobblestone."),
 	icon = "default_tool_stonepick.png",
@@ -29,7 +44,7 @@ awards.register_achievement("mcl:buildBetterPickaxe", {
 	group = "Overworld",
 })
 
-mcl_advancements.register_advancement("mcl:acquireIron", {
+mcl_advancements.register_advancement("mcl:story/iron_ingot", {
 	display = {
 		title = S("Acquire Hardware"),
 		description = S("Take an iron ingot from a furnace's output slot.\nHint: To smelt an iron ingot, put a fuel (like coal) and iron ore into a furnace."),
@@ -40,7 +55,7 @@ mcl_advancements.register_advancement("mcl:acquireIron", {
 	on_trackable = function (_, stack) return stack:get_name() == "mcl_core:iron_ingot" end,
 })
 
-mcl_advancements.register_advancement("mcl:ironArmor", {
+mcl_advancements.register_advancement("mcl:story/iron_armor", {
 	display = {
 		title = S("Suit Up"),
 		-- TODO: Description
@@ -66,7 +81,7 @@ mcl_advancements.register_advancement("mcl:ironArmor", {
 	end
 })
 
-mcl_advancements.register_advancement("mcl:diamondArmor", {
+mcl_advancements.register_advancement("mcl:story/diamond_armor", {
 	display = {
 		title = S("Cover Me with Diamonds"),
 		-- TODO: Description
@@ -93,7 +108,7 @@ mcl_advancements.register_advancement("mcl:diamondArmor", {
 })
 
 -- TODO: I don't think this works as the obtain_item trackable won't detect picking up lava in a bucket
-mcl_advancements.register_advancement("mcl:hotStuff", {
+mcl_advancements.register_advancement("mcl:story/lava_bucket", {
 	display = {
 		title		= S("Hot Stuff"),
 		description	= S("Put lava in a bucket."),
@@ -104,7 +119,7 @@ mcl_advancements.register_advancement("mcl:hotStuff", {
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_buckets:bucket_lava" end,
 })
 
-awards.register_achievement("mcl:buildIronPickaxe", {
+awards.register_achievement("mcl:story/iron_pickaxe", {
 	title = S("Isn't It Iron Pick"),
 	description = S("Craft a iron pickaxe using sticks and iron."),
 	icon = "default_tool_steelpick.png",
@@ -118,7 +133,7 @@ awards.register_achievement("mcl:buildIronPickaxe", {
 })
 
 -- TODO: Not Today, Thank You
-mcl_advancements.register_advancement("mcl:blockProjectileWithShield", {
+mcl_advancements.register_advancement("mcl:story/block_projectile", {
 	display = {
 		title		= S("Not Today, Thank You"),
 		-- TODO: Description
@@ -132,7 +147,7 @@ mcl_advancements.register_advancement("mcl:blockProjectileWithShield", {
 	end,
 })
 
-mcl_advancements.register_advancement("mcl:obsidian", {
+mcl_advancements.register_advancement("mcl:story/obsidian", {
 	display = {
 		title		= S("Ice Bucket Challenge"),
 		description	= S("Obtain an obsidian block."),
@@ -143,7 +158,7 @@ mcl_advancements.register_advancement("mcl:obsidian", {
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_core:obsidian" end,
 })
 
-mcl_advancements.register_advancement("mcl:diamonds", {
+mcl_advancements.register_advancement("mcl:story/diamonds", {
 	display = {
 		title = S("DIAMONDS!"),
 		description = S("Pick up a diamond from the floor."),
@@ -154,7 +169,7 @@ mcl_advancements.register_advancement("mcl:diamonds", {
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_core:diamond" end
 })
 
-mcl_advancements.register_advancement("mcl:enterNether", {
+mcl_advancements.register_advancement("mcl:story/enter_nether", {
 	display = {
 		title = S("We Need to Go Deeper"),
 		description = S("Use obsidian and a fire starter to construct a Nether portal, then enter it"),
@@ -165,7 +180,7 @@ mcl_advancements.register_advancement("mcl:enterNether", {
 	on_trackable = function(_, details) return details.to == "nether" end,
 })
 
-mcl_advancements.register_advancement("mcl:enchanter", {
+mcl_advancements.register_advancement("mcl:story/enchant_item", {
 	display = {
 		title = S("Enchanter"),
 		description = S("Enchant an item using an Enchantment Table."),
@@ -176,7 +191,7 @@ mcl_advancements.register_advancement("mcl:enchanter", {
 	on_trackable = function() return true end,
 })
 
-mcl_advancements.register_advancement("mcl:zombie_doctor", {
+mcl_advancements.register_advancement("mcl:story/cure_zombie_villager", {
 	display = {
 		title = S("Zombie Doctor"),
 		description = S("Use a golden apple on a zombie villager under the Weakness effect; the advancement is granted when the zombie villager converts into a villager."),
@@ -188,7 +203,7 @@ mcl_advancements.register_advancement("mcl:zombie_doctor", {
 })
 
 if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
-	awards.register_achievement ("mcl:eye_spy", {
+	awards.register_achievement ("mcl:story/enter_stronghold", {
 		title = S ("Eye Spy"),
 		description = S ("Follow an Eye of Ender"),
 		icon = "mcl_end_ender_eye.png",
@@ -201,7 +216,7 @@ if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
 	})
 end
 
-mcl_advancements.register_advancement("mcl:enterEndPortal", {
+mcl_advancements.register_advancement("mcl:story/enter_end", {
 	display = {
 		title = S("The End?"),
 		description = S("Or the beginning?\nHint: Enter an end portal."),
