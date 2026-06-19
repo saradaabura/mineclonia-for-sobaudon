@@ -12,95 +12,55 @@ mcl_advancements.register_advancement("mcl:adventure/root", {
 	on_trackable = function () return true end
 })
 
+-- TODO: Surge Protector
+
+-- TODO: If new structures levelgen is not enabled, then we can't give an advancement
+-- for entering trial chambers. So all of the children of the trial chamber advancement must
+-- use the parent "mcl:adventure/root" instead
+-- Not relevant yet as the only such advancement you can do without a trial chamber
+-- is lighten up, which isn't yet implemented
+
+-- local lighten_up_parent = "mcl:adventure/root"
+if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
+	-- lighten_up_parent = "mcl:adventure/enter_trial_chamber"
+	mcl_advancements.register_advancement("mcl:adventure/enter_trial_chamber", {
+		parent = "mcl:adventure/root",
+		display = {
+			title = S("Mineclonia: Trial(s) edition"),
+			description = S("Step foot in a Trial Chamber"),
+			icon = core.inventorycube("mcl_vaults_vault_bottom.png"),
+			type = "task",
+		},
+		subscribed = {},
+		on_trackable = function() return false end,
+		-- TODO: Use trackable
+		trigger = {
+			type = "structure",
+			structure = "mcl_levelgen:trial_chambers",
+		},
+	})
+
+	-- TODO: Under Lock and Key
+	-- TODO: Revaulting
+
+	-- TODO: Who Needs Rockets?
+
+	-- TODO: Blowback (requires feature)
+
+	-- TODO: Over-Overkill
+end
+-- TODO: Lighten Up
 
 -- TODO: Heart Transplanter (requires feature)
 
--- TODO: Use trackables, should trigger upon kill (maybe it does)
-mcl_advancements.register_advancement("mcl:adventure/kill_raid_captain", {
-	display = {
-		title = S("Voluntary Exile"),
-		description = S("Kill a raid captain. Maybe consider staying away from the local villages for the time being..."),
-		icon = "mcl_potions_effect_bad_omen.png",
-		type = "task",
-		hidden = true
-	},
-	subscribed = {},
-	on_trackable = function() return false end
-})
+-- TODO: Sneak 100 (requires feature)
 
--- TODO: Use trackables
--- Triggered in mcl_compass
-mcl_advancements.register_advancement("mcl:adventure/use_lodestone", {
-	display = {
-		title = S("Country Lode, Take Me Home"),
-		description = S("Use a compass on a Lodestone."),
-		icon = "lodestone_side4.png",
-		type = "task",
-	},
-	subscribed = {},
-	on_trackable = function() return false end
-})
+-- TODO: Isn't It Scute (requires feature)
 
--- Checks if the player is looking at an entity with the name `entity_name`
--- Returns true iff the first thing in a raycast a distance of 100 nodes
--- in the player's look direction (ignoring liquid nodes) is an object
--- which has an associated luaentity with the name property equal to `entity_name`
--- TODO: Should this ignore liquid nodes?
-local function is_looking_at_entity(player, entity_name)
-	local looked_at_thing = mcl_util.get_thing_in_sightline(player, 100, true, false, nil)
-	if looked_at_thing and looked_at_thing.type == "object" then
-		local looked_at_entity = looked_at_thing.ref:get_luaentity()
-		return looked_at_entity and looked_at_entity.name == entity_name
-	end
-end
-
-mcl_advancements.register_advancement("mcl:adventure/spyglass_at_parrot", {
-	display = {
-		title = S("Is It a Bird?"),
-		-- TODO: Description etc.
-		description = S("Look at a Parrot through a Spyglass"),
-		icon = "lodestone_side4.png",
-		type = "task",
-	},
-	subscribed = {"mcl:using_item"},
-	on_trackable = function(_, details, _, player)
-		return details.stack:get_name() == "mcl_spyglass:spyglass"
-		and is_looking_at_entity(player, "mobs_mc:parrot")
-	end
-})
-
-mcl_advancements.register_advancement("mcl:adventure/spyglass_at_ghast", {
-	display = {
-		title = S("Is It a Balloon?"),
-		-- TODO: Description etc.
-		description = S("Look at a Ghast through a Spyglass"),
-		icon = "lodestone_side4.png",
-		type = "task",
-	},
-	subscribed = {"mcl:using_item"},
-	on_trackable = function(_, details, _, player)
-		return details.stack:get_name() == "mcl_spyglass:spyglass"
-		and is_looking_at_entity(player, "mobs_mc:ghast")
-	end
-})
-
-mcl_advancements.register_advancement("mcl:adventure/spyglass_at_dragon", {
-	display = {
-		title = S("Is It a Plane?"),
-		-- TODO: Description etc.
-		description = S("Look at a the Ender Dragon through a Spyglass"),
-		icon = "lodestone_side4.png",
-		type = "task",
-	},
-	subscribed = {"mcl:using_item"},
-	on_trackable = function(_, details, _, player)
-		return details.stack:get_name() == "mcl_spyglass:spyglass"
-		and is_looking_at_entity(player, "mobs_mc:dragon_piece")
-	end
-})
 
 -- TODO: Should this be kill as in final blow or kill assists?
 mcl_advancements.register_advancement("mcl:adventure/kill_monster", {
+	parent = "mcl:adventure/root",
 	display = {
 		title = S("Monster Hunter"),
 		description = S("Kill a monster."),
@@ -113,7 +73,85 @@ mcl_advancements.register_advancement("mcl:adventure/kill_monster", {
 	end
 })
 
-local monsters_hunted_monsters = {
+mcl_advancements.register_advancement("mcl:adventure/use_totem", {
+	parent = "mcl:adventure/kill_monster",
+	display = {
+		title = S("Postmortal"),
+		description = S("Use a Totem of Undying to cheat death."),
+		icon = "mcl_totems_totem.png",
+		type = "goal",
+	},
+	subscribed = {"mcl:use_totem"},
+	on_trackable = function() return true end
+})
+
+-- TODO: Use trackables (combat)
+mcl_advancements.register_advancement("mcl:adventure/throw_trident", {
+	parent = "mcl:adventure/kill_monster",
+	display = {
+		title = S ("A Throwaway Joke"),
+		description = S ([[Throw a Trident at something.
+	Note: Throwing away your only weapon is not a good idea.]]),
+		icon = "mcl_tridents_trident_item.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end
+})
+
+-- TODO: Use trackables
+mcl_advancements.register_advancement("mcl:adventure/strike_villager_with_lightning", {
+	parent = "mcl:adventure/throw_trident",
+	display = {
+		title = S ("Very Very Frightening"),
+		description = S ([[Strike a Villager with lightning.]]),
+		icon = "mcl_tridents_trident_item.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end
+})
+
+-- TODO: Take aim (combat)
+
+-- TODO: Use trackables
+-- TODO: Should only be skeleton
+-- Triggered in mobs_mc/skeleton+stray.lua
+mcl_advancements.register_advancement("mcl:adventure/snipe_skeleton", {
+	-- TODO: Should have parent "take aim"
+	parent = "mcl:adventure/kill_monster",
+	display = {
+		title = S("Sniper Duel"),
+		-- TODO: The range should be 50, not 20. Nerfed because of reduced bow range
+		description = S("Kill a skeleton, wither skeleton or stray by bow and arrow from a distance of at least 20 meters."),
+		icon = "mcl_bows_bow.png",
+		type = "challenge",
+	},
+	subscribed = {},
+	on_trackable = function() return false end,
+	rewards = {
+		experience = 50
+	}
+})
+
+-- TODO: Use trackables
+mcl_advancements.register_advancement("mcl:adventure/bullseye", {
+	-- TODO: Should have parent "take aim"
+	parent = "mcl:adventure/kill_monster",
+	display = {
+		title = S("Bullseye"),
+		description = S("Hit the bullseye of a target block from at least 30 blocks away."),
+		icon = "mcl_target_target_side.png",
+		type = "task",
+	},
+	subscribed = {},
+	on_trackable = function() return false end
+})
+
+-- TODO: It Spreads (combat)
+
+
+local all_required_monsters = {
 	{"mobs_mc:blaze"},
 	{"mobs_mc:cave_spider"},
 	{"mobs_mc:creeper", "mobs_mc:creeper_charged"},
@@ -153,6 +191,7 @@ local monsters_hunted_monsters = {
 }
 
 mcl_advancements.register_advancement("mcl:adventure/kill_all_monsters", {
+	parent = "mcl:adventure/kill_monster",
 	display = {
 		title = S("Monsters Hunted"),
 		description = S("Kill one of every monster."),
@@ -167,104 +206,112 @@ mcl_advancements.register_advancement("mcl:adventure/kill_all_monsters", {
 		state[entity.name] = true
 
 		core.debug(dump(state))
-		return mcl_util.check_keys_present_alternatives(monsters_hunted_monsters, state), state
+		return mcl_util.check_keys_present_alternatives(all_required_monsters, state), state
 	end
 })
 
--- TODO: The Power of Books (requires feature)
+-- TODO: Mob Kabob (requires feature) (combat)
 
-mcl_advancements.register_advancement("mcl:adventure/trade", {
+
+-- Checks if the player is looking at an entity with the name `entity_name`
+-- Returns true iff the first thing in a raycast a distance of 100 nodes
+-- in the player's look direction (ignoring liquid nodes) is an object
+-- which has an associated luaentity with the name property equal to `entity_name`
+-- TODO: Should this ignore liquid nodes?
+local function is_looking_at_entity(player, entity_name)
+	local looked_at_thing = mcl_util.get_thing_in_sightline(player, 100, true, false, nil)
+	if looked_at_thing and looked_at_thing.type == "object" then
+		local looked_at_entity = looked_at_thing.ref:get_luaentity()
+		return looked_at_entity and looked_at_entity.name == entity_name
+	end
+end
+
+mcl_advancements.register_advancement("mcl:adventure/spyglass_at_parrot", {
+	parent = "mcl:adventure/root",
 	display = {
-		title = S("What A Deal!"),
-		description = S("Successfully trade with a Villager."),
-		icon = "mcl_core_emerald.png",
+		title = S("Is It a Bird?"),
+		-- TODO: Description etc.
+		description = S("Look at a Parrot through a Spyglass"),
+		icon = "lodestone_side4.png",
 		type = "task",
 	},
-	subscribed = {"mcl:villager_trade"},
-	on_trackable = function() return true end,
-})
-
-mcl_advancements.register_advancement("mcl:adventure/trade_high_up", {
-	display = {
-		title = S("Star Trader"),
-		-- TODO: Description etc
-		description = S("Successfully trade with a Villager."),
-		icon = "mcl_core_emerald.png",
-		type = "task",
-	},
-	subscribed = {"mcl:villager_trade"},
-	on_trackable = function(_, _, _, player) return player:get_pos().y >= 319 end
-})
-
-mcl_advancements.register_advancement("mcl:adventure/trim_armor", {
-	display = {
-		title = S("Crafting a New Look"),
-		description = S("Craft a trimmed armor at a Smithing Table"),
-		icon = "dune_armor_trim_smithing_template.png",
-		type = "task",
-	},
-	subscribed = {"mcl:use_smithing_table"},
-	on_trackable = function(_, details)
-		return mcl_armor.is_trimmed(details.output)
+	subscribed = {"mcl:using_item"},
+	on_trackable = function(_, details, _, player)
+		return details.stack:get_name() == "mcl_spyglass:spyglass"
+		and is_looking_at_entity(player, "mobs_mc:parrot")
 	end
 })
 
-local required_trims = {
-	"mcl_armor:spire",
-	"mcl_armor:snout",
-	"mcl_armor:rib",
-	"mcl_armor:ward",
-	"mcl_armor:silence",
-	"mcl_armor:vex",
-	"mcl_armor:tide",
-	"mcl_armor:wayfinder",
-}
-
--- TODO: Should we remove old metadata added to player in relation to this advancement?
--- If so, do using below:
--- core.get_player_by_name(name):get_meta():set_string("mcl_smithing_table:achievement_trims", "")
-mcl_advancements.register_advancement("mcl:adventure/trim_with_rarer_trims", {
+mcl_advancements.register_advancement("mcl:adventure/spyglass_at_ghast", {
+	parent = "mcl:adventure/spyglass_at_parrot",
 	display = {
-		title = S("Smithing with Style"),
-		description = S("Apply these smithing templates at least once: Spire, Snout, Rib, Ward, Silence, Vex, Tide, Wayfinder"),
-		icon = "silence_armor_trim_smithing_template.png",
+		title = S("Is It a Balloon?"),
+		-- TODO: Description etc.
+		description = S("Look at a Ghast through a Spyglass"),
+		icon = "lodestone_side4.png",
 		type = "task",
 	},
-	subscribed = {"mcl:use_smithing_table"},
-	initial_state = {},
-	on_trackable = function(_, details, progress)
-		if not mcl_armor.is_trimmed(details.output) then return false, progress end
-
-		progress[details.template:get_name()] = true
-		return mcl_util.check_keys_present(required_trims, progress), progress
+	subscribed = {"mcl:using_item"},
+	on_trackable = function(_, details, _, player)
+		return details.stack:get_name() == "mcl_spyglass:spyglass"
+		and is_looking_at_entity(player, "mobs_mc:ghast")
 	end
 })
 
--- TODO: Sticky Situation (requires feature) - honey blocks don't appear to be sticky on the side
+mcl_advancements.register_advancement("mcl:adventure/spyglass_at_dragon", {
+	parent = "mcl:adventure/spyglass_at_ghast",
+	display = {
+		title = S("Is It a Plane?"),
+		-- TODO: Description etc.
+		description = S("Look at a the Ender Dragon through a Spyglass"),
+		icon = "lodestone_side4.png",
+		type = "task",
+	},
+	subscribed = {"mcl:using_item"},
+	on_trackable = function(_, details, _, player)
+		return details.stack:get_name() == "mcl_spyglass:spyglass"
+		and is_looking_at_entity(player, "mobs_mc:dragon_piece")
+	end
+})
 
--- TODO: Ol' Betsy (combat)
 
--- TODO: Surge Protector
+-- TODO: Respecting the Remnants
+-- TODO: Careful Restoration
 
 -- TODO: Caves & Cliffs
 
--- TODO: Respecting the Remnants
 
--- TODO: Sneak 100 (requires feature)
-
-mcl_advancements.register_advancement("mcl:adventure/sleep_in_bed", {
+-- TODO: Use trackables
+-- Triggered in mcl_compass
+mcl_advancements.register_advancement("mcl:adventure/use_lodestone", {
+	parent = "mcl:adventure/root",
 	display = {
-		title = S("Sweet Dreams"),
-		description = S("Sleep in a bed to change your respawn point."),
-		icon = "mcl_beds_bed_red_inv.png",
+		title = S("Country Lode, Take Me Home"),
+		description = S("Use a compass on a Lodestone."),
+		icon = "lodestone_side4.png",
 		type = "task",
 	},
-	subscribed = {"mcl:lie_in_bed"},
-	on_trackable = function() return true end
+	subscribed = {},
+	on_trackable = function() return false end
+})
+
+-- TODO: Use trackables, should trigger upon kill (maybe it does)
+mcl_advancements.register_advancement("mcl:adventure/kill_raid_captain", {
+	parent = "mcl:adventure/root",
+	display = {
+		title = S("Voluntary Exile"),
+		description = S("Kill a raid captain. Maybe consider staying away from the local villages for the time being..."),
+		icon = "mcl_potions_effect_bad_omen.png",
+		type = "task",
+		hidden = true
+	},
+	subscribed = {},
+	on_trackable = function() return false end
 })
 
 -- TODO: Untested
 mcl_advancements.register_advancement("mcl:adventure/hero_of_the_village", {
+	parent = "mcl:adventure/kill_raid_captain",
 	display = {
 		title = S("Hero of the Village"),
 		description = S("Successfully defend a village from a raid"),
@@ -279,57 +326,19 @@ mcl_advancements.register_advancement("mcl:adventure/hero_of_the_village", {
 	},
 })
 
--- TODO: Use trackables (combat)
-mcl_advancements.register_advancement("mcl:adventure/throw_trident", {
+mcl_advancements.register_advancement("mcl:adventure/sleep_in_bed", {
+	parent = "mcl:adventure/root",
 	display = {
-		title = S ("A Throwaway Joke"),
-		description = S ([[Throw a Trident at something.
-	Note: Throwing away your only weapon is not a good idea.]]),
-		icon = "mcl_tridents_trident_item.png",
+		title = S("Sweet Dreams"),
+		description = S("Sleep in a bed to change your respawn point."),
+		icon = "mcl_beds_bed_red_inv.png",
 		type = "task",
 	},
-	subscribed = {},
-	on_trackable = function() return false end
-})
-
--- TODO: It Spreads (combat)
-
--- TODO: Take aim (combat)
-
-mcl_advancements.register_advancement("mcl:adventure/use_totem", {
-	display = {
-		title = S("Postmortal"),
-		description = S("Use a Totem of Undying to cheat death."),
-		icon = "mcl_totems_totem.png",
-		type = "goal",
-	},
-	subscribed = {"mcl:use_totem"},
+	subscribed = {"mcl:lie_in_bed"},
 	on_trackable = function() return true end
 })
 
--- TODO: Mob Kabob (requires feature) (combat)
-
-mcl_advancements.register_advancement("mcl:adventure/summon_iron_golem", {
-	display = {
-		title = S("Hired Help"),
-		-- TODO: Description & icon
-		description = S("Respawn the Ender Dragon."),
-		icon = "mcl_end_crystal_item.png",
-		type = "goal",
-	},
-	subscribed = {"mcl:summon_entity"},
-	on_trackable = function(_, entity)
-		core.debug(entity.name)
-		return entity.name == "mobs_mc:iron_golem" end,
-})
-
--- TODO: Two Birds, One Arrow (requires feature)
-
--- TODO: Who's the pillager now? (combat)
-
--- TODO: Arbalistic (combat)
-
--- TODO: Careful Restoration
+-- TODO: Light as a Rabbit (requires bugfix of leather boots not preventing powdered snow sinking)
 
 -- FIXME: This advancement is unobtainable and even if it were wouldn't work
 -- Some of these required biomes are expanded to the empty array by mcl_biome_dispatch.build_biome_list
@@ -404,6 +413,7 @@ core.register_on_mods_loaded(function()
 end)
 
 mcl_advancements.register_advancement("mcl:adventure/all_overworld_biomes", {
+	parent = "mcl:adventure/sleep_in_bed",
 	display = {
 		title = S("Adventuring Time"),
 		-- TODO: Description, icon etc
@@ -426,84 +436,104 @@ mcl_advancements.register_advancement("mcl:adventure/all_overworld_biomes", {
 
 		return mcl_util.check_keys_present_alternatives(required_overworld_biomes_expanded, progress), progress
 	end
-
 })
 
 -- TODO: Sound of Music
 
--- TODO: Light as a Rabbit (requires bugfix of leather boots not preventing powdered snow sinking)
 
--- TODO: Use trackables
-mcl_advancements.register_advancement("mcl:adventure/strike_villager_with_lightning", {
+mcl_advancements.register_advancement("mcl:adventure/trim_armor", {
+	parent = "mcl:adventure/root",
 	display = {
-		title = S ("Very Very Frightening"),
-		description = S ([[Strike a Villager with lightning.]]),
-		icon = "mcl_tridents_trident_item.png",
+		title = S("Crafting a New Look"),
+		description = S("Craft a trimmed armor at a Smithing Table"),
+		icon = "dune_armor_trim_smithing_template.png",
 		type = "task",
 	},
-	subscribed = {},
-	on_trackable = function() return false end
+	subscribed = {"mcl:use_smithing_table"},
+	on_trackable = function(_, details)
+		return mcl_armor.is_trimmed(details.output)
+	end
 })
 
--- TODO: Use trackables
--- TODO: Should only be skeleton
--- Triggered in mobs_mc/skeleton+stray.lua
-mcl_advancements.register_advancement("mcl:adventure/snipe_skeleton", {
-	display = {
-		title = S("Sniper Duel"),
-		-- TODO: The range should be 50, not 20. Nerfed because of reduced bow range
-		description = S("Kill a skeleton, wither skeleton or stray by bow and arrow from a distance of at least 20 meters."),
-		icon = "mcl_bows_bow.png",
-		type = "challenge",
-	},
-	subscribed = {},
-	on_trackable = function() return false end,
-	rewards = {
-		experience = 50
-	}
-})
+local required_trims = {
+	"mcl_armor:spire",
+	"mcl_armor:snout",
+	"mcl_armor:rib",
+	"mcl_armor:ward",
+	"mcl_armor:silence",
+	"mcl_armor:vex",
+	"mcl_armor:tide",
+	"mcl_armor:wayfinder",
+}
 
--- TODO: Use trackables
-mcl_advancements.register_advancement("mcl:adventure/bullseye", {
+-- TODO: Should we remove old metadata added to player in relation to this advancement?
+-- If so, do using below:
+-- core.get_player_by_name(name):get_meta():set_string("mcl_smithing_table:achievement_trims", "")
+mcl_advancements.register_advancement("mcl:adventure/trim_with_rarer_trims", {
+	parent = "mcl:adventure/trim_armor",
 	display = {
-		title = S("Bullseye"),
-		description = S("Hit the bullseye of a target block from at least 30 blocks away."),
-		icon = "mcl_target_target_side.png",
+		title = S("Smithing with Style"),
+		description = S("Apply these smithing templates at least once: Spire, Snout, Rib, Ward, Silence, Vex, Tide, Wayfinder"),
+		icon = "silence_armor_trim_smithing_template.png",
 		type = "task",
 	},
-	subscribed = {},
-	on_trackable = function() return false end
+	subscribed = {"mcl:use_smithing_table"},
+	initial_state = {},
+	on_trackable = function(_, details, progress)
+		if not mcl_armor.is_trimmed(details.output) then return false, progress end
+
+		progress[details.template:get_name()] = true
+		return mcl_util.check_keys_present(required_trims, progress), progress
+	end
 })
 
--- TODO: Isn't It Scute (requires feature)
+mcl_advancements.register_advancement("mcl:adventure/trade", {
+	parent = "mcl:adventure/root",
+	display = {
+		title = S("What A Deal!"),
+		description = S("Successfully trade with a Villager."),
+		icon = "mcl_core_emerald.png",
+		type = "task",
+	},
+	subscribed = {"mcl:villager_trade"},
+	on_trackable = function() return true end,
+})
 
-if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
-	mcl_advancements.register_advancement("mcl:adventure/enter_trial_chamber", {
-		display = {
-			title = S("Mineclonia: Trial(s) edition"),
-			description = S("Step foot in a Trial Chamber"),
-			icon = core.inventorycube("mcl_vaults_vault_bottom.png"),
-			type = "task",
-		},
-		subscribed = {},
-		on_trackable = function() return false end,
-		-- TODO: Use trackable
-		trigger = {
-			type = "structure",
-			structure = "mcl_levelgen:trial_chambers",
-		},
-	})
-end
+mcl_advancements.register_advancement("mcl:adventure/trade_high_up", {
+	parent = "mcl:adventure/trade",
+	display = {
+		title = S("Star Trader"),
+		-- TODO: Description etc
+		description = S("Successfully trade with a Villager."),
+		icon = "mcl_core_emerald.png",
+		type = "task",
+	},
+	subscribed = {"mcl:villager_trade"},
+	on_trackable = function(_, _, _, player) return player:get_pos().y >= 319 end
+})
+
+mcl_advancements.register_advancement("mcl:adventure/summon_iron_golem", {
+	parent = "mcl:adventure/trade",
+	display = {
+		title = S("Hired Help"),
+		-- TODO: Description & icon
+		description = S("Respawn the Ender Dragon."),
+		icon = "mcl_end_crystal_item.png",
+		type = "goal",
+	},
+	subscribed = {"mcl:summon_entity"},
+	on_trackable = function(_, entity)
+		core.debug(entity.name)
+		return entity.name == "mobs_mc:iron_golem" end,
+})
+
+-- TODO: Sticky Situation (requires feature) - honey blocks don't appear to be sticky on the side
 
 -- TODO: Crafters Crafting Crafters (requires feature)
 
--- TODO: Lighten Up
+-- TODO: Ol' Betsy (combat)
+-- TODO: Two Birds, One Arrow (requires feature)
+-- TODO: Who's the pillager now? (combat)
+-- TODO: Arbalistic (combat)
 
--- TODO: Who Needs Rockets?
-
--- TODO: Under Lock and Key
--- TODO: Revaulting
-
--- TODO: Blowback (requires feature)
-
--- TODO: Over-Overkill
+-- TODO: The Power of Books (requires feature)

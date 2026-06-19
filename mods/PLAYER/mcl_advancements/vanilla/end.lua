@@ -16,6 +16,7 @@ mcl_advancements.register_advancement("mcl:end/root", {
 
 -- TODO: Use trackables (combat)
 mcl_advancements.register_advancement("mcl:end/kill_dragon", {
+	parent = "mcl:end/root",
 	display = {
 		title = S("Free the End"),
 		description = S("Kill the ender dragon. Good Luck!"),
@@ -27,6 +28,7 @@ mcl_advancements.register_advancement("mcl:end/kill_dragon", {
 })
 
 mcl_advancements.register_advancement("mcl:end/dragon_egg", {
+	parent = "mcl:end/kill_dragon",
 	display = {
 		title = S("The Next Generation"),
 		description = S("Hold the Dragon Egg.\nHint: Pick up the egg from the ground and have it in your inventory."),
@@ -37,7 +39,22 @@ mcl_advancements.register_advancement("mcl:end/dragon_egg", {
 	on_trackable = function(_, stack) return stack:get_name() == "mcl_end:dragon_egg" end
 })
 
+mcl_advancements.register_advancement("mcl:end/respawn_dragon", {
+	parent = "mcl:end/kill_dragon",
+	display = {
+		title = S("The End... Again..."),
+		description = S("Respawn the Ender Dragon."),
+		icon = "mcl_end_crystal_item.png",
+		type = "goal",
+	},
+	subscribed = {"mcl:summon_entity"},
+	on_trackable = function(_, entity) return entity.name == "mobs_mc:enderdragon" end,
+})
+
+-- TODO: You Need a Mint
+
 mcl_advancements.register_advancement("mcl:end/enter_end_gateway", {
+	parent = "mcl:end/kill_dragon",
 	display = {
 		title = S("Remote Getaway"),
 		-- TODO: Description etc
@@ -50,19 +67,15 @@ mcl_advancements.register_advancement("mcl:end/enter_end_gateway", {
 	on_trackable = function() return true end
 })
 
-mcl_advancements.register_advancement("mcl:end/respawn_dragon", {
-	display = {
-		title = S("The End... Again..."),
-		description = S("Respawn the Ender Dragon."),
-		icon = "mcl_end_crystal_item.png",
-		type = "goal",
-	},
-	subscribed = {"mcl:summon_entity"},
-	on_trackable = function(_, entity) return entity.name == "mobs_mc:enderdragon" end,
-})
+-- TODO: If new structures levelgen is not enabled, then we can't give an advancement
+-- for entering a city. So all of the children of the city advancement must
+-- use the parent "mcl:end/enter_end_gateway" instead
 
+local end_city_parent = "mcl:end/enter_end_gateway"
 if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
+	end_city_parent = "mcl:end/enter_end_city"
 	mcl_advancements.register_advancement("mcl:end/enter_end_city", {
+		parent = "mcl:end/enter_end_gateway",
 		display = {
 			title = S ("The City at the End of the Game"),
 			description = S ("Go on in, what could happen?"),
@@ -80,6 +93,7 @@ if mcl_levelgen.levelgen_enabled or mcl_levelgen.enable_ersatz then
 end
 
 mcl_advancements.register_advancement("mcl:end/elytra", {
+	parent = end_city_parent,
 	display = {
 		title = S("Sky's the Limit"),
 		description = S("Find the elytra and prepare to fly above and beyond!"),
