@@ -154,29 +154,28 @@ function mcl_advancements.register_advancement(name, def)
 	registered_advancements[name] = def
 end
 
-local function create_advancement_hierarchies()
+local children_by_parent
+local root_advancements
+
+local function calculate_children()
 	local parent_by_child = {}
-	local children_by_parent = {}
-	local hierarchies = {}
+	children_by_parent = {}
+	root_advancements = {}
 
-	local function get_children(parent)
-		local children = children_by_parent[parent]
-		if not children then
-			children = {}
-			children_by_parent[parent] = children
-		end
-		return children
-	end
-
-	-- Build a tree, with roots in `hierachies`
 	for name, def in pairs(registered_advancements) do
 		local parent = def.parent
+
 		if parent then
 			parent_by_child[name] = parent
 
-			get_children(parent)[name] = get_children(name)
+			local child_list = children_by_parent[parent]
+			if not child_list then
+				child_list = {}
+				children_by_parent[parent] = child_list
+			end
+			table.insert(child_list, name)
 		else
-			hierarchies[name] = get_children(name)
+			table.insert(root_advancements, name)
 		end
 	end
 
@@ -194,19 +193,48 @@ local function create_advancement_hierarchies()
 		-- Check that there are no undefined parents
 		-- These will show up as values in parent_by_child
 		-- which don't have a parent themselves, but
-		-- which aren't at the root level of hierarchies
-		if parent_by_child[parent] == nil and hierarchies[parent] == nil then
+		-- which aren't in roots
+		if parent_by_child[parent] == nil and table.indexof(root_advancements, parent) == -1 then
 			error("Undefined parent advancement: parent " .. parent .. " of advancement " .. child)
 		end
 	end
-
-	shared.advancement_hierarchies = hierarchies
-	core.debug(dump(hierarchies))
 end
 
 core.register_on_mods_loaded(function()
-	create_advancement_hierarchies()
+	calculate_children()
 end)
+
+--- Get an iterator over the child advancements of a given advancement
+--- The iterator is like ipairs: it yields an index and the name of the child advancement
+--- If the advancement is not registered, an empty iterator is returned
+---
+--- @param advancement string The name of the parent advancement
+--- @return fun(): integer?, string?
+function mcl_advancements.children_of(advancement)
+	local children = children_by_parent[advancement]
+	if not children then return function() end end
+	local i = 0
+	return function()
+		i = i + 1
+		if children[i] ~= nil then
+			return i, children[i]
+		end
+	end
+end
+
+--- Get an iterator over all root advancements
+--- The iterator is like ipairs: it yields an index and the name of the root advancement
+---
+--- @return fun(): integer?, string?
+function mcl_advancements.roots()
+	local i = 0
+	return function()
+		i = i + 1
+		if root_advancements[i] ~= nil then
+			return i, root_advancements[i]
+		end
+	end
+end
 
 --- Register a callback to run whenever a player unlocks an advancement
 --- The callback will receive three arguments:
