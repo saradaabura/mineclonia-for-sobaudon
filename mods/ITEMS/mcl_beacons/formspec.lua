@@ -1,21 +1,14 @@
+local beacons_shared = ...
+
 local S = core.get_translator(core.get_current_modname())
 local C = core.colorize
 local F = core.formspec_escape
 
 local formspec = {}
+beacons_shared.formspec = formspec
 
-local beacons_shared
-local primary_effects
-local secondary_effects
-
--- This function is returned from this file
-local function share_functions(main_beacons_shared)
-	beacons_shared = main_beacons_shared
-	beacons_shared.formspec = formspec
-	primary_effects = beacons_shared.primary_effects
-	secondary_effects = beacons_shared.secondary_effects
-end
-
+local primary_effects = beacons_shared.primary_effects
+local secondary_effects = beacons_shared.secondary_effects
 
 -- ============================================================================
 -- FORMSPEC CONSTRUCTION & RENDERING
@@ -383,6 +376,3 @@ local function on_receive_formspec_fields(player, formname, fields)
 end
 
 core.register_on_player_receive_fields(on_receive_formspec_fields)
-
--- Return the function from the top of the file which will initialise local variables
-return share_functions

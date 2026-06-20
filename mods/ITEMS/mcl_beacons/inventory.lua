@@ -1,12 +1,6 @@
+local beacons_shared = ...
 local inventory = {}
-
-local beacons_shared
-
--- This function is returned below
-local function share_functions(main_beacons_shared)
-	beacons_shared = main_beacons_shared
-	beacons_shared.inventory = inventory
-end
+beacons_shared.inventory = inventory
 
 -- ============================================================================
 -- BEACON FORMSPEC INVENTORY

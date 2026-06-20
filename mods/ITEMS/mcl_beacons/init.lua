@@ -765,8 +765,8 @@ end
 -- Import the other files of this mod; pass them the beacons_shared table
 -- which they will read and add functions to
 local modpath = core.get_modpath(core.get_current_modname())
-dofile(modpath .. "/inventory.lua")(beacons_shared)
-dofile(modpath .. "/formspec.lua")(beacons_shared)
+assert(loadfile(modpath .. "/inventory.lua"))(beacons_shared)
+assert(loadfile(modpath .. "/formspec.lua"))(beacons_shared)
 
 
 -- One of the impacts of keeping a separate record of the beacon positions
