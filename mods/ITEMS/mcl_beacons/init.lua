@@ -243,7 +243,10 @@ local function play_beacon_deactivate(pos)
 	-- Stop any active humming sound
 	local hash = core.hash_node_position(pos)
 	local previous_sound = beacon_sounds[hash]
-	if previous_sound then core.sound_stop(previous_sound) end
+	if previous_sound then
+		core.sound_stop(previous_sound)
+		beacon_sounds[hash] = nil
+	end
 
 	-- Play deactivate sound
 	core.sound_play("mcl_beacons_deactivate", {pos=pos, gain=1.0, max_hear_distance=16})
