@@ -78,7 +78,7 @@ local function get_node_type(nodename)
 	local def = core.registered_nodes[nodename]
 
 	-- Undefined nodenames should be treated as BLOCK
-	if def and not def.groups.opaque then
+	if def and (not def.groups.opaque or def.groups.opaque < 1) then
 		return PASS_THROUGH
 	else
 		return BLOCK
