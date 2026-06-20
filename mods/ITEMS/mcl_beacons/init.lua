@@ -70,11 +70,20 @@ local BEAM = 2
 local PASS_THROUGH = 3
 local BLOCK = 4
 
-local function get_node_type(nodename)
-	if nodename == "air" then return AIR end
-	if nodename == "ignore" then return IGNORE end
-	if nodename == "mcl_beacons:beacon_beam" then return BEAM end
-	if nodename == "mcl_core:bedrock" or nodename == "mcl_core:void" then return PASS_THROUGH end
+local cid_air = core.CONTENT_AIR
+local cid_ignore = core.CONTENT_IGNORE
+local cid_bedrock = core.get_content_id("mcl_core:bedrock")
+local cid_void = core.get_content_id("mcl_core:void")
+-- These are set after the nodes are registered below
+local cid_beacon_beam
+local cid_beacon
+
+local function get_node_type(cid)
+	if cid == cid_air then return AIR end
+	if cid == cid_ignore then return IGNORE end
+	if cid == cid_beacon_beam then return BEAM end
+	if cid == cid_bedrock or cid == cid_void then return PASS_THROUGH end
+	local nodename = core.get_name_from_content_id(cid)
 	local def = core.registered_nodes[nodename]
 
 	-- Undefined nodenames should be treated as BLOCK
@@ -102,8 +111,8 @@ local function check_sky_access(pos)
 	local beam_top = vector.offset(pos, 0, beacon_beam_height, 0)
 	core.load_area(pos, beam_top)
 	for offset = 1, beacon_beam_height do
-		local node = core.get_node(vector.offset(pos, 0, offset, 0))
-		local node_type = get_node_type(node.name)
+		local cid = core.get_node_raw(pos.x, pos.y + offset, pos.z)
+		local node_type = get_node_type(cid)
 		if node_type == BLOCK then
 			return false
 		elseif node_type == IGNORE then
@@ -138,8 +147,8 @@ local function create_beam(pos, load_ignores)
 	local current_beam_color = nil
 	for offset = 1, beacon_beam_height do
 		local current_pos = vector.offset(pos, 0, offset, 0)
-		local node = core.get_node(current_pos)
-		local node_type = get_node_type(node.name)
+		local cid, _, param2 = core.get_node_raw(current_pos.x, current_pos.y, current_pos.z)
+		local node_type = get_node_type(cid)
 
 		if node_type == AIR then
 			-- Use swap_node so as not to trigger liquid updates
@@ -151,7 +160,7 @@ local function create_beam(pos, load_ignores)
 			-- If we're in some freak deleteblocks race condition, then it should sort itself out soon enough
 		elseif node_type == PASS_THROUGH then
 			-- Change beam colour if this node is a colour changer
-			local node_color = get_beam_color(node.name)
+			local node_color = get_beam_color(core.get_name_from_content_id(cid))
 			if node_color then
 				-- The palette has 256 values; the beacon's param2 should be:
 				-- 16 * <dye palette index of second last stained glass> + <dye palette index of last stained glass>
@@ -164,7 +173,7 @@ local function create_beam(pos, load_ignores)
 			end
 		elseif node_type == BEAM then
 			-- If there is a beam but it's the wrong colour, set it to the correct colour
-			if node.param2 ~= current_beam_color then
+			if param2 ~= current_beam_color then
 				-- Use swap_node so as not to call the beam's on_destruct which tries to update the whole beam
 				-- Would persist any of the beam's node meta to the beacon beam (why would there be any?)
 				core.swap_node(current_pos, {name = "mcl_beacons:beacon_beam", param2 = current_beam_color or 0})
@@ -187,8 +196,8 @@ local function remove_beam(pos)
 
 	for offset = 1, beacon_beam_height do
 		local current_pos = vector.offset(pos, 0, offset, 0)
-		local node = core.get_node(current_pos)
-		local node_type = get_node_type(node.name)
+		local cid = core.get_node_raw(current_pos.x, current_pos.y, current_pos.z)
+		local node_type = get_node_type(cid)
 
 		if node_type == BEAM then
 			-- Use swap_node so as not to call the beam's on_destruct which tries to update the whole beam
@@ -618,8 +627,8 @@ end
 
 function beacons_shared.update_beacon_activeness(pos)
 	core.load_area(pos)
-	local node = core.get_node(pos)
-	if node.name ~= "mcl_beacons:beacon" then
+	local cid = core.get_node_raw(pos.x, pos.y, pos.z)
+	if cid ~= cid_beacon then
 		-- We are trying to update a beacon that doesn't exist
 		-- Let's assume it's been removed by some strange means
 		-- We should clear up after it
@@ -789,8 +798,8 @@ assert(loadfile(modpath .. "/formspec.lua"))(beacons_shared)
 local function check_missing_beacons()
 	for hash, _ in pairs(power_levels) do
 		local pos = core.get_position_from_hash(hash)
-		local nodename = core.get_node(pos).name
-		if nodename == "ignore" or nodename == "mcl_beacons:beacon" then return end
+		local cid = core.get_node_raw(pos.x, pos.y, pos.z)
+		if cid == cid_beacon or cid == cid_ignore then return end
 
 		-- The node is no longer a beacon
 		beacons_shared.update_beacon_activeness(pos)
@@ -839,12 +848,12 @@ local function after_beam_destruct(beam_pos)
 	local got_ignore = false
 	for offset = -1, -beacon_beam_height, -1 do
 		local current_pos = vector.offset(beam_pos, 0, offset, 0)
-		local node = core.get_node(current_pos)
-		if node.name == "mcl_beacons:beacon" and get_stored_power_level(current_pos) > 0 then
+		local cid = core.get_node_raw(current_pos.x, current_pos.y, current_pos.z)
+		if cid == cid_beacon and get_stored_power_level(current_pos) > 0 then
 			-- There is an active beacon, update it
 			beacons_shared.update_beacon_activeness(current_pos)
 			return
-		elseif node.name == "ignore" then
+		elseif cid == cid_ignore then
 			got_ignore = true
 		end
 	end
@@ -883,6 +892,7 @@ core.register_node("mcl_beacons:beacon", {
 	_mcl_hardness = 3,
 	_configures_formspec = true,
 })
+cid_beacon = core.get_content_id("mcl_beacons:beacon")
 
 core.register_node("mcl_beacons:beacon_beam", {
 	drawtype = "mesh",
@@ -917,6 +927,7 @@ core.register_craft({
 		{"mcl_core:obsidian", "mcl_core:obsidian", "mcl_core:obsidian"}
 	}
 })
+cid_beacon_beam = core.get_content_id("mcl_beacons:beacon_beam")
 
 -- ============================================================================
 -- COMPAT
