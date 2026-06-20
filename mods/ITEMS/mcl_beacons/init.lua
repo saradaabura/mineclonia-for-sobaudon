@@ -439,13 +439,13 @@ end
 local function apply_all_beacon_effects()
 	local beacons_with_nearby_players = {}
 	local nearby_beacons_by_player = {}
-	for _, player in ipairs(core.get_connected_players()) do
-		local player_pos = player:get_pos()
+	for player, pos in mcl_player.iterate_connected_players(true) do
 		-- Get regions player is in and their associated data
-		local effect_regions = beacon_areastore:get_areas_for_pos(player_pos, false, true)
+		local effect_regions = beacon_areastore:get_areas_for_pos(pos, false, true)
 		local nearby_beacons = {}
 		for _, table_data in pairs(effect_regions) do
 			local hash = tonumber(table_data.data)
+			hash = assert(hash)
 			beacons_with_nearby_players[hash] = true
 			table.insert(nearby_beacons, hash)
 		end
