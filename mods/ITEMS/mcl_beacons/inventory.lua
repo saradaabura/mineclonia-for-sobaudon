@@ -110,6 +110,3 @@ end)
 
 core.register_on_leaveplayer(inventory.refund_stack)
 core.register_on_joinplayer(inventory.refund_stack)
-
--- Return the function from the top of the file which will initialise local variables
-return share_functions
