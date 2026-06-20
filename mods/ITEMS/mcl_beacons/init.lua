@@ -123,6 +123,10 @@ local function check_sky_access(pos)
 	return true
 end
 
+local band = bit.band
+local lshift = bit.lshift
+local bor = bit.bor
+
 local function create_beam(pos, load_ignores)
 	if load_ignores then
 		-- The sky should be loaded in order to check all of the nodes
@@ -152,15 +156,11 @@ local function create_beam(pos, load_ignores)
 				-- The palette has 256 values; the beacon's param2 should be:
 				-- 16 * <dye palette index of second last stained glass> + <dye palette index of last stained glass>
 				-- if there have been multiple pieces of stained glass,
-				-- 17 * <dye palette index of last stained glass>
+				-- 16 * <dye palette index of last stained glass> + <dye palette index of last stained glass>
 				-- if there has only been one, or 0 if there have been none
 				-- TODO: Currently we can only have beacon beams with colour depending on last two stained glass colours
 				-- but in MC the colour is continuous and RGB values are averaged each time the beam passes through stained glass
-				if current_beam_color then
-					current_beam_color = node_color + 16 * math.fmod(current_beam_color, 16)
-				else
-					current_beam_color = node_color * 17
-				end
+				current_beam_color = bor(node_color, lshift(band(current_beam_color or node_color, 0xf), 4))
 			end
 		elseif node_type == BEAM then
 			-- If there is a beam but it's the wrong colour, set it to the correct colour
