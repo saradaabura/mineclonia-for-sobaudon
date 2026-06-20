@@ -92,7 +92,8 @@ local function get_beam_color(nodename)
 
 	local def = core.registered_nodes[nodename]
 	if def and def._color then
-		return mcl_dyes.colors[def._color].palette_index
+		local color = mcl_dyes.colors[def._color]
+		return color and color.palette_index
 	end
 end
 
