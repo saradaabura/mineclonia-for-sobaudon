@@ -78,13 +78,14 @@ function inventory.refund_stack(player)
 	inv:set_stack(BEACON_LISTNAME, 1, nil)
 end
 
-
 core.register_allow_player_inventory_action(function(player, action, inv, inv_info)
 	if action == "move" then
 		if inv_info.to_list == BEACON_LISTNAME then
 			local stack = inv:get_stack(inv_info.from_list, inv_info.from_index)
-			if core.get_item_group(stack:get_name(), "beacon_fuel") > 0 then
-				return stack:get_count()
+			-- The beacon fuel slot should accept at most one item
+			if core.get_item_group(stack:get_name(), "beacon_fuel") > 0
+			and not inventory.is_fuel_in_slot(player) then
+				return 1
 			else
 				return 0
 			end
