@@ -932,7 +932,7 @@ cid_beacon_beam = core.get_content_id("mcl_beacons:beacon_beam")
 -- ============================================================================
 
 core.register_lbm({
-	label = "Upgrade pre 106.1 and pre 122.1 beacons data",
+	label = "Upgrade pre 106.1 and pre 122.3 beacons data",
 	name = "mcl_beacons:upgrade_beacon_data",
 	nodenames = {"mcl_beacons:beacon"},
 	run_at_every_load = false,
@@ -951,24 +951,3 @@ core.register_lbm({
 		end
 	end,
 })
-
-local function add_group(item, group)
-	local def = core.registered_items[item]
-	if def then
-		core.override_item(item, {
-			groups = table.merge(def.groups or {}, { [group] = 1 })
-		})
-	end
-end
-
-mcl_beacons = {}
-
-function mcl_beacons.register_beaconblock (itemstring)
-	mcl_util.log_deprecated_call("error", "[mcl_beacons] use the \"beacon_block\" item group instead!")
-	add_group(itemstring, "beacon_block")
-end
-
-function mcl_beacons.register_beaconfuel(itemstring)
-	mcl_util.log_deprecated_call("error", "[mcl_beacons] use the \"beacon_fuel\" item group instead!")
-	add_group(itemstring, "beacon_fuel")
-end
