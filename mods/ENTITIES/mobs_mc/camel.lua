@@ -323,7 +323,7 @@ local function attach_passenger(self, clicker)
 	self:set_rider_positions ()
 end
 
-local function detach_player(self, player)
+function camel_detach_player(self, player)
 	if not player then return end
 
 	if player == self.driver then
@@ -412,7 +412,7 @@ function camel:do_custom(dtime)
 		end
 
 		if self.driver:get_player_control().sneak then
-			detach_player(self, self.driver)
+			camel_detach_player(self, self.driver)
 			return
 		end
 	else
@@ -420,7 +420,7 @@ function camel:do_custom(dtime)
 	end
 
 	if self.passenger and self.passenger:get_player_control().sneak then
-		detach_player(self, self.passenger)
+		camel_detach_player(self, self.passenger)
 	end
 
 
@@ -436,10 +436,10 @@ end
 
 function camel:on_die()
 	if self.driver then
-		detach_player(self, self.driver)
+		camel_detach_player(self, self.driver)
 	end
 	if self.passenger then
-		detach_player(self, self.passenger)
+		cameldetach_player(self, self.passenger)
 	end
 end
 

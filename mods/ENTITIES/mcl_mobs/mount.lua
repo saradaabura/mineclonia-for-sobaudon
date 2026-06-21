@@ -124,7 +124,7 @@ function mob_class:should_drive ()
 end
 
 function mob_class:expel_underwater_drivers ()
-	-- Detach the driver if submerged.
+	-- Detach the driver (and passenger) if submerged.
 	if self.driver then
 		if self.name == "mobs_mc:camel" then
 			local pos = self.object and self.object:get_pos()
@@ -132,7 +132,8 @@ function mob_class:expel_underwater_drivers ()
 			local node = core.get_node(water_check)
 
 			if core.get_item_group(node.name, "water") > 0 then
-				self:detach (self.driver)
+				camel_detach_player (self, self.driver)
+				camel_detach_player (self, self.passenger)
 				self.object:set_properties ({
 					selectionbox = self.collisionbox,
 				})
