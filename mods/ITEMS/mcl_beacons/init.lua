@@ -614,8 +614,8 @@ local function on_change_power_level(pos, old_level, new_level)
 
 	local min_pos = vector.subtract(pos, trigger_achievement_range)
 	local max_pos = vector.add(pos, trigger_achievement_range)
-	for _, player in ipairs(core.get_connected_players()) do
-		if vector.in_area(player:get_pos(), min_pos, max_pos) then
+	for player, pos in mcl_player.iterate_connected_players(true) do
+		if vector.in_area(pos, min_pos, max_pos) then
 			local playername = player:get_player_name()
 			awards.unlock(playername, "mcl:beacon")
 			if new_level == 4 then
