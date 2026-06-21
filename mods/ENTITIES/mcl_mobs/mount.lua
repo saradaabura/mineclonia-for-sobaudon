@@ -13,8 +13,7 @@ local function force_detach(player)
 	end
 
 	local entity = attached_to:get_luaentity()
-	if entity and entity.is_mob
-		and entity.driver and entity.driver == player then
+	if entity and entity.driver and entity.driver == player then
 		entity.driver = nil
 		entity:driver_detached (player, false)
 	end
@@ -38,16 +37,10 @@ core.register_on_leaveplayer(force_detach)
 core.register_on_dieplayer(force_detach)
 
 function mob_class:attach (player, force_server_side)
-	if self._jockey_rider then
-		return false
-	end
-
-	self.player_rotation
-		= self.player_rotation or vector.zero ()
-	self.driver_attach_at
-		= self.driver_attach_at or vector.zero ()
-	self.driver_scale
-		= self.driver_scale or {x = 1, y = 1}
+	self.player_rotation = self.player_rotation or {x = 0, y = 0, z = 0}
+	self.driver_attach_at = self.driver_attach_at or {x = 0, y = 0, z = 0}
+	self.driver_eye_offset = self.driver_eye_offset or {x = 0, y = 0, z = 0}
+	self.driver_scale = self.driver_scale or {x = 1, y = 1}
 	if not force_server_side
 		and self._csm_driving_enabled
 		and mcl_serverplayer.is_csm_capable (player) then
@@ -59,7 +52,7 @@ function mob_class:attach (player, force_server_side)
 		return false
 	end
 
-	local attach_at
+	local attach_at, eye_offset
 	self._last_jump = 0
 
 	local rot_view = 0
@@ -69,14 +62,16 @@ function mob_class:attach (player, force_server_side)
 	end
 
 	attach_at = self.driver_attach_at
+	eye_offset = self.driver_eye_offset
 	self.driver = player
 	self._csm_driving = false
 
 	force_detach(player)
 
 	player:set_attach(self.object, "", attach_at, self.player_rotation)
-	mcl_attachments.spawn_attachment_entity (player)
 	mcl_player.players[player].attached = true
+	player:set_eye_offset(eye_offset, {x = 0, y = 0, z = 0})
+
 	player:set_properties({
 		visual_size = {
 			x = self.driver_scale.x,
@@ -131,9 +126,25 @@ end
 function mob_class:expel_underwater_drivers ()
 	-- Detach the driver if submerged.
 	if self.driver then
-		if core.get_item_group(self.head_in, "water") > 0 then
-			self:detach (self.driver)
-			return
+		if self.name == "mobs_mc:camel" then
+			local pos = self.object and self.object:get_pos()
+			local water_check = vector.offset(pos, 0, 3.5, 0)
+			local node = core.get_node(water_check)
+
+			if core.get_item_group(node.name, "water") > 0 then
+				self:detach (self.driver)
+				self.object:set_properties ({
+					selectionbox = self.collisionbox,
+				})
+			end
+		else
+			if core.get_item_group(self.head_in, "water") > 0 then
+				self:detach (self.driver)
+				self.object:set_properties ({
+					selectionbox = self.collisionbox,
+				})
+				return
+			end
 		end
 	end
 end
@@ -282,7 +293,6 @@ end
 function mob_class:driver_detached (driver, is_deactivation)
 	if driver:is_valid () then
 		mcl_mobs.remove_driving_hud (driver)
-		mcl_attachments.remove_attachment_entity (driver)
 	end
 end
 
@@ -291,10 +301,6 @@ function mob_class:on_detach_child (child)
 		self.driver = nil
 		self:driver_detached (child, false)
 	end
-end
-
-function mob_class:on_detach ()
-	mcl_attachments.remove_attachment_entity (self.object)
 end
 
 ------------------------------------------------------------------------
@@ -322,7 +328,6 @@ function mob_class:complete_attachment (player, state)
 		},
 	})
 	self:update_driving_hud (player)
-	mcl_attachments.spawn_attachment_entity (player)
 end
 
 function mob_class:fallback_attach (player, state)
