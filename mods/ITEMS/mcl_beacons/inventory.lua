@@ -44,23 +44,6 @@ function inventory.set_stack(player, input)
 	inv:set_stack(BEACON_LISTNAME, 1, input)
 end
 
-local function drop_stack(player, stack)
-	local pos = player:get_pos()
-	-- Drop item on the ground
-	local v = player:get_look_dir()
-	local p = vector.offset(pos, 0, 1.2, 0)
-	p.x = p.x + (math.random(1, 3) * 0.2)
-	p.z = p.z + (math.random(1, 3) * 0.2)
-	local obj = core.add_item(p, stack)
-	if obj then
-		v.x = v.x * 4
-		v.y = v.y * 4 + 2
-		v.z = v.z * 4
-		obj:set_velocity(v)
-		obj:get_luaentity()._insta_collect = false
-	end
-end
-
 -- TODO: Remove code duplication
 -- This is copied from mcl_inventory/init.lua
 function inventory.refund_stack(player)
@@ -73,7 +56,7 @@ function inventory.refund_stack(player)
 	if inv:room_for_item("main", itemstack) then
 		inv:add_item("main", itemstack)
 	else
-		drop_stack(player, itemstack)
+		mcl_util.drop_item_stack(player:get_pos(), itemstack)
 	end
 	inv:set_stack(BEACON_LISTNAME, 1, nil)
 end
