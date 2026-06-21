@@ -313,7 +313,7 @@ local function load_beacon_positions()
 		local pos, power_level = unpack(position_power)
 		local hash = core.hash_node_position(pos)
 		local min_pos, max_pos = get_effect_area_corners(pos, power_level)
-		local area_id = beacon_areastore:insert_area(min_pos, max_pos, string.format("%d", hash))
+		local area_id = beacon_areastore:insert_area(min_pos, max_pos, string.format("%.0f", hash))
 		areastore_ids[hash] = area_id
 		power_levels[hash] = power_level
 	end
@@ -373,7 +373,7 @@ local function update_tracking(pos, power_level)
 	-- If this pos doesn't exist yet, insert it
 	if not old_area_id then
 		local min_pos, max_pos = get_effect_area_corners(pos, power_level)
-		local area_id = beacon_areastore:insert_area(min_pos, max_pos, string.format("%d", hash))
+		local area_id = beacon_areastore:insert_area(min_pos, max_pos, string.format("%.0f", hash))
 		areastore_ids[hash] = area_id
 		power_levels[hash] = power_level
 		on_stored_positions_change()
@@ -384,7 +384,7 @@ local function update_tracking(pos, power_level)
 	if power_levels[hash] ~= power_level then
 		beacon_areastore:remove_area(old_area_id)
 		local min_pos, max_pos = get_effect_area_corners(pos, power_level)
-		local area_id = beacon_areastore:insert_area(min_pos, max_pos, string.format("%d", hash))
+		local area_id = beacon_areastore:insert_area(min_pos, max_pos, string.format("%.0f", hash))
 		areastore_ids[hash] = area_id
 		power_levels[hash] = power_level
 		on_stored_positions_change()
