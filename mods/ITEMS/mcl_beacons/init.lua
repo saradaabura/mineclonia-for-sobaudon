@@ -446,32 +446,11 @@ end
 -- Uses the regions in the beacon areastore to give
 -- effects to all players in range of a beacon
 local function apply_all_beacon_effects()
-	local beacons_with_nearby_players = {}
-	local nearby_beacons_by_player = {}
+	local effects_by_beacon = {}
 	for player, pos in mcl_player.iterate_connected_players(true) do
 		-- Get regions player is in and their associated data
 		local effect_regions = beacon_areastore:get_areas_for_pos(pos, false, true)
-		local nearby_beacons = {}
-		for _, table_data in pairs(effect_regions) do
-			local hash = tonumber(table_data.data)
-			hash = assert(hash)
-			beacons_with_nearby_players[hash] = true
-			table.insert(nearby_beacons, hash)
-		end
-		nearby_beacons_by_player[player] = nearby_beacons
-	end
 
-	-- Calculate the effects to apply for beacons with nearby players
-	local effects_by_beacon = {}
-	for hash, _ in pairs(beacons_with_nearby_players) do
-		local beacon_pos = core.get_position_from_hash(hash)
-		local power_level = get_stored_power_level(beacon_pos)
-		local selection = get_stored_selection(beacon_pos)
-		effects_by_beacon[hash] = get_actual_effects(selection, power_level)
-	end
-
-	-- For each player, apply effects to them
-	for player, nearby_beacons in pairs(nearby_beacons_by_player) do
 		-- FIXME: At the moment, mcl_potions doesn't support "effect shadowing"
 		-- This is where a player has an effect at a higher level when
 		-- an effect at a lower level is applied to them for a longer duration
@@ -486,8 +465,18 @@ local function apply_all_beacon_effects()
 		-- Table mapping effect name to table mapping level to duration
 		local all_effects = {}
 
-		for _, hash in ipairs(nearby_beacons) do
-			local effects = effects_by_beacons[hash]
+		for _, table_data in pairs(effect_regions) do
+			local hash = tonumber(table_data.data)
+			hash = assert(hash)
+			local effects = effects_by_beacon[hash]
+			if not effects then
+				local beacon_pos = core.get_position_from_hash(hash)
+				local power_level = get_stored_power_level(beacon_pos)
+				local selection = get_stored_selection(beacon_pos)
+				effects_by_beacon[hash] = get_actual_effects(selection, power_level)
+				effects = effects_by_beacon[hash]
+			end
+
 			for name, details in pairs(effects) do
 				local durations_by_level = all_effects[name]
 				if not durations_by_level then
@@ -516,8 +505,18 @@ local function apply_all_beacon_effects()
 		-- Table mapping effect name to table with keys "level" and "duration"
 		local all_effects = {}
 
-		for _, hash in ipairs(nearby_beacons) do
+		for _, table_data in pairs(effect_regions) do
+			local hash = tonumber(table_data.data)
+			hash = assert(hash)
 			local effects = effects_by_beacon[hash]
+			if not effects then
+				local beacon_pos = core.get_position_from_hash(hash)
+				local power_level = get_stored_power_level(beacon_pos)
+				local selection = get_stored_selection(beacon_pos)
+				effects_by_beacon[hash] = get_actual_effects(selection, power_level)
+				effects = effects_by_beacon[hash]
+			end
+
 			-- Because of the lack of effect shadowing, this is just
 			-- an algorithm to apply the details with the max of level (or duration if tied)
 			for name, details in pairs(effects) do
