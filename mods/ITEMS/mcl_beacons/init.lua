@@ -637,8 +637,7 @@ function beacons_shared.update_beacon_activeness(pos)
 		beacons_shared.formspec.close_player_formspecs(pos)
 		return 0
 	end
-	local meta = core.get_meta(pos)
-	local stored_level = meta:get_int("power_level") -- correctly returns 0 (i.e. unpowered) if the key doesn't exist
+	local stored_level = get_stored_power_level(pos)
 	local pyramid_size = get_pyramid_size(pos)
 
 	if pyramid_size > 0 then
