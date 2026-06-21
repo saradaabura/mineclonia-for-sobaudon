@@ -73,6 +73,9 @@ Origin of those models:
     * Gerold55
         * `mobs_mc_mooshroom_brown.png` (CC0)
         * `mobs_mc_mushroom_brown.png` (CC0)
+    * pixelzone
+        * `mobs_mc_camel.png`
+        * `mobs_mc_camel_saddle.png`
 
 * “Spawn egg” textures (`mobs_mc_spawn_icon_*`) by 22i
 * Llama decor (carpet) textures (`mobs_mc_llama_decor_*`) by erlehmann and rudzik8
@@ -80,6 +83,12 @@ Origin of those models:
 
 ## Sounds
 
+* [craigsmith](http://www.freesound.org/people/craigsmith/sounds/) (CC0)
+    * `mobs_mc_camel_death.ogg`
+        * Source: <https://freesound.org/people/craigsmith/sounds/437937/>
+* [craigsmith](http://www.freesound.org/people/craigsmith/sounds/) (CC0)
+    * `mobs_mc_camel_random.ogg`
+        * Source: <https://freesound.org/people/craigsmith/sounds/437937/>
 * PilzAdam and Wuzzy (CC0)
     * `mobs_mc_chicken_lay_egg.ogg`
 * [AGFX](http://www.freesound.org/people/DrMinky/sounds/) (CC0)

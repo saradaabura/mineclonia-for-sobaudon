@@ -348,6 +348,12 @@ local function place_belltower (piece, rng, x1, z1, x2, z2)
 					  x, floor (spawn[2] + 0.5), z, {
 				spawn[1], spawn[2], spawn[3],
 			})
+			if village_type == "desert" then
+				notify_generated ("mcl_villages:spawn_camel",
+						x, floor (spawn[2] + 0.5), z, {
+					spawn[1], spawn[2], spawn[3],
+				})
+			end
 			return
 		end
 	end

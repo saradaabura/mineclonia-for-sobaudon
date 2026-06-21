@@ -1608,6 +1608,15 @@ end
 mcl_levelgen.register_notification_handler ("mcl_villages:spawn_iron_golem",
 					    handle_spawn_iron_golem)
 
+local function handle_spawn_camel (_, data)
+	local x, y, z = data[1], data[2], data[3]
+	v0.x, v0.y, v0.z
+		= level_to_minetest_position (x, y - 0.5, z)
+	core.add_entity (v0, "mobs_mc:camel")
+end
+
+mcl_levelgen.register_notification_handler ("mcl_villages:spawn_camel", handle_spawn_camel)
+
 core.ipc_set ("mcl_villages:material_substitutions",
 	      mcl_villages.material_substitions) -- XXX: typo...
 
