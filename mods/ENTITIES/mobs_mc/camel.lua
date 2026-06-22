@@ -92,8 +92,8 @@ local function lerp(a, b, t)
 	end
 end
 
-function camel:apply_driver_input(velocity, self_pos, moveresult, dtime)
-	mob_class.apply_driver_input(self, velocity, self_pos, moveresult, dtime)
+function camel:apply_driver_input (velocity, self_pos, moveresult, dtime)
+	mob_class.apply_driver_input (self, velocity, self_pos, moveresult, dtime)
 
 	if self._is_sitting and self.driver and self._saddle ~= "" then
 		return
@@ -118,8 +118,8 @@ function camel:apply_driver_input(velocity, self_pos, moveresult, dtime)
 	end
 end
 
-function camel:post_apply_driver_input(velocity, self_pos, moveresult, dtime)
-	local ctrl = self.driver:get_player_control()
+function camel:post_apply_driver_input (velocity, self_pos, moveresult, dtime)
+	local ctrl = self.driver:get_player_control ()
 
 	if not ctrl.jump and self._dash_charging then
 		if self._dash_charge > 0.2 then
@@ -133,16 +133,16 @@ function camel:post_apply_driver_input(velocity, self_pos, moveresult, dtime)
 
 			local dash_speed = 12 + (scale * 20)
 			self._dash_speed = dash_speed
-			local yaw = self.object:get_yaw()
+			local yaw = self.object:get_yaw ()
 
 			local dir = {
 				x = -math.sin(yaw),
 				y = 0,
 				z = math.cos(yaw),
 			}
-			local vel = self.object:get_velocity()
+			local vel = self.object:get_velocity ()
 
-			self.object:set_velocity({
+			self.object:set_velocity ({
 				x = dir.x * dash_speed,
 				y = vel.y,
 				z = dir.z * dash_speed,
@@ -156,10 +156,10 @@ end
 
 local saddle_equip_sound = { name = "mcl_armor_equip_leather" }
 
-function camel:equip_saddle(stack)
+function camel:equip_saddle (stack)
 	if self._saddle ~= "" then return end
 
-	self._saddle = stack:peek_item():to_string()
+	self._saddle = stack:peek_item ():to_string ()
 	self.base_texture = { "mobs_mc_camel_saddle.png" }
 	self:set_textures(self.base_texture)
 	self.tamed = true
@@ -169,15 +169,15 @@ function camel:equip_saddle(stack)
 	}
 
 	core.sound_play(saddle_equip_sound, {
-		gain = 0.5, max_hear_distance = 8, pos = self.object:get_pos()
+		gain = 0.5, max_hear_distance = 8, pos = self.object:get_pos ()
 	}, true)
 end
 
-function camel:should_drive()
-	return self._saddle ~= "" and mob_class.should_drive(self) and not self._is_sitting
+function camel:should_drive ()
+	return self._saddle ~= "" and mob_class.should_drive (self) and not self._is_sitting
 end
 
-function camel:init_attachment_position()
+function camel:init_attachment_position ()
 	local vsize = self.object:get_properties().visual_size
 	self.driver_attach_at_stand = {x = 0, y = 17.5, z = 2}
 	self.driver_eye_offset_stand = {x = 0, y = 18, z = 7}
@@ -195,35 +195,25 @@ function camel:init_attachment_position()
 	self.passenger_eye_offset_sit = {x = 0, y = 4, z = -5}
 end
 
-function camel:set_rider_positions()
+function camel:set_rider_positions ()
 	if self.driver then
-		local attach_at = self._is_sitting
-			and self.driver_attach_at_sit
-			or self.driver_attach_at_stand
+		local attach_at = self._is_sitting and self.driver_attach_at_sit or self.driver_attach_at_stand
+		local eye_offset = self._is_sitting and self.driver_eye_offset_sit or self.driver_eye_offset_stand
 
-		local eye_offset = self._is_sitting
-			and self.driver_eye_offset_sit
-			or self.driver_eye_offset_stand
-
-		self.driver:set_attach(self.object, "", attach_at, {x=0,y=0,z=0})
-		self.driver:set_eye_offset(eye_offset, {x=0,y=0,z=0})
+		self.driver:set_attach (self.object, "", attach_at, {x=0,y=0,z=0})
+		self.driver:set_eye_offset (eye_offset, {x=0,y=0,z=0})
 	end
 
 	if self.passenger then
-		local attach_at = self._is_sitting
-			and self.passenger_attach_at_sit
-			or self.passenger_attach_at_stand
+		local attach_at = self._is_sitting and self.passenger_attach_at_sit or self.passenger_attach_at_stand
+		local eye_offset = self._is_sitting and self.passenger_eye_offset_sit or self.passenger_eye_offset_stand
 
-		local eye_offset = self._is_sitting
-			and self.passenger_eye_offset_sit
-			or self.passenger_eye_offset_stand
-
-		self.passenger:set_attach(self.object, "", attach_at, {x=0,y=0,z=0})
-		self.passenger:set_eye_offset(eye_offset, {x=0,y=0,z=0})
+		self.passenger:set_attach (self.object, "", attach_at, {x=0,y=0,z=0})
+		self.passenger:set_eye_offset (eye_offset, {x=0,y=0,z=0})
 	end
 end
 
-function camel:update_rider_positions()
+function camel:update_rider_positions ()
 	local transition = {
 		--driver
 		driver_start_attach = self._is_sitting and self.driver_attach_at_stand or self.driver_attach_at_sit,
@@ -244,19 +234,17 @@ function camel:update_rider_positions()
 	self._rider_transition_duration = 0.9
 end
 
-local function attach_driver(self, clicker)
+local function attach_driver (self, clicker)
 	mcl_title.set(clicker, "actionbar", {
 		text = S("Sneak to dismount"),
 		color = "white",
 		stay = 60
 	})
 	self.driver = clicker
-	local attach_at = self._is_sitting
-		and self.driver_attach_at_sit
-		or self.driver_attach_at_stand
+	local attach_at = self._is_sitting and self.driver_attach_at_sit or self.driver_attach_at_stand
 
-	self:attach(clicker, attach_at)
-	self:set_rider_positions()
+	self:attach (clicker, attach_at)
+	self:set_rider_positions ()
 
 	if self._is_sitting and not self._sit_to_stand and self._saddle ~= "" then
 		self._sit_to_stand = true
@@ -264,7 +252,7 @@ local function attach_driver(self, clicker)
 	end
 end
 
-local function attach_passenger(self, clicker)
+local function attach_passenger (self, clicker)
 	mcl_title.set(clicker, "actionbar", {
 		text = S("Sneak to dismount"),
 		color = "white",
@@ -277,42 +265,42 @@ local function attach_passenger(self, clicker)
 		and self.passenger_eye_offset_sit
 		or self.passenger_eye_offset_stand
 
-	clicker:set_attach(self.object, "", attach_at, {x=0,y=0,z=0})
-	clicker:set_eye_offset(eye_offset, {x=0,y=0,z=0})
-	clicker:set_properties({visual_size = self.passenger_scale})
+	clicker:set_attach (self.object, "", attach_at, {x=0,y=0,z=0})
+	clicker:set_eye_offset (eye_offset, {x=0,y=0,z=0})
+	clicker:set_properties ({visual_size = self.passenger_scale})
 
 	mcl_player.players[clicker].attached = true
-	core.after(0.1, function()
-		local p = core.get_player_by_name(clicker:get_player_name())
-		if p then mcl_player.player_set_animation(p, "sit_mount", 30) end
+	core.after (0.1, function ()
+		local p = core.get_player_by_name (clicker:get_player_name())
+		if p then mcl_player.player_set_animation (p, "sit_mount", 30) end
 	end, clicker:get_player_name ())
 
 	self.passenger = clicker
 	self:set_rider_positions ()
 end
 
-function camel_detach_player(self, player)
+function camel_detach_player (self, player)
 	if not player then return end
 
 	if player == self.driver then
-		mcl_experience.update(self.driver)
-		self:detach(player, {x=0,y=0,z=0})
+		mcl_experience.update (self.driver)
+		self:detach (player, {x=0,y=0,z=0})
 		self.driver = nil
 	elseif player == self.passenger then
-		player:set_detach()
-		player:set_eye_offset({x=0,y=0,z=0}, {x=0,y=0,z=0})
-		player:set_properties({visual_size = {x=1, y=1}})
+		player:set_detach ()
+		player:set_eye_offset ({x=0,y=0,z=0}, {x=0,y=0,z=0})
+		player:set_properties ({visual_size = {x=1, y=1}})
 		mcl_player.players[player].attached = false
-		mcl_player.player_set_animation(player, "stand", 30)
+		mcl_player.player_set_animation (player, "stand", 30)
 		self.passenger = nil
 	end
 end
 
-function camel:do_custom(dtime)
+function camel:do_custom (dtime)
 	--withheld a texture with saddle when a camel with saddle is breeding with a camel with(out) saddle
 	if self.child then
 		self.base_texture = {"mobs_mc_camel.png"}
-		self:set_textures(self.base_texture)
+		self:set_textures (self.base_texture)
 	end
 
 	--countdown the timer of sitting
@@ -321,13 +309,13 @@ function camel:do_custom(dtime)
 		self.object:set_animation ({x = self.animation.sit_start, y = self.animation.sit_end}, 10)
 		--camel doesn't follows you when you're holding a follow item
 		self.following = nil
-		self:cancel_navigation()
-		self:halt_in_tracks()
+		self:cancel_navigation ()
+		self:halt_in_tracks ()
 	end
 
 	--countdowns the cooldown of dash
 	if self._dash_cooldown > 0 then
-		self._dash_cooldown = math.max(0, self._dash_cooldown - dtime)
+		self._dash_cooldown = math.max (0, self._dash_cooldown - dtime)
 	end
 
 	if self._rider_transition then
@@ -359,20 +347,20 @@ function camel:do_custom(dtime)
 	if self._dash_active then
 		self._dash_timer = self._dash_timer - dtime
 
-		local yaw = self.object:get_yaw()
+		local yaw = self.object:get_yaw ()
 
-		self.object:set_animation({x=self.animation.run_start, y=self.animation.run_end}, self.animation.speed_run)
+		self.object:set_animation ({x=self.animation.run_start, y=self.animation.run_end}, self.animation.speed_run)
 
-		self.object:set_velocity({
+		self.object:set_velocity ({
 			x = -math.sin(yaw) * self._dash_speed,
-			y = self.object:get_velocity().y,
+			y = self.object:get_velocity ().y,
 			z = math.cos(yaw) * self._dash_speed,
 		})
 
 		if self._dash_timer <= 0 then
 			self._dash_active = false
 			self._dash_speed = nil
-			self.object:set_animation({x=self.animation.walk_start, y=self.animation.walk_end}, self.animation.speed_normal)
+			self.object:set_animation ({x=self.animation.walk_start, y=self.animation.walk_end}, self.animation.speed_normal)
 		end
 	end
 
@@ -394,7 +382,6 @@ function camel:do_custom(dtime)
 			end
 		end
 
-
 		if not player or player:get_hp () <= 0 then
 			self.driver = nil
 		end
@@ -406,73 +393,72 @@ function camel:do_custom(dtime)
 		end
 
 		if self.driver:get_player_control().sneak then
-			camel_detach_player(self, self.driver)
+			camel_detach_player (self, self.driver)
 			return
 		end
 	else
 		self.movement_speed = self.idle_speed
 	end
 
-	if self.passenger and self.passenger:get_player_control().sneak then
-		camel_detach_player(self, self.passenger)
+	if self.passenger and self.passenger:get_player_control ().sneak then
+		camel_detach_player (self, self.passenger)
 	end
 
-
 	if self.passenger then
-		local name = self.passenger:get_player_name()
-		local player = core.get_player_by_name(name)
+		local name = self.passenger:get_player_name ()
+		local player = core.get_player_by_name (name)
 
-		if not player or player:get_hp() <= 0 then
+		if not player or player:get_hp () <= 0 then
 			self.passenger = nil
 		end
 	end
 end
 
-function camel:on_die()
+function camel:on_die ()
 	if self.driver then
-		camel_detach_player(self, self.driver)
+		camel_detach_player (self, self.driver)
 	end
 	if self.passenger then
-		cameldetach_player(self, self.passenger)
+		cameldetach_player (self, self.passenger)
 	end
 end
 
-function camel:on_rightclick(clicker)
-	if not clicker or not clicker:is_player() then
+function camel:on_rightclick (clicker)
+	if not clicker or not clicker:is_player () then
 		return
 	end
 	if clicker == self.driver or clicker == self.passenger then
 		return
 	end
 
-	local item = clicker:get_wielded_item()
-	local item_name = item:get_name()
-	local creative = core.is_creative_enabled(clicker:get_player_name())
+	local item = clicker:get_wielded_item ()
+	local item_name = item:get_name ()
+	local creative = core.is_creative_enabled (clicker:get_player_name ())
 
 	if item_name == "mcl_mobitems:saddle" and self._saddle == "" then
-		self:equip_saddle(item)
+		self:equip_saddle (item)
 		if not creative then
-			item:take_item()
-			clicker:set_wielded_item(item)
+			item:take_item ()
+			clicker:set_wielded_item (item)
 		end
 		return
 	end
 
-	if core.get_item_group(item_name, "shears") > 0 and self._saddle ~= "" and not self.driver and not self.passenger then
+	if core.get_item_group (item_name, "shears") > 0 and self._saddle ~= "" and not self.driver and not self.passenger then
 		self.base_texture = {"mobs_mc_camel.png"}
-		self:set_textures(self.base_texture)
+		self:set_textures (self.base_texture)
 		self._saddle = ""
 		self.drops = {}
 
-		local pos = self.object:get_pos()
-		core.sound_play("mcl_tools_shears_cut", {pos = pos}, true)
-		core.sound_play("mcl_armor_unequip_leather", {gain = 0.5, max_hear_distance = 8, pos = pos}, true)
+		local pos = self.object:get_pos ()
+		core.sound_play ("mcl_tools_shears_cut", {pos = pos}, true)
+		core.sound_play ("mcl_armor_unequip_leather", {gain = 0.5, max_hear_distance = 8, pos = pos}, true)
 
 		if not creative then
-			core.add_item(pos, "mcl_mobitems:saddle")
-			local wear = mcl_autogroup.get_wear(item_name, "shearsy")
-			item:add_wear(wear)
-			clicker:set_wielded_item(item)
+			core.add_item (pos, "mcl_mobitems:saddle")
+			local wear = mcl_autogroup.get_wear (item_name, "shearsy")
+			item:add_wear (wear)
+			clicker:set_wielded_item (item)
 		end
 		return
 	end
@@ -481,7 +467,7 @@ function camel:on_rightclick(clicker)
 	if food then
 		local heal, age, temper, breed = unpack(food)
 		local consume = false
-		local maxhp = self.object:get_properties().hp_max
+		local maxhp = self.object:get_properties ().hp_max
 
 		if heal and self.health < maxhp then
 			self:heal_mob(heal, maxhp)
@@ -500,31 +486,31 @@ function camel:on_rightclick(clicker)
 		end
 
 		if consume then
-			self:mob_sound("eat", nil, true)
+			self:mob_sound ("eat", nil, true)
 			if not creative then
-				item:take_item()
-				clicker:set_wielded_item(item)
+				item:take_item ()
+				clicker:set_wielded_item (item)
 			end
 		end
 		return
 	end
 
-	self:init_attachment_position()
+	self:init_attachment_position ()
 
 	if not self.driver then
 		if not self.child then
-			attach_driver(self, clicker)
+			attach_driver (self, clicker)
 		end
 	elseif not self.passenger then
 		if not self.child then
-			attach_passenger(self, clicker)
+			attach_passenger (self, clicker)
 		end
 	end
 end
 
 local scale_chance = mcl_mobs.scale_chance
 
-local function camel_sit(self, self_pos, dtime)
+local function camel_sit (self, self_pos, dtime)
 	local base_chance = 2000
 	if self._saddle ~= "" and (self.driver or self.passenger) then
 		return false
@@ -536,7 +522,7 @@ local function camel_sit(self, self_pos, dtime)
 
 		if self._sit_timer <= 0 then
 			self._is_sitting = false
-			self.object:set_properties({selectionbox = { -0.4, 0, -0.4, 0.4, 2.0, 0.4 }})
+			self.object:set_properties ({selectionbox = { -0.4, 0, -0.4, 0.4, 2.0, 0.4 }})
 			self:update_rider_positions ()
 
 			self.object:set_animation ({x = self.animation.standup_start, y = self.animation.standup_end}, standup_speed, 0, false)
@@ -546,7 +532,7 @@ local function camel_sit(self, self_pos, dtime)
 	elseif math.random (scale_chance (base_chance, dtime)) == 1 then
 		self._is_sitting = true
 		self._sit_timer = math.random (5, 20)
-		self.object:set_properties({selectionbox = { -0.4, 0, -0.4, 0.4, 1.0, 0.4 }})
+		self.object:set_properties ({selectionbox = { -0.4, 0, -0.4, 0.4, 1.0, 0.4 }})
 		self:update_rider_positions ()
 		return "_is_sitting"
 	end
