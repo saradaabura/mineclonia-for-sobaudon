@@ -117,15 +117,8 @@ local function check_sky_access(pos)
 		elseif node_type == IGNORE then
 			-- We loaded the area but it's still ignore
 			-- presumably this means it's not generated yet
-			-- Emerge it and update the beacon once it's ready
-			core.emerge_area(pos, beam_top, function(_, action, calls_remaining)
-				if action == core.EMERGE_ERRORED then
-					core.log("warning", "[mcl_beacons] Got error while emerging beacon beam area")
-				elseif calls_remaining == 0 then
-					mcl_beacons.update_beacon_activeness(pos)
-				end
-			end)
-			return false
+			-- In this case, we just assume that it does not
+			-- block the beam
 		end
 	end
 	return true
@@ -155,8 +148,7 @@ local function create_beam(pos, load_ignores)
 			core.swap_node(current_pos, {name = "mcl_beacons:beacon_beam", param2 = current_beam_color or 0})
 		elseif node_type == IGNORE and load_ignores then
 			-- Since we loaded the blocks, IGNORE should mean that the block isn't generated
-			-- This shouldn't happen since check_sky_access would emerge the beam area if it didn't exist
-			-- If we're in some freak deleteblocks race condition, then it should sort itself out soon enough
+			-- We assume that it won't block the beacon beam; just skip placing a beam here
 		elseif node_type == PASS_THROUGH then
 			-- Change beam colour if this node is a colour changer
 			local node_color = get_beam_color(core.get_name_from_content_id(cid))
@@ -206,8 +198,7 @@ local function remove_beam(pos)
 		-- if node is AIR | IGNORE | PASS_THROUGH | BLOCK, do nothing
 		-- What is the node_type was IGNORE?
 		-- Since we loaded the area, that would mean the map isn't generated there yet,
-		-- which should only happen if the blocks have been deleted after the beacon beam was placed.
-		-- In that case, we don't need to do anything
+		-- so it won't have a beam in it.
 	end
 	return true
 end
