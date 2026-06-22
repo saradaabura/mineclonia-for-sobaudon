@@ -1,9 +1,8 @@
 local S = core.get_translator(core.get_current_modname())
 
-local beacon_beam_height = 300
+mcl_beacons = {}
 
--- Used to share functions between files of this mod
-local beacons_shared = {}
+local beacon_beam_height = 300
 
 -- The primary and secondary effects given by beacons
 -- For more information, see the SELECTING EFFECTS section below
@@ -15,12 +14,12 @@ local primary_effects = {
 	leaping = 2,
 	strength = 3,
 }
-beacons_shared.primary_effects = primary_effects
+mcl_beacons.primary_effects = primary_effects
 
 local secondary_effects = {
 	regeneration = true
 }
-beacons_shared.secondary_effects = secondary_effects
+mcl_beacons.secondary_effects = secondary_effects
 
 -- ============================================================================
 -- BEACON NODE META
@@ -30,7 +29,7 @@ local function get_stored_power_level(beacon_pos)
 	local meta = core.get_meta(beacon_pos)
 	return meta:get_int("power_level")
 end
-beacons_shared.get_stored_power_level = get_stored_power_level
+mcl_beacons.get_stored_power_level = get_stored_power_level
 
 local function set_stored_power_level(beacon_pos, power_level)
 	local meta = core.get_meta(beacon_pos)
@@ -46,7 +45,7 @@ local function get_stored_selection(pos)
 		secondary_effect = meta:get("secondary_effect")
 	}
 end
-beacons_shared.get_stored_selection = get_stored_selection
+mcl_beacons.get_stored_selection = get_stored_selection
 
 -- Set the effect selection (see below for explanation)
 local function set_stored_selection(pos, selection)
@@ -123,7 +122,7 @@ local function check_sky_access(pos)
 				if action == core.EMERGE_ERRORED then
 					core.log("warning", "[mcl_beacons] Got error while emerging beacon beam area")
 				elseif calls_remaining == 0 then
-					beacons_shared.update_beacon_activeness(pos)
+					mcl_beacons.update_beacon_activeness(pos)
 				end
 			end)
 			return false
@@ -603,7 +602,7 @@ end
 local function on_change_power_level(pos, old_level, new_level)
 	-- If the power level has changed, we need to update
 	-- the formspecs of any players looking at this beacon
-	beacons_shared.formspec.update_all_player_formspecs(pos)
+	mcl_beacons.formspec.update_all_player_formspecs(pos)
 
 	if new_level == 0 then return end
 	-- The beacon's power level has changed - award nearby player the beacon achievements
@@ -624,7 +623,7 @@ local function on_change_power_level(pos, old_level, new_level)
 	end
 end
 
-function beacons_shared.update_beacon_activeness(pos)
+function mcl_beacons.update_beacon_activeness(pos)
 	core.load_area(pos)
 	local cid = core.get_node_raw(pos.x, pos.y, pos.z)
 	if cid ~= cid_beacon then
@@ -633,7 +632,7 @@ function beacons_shared.update_beacon_activeness(pos)
 		-- We should clear up after it
 		remove_from_tracking(pos)
 		remove_beam(pos)
-		beacons_shared.formspec.close_player_formspecs(pos)
+		mcl_beacons.formspec.close_player_formspecs(pos)
 		return 0
 	end
 	local stored_level = get_stored_power_level(pos)
@@ -711,7 +710,7 @@ local function before_remove_beacon(pos)
 	if power_level > 0 then
 		play_beacon_deactivate(pos)
 	end
-	beacons_shared.formspec.close_player_formspecs(pos)
+	mcl_beacons.formspec.close_player_formspecs(pos)
 end
 
 -- ============================================================================
@@ -757,9 +756,9 @@ local function is_valid_selection(selection, power_level)
 	end
 end
 
-function beacons_shared.try_update_and_apply_selection(selection, pos)
+function mcl_beacons.try_update_and_apply_selection(selection, pos)
 	-- Re-check that beacon is active
-	local power_level = beacons_shared.update_beacon_activeness(pos)
+	local power_level = mcl_beacons.update_beacon_activeness(pos)
 	if is_valid_selection(selection, power_level) then
 		set_stored_selection(pos, selection)
 		-- Apply effects from this beacon immediately instead of
@@ -773,11 +772,11 @@ end
 -- TOP-LEVEL CODE
 -- ============================================================================
 
--- Import the other files of this mod; pass them the beacons_shared table
+-- Import the other files of this mod; pass them the mcl_beacons table
 -- which they will read and add functions to
 local modpath = core.get_modpath(core.get_current_modname())
-assert(loadfile(modpath .. "/inventory.lua"))(beacons_shared)
-assert(loadfile(modpath .. "/formspec.lua"))(beacons_shared)
+dofile(modpath .. "/inventory.lua")
+dofile(modpath .. "/formspec.lua")
 
 
 -- One of the impacts of keeping a separate record of the beacon positions
@@ -799,7 +798,7 @@ local function check_missing_beacons()
 		local cid = core.get_node_raw(pos.x, pos.y, pos.z)
 		if not (cid == cid_beacon or cid == cid_ignore) then
 			-- The node is no longer a beacon
-			beacons_shared.update_beacon_activeness(pos)
+			mcl_beacons.update_beacon_activeness(pos)
 		end
 	end
 end
@@ -822,7 +821,7 @@ core.register_lbm({
 	name="mcl_beacons:update_beacons",
 	nodenames = {"mcl_beacons:beacon"},
 	run_at_every_load = true,
-	action = beacons_shared.update_beacon_activeness,
+	action = mcl_beacons.update_beacon_activeness,
 })
 
 core.register_abm({
@@ -831,7 +830,7 @@ core.register_abm({
 	interval = 3,
 	chance = 1,
 	action = function(pos)
-		local power_level = beacons_shared.update_beacon_activeness(pos)
+		local power_level = mcl_beacons.update_beacon_activeness(pos)
 		if power_level > 0 then
 			play_beacon_idle(pos)
 		end
@@ -849,7 +848,7 @@ local function after_beam_destruct(beam_pos)
 		local cid = core.get_node_raw(current_pos.x, current_pos.y, current_pos.z)
 		if cid == cid_beacon and get_stored_power_level(current_pos) > 0 then
 			-- There is an active beacon, update it
-			beacons_shared.update_beacon_activeness(current_pos)
+			mcl_beacons.update_beacon_activeness(current_pos)
 			return
 		elseif cid == cid_ignore then
 			got_ignore = true
@@ -878,10 +877,10 @@ core.register_node("mcl_beacons:beacon", {
 	paramtype = "light",
 	is_ground_content = false,
 	use_texture_alpha = "clip",
-	on_construct = beacons_shared.update_beacon_activeness,
+	on_construct = mcl_beacons.update_beacon_activeness,
 	on_destruct = before_remove_beacon,
 	on_rightclick = function(pos, _, clicker, _, _)
-		beacons_shared.formspec.open_beacon_formspec(clicker, pos)
+		mcl_beacons.formspec.open_beacon_formspec(clicker, pos)
 	end,
 	light_source = 14,
 	groups = {handy=1, deco_block=1},

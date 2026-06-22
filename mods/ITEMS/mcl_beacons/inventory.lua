@@ -1,6 +1,5 @@
-local beacons_shared = ...
 local inventory = {}
-beacons_shared.inventory = inventory
+mcl_beacons.inventory = inventory
 
 -- ============================================================================
 -- BEACON FORMSPEC INVENTORY
@@ -87,7 +86,7 @@ core.register_on_player_inventory_action(function(player, action, inv, inv_info)
 		) then
 			-- Either the fuel slot was empty and is now full,
 			-- or was full and is now empty
-			beacons_shared.formspec.refresh_beacon_formspec(player)
+			mcl_beacons.formspec.refresh_beacon_formspec(player)
 		end
 	end
 end)

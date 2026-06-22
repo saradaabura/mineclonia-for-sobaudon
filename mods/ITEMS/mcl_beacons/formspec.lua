@@ -1,14 +1,12 @@
-local beacons_shared = ...
-
 local S = core.get_translator(core.get_current_modname())
 local C = core.colorize
 local F = core.formspec_escape
 
 local formspec = {}
-beacons_shared.formspec = formspec
+mcl_beacons.formspec = formspec
 
-local primary_effects = beacons_shared.primary_effects
-local secondary_effects = beacons_shared.secondary_effects
+local primary_effects = mcl_beacons.primary_effects
+local secondary_effects = mcl_beacons.secondary_effects
 
 -- ============================================================================
 -- FORMSPEC CONSTRUCTION & RENDERING
@@ -275,8 +273,8 @@ end
 local function show_beacon_formspec(player, beacon_pos, selection)
 	local playername = player:get_player_name()
 	set_player_selection(playername, beacon_pos, selection)
-	local power_level = beacons_shared.get_stored_power_level(beacon_pos)
-	local fuelled = beacons_shared.inventory.is_fuel_in_slot(player)
+	local power_level = mcl_beacons.get_stored_power_level(beacon_pos)
+	local fuelled = mcl_beacons.inventory.is_fuel_in_slot(player)
 	local original_selection = get_player_selection(playername).original_selection
 	local formspec = get_beacon_formspec(selection, power_level, fuelled, original_selection)
 	core.show_formspec(playername, BEACON_FORMNAME, formspec)
@@ -295,7 +293,7 @@ function formspec.open_beacon_formspec(player, beacon_pos)
 	-- Just in case the selection is somehow left over
 	clear_player_selection(playername)
 
-	local selection = beacons_shared.get_stored_selection(beacon_pos)
+	local selection = mcl_beacons.get_stored_selection(beacon_pos)
 	show_beacon_formspec(player, beacon_pos, selection)
 end
 
@@ -338,7 +336,7 @@ local function on_receive_formspec_fields(player, formname, fields)
 
 	if got_power_button then
 		local selection_details = get_player_selection(playername)
-		local power_level = beacons_shared.get_stored_power_level(selection_details.pos)
+		local power_level = mcl_beacons.get_stored_power_level(selection_details.pos)
 		local new_selection = get_new_selection_on_buttonpress(selection_details.selection, power_level, got_power_button)
 		-- If selection was invalid, do nothing
 		if not new_selection then return end
@@ -355,23 +353,23 @@ local function on_receive_formspec_fields(player, formname, fields)
 			core.record_protection_violation(beacon_pos, player)
 			return
 		end
-		local stack_with_fuel_taken = beacons_shared.inventory.get_stack_with_fuel_taken(player)
+		local stack_with_fuel_taken = mcl_beacons.inventory.get_stack_with_fuel_taken(player)
 		if stack_with_fuel_taken == nil then
 			-- There wasn't any beacon fuel, this shouldn't be possible
 			return
 		end
-		local success = beacons_shared.try_update_and_apply_selection(selection, beacon_pos)
+		local success = mcl_beacons.try_update_and_apply_selection(selection, beacon_pos)
 		if success then
-			beacons_shared.inventory.set_stack(player, stack_with_fuel_taken)
+			mcl_beacons.inventory.set_stack(player, stack_with_fuel_taken)
 		end
 		clear_player_selection(playername)
 		core.close_formspec(playername, BEACON_FORMNAME)
-		beacons_shared.inventory.refund_stack(player)
+		mcl_beacons.inventory.refund_stack(player)
 	end
 
 	if fields["quit"] then
 		clear_player_selection(playername)
-		beacons_shared.inventory.refund_stack(player)
+		mcl_beacons.inventory.refund_stack(player)
 	end
 end
 
