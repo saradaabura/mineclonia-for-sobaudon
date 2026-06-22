@@ -8,9 +8,9 @@ mcl_beacons.formspec = formspec
 local primary_effects = mcl_beacons.primary_effects
 local secondary_effects = mcl_beacons.secondary_effects
 
--- ============================================================================
+-- ----------------------------------------------------------------------------
 -- FORMSPEC CONSTRUCTION & RENDERING
--- ============================================================================
+-- ----------------------------------------------------------------------------
 
 local function render_formspec_button(img, name, hovertext, is_active, button_enabled, pos)
 	local x, y = unpack(pos)
@@ -135,9 +135,9 @@ local function get_beacon_formspec(selection, power_level, fuelled, original_sel
 	return rendered
 end
 
--- ============================================================================
+-- ----------------------------------------------------------------------------
 -- FIELD VALIDATION
--- ============================================================================
+-- ----------------------------------------------------------------------------
 
 -- Given a button pressed in the beacon menu and the previous effect selection,
 -- calculate the new effect selection
@@ -231,9 +231,9 @@ local function get_new_selection_on_buttonpress(selection, power_level, button_p
 	end
 end
 
--- ============================================================================
+-- ----------------------------------------------------------------------------
 -- PLAYER SELECTION TRACKING
--- ============================================================================
+-- ----------------------------------------------------------------------------
 
 -- ## Explanation
 -- Before spending the ingot/gem to update the beacon's effect selection (see the BEACON EFFECT section of init.lua),
