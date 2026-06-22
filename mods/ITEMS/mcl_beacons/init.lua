@@ -887,7 +887,7 @@ cid_beacon = core.get_content_id("mcl_beacons:beacon")
 core.register_node("mcl_beacons:beacon_beam", {
 	drawtype = "mesh",
 	mesh = "beam.obj",
-	use_texture_alpha = "clip",
+	use_texture_alpha = "blend",
 	tiles = {{
 		name="beacon_beam_animated.png",
 		animation = {
