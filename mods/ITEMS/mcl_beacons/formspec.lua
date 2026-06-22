@@ -31,19 +31,22 @@ local function render_formspec_button(img, name, hovertext, is_active, button_en
 	return generated_formspec
 end
 
-local button_positions = {
-	swiftness = {2.5, 1.5},
-	haste = {3.5, 1.5},
-	resistance = {2.5, 3},
-	leaping = {3.5, 3},
-	strength = {3.0, 4.5},
-	regeneration = {7.5, 3.5},
-	upgrade_ii = {8.5, 3.5}
+-- Use array instead of dictionary to ensure the formspec string is consistent
+local primary_button_positions = {
+	{"swiftness", {2.5, 1.5}},
+	{"haste", {3.5, 1.5}},
+	{"resistance", {2.5, 3}},
+	{"leaping", {3.5, 3}},
+	{"strength", {3.0, 4.5}},
 }
 
-local function get_button(button_name, button_effect, is_active, required_level, power_level, additional_hovertext)
-	local button_pos = button_positions[button_name]
+local secondary_button_positions = {
+	{"regeneration", {7.5, 3.5}},
+}
 
+local upgrade_ii_position = {8.5, 3.5}
+
+local function get_button(button_name, button_effect, button_pos, is_active, required_level, power_level, additional_hovertext)
 	local effect_def = mcl_potions.registered_effects[button_effect]
 	local icon = effect_def.icon
 
@@ -81,19 +84,22 @@ local function get_beacon_formspec(selection, power_level, fuelled, original_sel
 	local selected_secondary_effect = selection.secondary_effect
 
 	local formspec_buttons = {}
-	for effect, required_level in pairs(primary_effects) do
-		local button = get_button(effect, effect, effect == selected_effect, required_level, power_level)
+
+	for _, button_spec in ipairs(primary_button_positions) do
+		local effect, button_pos = unpack(button_spec)
+		local required_level = primary_effects[effect]
+		local button = get_button(effect, effect, button_pos, effect == selected_effect, required_level, power_level)
 		table.insert(formspec_buttons, button)
 	end
 
-	-- Now generate buttons for secondary powers
-	for effect, _ in pairs(secondary_effects) do
-		local button = get_button(effect, effect, effect == selected_secondary_effect, 4, power_level)
+	for _, button_spec in ipairs(secondary_button_positions) do
+		local effect, button_pos = unpack(button_spec)
+		local button = get_button(effect, effect, button_pos, effect == selected_secondary_effect, 4, power_level)
 		table.insert(formspec_buttons, button)
 	end
 
 	if selected_effect then
-		local button_upgrade = get_button("upgrade_ii", selected_effect, selected_effect_level == 2, 4, power_level, " II")
+		local button_upgrade = get_button("upgrade_ii", selected_effect, upgrade_ii_position, selected_effect_level == 2, 4, power_level, " II")
 		table.insert(formspec_buttons, button_upgrade)
 	end
 
