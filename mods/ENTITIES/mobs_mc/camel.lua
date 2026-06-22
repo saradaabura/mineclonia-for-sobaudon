@@ -530,7 +530,7 @@ end
 
 local scale_chance = mcl_mobs.scale_chance
 
-local function camel_sit(self)
+local function camel_sit(self, self_pos, dtime)
 	local base_chance = 2000
 	if self._saddle ~= "" and (self.driver or self.passenger) then
 		return false
@@ -549,16 +549,13 @@ local function camel_sit(self)
 			return false
 		end
 		return true
-	end
-
-	if math.random(scale_chance (base_chance, dtime)) == 1 then
+	elseif math.random (scale_chance (base_chance, dtime)) == 1 then
 		self._is_sitting = true
 		self._sit_timer = math.random (5, 20)
 		self.object:set_properties({selectionbox = { -0.4, 0, -0.4, 0.4, 1.0, 0.4 }})
 		self:update_rider_positions ()
 		return "_is_sitting"
 	end
-
 	return false
 end
 
