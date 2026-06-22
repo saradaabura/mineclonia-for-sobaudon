@@ -238,6 +238,8 @@ local function play_beacon_idle(pos)
 		max_hear_distance = 7,
 		loop = false,
 	})
+	-- We don't want to keep expired sound handles for unloaded beacons
+	core.after(5, function() beacon_sounds[hash] = nil end)
 end
 
 local function play_beacon_activate(pos)
