@@ -797,10 +797,10 @@ local function check_missing_beacons()
 	for hash, _ in pairs(power_levels) do
 		local pos = core.get_position_from_hash(hash)
 		local cid = core.get_node_raw(pos.x, pos.y, pos.z)
-		if cid == cid_beacon or cid == cid_ignore then return end
-
-		-- The node is no longer a beacon
-		beacons_shared.update_beacon_activeness(pos)
+		if not (cid == cid_beacon or cid == cid_ignore) then
+			-- The node is no longer a beacon
+			beacons_shared.update_beacon_activeness(pos)
+		end
 	end
 end
 
