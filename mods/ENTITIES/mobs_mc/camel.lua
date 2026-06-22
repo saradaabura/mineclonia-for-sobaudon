@@ -528,7 +528,10 @@ function camel:on_rightclick(clicker)
 	end
 end
 
+local scale_chance = mcl_mobs.scale_chance
+
 local function camel_sit(self)
+	local base_chance = 2000
 	if self._saddle ~= "" and (self.driver or self.passenger) then
 		return false
 	end
@@ -548,12 +551,12 @@ local function camel_sit(self)
 		return true
 	end
 
-	if math.random(1, 2000) == 1 then
+	if math.random(scale_chance (base_chance, dtime)) == 1 then
 		self._is_sitting = true
 		self._sit_timer = math.random (5, 20)
 		self.object:set_properties({selectionbox = { -0.4, 0, -0.4, 0.4, 1.0, 0.4 }})
 		self:update_rider_positions ()
-		return true
+		return "_is_sitting"
 	end
 
 	return false
