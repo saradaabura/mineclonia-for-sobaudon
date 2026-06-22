@@ -76,6 +76,10 @@ local camel = {
 	_is_sitting = false,
 	_sit_timer = 0,
 	_sit_to_stand = false,
+	--rider transitions
+	_rider_transition = nil,
+	_rider_transition_timer = 0,
+	_rider_transition_duration = 0,
 }
 
 local function lerp(a, b, t)
@@ -220,60 +224,24 @@ function camel:set_rider_positions()
 end
 
 function camel:update_rider_positions()
-	local driver_start_attach
-	local driver_end_attach
-	local driver_start_eye
-	local driver_end_eye
-	local passenger_start_attach
-	local passenger_end_attach
-	local passenger_start_eye
-	local passenger_end_eye
+	local transition = {
+		--driver
+		driver_start_attach = self._is_sitting and self.driver_attach_at_stand or self.driver_attach_at_sit,
+		driver_end_attach = self._is_sitting and self.driver_attach_at_sit or self.driver_attach_at_stand,
 
-	if self._is_sitting then
-		driver_start_attach = self.driver_attach_at_stand
-		driver_end_attach = self.driver_attach_at_sit
-		driver_start_eye = self.driver_eye_offset_stand
-		driver_end_eye = self.driver_eye_offset_sit
+		driver_start_eye = self._is_sitting and self.driver_eye_offset_stand or self.driver_eye_offset_sit,
+		driver_end_eye = self._is_sitting and self.driver_eye_offset_sit or self.driver_eye_offset_stand,
+		-- passenger
+		passenger_start_attach = self._is_sitting and self.passenger_attach_at_stand or self.passenger_attach_at_sit,
+		passenger_end_attach = self._is_sitting and self.passenger_attach_at_sit or self.passenger_attach_at_stand,
 
-		passenger_start_attach = self.passenger_attach_at_stand
-		passenger_end_attach = self.passenger_attach_at_sit
-		passenger_start_eye = self.passenger_eye_offset_stand
-		passenger_end_eye = self.passenger_eye_offset_sit
-	else
-		driver_start_attach = self.driver_attach_at_sit
-		driver_end_attach = self.driver_attach_at_stand
-		driver_start_eye = self.driver_eye_offset_sit
-		driver_end_eye = self.driver_eye_offset_stand
+		passenger_start_eye = self._is_sitting and self.passenger_eye_offset_stand or self.passenger_eye_offset_sit,
+		passenger_end_eye = self._is_sitting and self.passenger_eye_offset_sit or self.passenger_eye_offset_stand,
+	}
 
-		passenger_start_attach = self.passenger_attach_at_sit
-		passenger_end_attach = self.passenger_attach_at_stand
-		passenger_start_eye = self.passenger_eye_offset_sit
-		passenger_end_eye = self.passenger_eye_offset_stand
-	end
-
-	local steps = 20
-	local duration = 0.9
-
-	for i = 0, steps do
-		core.after(i * duration / steps, function()
-			local t = i / steps
-
-			if self.driver then
-				local attach_at = lerp (driver_start_attach, driver_end_attach, t)
-				local eye_offset = lerp (driver_start_eye, driver_end_eye, t)
-
-				self.driver:set_attach (self.object, "", attach_at, {x = 0, y = 0, z = 0})
-				self.driver:set_eye_offset (eye_offset, {x = 0, y = 0, z = 0})
-			end
-			if self.passenger then
-				local attach_at = lerp (passenger_start_attach, passenger_end_attach, t)
-				local eye_offset = lerp (passenger_start_eye, passenger_end_eye, t)
-
-				self.passenger:set_attach (self.object, "", attach_at, {x = 0, y = 0, z = 0})
-				self.passenger:set_eye_offset (eye_offset, {x = 0, y = 0, z = 0})
-			end
-		end)
-	end
+	self._rider_transition = transition
+	self._rider_transition_timer = 0
+	self._rider_transition_duration = 0.9
 end
 
 local function attach_driver(self, clicker)
@@ -360,6 +328,32 @@ function camel:do_custom(dtime)
 	--countdowns the cooldown of dash
 	if self._dash_cooldown > 0 then
 		self._dash_cooldown = math.max(0, self._dash_cooldown - dtime)
+	end
+
+	if self._rider_transition then
+		self._rider_transition_timer = self._rider_transition_timer + dtime
+
+		local t = math.min (self._rider_transition_timer / self._rider_transition_duration, 1)
+		local rtr = self._rider_transition
+
+		if self.driver then
+			local attach_at = lerp (rtr.driver_start_attach, rtr.driver_end_attach, t)
+			local eye_offset = lerp (rtr.driver_start_eye, rtr.driver_end_eye, t)
+
+			self.driver:set_attach (self.object, "", attach_at, {x = 0, y = 0, z = 0})
+			self.driver:set_eye_offset (eye_offset, {x = 0, y = 0, z = 0})
+		end
+		if self.passenger then
+			local attach_at = lerp (rtr.passenger_start_attach, rtr.passenger_end_attach, t)
+			local eye_offset = lerp (rtr.passenger_start_eye, rtr.passenger_end_eye, t)
+
+			self.passenger:set_attach (self.object, "", attach_at, {x = 0, y = 0, z = 0})
+			self.passenger:set_eye_offset (eye_offset, {x = 0, y = 0, z = 0})
+		end
+
+		if t >= 1 then
+			self._rider_transition = nil
+		end
 	end
 
 	if self._dash_active then
