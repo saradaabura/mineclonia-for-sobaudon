@@ -7,7 +7,9 @@ To make an item a valid "fuel" for a beacon (i.e. something which can be fed to 
 
 The `mcl_beacons` global is created, but this mod puts no API functions under it; it is just used internally.
 
-## Technical details to people maintaining this mod
+# Technical details to people maintaining this mod
+
+## Summary of code
 
 The code is divided into sections split between its files. Below is a short description of each section, but there is more in-depth information in the code comments.
 If you change something about the code, please update this information to match.
@@ -52,3 +54,19 @@ The beacon formspec is somewhat complicated because the player can click multipl
 
 ### `inventory.lua`
 - BEACON FORMSPEC INVENTORY: Handles the beacon formspec's beacon fuel inventory slot (only gems and ingots can be put into it)
+
+## Scripts for generating textures
+
+### `scripts/animate_beam_texture.py`
+Creates a vertical frames animated texture from a static beam texture.
+Usage (from textures directory):
+`python ../scripts/animate_beam_texture.py beacon_beam.png beacon_beam_animated.png`
+Requires the `pillow` package
+
+### `scripts/create_beacon_palette.py`
+Creates a 256-color palette for the beacon beam, given a 16-color palette of the stained glass nodes.
+This is because the beacon beam colour depends on the last 2 colours of stained glass it passed through.
+More details in the script's comments.
+Usage (from textures directory):
+`uv run --with pillow ../scripts/create_beacon_palette.py ../../mcl_dyes/textures/mcl_dyes_palette.png beam_palette.png 0.333`
+Requires the `pillow` and `numpy` packages.
