@@ -13,7 +13,7 @@ import numpy as np
 import sys
 
 if len(sys.argv) != 4:
-    print("need three arguments: path to dyes palette (mcl_dyes/textures/mcl_dyes_palette.png); output path (mcl_beacons/textures/beam_palette.png); lerp factor")
+    print("need three arguments: path to dyes palette (mcl_dyes/textures/mcl_dyes_palette.png); output path (mcl_beacons/textures/mcl_beacons_beam_palette.png); lerp factor")
     sys.exit(1)
 
 

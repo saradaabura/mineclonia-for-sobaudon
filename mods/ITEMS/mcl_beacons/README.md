@@ -60,7 +60,7 @@ The beacon formspec is somewhat complicated because the player can click multipl
 ### `scripts/animate_beam_texture.py`
 Creates a vertical frames animated texture from a static beam texture.
 Usage (from textures directory):
-`python ../scripts/animate_beam_texture.py beacon_beam.png beacon_beam_animated.png`
+`python ../scripts/animate_beam_texture.py mcl_beacons_beam.png mcl_beacons_beam_animated.png`
 Requires the `pillow` package
 
 ### `scripts/create_beacon_palette.py`
@@ -68,5 +68,5 @@ Creates a 256-color palette for the beacon beam, given a 16-color palette of the
 This is because the beacon beam colour depends on the last 2 colours of stained glass it passed through.
 More details in the script's comments.
 Usage (from textures directory):
-`uv run --with pillow ../scripts/create_beacon_palette.py ../../mcl_dyes/textures/mcl_dyes_palette.png beam_palette.png 0.333`
+`uv run --with pillow ../scripts/create_beacon_palette.py ../../mcl_dyes/textures/mcl_dyes_palette.png mcl_beacons_beam_palette.png 0.333`
 Requires the `pillow` and `numpy` packages.

@@ -72,9 +72,9 @@ local function get_confirm_button(selection, fuelled, original_selection)
 		and selection.secondary_effect == original_selection.secondary_effect)
 	then
 		return "box[8.4,7;1,1;"..mcl_colors.DARK_GRAY.."]"
-		.. "image[8.4,7;1,1;beacon_checkmark.png]" .. tt
+		.. "image[8.4,7;1,1;mcl_beacons_checkmark.png]" .. tt
 	else
-		return "image_button[8.4,7;1,1;beacon_checkmark.png;confirm;]" .. tt
+		return "image_button[8.4,7;1,1;mcl_beacons_checkmark.png;confirm;]" .. tt
 	end
 end
 
@@ -123,7 +123,7 @@ local function get_beacon_formspec(selection, power_level, fuelled, original_sel
 		mcl_formspec.get_itemslot_bg_v4(7.2,7,1,1),
 		"list[current_player;beacon_fuel;7.2,7;1,1;]",
 		confirm_button,
-		"image_button_exit[9.6,7;1,1;beacon_cross.png;cancel;]",
+		"image_button_exit[9.6,7;1,1;mcl_beacons_cross.png;cancel;]",
 		"tooltip[9.6,7;1,1;Cancel]",
 
 

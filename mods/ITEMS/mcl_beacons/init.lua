@@ -886,10 +886,10 @@ cid_beacon = core.get_content_id("mcl_beacons:beacon")
 
 core.register_node("mcl_beacons:beacon_beam", {
 	drawtype = "mesh",
-	mesh = "beam.obj",
+	mesh = "mcl_beacons_beam.obj",
 	use_texture_alpha = "blend",
 	tiles = {{
-		name="beacon_beam_animated.png",
+		name="mcl_beacons_beam_animated.png",
 		animation = {
 			type = "vertical_frames",
 			aspect_w = 96,
@@ -904,7 +904,7 @@ core.register_node("mcl_beacons:beacon_beam", {
 	groups = {not_in_creative_inventory=1, dig_by_water=1, destroy_by_lava=1},
 	_mcl_hardness = 1200,
 	paramtype2 = "color",
-	palette ="beam_palette.png",
+	palette ="mcl_beacons_beam_palette.png",
 	after_destruct = after_beam_destruct,
 	buildable_to = true,
 })
