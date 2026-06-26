@@ -171,9 +171,8 @@ local function is_zero_vector (v)
 end
 
 function trident_entity:raycast_entities (v, pos1, pos2)
-	local raycast = mcl_attachments.raycast (pos1, pos2, true, false)
+	local raycast = core.raycast (pos1, pos2, true, false, nil)
 	for pointed_thing in raycast do
-		mcl_attachments.raycast_intercept (pos1, pos2, pointed_thing)
 		local object = pointed_thing.ref
 		if pointed_thing.type == "object"
 			and object ~= self.object
@@ -681,6 +680,24 @@ function mcl_tridents.remaining_durability (trident)
 	return remaining
 end
 
+local floor = math.floor
+
+local function player_in_water (player)
+	local ppos = player:get_pos ()
+	local offset = player:get_eye_offset ()
+	local player_eye_pos = {
+		x = floor (ppos.x + offset.x + 0.5),
+		y = floor (ppos.y + offset.y + 1.0),
+		z = floor (ppos.z + offset.z + 0.5),
+	}
+	local node_level
+		= mcl_liquids.get_node_level (player_eye_pos)
+	if node_level == 8 or node_level == 7 then
+		return true
+	end
+	return false
+end
+
 local function player_may_launch_trident_p (player, item)
 	local riptide = mcl_enchanting.get_enchantment (item, "riptide")
 	if riptide > 0 then
@@ -689,7 +706,7 @@ local function player_may_launch_trident_p (player, item)
 			local entity = attach:get_luaentity ()
 			return entity and entity.name == "mcl_tridents:trident"
 				or entity and entity.name == "mcl_armor:elytra_entity"
-		elseif not mcl_weather.is_underwater (player)
+		elseif not player_in_water (player)
 			and not mcl_tridents.weather_admits_of_riptide_p (player) then
 			return false
 		end
