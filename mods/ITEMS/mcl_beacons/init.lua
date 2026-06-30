@@ -765,8 +765,7 @@ end
 -- TOP-LEVEL CODE
 -- ----------------------------------------------------------------------------
 
--- Import the other files of this mod; pass them the mcl_beacons table
--- which they will read and add functions to
+-- Import the other files of this mod
 local modpath = core.get_modpath(core.get_current_modname())
 dofile(modpath .. "/inventory.lua")
 dofile(modpath .. "/formspec.lua")

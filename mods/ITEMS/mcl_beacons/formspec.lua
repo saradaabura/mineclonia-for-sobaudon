@@ -259,7 +259,7 @@ end
 local ongoing_selections = {}
 local BEACON_FORMNAME = "mcl_beacons:beacon"
 
-function set_player_selection(playername, beacon_pos, selection)
+local function set_player_selection(playername, beacon_pos, selection)
 	local current_data = ongoing_selections[playername]
 	ongoing_selections[playername] = {
 		pos = beacon_pos,
@@ -268,11 +268,11 @@ function set_player_selection(playername, beacon_pos, selection)
 	}
 end
 
-function get_player_selection(playername)
+local function get_player_selection(playername)
 	return ongoing_selections[playername]
 end
 
-function clear_player_selection(playername)
+local function clear_player_selection(playername)
 	ongoing_selections[playername] = nil
 end
 
