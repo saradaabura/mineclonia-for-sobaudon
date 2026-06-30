@@ -924,7 +924,7 @@ cid_beacon_beam = core.get_content_id("mcl_beacons:beacon_beam")
 -- ----------------------------------------------------------------------------
 
 core.register_lbm({
-	label = "Upgrade pre 106.1 and pre 122.3 beacons data",
+	label = "Upgrade old beacon data",
 	name = "mcl_beacons:upgrade_beacon_data",
 	nodenames = {"mcl_beacons:beacon"},
 	run_at_every_load = false,
