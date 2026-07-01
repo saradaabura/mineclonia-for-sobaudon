@@ -21,6 +21,7 @@ globals = {
 	"flowlib",
 	"hb", -- not a modname, export of hudbars
 	"mcl_achievements",
+	"mcl_advancements",
 	"mcl_amethyst",
 	"mcl_anvils",
 	"mcl_armor",
