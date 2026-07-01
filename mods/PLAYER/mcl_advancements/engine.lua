@@ -1,5 +1,3 @@
-local shared = ...
-
 ---@class AdvancementDisplayDef
 ---@field icon string required
 ---@field description string required
@@ -156,11 +154,13 @@ end
 
 local children_by_parent
 local root_advancements
+local roots_by_advancement
 
 local function calculate_children()
 	local parent_by_child = {}
 	children_by_parent = {}
 	root_advancements = {}
+	roots_by_advancement = {}
 
 	for name, def in pairs(registered_advancements) do
 		local parent = def.parent
@@ -176,18 +176,27 @@ local function calculate_children()
 			table.insert(child_list, name)
 		else
 			table.insert(root_advancements, name)
+			roots_by_advancement[name] = name
 		end
 	end
 
 	for child, parent in pairs(parent_by_child) do
-		-- Check that there were no circular references
+		-- Check that there were no circular references, and calculate roots for each advancement
+		-- This doesn't add entries to `roots_by_advancement` for the root advancements themselves,
+		-- but they already exist from above
 		local ancestor = parent
-		while ancestor ~= nil do
+		while true do
 			if ancestor == child then
 				error("Circular reference detected while loading advancement: " .. parent)
 			end
 
-			ancestor = parent_by_child[ancestor]
+			local next_ancestor = parent_by_child[ancestor]
+			if next_ancestor == nil then
+				-- ancestor is the root
+				roots_by_advancement[child] = ancestor
+				break
+			end
+			ancestor = next_ancestor
 		end
 
 		-- Check that there are no undefined parents
@@ -234,6 +243,15 @@ function mcl_advancements.roots()
 			return i, root_advancements[i]
 		end
 	end
+end
+
+--- Get the root advancement for a given advancement
+--- Returns nil if the advancement doesn't exist
+---
+--- @param advancement string
+--- @return string?
+function mcl_advancements.get_root(advancement)
+	return roots_by_advancement[advancement]
 end
 
 --- Register a callback to run whenever a player unlocks an advancement
