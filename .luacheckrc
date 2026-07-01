@@ -180,7 +180,6 @@ globals = {
 	"mcl_terrain_features",
 	"mcl_throwing",
 	"mcl_title",
-	"mcl_tnt",
 	"mcl_tools",
 	"mcl_torches",
 	"mcl_totems",
@@ -206,6 +205,7 @@ globals = {
 	"playerphysics",
 	"screwdriver",
 	"tga_encoder",
+	"tnt", -- Not a modname, export of mcl_tnt
 	"tsm_railcorridors",
 	"tt",
 
