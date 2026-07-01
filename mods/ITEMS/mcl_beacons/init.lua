@@ -389,11 +389,6 @@ local function apply_beacon_formspec (pos, _, fields, sender)
 			end
 		end
 		if successful then
-			mcl_advancements.force_unlock(sender, "mcl:nether/construct_beacon")
-			if power_level == 4 then
-				mcl_advancements.force_unlock(sender, "mcl:nether/construct_full_beacon")
-			end
-
 			if apply_cost then
 				input:take_item ()
 				inv:set_stack("input",1,input)
