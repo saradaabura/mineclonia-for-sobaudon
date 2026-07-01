@@ -8,7 +8,7 @@ mcl_advancements.register_advancement("mcl:story/root", {
 			"mcl_core_grass_block_top.png^[multiply:#597d2a",
 			"default_dirt.png^(mcl_core_grass_block_side_overlay.png^[multiply:#597d2a)",
 			"default_dirt.png^(mcl_core_grass_block_side_overlay.png^[multiply:#597d2a)"
-		) .. "^[resize:16x16",
+		),
 		type = "task",
 	},
 	subscribed = {"mcl:obtain_item"},

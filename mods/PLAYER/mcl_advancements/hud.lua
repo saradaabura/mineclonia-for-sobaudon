@@ -29,7 +29,7 @@ local NOTIF_WIDTH = 512
 local NOTIF_SPACING = 10
 local NOTIF_HEIGHT = 128
 local NOTIF_PADDING = 30
-local ICON_SIDELEN = 16
+local ICON_SIDELEN = 96
 
 local function create_hud_notification(player, index, details)
 	local zero_index = index - 1
@@ -56,7 +56,7 @@ local function create_hud_notification(player, index, details)
 		type = "image",
 		name = "award_icon",
 		scale = { x = icon_scale, y = icon_scale },
-		text = details.icon,
+		text = details.icon .. "^[resize:" .. tostring(ICON_SIDELEN) .. "x" .. tostring(ICON_SIDELEN),
 		position = {x = 1, y = 0},
 		offset = icon_offset,
 		alignment = {x = 0, y = 0},
