@@ -48,7 +48,7 @@ function mcl_player.update_prolonged_use(player, dtime)
 		return
 	end
 	local def = core.registered_items[prolonged_use_item]
-	local prolonged_step_cb = def.on_prolonged_use_step
+	local prolonged_step_cb = def._on_prolonged_use_step
 	if prolonged_step_cb then
 		local current_item_state = get_actual_item(player)
 		local new_item = prolonged_step_cb(player, current_item_state, time_using)
@@ -56,7 +56,7 @@ function mcl_player.update_prolonged_use(player, dtime)
 			set_actual_item(player, new_item)
 		end
 	end
-	if time_using > def.prolonged_use_duration then
+	if time_using > def._prolonged_use_duration then
 		mcl_player.finish_prolonged_usage(player)
 	end
 end
@@ -65,7 +65,7 @@ local function call_interrupt_callback(player)
 	assert(mcl_player.get_prolonged_using(player))
 	local pinfo = mcl_player.players[player]
 	local def = core.registered_items[pinfo.prolonged_use_item]
-	local interrupt_cb = def.on_prolonged_use_interrupt
+	local interrupt_cb = def._on_prolonged_use_interrupt
 	if interrupt_cb then
 		local current_item_state = get_actual_item(player)
 		return interrupt_cb(player, current_item_state, pinfo.prolonged_use_time)
@@ -84,7 +84,7 @@ end
 function mcl_player.release_prolonged_use(player)
 	local pinfo = mcl_player.players[player]
 	local def = core.registered_items[pinfo.prolonged_use_item]
-	local release_cb = def.on_prolonged_use_release
+	local release_cb = def._on_prolonged_use_release
 	local current_item_state = get_actual_item(player)
 	if release_cb then
 		local new_item = release_cb(player, current_item_state, pinfo.prolonged_use_time)
@@ -99,7 +99,7 @@ function mcl_player.finish_prolonged_use(player)
 	assert(mcl_player.get_prolonged_using(player))
 	local pinfo = mcl_player.players[player]
 	local def = core.registered_items[pinfo.prolonged_use_item]
-	local finish_cb = def.on_prolonged_use_finish
+	local finish_cb = def._on_prolonged_use_finish
 	local current_item_state = get_actual_item(player)
 	if finish_cb then
 		local new_item = finish_cb(player, current_item_state, pinfo.prolonged_use_time)
