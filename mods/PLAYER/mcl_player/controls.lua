@@ -128,10 +128,8 @@ core.register_on_dieplayer(mcl_player.interrupt_prolonged_use)
 local function prolonged_use_drop(itemstack, dropper, pos)
 	local new_item = call_interrupt_callback(dropper)
 	clear_prolonged_use_info(dropper)
-	if new_item then
-		core.item_drop(new_item, dropper, pos)
-		return ItemStack()
-	else return end
+	return core.item_drop(new_item or itemstack, dropper, pos)
+
 end
 
 local function process_definitions()
