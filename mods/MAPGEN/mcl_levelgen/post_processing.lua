@@ -1467,6 +1467,7 @@ end
 
 local REGENERATION_QUOTA_US = 8000
 
+--luacheck: push globals levelgen_previous_vm
 if mcl_levelgen.load_feature_environment then
 	-- This global variable holds the last VM to be supplied to
 	-- async_function.  It exists as, for reasons that ought to
@@ -1493,6 +1494,7 @@ local function async_function (vm, run, dim_id, heightmap, wg_heightmap, biomes,
 	return vm, run, heightmap, relight_list, gen_notifies,
 		features, c_above, c_below
 end
+--luacheck: pop
 
 local v1 = vector.zero ()
 local v2 = vector.zero ()
@@ -1561,7 +1563,7 @@ end
 function run_execution_cb (vm, run, heightmap, relight_queue, gen_notifies,
 			   features_requesting_additional_context,
 			   c_above, c_below)
-	if shutdown_complete then
+	if shutdown_complete and vm.close then
 		vm:close ()
 		return
 	end
@@ -1580,7 +1582,6 @@ function run_execution_cb (vm, run, heightmap, relight_queue, gen_notifies,
 	mb_records[run_hash] = nil
 	do_liquid_updates (vm, run, gen_notifies)
 	vm:write_to_map (false)
-	-- 5.13.0 only API.
 	if vm.close then
 		vm:close ()
 	end

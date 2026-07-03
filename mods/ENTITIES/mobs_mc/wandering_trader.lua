@@ -51,21 +51,24 @@ local function get_random_dye ()
 	return "mcl_dyes:"..get_random_color ()
 end
 
+local function get_wood_sapling (wood, p)
+	return p.saplingdrop or ("mcl_trees:sapling_" .. wood)
+end
+
+local function is_trading_wood (wood, p)
+	local sap = get_wood_sapling (wood, p)
+	local def = core.registered_nodes[sap]
+	return def and not def._unobtainable
+end
+
 local function get_random_tree ()
-	local _, wood = table.random_element (mcl_trees.woods)
+	local _, wood = table.random_element (mcl_trees.woods, is_trading_wood)
 	return "mcl_trees:tree_" .. wood
 end
 
 local function get_random_sapling ()
-	local r = {}
-	for k, _ in pairs(mcl_trees.woods) do
-		local sap = "mcl_trees:sapling_" .. k
-		local def = core.registered_nodes[sap]
-		if def and not def._unobtainable then
-			table.insert (r, sap)
-		end
-	end
-	return table.random_element (r)
+	local p, wood = table.random_element (mcl_trees.woods, is_trading_wood)
+	return get_wood_sapling (wood, p)
 end
 
 local function get_random_flower ()
@@ -325,7 +328,7 @@ local function wandering_trader_check_trading (self, self_pos, dtime, moveresult
 	return false
 end
 
-function wandering_trader_check_wander (self, self_pos, dtime)
+local function wandering_trader_check_wander (self, self_pos, dtime)
 	if self._wandering_to_target then
 		if self:navigation_finished () then
 			local distance

@@ -284,7 +284,7 @@ core.register_craftitem("mcl_lush_caves:glow_berry", {
 		if not pointed_thing.under
 			or vector.direction (pointed_thing.under, pointed_thing.above).y ~= -1 then
 			if placer and not mcl_serverplayer.is_csm_at_least (placer, 1) then
-				return core.do_item_eat (2, nil, itemstack, placer, pointed_thing)
+				return itemstack
 			end
 			return
 		end

@@ -1651,7 +1651,20 @@ local villager_trades = {
 
 		{
 			{ { "mcl_core:emerald", 5, 45, "mcl_books:book", 1, 1 }, { "mcl_enchanting:book_enchanted", 1 ,1 }, 12, 30 },
-			{ E(20), { "mcl_mobs:nametag", 1, 1 }, 12, 30 },
+			{ E(4), {function()
+					local stack = ItemStack("mcl_candles:candle_1")
+					if core.global_exists("mcl_candles") then
+						mcl_candles.set_candle_properties(stack, "red")
+					end
+					return stack
+				end, 1, 1 }, 12, 1},
+			{E(4), {function()
+					local stack = ItemStack("mcl_candles:candle_1")
+					if core.global_exists("mcl_candles") then
+						mcl_candles.set_candle_properties(stack, "yellow")
+					end
+					return stack
+				end, 1, 1 }, 12, 1}
 		}
 	},
 	cartographer = {
@@ -2062,8 +2075,11 @@ function villager:trading_stopped ()
 end
 
 function villager:level_up ()
+	if self._tier >= MAX_TIER then
+		return
+	end
+
 	self._tier = self._tier + 1
-	assert (self._tier <= MAX_TIER)
 
 	self:activate_trades ()
 	mcl_potions.give_effect_by_level ("regeneration", self.object, 1, 10)
@@ -2128,12 +2144,12 @@ function villager:next_working_day ()
 	self._last_restock_gmt = core.get_gametime ()
 end
 
-function villager:check_head_swivel (attach_pos, dtime, clear)
+function villager:check_head_swivel (self_pos, dtime, clear)
 	if self.object.set_bone_override and self._head_nod_timeout then
 		self.object:set_bone_override ("Head_Control", nil)
 		self._old_head_swivel_vector = nil
 	else
-		mob_class.check_head_swivel (self, attach_pos, dtime, clear)
+		mob_class.check_head_swivel (self, self_pos, dtime, clear)
 	end
 end
 
