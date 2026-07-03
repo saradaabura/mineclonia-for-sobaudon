@@ -57,7 +57,7 @@ function mcl_player.update_prolonged_use(player, dtime)
 		end
 	end
 	if time_using > def._mcl_prolonged_use_duration then
-		mcl_player.finish_prolonged_usage(player)
+		mcl_player.finish_prolonged_use(player)
 	end
 end
 
@@ -73,7 +73,7 @@ local function call_interrupt_callback(player)
 end
 
 function mcl_player.interrupt_prolonged_use(player)
-	if not get_actual_item(player) then return end
+	if not mcl_player.get_prolonged_using(player) then return end
 	local new_item = call_interrupt_callback(player)
 	if new_item then
 		set_actual_item(player, new_item)
