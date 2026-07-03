@@ -84,21 +84,10 @@ for color,colordef in pairs(mcl_dyes.colors) do
 		recipe = { "group:wool", "mcl_dyes:"..color }
 	})
 
-    --java carpet dying recipe since MC 1.20-pre1
+    --java carpet dying recipe since MC 1.20-pre1, see https://minecraft.wiki/w/Carpet#Crafting
 	core.register_craft({
 		type = "shapeless",
 		output = "mcl_wool:"..color.."_carpet",
-		recipe = { "group:carpet", "mcl_dyes:"..color } --this can dye a carpet the same color. 
-		--As far as I (Goodlucksil) can tell, that can also happen in MC.
+		recipe = { "group:carpet", "mcl_dyes:"..color } 
 	})
-
-	--bedrock (and java until 1.20-pre1) carpet dying recipe
-	--[[core.register_craft({
-		output = "mcl_wool:"..color.."carpet 8",
-		recipe = {
-			{"mcl_wool:white_carpet", "mcl_wool:white_carpet", "mcl_wool:white_carpet"}
-			{"mcl_wool:white_carpet", "mcl_dyes:"..color, "mcl_wool:white_carpet"}
-			{"mcl_wool:white_carpet", "mcl_wool:white_carpet", "mcl_wool:white_carpet"}
-		}
-	})]]--
 end
