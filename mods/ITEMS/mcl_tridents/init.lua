@@ -33,39 +33,6 @@ local WIELDITEM_PROP_OVERRIDES = {
 	visual_size = WIELD_VISUAL_SIZE,
 }
 
-core.register_tool ("mcl_tridents:trident", {
-	description = S ("Trident"),
-	_tt_help = S ("Impales animals and destroys certain blocks"),
-	groups = {
-		weapon = 1,
-		trident = 1,
-		enchantability = 1,
-		rarity = 2,
-		offhand_item = 1,
-	},
-	inventory_image = "mcl_tridents_trident_item.png",
-	wield_image = "blank.png^[resize:5x32^[combine:5x32:-19,0=mcl_tridents_trident_entity.png",
-	wield_scale = vector.new (1.0, 6.4, 1.0),
-	stack_max = 1,
-	_mcl_uses = 250,
-	tool_capabilities = {
-		full_punch_interval = 1.1,
-		max_drop_level = 1,
-		damage_groups = {
-			fleshy = 9,
-		},
-	},
-	_on_set_item_entity = function (_, _)
-		return nil, WIELDITEM_PROP_OVERRIDES
-	end,
-	_on_dispense = function (itemstack, dispenserpos, _, _, dropdir)
-		local shootpos
-			= vector.add (dispenserpos, vector.multiply (dropdir, 0.6))
-		mcl_tridents.shoot_trident (itemstack:take_item (), nil, shootpos, nil, nil,
-					    dropdir, true, 0, 1, 0.366666)
-	end,
-})
-
 ------------------------------------------------------------------------
 -- Trident entity.
 ------------------------------------------------------------------------
@@ -738,68 +705,83 @@ function mcl_tridents.obj_attached_to_riptide_trident_p (obj)
 	return entity and entity.name == "mcl_tridents:trident"
 end
 
-local trident_held_times = {}
+local function try_use_start(wielditem, player)
+	if player_may_launch_trident_p(player, wielditem) then
+		mcl_player.start_prolonged_use(player, wielditem, player:get_wield_index())
+	end
+end
 
-core.register_on_joinplayer (function (player)
-	trident_held_times[player] = -math.huge
-end)
+local function on_prolonged_use_step(player, wielditem, charge_time, dtime)
+	if charge_time > 0.5 and charge_time - dtime <= 0.5 then
+		mcl_title.set (player, "actionbar", {
+			text = S ("Trident charged.  Release RMB to launch."),
+			stay = 20,
+		})
+	end
+end
 
-core.register_on_leaveplayer (function (player, _)
-	trident_held_times[player] = nil
-end)
+local function on_prolonged_use_release(player, wielditem, charge_time)
+	if charge_time < 0.5
+	or not player_may_launch_trident_p (player, wielditem) then return end
 
-controls.register_on_hold (function (player, key)
-	if mcl_serverplayer.is_csm_at_least (player, 4) then
-		return
-	end
-	if key ~= "RMB" then
-		return
-	end
-	local wielditem = player:get_wielded_item ()
-	local name = wielditem:get_name ()
-	if core.get_item_group (name, "trident") > 0
-		and player_may_launch_trident_p (player, wielditem) then
-		if trident_held_times[player] == -math.huge then
-			trident_held_times[player] = 0
-		end
-	end
-end)
-
-core.register_globalstep (function (dtime)
-	for player, time in pairs (trident_held_times) do
-		if time < 0.5 and time + dtime >= 0.5 then
-			mcl_title.set (player, "actionbar", {
-				text = S ("Trident charged.  Release RMB to launch."),
-				stay = 20,
-			})
-		end
-		trident_held_times[player] = time + dtime
-	end
-end)
-
-controls.register_on_release (function (player, key)
-	if mcl_serverplayer.is_csm_at_least (player, 4) then
-		return
-	end
-	if key ~= "RMB" then
-		return
-	end
-	local wielditem = player:get_wielded_item ()
-	local name = wielditem:get_name ()
+	local riptide_level = mcl_enchanting.get_enchantments(wielditem).riptide or 0
 	local elytra = mcl_player.players[player].elytra
 	local creative = core.is_creative_enabled (player:get_player_name ())
-	if core.get_item_group (name, "trident") > 0
-		and player_may_launch_trident_p (player, wielditem)
-		and (trident_held_times[player] or 0) >= 0.5 then
-		if elytra.active then
-			elytra.riptide = 0.05
-			if not creative then
-				mcl_util.use_item_durability (wielditem, 1)
-				player:set_wielded_item (wielditem)
-			end
-		else
-			mcl_tridents.player_shoot (player, wielditem)
+	if elytra.active and riptide_level > 0 then
+		elytra.riptide = 0.05
+		if not creative then
+			mcl_util.use_item_durability (wielditem, 1)
+			player:set_wielded_item (wielditem)
 		end
+	else
+		mcl_tridents.player_shoot (player, wielditem)
 	end
-	trident_held_times[player] = -math.huge
-end)
+end
+
+core.register_tool ("mcl_tridents:trident", {
+	description = S ("Trident"),
+	_tt_help = S ("Impales animals and destroys certain blocks"),
+	groups = {
+		weapon = 1,
+		trident = 1,
+		enchantability = 1,
+		rarity = 2,
+		offhand_item = 1,
+	},
+	inventory_image = "mcl_tridents_trident_item.png",
+	wield_image = "blank.png^[resize:5x32^[combine:5x32:-19,0=mcl_tridents_trident_entity.png",
+	wield_scale = vector.new (1.0, 6.4, 1.0),
+	stack_max = 1,
+	_mcl_uses = 250,
+	tool_capabilities = {
+		full_punch_interval = 1.1,
+		max_drop_level = 1,
+		damage_groups = {
+			fleshy = 9,
+		},
+	},
+	on_place = function(itemstack, player, pointed_thing)
+		local rc = mcl_util.call_on_rightclick(itemstack, player, pointed_thing)
+		if rc then return rc end
+
+		return try_use_start(itemstack, player)
+	end,
+	on_secondary_use = function(itemstack, player)
+		local new_wield = try_use_start(itemstack, player)
+		if new_wield then
+			player:set_wielded_item(new_wield)
+		end
+	end,
+	_mcl_prolonged_use_duration = math.huge,
+	_mcl_on_prolonged_use_step = on_prolonged_use_step,
+	_mcl_on_prolonged_use_release = on_prolonged_use_release,
+	_on_set_item_entity = function (_, _)
+		return nil, WIELDITEM_PROP_OVERRIDES
+	end,
+	_on_dispense = function (itemstack, dispenserpos, _, _, dropdir)
+		local shootpos
+			= vector.add (dispenserpos, vector.multiply (dropdir, 0.6))
+		mcl_tridents.shoot_trident (itemstack:take_item (), nil, shootpos, nil, nil,
+					    dropdir, true, 0, 1, 0.366666)
+	end,
+})
