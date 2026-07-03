@@ -93,6 +93,8 @@ core.register_craftitem("mcl_farming:sweet_berry", {
 	_mcl_saturation = 0.4,
 	groups = { food = 2, eatable = 1, compostability=30 },
 	on_place = function(itemstack, placer, pointed_thing)
+		local rc = mcl_util.call_on_rightclick(itemstack, placer, pointed_thing)
+		if rc then return rc end
 		local pn = placer:get_player_name()
 		if placer:is_player() and core.is_protected(pointed_thing.above, pn or "") then
 			core.record_protection_violation(pointed_thing.above, pn)
@@ -106,7 +108,6 @@ core.register_craftitem("mcl_farming:sweet_berry", {
 			if not core.is_creative_enabled(placer:get_player_name()) then
 				itemstack:take_item()
 			end
-			mcl_hunger.prevent_eating (placer)
 			return itemstack
 		end
 	end,

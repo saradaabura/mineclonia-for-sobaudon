@@ -16,6 +16,8 @@ if core.settings:get_bool("enable_damage") == true and core.settings:get_bool("m
 	mcl_hunger.active = true
 end
 
+mcl_hunger.instant_eat = core.settings:get_bool("mcl_hunger_instant_eat", false)
+
 -- Exhaustion increase
 mcl_hunger.EXHAUST_DIG = 5  -- after digging node
 mcl_hunger.EXHAUST_JUMP = 50 -- jump
@@ -33,12 +35,7 @@ mcl_hunger.SATURATION_INIT = 5 -- Initial saturation for new/respawning players
 dofile(modpath.."/api.lua")
 dofile(modpath.."/hunger.lua")
 dofile(modpath.."/compat.lua")
-
-if core.settings:get_bool("mcl_hunger_instant_eat", false) then
-	dofile(modpath.."/instanteat.lua")
-else
-	dofile(modpath.."/holdeat.lua")
-end
+dofile(modpath.."/eat.lua")
 
 if not mcl_hunger.active then
 	core.register_on_joinplayer(function(player)

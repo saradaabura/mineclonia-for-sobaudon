@@ -14,3 +14,5 @@ function mcl_hunger.item_eat(hunger_points, replace_with_item, poisontime, poiso
 		return itemstack
 	end
 end
+
+function mcl_hunger.prevent_eating() end

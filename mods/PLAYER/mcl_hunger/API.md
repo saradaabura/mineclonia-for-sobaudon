@@ -40,11 +40,6 @@ Sets the hunger level of `player` (ObjectRef) to `hunger` immediately.
 ### `mcl_hunger.is_player_full(player)`
 Check whether the player is full (has 20 or more hunger points)
 
-### `mcl_hunger.prevent_eating(player)`
-Prevents the player from eating until he stops holding rightclick.
-The use case is when you want to do something when the player is rightclicking a node with food.
-You'd need to call this function, otherwise they would just eat the food
-
 ### `mcl_hunger.exhaust(player, exhaust)`
 Increase exhaustion of player by `exhaust`.
 

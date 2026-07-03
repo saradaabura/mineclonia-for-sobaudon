@@ -8,11 +8,6 @@ end
 function core.do_item_eat(hunger_points, replace_with_item, itemstack, user, pointed_thing)
 	if not user or not user.is_player or not user:is_player() or user.is_fake_player then return itemstack end
 
-	local rc = mcl_util.call_on_rightclick (itemstack, user, pointed_thing)
-	if rc then
-		return rc
-	end
-
 	local itemname = itemstack:get_name()
 	local playername = user:get_player_name()
 	local creative = core.is_creative_enabled(playername)
