@@ -76,19 +76,17 @@ local function remove_bobber(player, object)
 	end
 end
 
-local function fish(itemstack, player, pointed_thing)
+--default values for the function fish
+local fish_values = {85, 84.8, 84.7, 84.5}
+local junk_values = {10, 8.1, 6.1, 4.2}
+
+function mcl_fishing.fish(itemstack, player, pointed_thing)
 	if pointed_thing and pointed_thing.type == "node" then
 		-- Call on_rightclick if the pointed node defines it
 		local rc = mcl_util.call_on_rightclick(itemstack, player, pointed_thing)
 		if rc then return rc end
 	end
 	local pos = player:get_pos()
-
-	local durability = 65
-	local unbreaking = mcl_enchanting.get_enchantment(itemstack, "unbreaking")
-	if unbreaking > 0 then
-		durability = durability * (unbreaking + 1)
-	end
 
 	--Check for bobber if so handle.
 	if bobbers[player] then
@@ -111,8 +109,6 @@ local function fish(itemstack, player, pointed_thing)
 			local items
 			local pr = PcgRandom(os.time() * math.random(1, 100))
 			local r = pr:next(1, 100)
-			local fish_values = {85, 84.8, 84.7, 84.5}
-			local junk_values = {10, 8.1, 6.1, 4.2}
 			local luck_of_the_sea = math.min(mcl_enchanting.get_enchantment(itemstack, "luck_of_the_sea"), 3)
 			local index = luck_of_the_sea + 1
 			local fish_value = fish_values[index]
@@ -145,7 +141,7 @@ local function fish(itemstack, player, pointed_thing)
 
 			if not core.is_creative_enabled(player:get_player_name()) then
 				local idef = itemstack:get_definition()
-				itemstack:add_wear(65535/durability) -- 65 uses
+				itemstack:add_wear_by_uses(mcl_util.calculate_durability(itemstack))
 				if itemstack:get_count() == 0 and idef.sound and idef.sound.breaks then
 					core.sound_play(idef.sound.breaks, {pos=player:get_pos(), gain=0.5}, true)
 				end
@@ -354,8 +350,8 @@ core.register_tool("mcl_fishing:fishing_rod", {
 	wield_image = "mcl_fishing_fishing_rod.png^[transformFY^[transformR90",
 	wield_scale = { x = 1.5, y = 1.5, z = 1 },
 	stack_max = 1,
-	on_place = fish,
-	on_secondary_use = fish,
+	on_place = mcl_fishing.fish,
+	on_secondary_use = mcl_fishing.fish,
 	sound = { breaks = "default_tool_breaks" },
 	_mcl_uses = 65,
 	_mcl_toollike_wield = true,
