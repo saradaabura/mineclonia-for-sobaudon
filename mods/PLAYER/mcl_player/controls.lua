@@ -51,7 +51,7 @@ function mcl_player.update_prolonged_use(player, dtime)
 	local prolonged_step_cb = def._mcl_on_prolonged_use_step
 	if prolonged_step_cb then
 		local current_item_state = get_actual_item(player)
-		local new_item = prolonged_step_cb(player, current_item_state, time_using)
+		local new_item = prolonged_step_cb(player, current_item_state, time_using, dtime)
 		if new_item then
 			set_actual_item(player, new_item)
 		end
