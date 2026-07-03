@@ -28,7 +28,6 @@ function mcl_player.get_prolonged_using(player)
 end
 
 function mcl_player.start_prolonged_use(player, itemstack, wield_index)
-	core.debug("start prolonged: " ..itemstack:get_name())
 	local pinfo = mcl_player.players[player]
 	pinfo.prolonged_use_item = itemstack:get_name()
 	pinfo.prolonged_use_time = 0

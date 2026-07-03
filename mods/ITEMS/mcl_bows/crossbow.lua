@@ -240,7 +240,6 @@ end
 
 local function on_stop_prolonged_use(player, wielditem)
 	playerphysics.remove_physics_factor(player, "speed", "mcl_bows:use_crossbow")
-	core.debug(wielditem:get_meta():get_string("arrow"))
 	if wielditem:get_meta():get_string("arrow") == "" then
 		-- Not loaded
 		local original_name = mcl_enchanting.is_enchanted(wielditem:get_name()) and "mcl_bows:crossbow_enchanted" or "mcl_bows:crossbow"
