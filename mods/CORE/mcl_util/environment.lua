@@ -438,7 +438,9 @@ function core.item_place(itemstack, placer, pointed_thing, param2)
 end
 
 function mcl_util.call_on_rightclick(itemstack, player, pointed_thing)
-	if mcl_player.get_prolonged_using(player) then return itemstack end
+	if player and player:is_player() then
+		if mcl_player.get_prolonged_using(player) then return itemstack end
+	end
 	-- Call on_rightclick if the pointed node defines it
 	if pointed_thing and pointed_thing.type == "node" then
 		local pos = pointed_thing.under
