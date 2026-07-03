@@ -112,12 +112,21 @@ end
 mcl_player.register_globalstep(function(player, dtime)
 	if mcl_player.get_prolonged_using(player) then
 		local control = player:get_player_control()
-		if not control.place then
+		if not (control.place or control.zoom) then
 			mcl_player.release_prolonged_use(player)
 			return
 		end
 		mcl_player.update_prolonged_use(player, dtime)
+	else
+		-- The zoom key can also trigger secondary_use for items defining prolonged use
+		local control = player:get_player_control()
+		local wielditem = player:get_wielded_item()
+		local def = wielditem:get_definition()
+		if control.zoom and def._mcl_prolonged_use_duration then
+			def.on_secondary_use(wielditem, player, mcl_util.get_pointed_thing(player))
+		end
 	end
+
 end)
 
 -- FIXME: If server crashes/shuts down, interrupt won't be called
