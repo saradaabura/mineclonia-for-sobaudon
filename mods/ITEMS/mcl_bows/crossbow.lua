@@ -1,3 +1,5 @@
+-- FIXME: Removing crossbow item group has probably broken mcl_serverplayer
+-- should be easy to fix
 local S = core.get_translator(core.get_current_modname())
 
 -- local arrows = {
@@ -25,18 +27,6 @@ local BOW_MAX_SPEED = 3.15 * 20
 local function play_load_sound(id, object)
 	core.sound_play({name = "mcl_bows_crossbow_drawback_"..id, gain=0.3}, {object=object, max_hear_distance=16}, true)
 end
-
---[[ Store the charging state of each player.
-keys: player name
-value:
-nil = not charging or player not existing
-number: currently charging, the number is the time from core.get_us_time
-             in which the charging has started
-]]
-local bow_load = {}
-
--- Another player table, this one stores the wield index of the bow being charged
-local bow_index = {}
 
 local function shoot_arrow_crossbow_1(arrow_item, pos, dir, yaw, shooter, speed, damage, is_critical, crossbow_stack, collectable)
 	local obj = core.add_entity({x=pos.x,y=pos.y,z=pos.z}, ItemStack(arrow_item):get_name().."_entity")
@@ -117,6 +107,10 @@ local function get_arrow(player)
 	return arrow_stack, arrow_stack_id
 end
 
+local function has_arrow(player)
+	return core.is_creative_enabled(player:get_player_name()) or (get_arrow(player) and true or false)
+end
+
 function mcl_bows.get_arrow_stack_for_crossbow (player)
 	return get_arrow (player)
 end
@@ -133,8 +127,154 @@ local function player_shoot_arrow(wielditem, player, is_critical)
 	local dir = player:get_look_dir()
 	local yaw = player:get_look_horizontal()
 
+	wielditem:get_meta():set_string("arrow", "")
+
 	mcl_bows.shoot_arrow_crossbow (arrow_itemstring, playerpos, dir, yaw, player, BOW_MAX_SPEED, nil, is_critical, player:get_wielded_item(), true)
 	return true
+end
+
+local function get_crossbow_charge_time (wielditem)
+	local enchantments = mcl_enchanting.get_enchantments (wielditem)
+	if enchantments.quick_charge then
+		return _BOW_CHARGE_TIME_FULL
+			- (enchantments.quick_charge * 0.13 * 1.0e+6)
+	end
+	return _BOW_CHARGE_TIME_FULL
+end
+
+function mcl_bows.crossbow_charge_time_multiplier (quick_charge)
+	local time = _BOW_CHARGE_TIME_FULL - (quick_charge * 0.13 * 1.0e+6)
+	return math.max (0.0, time / _BOW_CHARGE_TIME_FULL)
+end
+
+local function add_arrow_to_crossbow(player, wielditem)
+	local arrow_stack, arrow_stack_id = get_arrow(player)
+	local arrow_itemstring
+
+	if not arrow_stack then return end
+
+	if core.is_creative_enabled(player:get_player_name()) then
+		if arrow_stack then
+			arrow_itemstring = arrow_stack:get_name()
+		else
+			arrow_itemstring = "mcl_bows:arrow"
+		end
+	else
+		arrow_itemstring = arrow_stack:get_name()
+		arrow_stack:take_item()
+		player:get_inventory():set_stack("main", arrow_stack_id, arrow_stack)
+	end
+
+	wielditem:get_meta():set_string("arrow", arrow_itemstring)
+	return wielditem
+end
+
+function mcl_bows.load_crossbow (player, wielditem, usetime)
+	if usetime < get_crossbow_charge_time(wielditem) then return end
+	wielditem = add_arrow_to_crossbow(player, wielditem)
+	if wielditem == nil then return end
+
+	if not mcl_enchanting.is_enchanted (wielditem:get_name ()) then
+		wielditem:set_name("mcl_bows:crossbow_loaded")
+	else
+		wielditem:set_name("mcl_bows:crossbow_loaded_enchanted")
+	end
+	player:set_wielded_item(wielditem)
+end
+
+local crossbow_levels = {
+	["mcl_bows:crossbow_0"] = 0,
+	["mcl_bows:crossbow_0_enchanted"] = 0,
+	["mcl_bows:crossbow_1"] = 1,
+	["mcl_bows:crossbow_1_enchanted"] = 1,
+	["mcl_bows:crossbow_2"] = 2,
+	["mcl_bows:crossbow_2_enchanted"] = 2,
+}
+
+local next_crossbow = {
+	["mcl_bows:crossbow"] = "mcl_bows:crossbow_0",
+	["mcl_bows:crossbow_enchanted"] = "mcl_bows:crossbow_0_enchanted",
+	["mcl_bows:crossbow_0"] = "mcl_bows:crossbow_1",
+	["mcl_bows:crossbow_0_enchanted"] = "mcl_bows:crossbow_1_enchanted",
+	["mcl_bows:crossbow_1"] = "mcl_bows:crossbow_2",
+	["mcl_bows:crossbow_1_enchanted"] = "mcl_bows:crossbow_2_enchanted",
+}
+
+local function try_use_start(itemstack, player)
+	if not has_arrow(player) then return end
+
+	mcl_player.start_prolonged_use(player, itemstack, player:get_wield_index())
+
+	playerphysics.add_physics_factor(player, "speed", "mcl_bows:use_crossbow", PLAYER_USE_CROSSBOW_SPEED)
+
+	itemstack:set_name(next_crossbow[itemstack:get_name()])
+	play_load_sound(0, player)
+	return itemstack
+end
+
+local function on_prolonged_use_step(player, wielditem, charge_time)
+	charge_time = charge_time * 1000000
+	local enchantments = mcl_enchanting.get_enchantments(wielditem)
+	if enchantments.quick_charge then
+		BOW_CHARGE_TIME_HALF = _BOW_CHARGE_TIME_HALF - (enchantments.quick_charge * 0.13 * 1000000 * .5)
+		BOW_CHARGE_TIME_FULL = _BOW_CHARGE_TIME_FULL - (enchantments.quick_charge * 0.13 * 1000000)
+	else
+		BOW_CHARGE_TIME_HALF = _BOW_CHARGE_TIME_HALF
+		BOW_CHARGE_TIME_FULL = _BOW_CHARGE_TIME_FULL
+	end
+
+	local charge_level = crossbow_levels[wielditem:get_name()]
+	if charge_level == 0 and charge_time >= BOW_CHARGE_TIME_HALF then
+		wielditem:set_name(next_crossbow[wielditem:get_name()])
+		play_load_sound(1, player)
+		return wielditem
+	end
+	if charge_level == 1 and charge_time >= BOW_CHARGE_TIME_FULL then
+		wielditem:set_name(next_crossbow[wielditem:get_name()])
+		play_load_sound(2, player)
+		local item_with_arrow = add_arrow_to_crossbow(player, wielditem)
+		-- If no arrow was found, wait another step
+		return item_with_arrow or wielditem
+	end
+end
+
+local function on_stop_prolonged_use(player, wielditem)
+	playerphysics.remove_physics_factor(player, "speed", "mcl_bows:use_crossbow")
+	core.debug(wielditem:get_meta():get_string("arrow"))
+	if wielditem:get_meta():get_string("arrow") == "" then
+		-- Not loaded
+		local original_name = mcl_enchanting.is_enchanted(wielditem:get_name()) and "mcl_bows:crossbow_enchanted" or "mcl_bows:crossbow"
+		wielditem:set_name(original_name)
+	else
+		local loaded_name = mcl_enchanting.is_enchanted(wielditem:get_name()) and "mcl_bows:crossbow_loaded_enchanted" or "mcl_bows:crossbow_loaded"
+		wielditem:set_name(loaded_name)
+	end
+	return wielditem
+end
+
+local function loaded_crossbow_use(wielditem, player, _)
+	local enchanted = mcl_enchanting.is_enchanted(wielditem:get_name())
+	local has_shot = player_shoot_arrow (wielditem, player, true)
+
+	if enchanted then
+		wielditem:set_name("mcl_bows:crossbow_enchanted")
+	else
+		wielditem:set_name("mcl_bows:crossbow")
+	end
+
+	if has_shot and not core.is_creative_enabled(player:get_player_name()) then
+		local durability = BOW_DURABILITY
+		local unbreaking = mcl_enchanting.get_enchantment(wielditem, "unbreaking")
+		local multishot = mcl_enchanting.get_enchantment(wielditem, "multishot")
+		if unbreaking > 0 then
+			durability = durability * (unbreaking + 1)
+		end
+		if multishot then
+			durability = durability / 3
+		end
+		wielditem:add_wear(65535/durability)
+	end
+	return wielditem
 end
 
 -- Bow item, uncharged state
@@ -155,15 +295,20 @@ S("The speed and damage of the arrow increases the longer you charge. The regula
 		local rc = mcl_util.call_on_rightclick(itemstack, player, pointed_thing)
 		if rc then return rc end
 
-		itemstack:get_meta():set_string("active", "true")
-		return itemstack
+		return try_use_start(itemstack, player)
 	end,
-	on_secondary_use = function(itemstack)
-		itemstack:get_meta():set_string("active", "true")
-		return itemstack
+	on_secondary_use = function(itemstack, player)
+		local new_wield = try_use_start(itemstack, player)
+		if new_wield then
+			player:set_wielded_item(new_wield)
+		end
 	end,
+	_mcl_prolonged_use_duration = math.huge,
+	_mcl_on_prolonged_use_step = on_prolonged_use_step,
+	_mcl_on_prolonged_use_interrupt = on_stop_prolonged_use,
+	_mcl_on_prolonged_use_release = on_stop_prolonged_use,
 	touch_interaction = "short_dig_long_place",
-	groups = {weapon = 1, weapon_ranged = 1, crossbow = 1, enchantability = 1, offhand_item = 1},
+	groups = {weapon = 1, weapon_ranged = 1, enchantability = 1, offhand_item = 1},
 	_mcl_uses = 326,
 	_mcl_burntime = 15
 })
@@ -179,55 +324,12 @@ S("The speed and damage of the arrow increases the longer you charge. The regula
 	wield_scale = mcl_vars.tool_wield_scale,
 	stack_max = 1,
 	range = 4,
-	-- Trick to disable digging as well
-	on_use = function() end,
-	on_place = function(itemstack, player, pointed_thing)
-		local rc = mcl_util.call_on_rightclick(itemstack, player, pointed_thing)
-		if rc then return rc end
-
-		itemstack:get_meta():set_string("active", "true")
-		return itemstack
-	end,
-	on_secondary_use = function(itemstack)
-		itemstack:get_meta():set_string("active", "true")
-		return itemstack
-	end,
+	on_use = loaded_crossbow_use,
 	touch_interaction = "short_dig_long_place",
-	groups = {weapon = 2, weapon_ranged = 1, crossbow = 5, enchantability = 1, not_in_creative_inventory = 1, offhand_item = 1},
+	groups = {weapon = 2, weapon_ranged = 1, enchantability = 1, not_in_creative_inventory = 1, offhand_item = 1},
 	_mcl_uses = 326,
 	_mcl_burntime = 15
 })
-
--- Iterates through player inventory and resets all the bows in "charging" state back to their original stage
-local function reset_bows(player)
-	local inv = player:get_inventory()
-	local list = inv:get_list("main")
-	for place, stack in pairs(list) do
-		if stack:get_name() == "mcl_bows:crossbow" or stack:get_name() == "mcl_bows:crossbow_enchanted" then
-			stack:get_meta():set_string("active", "")
-		elseif stack:get_name()=="mcl_bows:crossbow_0" or stack:get_name()=="mcl_bows:crossbow_1" or stack:get_name()=="mcl_bows:crossbow_2" then
-			stack:set_name("mcl_bows:crossbow")
-			stack:get_meta():set_string("active", "")
-			list[place] = stack
-		elseif stack:get_name()=="mcl_bows:crossbow_0_enchanted" or stack:get_name()=="mcl_bows:crossbow_1_enchanted" or stack:get_name()=="mcl_bows:crossbow_2_enchanted" then
-			stack:set_name("mcl_bows:crossbow_enchanted")
-			stack:get_meta():set_string("active", "")
-			list[place] = stack
-		end
-	end
-	inv:set_list("main", list)
-end
-
--- Resets the bow charging state and player speed. To be used when the player is no longer charging the bow
-local function reset_bow_state(player, also_reset_bows)
-	bow_load[player:get_player_name()] = nil
-	bow_index[player:get_player_name()] = nil
-
-	playerphysics.remove_physics_factor(player, "speed", "mcl_bows:use_crossbow")
-	if also_reset_bows then
-		reset_bows(player)
-	end
-end
 
 -- Bow in charging state
 for level=0, 2 do
@@ -238,237 +340,13 @@ for level=0, 2 do
 		wield_scale = mcl_vars.tool_wield_scale,
 		stack_max = 1,
 		range = 0, -- Pointing range to 0 to prevent punching with bow :D
-		groups = {not_in_creative_inventory=1, not_in_craft_guide=1, enchantability=1, crossbow=2+level},
+		groups = {not_in_creative_inventory=1, not_in_craft_guide=1, enchantability=1},
 		-- Trick to disable digging as well
 		on_use = function() end,
-		on_drop = function(itemstack, dropper, pos)
-			reset_bow_state(dropper)
-			itemstack:get_meta():set_string("active", "")
-			if mcl_enchanting.is_enchanted(itemstack:get_name()) then
-				itemstack:set_name("mcl_bows:crossbow_enchanted")
-			else
-				itemstack:set_name("mcl_bows:crossbow")
-			end
-			core.item_drop(itemstack, dropper, pos)
-			itemstack:take_item()
-			return itemstack
-		end,
-		-- Prevent accidental interaction with itemframes and other nodes
-		on_place = function(itemstack)
-			return itemstack
-		end,
 		touch_interaction = "short_dig_long_place",
 		_mcl_uses = 385,
 	})
 end
-
-local function get_crossbow_charge_time (wielditem)
-	local enchantments = mcl_enchanting.get_enchantments (wielditem)
-	if enchantments.quick_charge then
-		return _BOW_CHARGE_TIME_FULL
-			- (enchantments.quick_charge * 0.13 * 1.0e+6)
-	end
-	return _BOW_CHARGE_TIME_FULL
-end
-
-function mcl_bows.crossbow_charge_time_multiplier (quick_charge)
-	local time = _BOW_CHARGE_TIME_FULL - (quick_charge * 0.13 * 1.0e+6)
-	return math.max (0.0, time / _BOW_CHARGE_TIME_FULL)
-end
-
-function mcl_bows.load_crossbow (player, wielditem, usetime)
-	local arrow_stack, arrow_stack_id = get_arrow(player)
-	local arrow_itemstring
-
-	if not arrow_stack or usetime < get_crossbow_charge_time (wielditem) then
-		return
-	end
-
-	if core.is_creative_enabled(player:get_player_name()) then
-		if arrow_stack then
-			arrow_itemstring = arrow_stack:get_name()
-		else
-			arrow_itemstring = "mcl_bows:arrow"
-		end
-	else
-		arrow_itemstring = arrow_stack:get_name()
-		arrow_stack:take_item()
-		player:get_inventory():set_stack("main", arrow_stack_id, arrow_stack)
-	end
-
-	wielditem:get_meta():set_string("arrow", arrow_itemstring)
-
-	if not mcl_enchanting.is_enchanted (wielditem:get_name ()) then
-		wielditem:set_name("mcl_bows:crossbow_loaded")
-	else
-		wielditem:set_name("mcl_bows:crossbow_loaded_enchanted")
-	end
-	player:set_wielded_item(wielditem)
-end
-
-local function fully_drawn(name)
-	return core.get_item_group(name, "crossbow") == 4
-end
-
-controls.register_on_release(function(player, key)
-	if mcl_serverplayer.is_csm_capable (player) then
-		return
-	end
-	if key~="RMB" and key~="zoom" then return end
-	--local inv = core.get_inventory({type="player", name=player:get_player_name()})
-	local wielditem = player:get_wielded_item()
-	local creative = core.is_creative_enabled(player:get_player_name())
-	local arrow_stack, arrow_stack_id = get_arrow(player)
-
-	if fully_drawn(wielditem:get_name()) and (creative or arrow_stack) then
-		local arrow_itemstring
-		if core.is_creative_enabled(player:get_player_name()) then
-			if arrow_stack then
-				arrow_itemstring = arrow_stack:to_string()
-			else
-				arrow_itemstring = "mcl_bows:arrow"
-			end
-		else
-			arrow_itemstring = arrow_stack:to_string()
-			arrow_stack:take_item()
-			player:get_inventory():set_stack("main", arrow_stack_id, arrow_stack)
-		end
-
-		arrow_itemstring = ItemStack(arrow_itemstring)
-		arrow_itemstring:set_count(1)
-		arrow_itemstring = arrow_itemstring:to_string()
-
-		wielditem:get_meta():set_string("arrow", arrow_itemstring)
-
-		if wielditem:get_name()=="mcl_bows:crossbow_2" then
-			wielditem:set_name("mcl_bows:crossbow_loaded")
-		else
-			wielditem:set_name("mcl_bows:crossbow_loaded_enchanted")
-		end
-		player:set_wielded_item(wielditem)
-		core.sound_play({name="mcl_bows_crossbow_load", gain=0.3}, {object=player, max_hear_distance=16}, true)
-	else
-		reset_bow_state(player, true)
-	end
-end)
-
-controls.register_on_press(function(player, key)
-	if key~="LMB" then return end
-		local wielditem = player:get_wielded_item()
-		if wielditem:get_name()=="mcl_bows:crossbow_loaded" or wielditem:get_name()=="mcl_bows:crossbow_loaded_enchanted" then
-		local enchanted = mcl_enchanting.is_enchanted(wielditem:get_name())
-		local has_shot = player_shoot_arrow (wielditem, player, true)
-
-		if enchanted then
-			wielditem:set_name("mcl_bows:crossbow_enchanted")
-		else
-			wielditem:set_name("mcl_bows:crossbow")
-		end
-
-		if has_shot and not core.is_creative_enabled(player:get_player_name()) then
-			local durability = BOW_DURABILITY
-			local unbreaking = mcl_enchanting.get_enchantment(wielditem, "unbreaking")
-			local multishot = mcl_enchanting.get_enchantment(wielditem, "multishot")
-			if unbreaking > 0 then
-				durability = durability * (unbreaking + 1)
-			end
-			if multishot then
-				durability = durability / 3
-			end
-			wielditem:add_wear(65535/durability)
-		end
-		player:set_wielded_item(wielditem)
-		reset_bow_state(player, true)
-	end
-end)
-
-controls.register_on_hold(function(player, key)
-	if mcl_serverplayer.is_csm_capable (player) then
-		return
-	end
-	local name = player:get_player_name()
-	local creative = core.is_creative_enabled(name)
-	if key ~= "RMB" and key ~= "zoom" then
-		return
-	end
-	--local inv = core.get_inventory({type="player", name=name})
-	local wielditem = player:get_wielded_item()
-	local enchantments = mcl_enchanting.get_enchantments(wielditem)
-	if enchantments.quick_charge then
-		BOW_CHARGE_TIME_HALF = _BOW_CHARGE_TIME_HALF - (enchantments.quick_charge * 0.13 * 1000000 * .5)
-		BOW_CHARGE_TIME_FULL = _BOW_CHARGE_TIME_FULL - (enchantments.quick_charge * 0.13 * 1000000)
-	else
-		BOW_CHARGE_TIME_HALF = _BOW_CHARGE_TIME_HALF
-		BOW_CHARGE_TIME_FULL = _BOW_CHARGE_TIME_FULL
-	end
-
-	if bow_load[name] == nil
-		and (wielditem:get_name()=="mcl_bows:crossbow" or wielditem:get_name()=="mcl_bows:crossbow_enchanted")
-		and (wielditem:get_meta():get("active") or key=="zoom") and (creative or get_arrow(player)) then
-			local enchanted = mcl_enchanting.is_enchanted(wielditem:get_name())
-			if enchanted then
-				wielditem:set_name("mcl_bows:crossbow_0_enchanted")
-				play_load_sound(0, player)
-			else
-				wielditem:set_name("mcl_bows:crossbow_0")
-				play_load_sound(0, player)
-			end
-			player:set_wielded_item(wielditem)
-			-- Slow player down when using bow
-			playerphysics.add_physics_factor(player, "speed", "mcl_bows:use_crossbow", PLAYER_USE_CROSSBOW_SPEED)
-			bow_load[name] = core.get_us_time()
-			bow_index[name] = player:get_wield_index()
-	else
-		if player:get_wield_index() == bow_index[name] then
-			if type(bow_load[name]) == "number" then
-				if wielditem:get_name() == "mcl_bows:crossbow_0" and core.get_us_time() - bow_load[name] >= BOW_CHARGE_TIME_HALF then
-					wielditem:set_name("mcl_bows:crossbow_1")
-					play_load_sound(1, player)
-				elseif wielditem:get_name() == "mcl_bows:crossbow_0_enchanted" and core.get_us_time() - bow_load[name] >= BOW_CHARGE_TIME_HALF then
-					wielditem:set_name("mcl_bows:crossbow_1_enchanted")
-					play_load_sound(1, player)
-				elseif wielditem:get_name() == "mcl_bows:crossbow_1" and core.get_us_time() - bow_load[name] >= BOW_CHARGE_TIME_FULL then
-					wielditem:set_name("mcl_bows:crossbow_2")
-					play_load_sound(2, player)
-				elseif wielditem:get_name() == "mcl_bows:crossbow_1_enchanted" and core.get_us_time() - bow_load[name] >= BOW_CHARGE_TIME_FULL then
-					wielditem:set_name("mcl_bows:crossbow_2_enchanted")
-					play_load_sound(2, player)
-				end
-			else
-				if wielditem:get_name() == "mcl_bows:crossbow_0" or wielditem:get_name() == "mcl_bows:crossbow_1" or wielditem:get_name() == "mcl_bows:crossbow_2" then
-					wielditem:set_name("mcl_bows:crossbow")
-					play_load_sound(1, player)
-				elseif wielditem:get_name() == "mcl_bows:crossbow_0_enchanted" or wielditem:get_name() == "mcl_bows:crossbow_1_enchanted" or wielditem:get_name() == "mcl_bows:crossbow_2_enchanted" then
-					wielditem:set_name("mcl_bows:crossbow_enchanted")
-					play_load_sound(1, player)
-				end
-			end
-			player:set_wielded_item(wielditem)
-		else
-			reset_bow_state(player, true)
-		end
-	end
-end)
-
-mcl_player.register_globalstep(function(player)
-	if not mcl_serverplayer.is_csm_capable (player) then
-		local name = player:get_player_name()
-		local wielditem = player:get_wielded_item()
-		local wieldindex = player:get_wield_index()
-		--local controls = player:get_player_control()
-		if type(bow_load[name]) == "number" and ((wielditem:get_name()~="mcl_bows:crossbow_0" and wielditem:get_name()~="mcl_bows:crossbow_1" and wielditem:get_name()~="mcl_bows:crossbow_2" and wielditem:get_name()~="mcl_bows:crossbow_0_enchanted" and wielditem:get_name()~="mcl_bows:crossbow_1_enchanted" and wielditem:get_name()~="mcl_bows:crossbow_2_enchanted") or wieldindex ~= bow_index[name]) then
-			reset_bow_state(player, true)
-		end
-	end
-end)
-
-core.register_on_joinplayer(function(player)
-	reset_bows(player)
-end)
-
-core.register_on_leaveplayer(function(player)
-	reset_bow_state(player, true)
-end)
 
 core.register_craft({
 	output = "mcl_bows:crossbow",
