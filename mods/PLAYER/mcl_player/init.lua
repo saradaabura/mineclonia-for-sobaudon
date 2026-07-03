@@ -13,6 +13,9 @@ local tpl_playerinfo = {
 	attached = false,
 	elytra = {active = false, rocketing = 0, riptide = 0},
 	is_pressing_jump = {},
+	prolonged_use_item = nil,
+	prolonged_use_index = nil,
+	prolonged_use_time = nil,
 	lastPos = nil,
 	swimDistance = 0,
 	jump_cooldown = -1,	-- Cooldown timer for jumping, we need this to prevent the jump exhaustion to increase rapidly
@@ -353,3 +356,4 @@ local modpath = core.get_modpath(core.get_current_modname())
 dofile(modpath.."/animations.lua")
 dofile(modpath.."/settings.lua")
 dofile(modpath.."/compat.lua")
+dofile(modpath.."/controls.lua")

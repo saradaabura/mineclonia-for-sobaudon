@@ -19,18 +19,6 @@ local PLAYER_USE_BOW_SPEED = tonumber(core.settings:get("movement_speed_crouch")
 
 local BOW_MAX_SPEED = 3.0 * 20
 
---[[ Store the charging state of each player.
-keys: player name
-value:
-nil = not charging or player not existing
-number: currently charging, the number is the time from core.get_us_time
-             in which the charging has started
-]]
-local bow_load = {}
-
--- Another player table, this one stores the wield index of the bow being charged
-local bow_index = {}
-
 function mcl_bows.shoot_arrow(arrow_item, pos, dir, yaw, shooter, power, damage, is_critical, bow_stack, collectable)
 	local obj = core.add_entity({x=pos.x,y=pos.y,z=pos.z}, ItemStack(arrow_item):get_name().."_entity")
 	if not obj or not obj:get_pos() then return end
@@ -109,6 +97,10 @@ local function get_arrow(player)
 	return arrow_stack, arrow_stack_id
 end
 
+local function has_arrow(player)
+	return core.is_creative_enabled(player:get_player_name()) or (get_arrow(player) and true or false)
+end
+
 function mcl_bows.get_arrow_stack_for_bow (player)
 	return get_arrow (player)
 end
@@ -153,105 +145,7 @@ local function player_shoot_arrow (player, power, is_critical)
 	return true
 end
 
--- Bow item, uncharged state
-core.register_tool("mcl_bows:bow", {
-	description = S("Bow"),
-	_tt_help = S("Launches arrows"),
-	_doc_items_longdesc = S("Bows are ranged weapons to shoot arrows at your foes.").."\n"..
-S("The speed and damage of the arrow increases the longer you charge. The regular damage of the arrow is between 1 and 9. At full charge, there's also a 20% of a critical hit, dealing 10 damage instead."),
-	_doc_items_usagehelp = S("To use the bow, you first need to have at least one arrow anywhere in your inventory (unless in Creative Mode). Hold down the right mouse button (or the zoom key) to charge, release to shoot."),
-	_doc_items_durability = BOW_DURABILITY,
-	inventory_image = "mcl_bows_bow.png",
-	wield_scale = mcl_vars.tool_wield_scale,
-	stack_max = 1,
-	range = 4,
-	-- Trick to disable digging as well
-	on_use = function() end,
-	on_place = function(itemstack, player, pointed_thing)
-		local rc = mcl_util.call_on_rightclick(itemstack, player, pointed_thing)
-		if rc then return rc end
-
-		itemstack:get_meta():set_string("active", "true")
-		return itemstack
-	end,
-	on_secondary_use = function(itemstack, player, pointed_thing)
-		local rc = mcl_util.call_on_rightclick(itemstack, player, pointed_thing)
-		if rc then return rc end
-
-		itemstack:get_meta():set_string("active", "true")
-		return itemstack
-	end,
-	touch_interaction = "short_dig_long_place",
-	groups = {weapon = 2, weapon_ranged = 1, bow = 1, enchantability = 1, offhand_item = 1},
-	_mcl_uses = 385,
-	_mcl_burntime = 15
-})
-
--- Iterates through player inventory and resets all the bows in "charging" state back to their original stage
-local function reset_bows(player)
-	local inv = player:get_inventory()
-	local list = inv:get_list("main")
-	for place, stack in pairs(list) do
-		if stack:get_name() == "mcl_bows:bow" or stack:get_name() == "mcl_bows:bow_enchanted" then
-			stack:get_meta():set_string("active", "")
-		elseif stack:get_name()=="mcl_bows:bow_0" or stack:get_name()=="mcl_bows:bow_1" or stack:get_name()=="mcl_bows:bow_2" then
-			stack:set_name("mcl_bows:bow")
-			stack:get_meta():set_string("active", "")
-			list[place] = stack
-		elseif stack:get_name()=="mcl_bows:bow_0_enchanted" or stack:get_name()=="mcl_bows:bow_1_enchanted" or stack:get_name()=="mcl_bows:bow_2_enchanted" then
-			stack:set_name("mcl_bows:bow_enchanted")
-			stack:get_meta():set_string("active", "")
-			list[place] = stack
-		end
-	end
-	inv:set_list("main", list)
-end
-
--- Resets the bow charging state and player speed. To be used when the player is no longer charging the bow
-local function reset_bow_state(player, also_reset_bows)
-	playerphysics.remove_physics_factor(player, "fov", "mcl_bows:bow_zoom")
-	bow_load[player:get_player_name()] = nil
-	bow_index[player:get_player_name()] = nil
-	playerphysics.remove_physics_factor(player, "speed", "mcl_bows:use_bow")
-	if also_reset_bows then
-		reset_bows(player)
-	end
-end
-
--- Bow in charging state
-for level=0, 2 do
-	core.register_tool("mcl_bows:bow_"..level, {
-		description = S("Bow"),
-		_doc_items_create_entry = false,
-		inventory_image = "mcl_bows_bow_"..level..".png",
-		wield_scale = mcl_vars.tool_wield_scale,
-		stack_max = 1,
-		range = 0, -- Pointing range to 0 to prevent punching with bow :D
-		groups = {not_in_creative_inventory=1, not_in_craft_guide=1, bow=1, enchantability=1},
-		-- Trick to disable digging as well
-		on_use = function() end,
-		on_drop = function(itemstack, dropper, pos)
-			reset_bow_state(dropper)
-			itemstack:get_meta():set_string("active", "")
-			if mcl_enchanting.is_enchanted(itemstack:get_name()) then
-				itemstack:set_name("mcl_bows:bow_enchanted")
-			else
-				itemstack:set_name("mcl_bows:bow")
-			end
-			core.item_drop(itemstack, dropper, pos)
-			itemstack:take_item()
-			return itemstack
-		end,
-		-- Prevent accidental interaction with itemframes and other nodes
-		on_place = function(itemstack)
-			return itemstack
-		end,
-		touch_interaction = "short_dig_long_place",
-		_mcl_uses = 385,
-	})
-end
-
-function mcl_bows.player_shoot (player, wielditem, usetime_us)
+local function do_shoot(player, wielditem, usetime_us)
 	local enchanted = mcl_enchanting.is_enchanted(wielditem:get_name())
 	local charge = math.max(math.min(usetime_us, BOW_CHARGE_TIME_FULL), 0)
 	local charge_ratio = charge / BOW_CHARGE_TIME_FULL
@@ -279,107 +173,135 @@ function mcl_bows.player_shoot (player, wielditem, usetime_us)
 		end
 		wielditem:add_wear(65535/durability)
 	end
-	player:set_wielded_item (wielditem)
+	return wielditem
 end
 
-controls.register_on_release(function(player, key)
-	if mcl_serverplayer.is_csm_capable (player) then
-		return
-	end
-	if key~="RMB" and key~="zoom" then return end
-	--local inv = core.get_inventory({type="player", name=player:get_player_name()})
-	local wielditem = player:get_wielded_item()
-	if (wielditem:get_name()=="mcl_bows:bow_0" or wielditem:get_name()=="mcl_bows:bow_1" or wielditem:get_name()=="mcl_bows:bow_2" or
-		wielditem:get_name()=="mcl_bows:bow_0_enchanted" or wielditem:get_name()=="mcl_bows:bow_1_enchanted" or wielditem:get_name()=="mcl_bows:bow_2_enchanted") then
+function mcl_bows.player_shoot (player, wielditem, usetime_us)
+	player:set_wielded_item(do_shoot(player, wielditem, usetime_us))
+end
 
-		local p_load = bow_load[player:get_player_name()]
-		local charge
-		-- Type sanity check
-		if type(p_load) == "number" then
-			charge = core.get_us_time() - p_load
-		else
-			-- In case something goes wrong ...
-			-- Just assume minimum charge.
-			charge = 0
-			core.log("warning", "[mcl_bows] Player "..player:get_player_name().." fires arrow with non-numeric bow_load!")
-		end
-		mcl_bows.player_shoot (player, wielditem, charge)
-		reset_bow_state(player, true)
-	end
-end)
+local bow_levels = {
+	["mcl_bows:bow_0"] = 0,
+	["mcl_bows:bow_0_enchanted"] = 0,
+	["mcl_bows:bow_1"] = 1,
+	["mcl_bows:bow_1_enchanted"] = 1,
+	["mcl_bows:bow_2"] = 2,
+	["mcl_bows:bow_2_enchanted"] = 2,
+}
 
-controls.register_on_hold(function(player, key)
-	if mcl_serverplayer.is_csm_capable (player) then
-		return
-	end
-	local name = player:get_player_name()
-	local creative = core.is_creative_enabled(name)
-	if (key ~= "RMB" and key ~= "zoom") or not (creative or get_arrow(player)) then
-		return
-	end
-	--local inv = core.get_inventory({type="player", name=name})
-	local wielditem = player:get_wielded_item()
-		if bow_load[name] == nil
-		and (wielditem:get_name()=="mcl_bows:bow" or wielditem:get_name()=="mcl_bows:bow_enchanted")
-		and (wielditem:get_meta():get("active") or key == "zoom") and (creative or get_arrow(player)) then
-		local enchanted = mcl_enchanting.is_enchanted(wielditem:get_name())
-		if enchanted then
-			wielditem:set_name("mcl_bows:bow_0_enchanted")
-		else
-			wielditem:set_name("mcl_bows:bow_0")
-		end
-		player:set_wielded_item(wielditem)
-		-- Slow player down when using bow
-		playerphysics.add_physics_factor(player, "speed", "mcl_bows:use_bow", PLAYER_USE_BOW_SPEED)
-		bow_load[name] = core.get_us_time()
-		bow_index[name] = player:get_wield_index()
+local next_bow = {
+	["mcl_bows:bow"] = "mcl_bows:bow_0",
+	["mcl_bows:bow_enchanted"] = "mcl_bows:bow_0_enchanted",
+	["mcl_bows:bow_0"] = "mcl_bows:bow_1",
+	["mcl_bows:bow_0_enchanted"] = "mcl_bows:bow_1_enchanted",
+	["mcl_bows:bow_1"] = "mcl_bows:bow_2",
+	["mcl_bows:bow_1_enchanted"] = "mcl_bows:bow_2_enchanted",
+}
 
-		playerphysics.add_physics_factor(player, "fov", "mcl_bows:bow_zoom", 0.8)
+local prolonged_use_duration = math.huge
+
+local function try_use_start(itemstack, player, pointed_thing)
+	if not has_arrow(player) then return end
+
+	mcl_player.start_prolonged_use(player, itemstack, player:get_wield_index())
+
+	playerphysics.add_physics_factor(player, "speed", "mcl_bows:use_bow", PLAYER_USE_BOW_SPEED)
+	playerphysics.add_physics_factor(player, "fov", "mcl_bows:bow_zoom", 0.8)
+
+	itemstack:set_name(next_bow[itemstack:get_name()])
+	return itemstack
+end
+
+local function on_place(itemstack, player, pointed_thing)
+	local rc = mcl_util.call_on_rightclick(itemstack, player, pointed_thing)
+	if rc then return rc end
+
+	return try_use_start(itemstack, player, pointed_thing)
+end
+
+local function on_secondary_use(itemstack, player, pointed_thing)
+	local new_wield = try_use_start(itemstack, player, pointed_thing)
+	if new_wield then
+		player:set_wielded_item(new_wield)
+	end
+end
+
+local function on_prolonged_use_step(player, wielditem, charge_time)
+	local charge_level = bow_levels[wielditem:get_name()]
+	if charge_level == 0 and charge_time >= BOW_CHARGE_TIME_HALF
+	or charge_level == 1 and charge_time >= BOW_CHARGE_TIME_FULL
+	then
+		wielditem:set_name(next_bow[wielditem:get_name()])
+		return wielditem
+	end
+end
+
+local function on_prolonged_use_interrupt(player, item, charge_time)
+	playerphysics.remove_physics_factor(player, "speed", "mcl_bows:use_bow")
+	playerphysics.remove_physics_factor(player, "fov", "mcl_bows:bow_zoom")
+	local itemname = item:get_name()
+	if itemname:sub(-#"_enchanted") == "_enchanted" then
+		item:set_name("mcl_bows:bow_enchanted")
 	else
-		if player:get_wield_index() == bow_index[name] then
-			if type(bow_load[name]) == "number" then
-				if wielditem:get_name() == "mcl_bows:bow_0" and core.get_us_time() - bow_load[name] >= BOW_CHARGE_TIME_HALF then
-					wielditem:set_name("mcl_bows:bow_1")
-				elseif wielditem:get_name() == "mcl_bows:bow_0_enchanted" and core.get_us_time() - bow_load[name] >= BOW_CHARGE_TIME_HALF then
-					wielditem:set_name("mcl_bows:bow_1_enchanted")
-				elseif wielditem:get_name() == "mcl_bows:bow_1" and core.get_us_time() - bow_load[name] >= BOW_CHARGE_TIME_FULL then
-					wielditem:set_name("mcl_bows:bow_2")
-				elseif wielditem:get_name() == "mcl_bows:bow_1_enchanted" and core.get_us_time() - bow_load[name] >= BOW_CHARGE_TIME_FULL then
-					wielditem:set_name("mcl_bows:bow_2_enchanted")
-				end
-			else
-				if wielditem:get_name() == "mcl_bows:bow_0" or wielditem:get_name() == "mcl_bows:bow_1" or wielditem:get_name() == "mcl_bows:bow_2" then
-					wielditem:set_name("mcl_bows:bow")
-				elseif wielditem:get_name() == "mcl_bows:bow_0_enchanted" or wielditem:get_name() == "mcl_bows:bow_1_enchanted" or wielditem:get_name() == "mcl_bows:bow_2_enchanted" then
-					wielditem:set_name("mcl_bows:bow_enchanted")
-				end
-			end
-			player:set_wielded_item(wielditem)
-		else
-			reset_bow_state(player, true)
-		end
+		item:set_name("mcl_bows:bow")
 	end
-end)
+	return item
+end
 
-mcl_player.register_globalstep(function(player)
-	if not mcl_serverplayer.is_csm_capable (player) then
-		local name = player:get_player_name()
-		local wielditem = player:get_wielded_item()
-		local wieldindex = player:get_wield_index()
-		--local controls = player:get_player_control()
-		if type(bow_load[name]) == "number" and ((wielditem:get_name()~="mcl_bows:bow_0" and wielditem:get_name()~="mcl_bows:bow_1" and wielditem:get_name()~="mcl_bows:bow_2" and wielditem:get_name()~="mcl_bows:bow_0_enchanted" and wielditem:get_name()~="mcl_bows:bow_1_enchanted" and wielditem:get_name()~="mcl_bows:bow_2_enchanted") or wieldindex ~= bow_index[name]) then
-			reset_bow_state(player, true)
-		end
-	end
-end)
+local function on_prolonged_use_release(player, item, charge_time)
+	playerphysics.remove_physics_factor(player, "speed", "mcl_bows:use_bow")
+	playerphysics.remove_physics_factor(player, "fov", "mcl_bows:bow_zoom")
+	return do_shoot(player, item, charge_time * 1000000)
+end
 
-core.register_on_joinplayer(function(player)
-	reset_bows(player)
-end)
 
-core.register_on_leaveplayer(function(player)
-	reset_bow_state(player, true)
-end)
+-- Bow item, uncharged state
+core.register_tool("mcl_bows:bow", {
+	description = S("Bow"),
+	_tt_help = S("Launches arrows"),
+	_doc_items_longdesc = S("Bows are ranged weapons to shoot arrows at your foes.").."\n"..
+S("The speed and damage of the arrow increases the longer you charge. The regular damage of the arrow is between 1 and 9. At full charge, there's also a 20% of a critical hit, dealing 10 damage instead."),
+	_doc_items_usagehelp = S("To use the bow, you first need to have at least one arrow anywhere in your inventory (unless in Creative Mode). Hold down the right mouse button (or the zoom key) to charge, release to shoot."),
+	_doc_items_durability = BOW_DURABILITY,
+	inventory_image = "mcl_bows_bow.png",
+	wield_scale = mcl_vars.tool_wield_scale,
+	stack_max = 1,
+	range = 4,
+	-- Trick to disable digging as well
+	on_use = function() end,
+	on_place = on_place,
+	on_secondary_use = on_secondary_use,
+	prolonged_use_duration = prolonged_use_duration,
+	on_prolonged_use_step = on_prolonged_use_step,
+	on_prolonged_use_release = on_prolonged_use_release,
+	on_prolonged_use_interrupt = on_prolonged_use_interrupt,
+	touch_interaction = "short_dig_long_place",
+	groups = {weapon = 2, weapon_ranged = 1, bow = 1, enchantability = 1, offhand_item = 1},
+	_mcl_uses = 385,
+	_mcl_burntime = 15
+})
+
+-- Bow in charging state
+for level=0, 2 do
+	core.register_tool("mcl_bows:bow_"..level, {
+		description = S("Bow"),
+		_doc_items_create_entry = false,
+		inventory_image = "mcl_bows_bow_"..level..".png",
+		wield_scale = mcl_vars.tool_wield_scale,
+		stack_max = 1,
+		range = 0, -- Pointing range to 0 to prevent punching with bow :D
+		groups = {not_in_creative_inventory=1, not_in_craft_guide=1, bow=1, enchantability=1},
+		-- Trick to disable digging as well
+		on_use = function() end,
+		-- Prevent accidental interaction with itemframes and other nodes
+		on_place = function(itemstack)
+			return itemstack
+		end,
+		touch_interaction = "short_dig_long_place",
+		_mcl_uses = 385,
+	})
+end
+
 
 core.register_craft({
 	output = "mcl_bows:bow",
