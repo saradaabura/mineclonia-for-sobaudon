@@ -34,7 +34,36 @@ function mcl_player.start_prolonged_use(player, itemstack, wield_index)
 	pinfo.prolonged_use_index = wield_index
 end
 
-function mcl_player.update_prolonged_use(player, dtime)
+local function finish_prolonged_use(player)
+	assert(mcl_player.get_prolonged_using(player))
+	local pinfo = mcl_player.players[player]
+	local def = core.registered_items[pinfo.prolonged_use_item]
+	local finish_cb = def._mcl_on_prolonged_use_finish
+	local current_item_state = get_actual_item(player)
+	if finish_cb then
+		local new_item = finish_cb(player, current_item_state, pinfo.prolonged_use_time)
+		if new_item then
+			set_actual_item(player, new_item)
+		end
+	end
+	clear_prolonged_use_info(player)
+end
+
+local function release_prolonged_use(player)
+	local pinfo = mcl_player.players[player]
+	local def = core.registered_items[pinfo.prolonged_use_item]
+	local release_cb = def._mcl_on_prolonged_use_release
+	local current_item_state = get_actual_item(player)
+	if release_cb then
+		local new_item = release_cb(player, current_item_state, pinfo.prolonged_use_time)
+		if new_item then
+			set_actual_item(player, new_item)
+		end
+	end
+	clear_prolonged_use_info(player)
+end
+
+local function update_prolonged_use(player, dtime)
 	local pinfo = mcl_player.players[player]
 
 	pinfo.prolonged_use_time = pinfo.prolonged_use_time + dtime
@@ -56,7 +85,7 @@ function mcl_player.update_prolonged_use(player, dtime)
 		end
 	end
 	if time_using > def._mcl_prolonged_use_duration then
-		mcl_player.finish_prolonged_use(player)
+		finish_prolonged_use(player)
 	end
 end
 
@@ -80,43 +109,14 @@ function mcl_player.interrupt_prolonged_use(player)
 	clear_prolonged_use_info(player)
 end
 
-function mcl_player.release_prolonged_use(player)
-	local pinfo = mcl_player.players[player]
-	local def = core.registered_items[pinfo.prolonged_use_item]
-	local release_cb = def._mcl_on_prolonged_use_release
-	local current_item_state = get_actual_item(player)
-	if release_cb then
-		local new_item = release_cb(player, current_item_state, pinfo.prolonged_use_time)
-		if new_item then
-			set_actual_item(player, new_item)
-		end
-	end
-	clear_prolonged_use_info(player)
-end
-
-function mcl_player.finish_prolonged_use(player)
-	assert(mcl_player.get_prolonged_using(player))
-	local pinfo = mcl_player.players[player]
-	local def = core.registered_items[pinfo.prolonged_use_item]
-	local finish_cb = def._mcl_on_prolonged_use_finish
-	local current_item_state = get_actual_item(player)
-	if finish_cb then
-		local new_item = finish_cb(player, current_item_state, pinfo.prolonged_use_time)
-		if new_item then
-			set_actual_item(player, new_item)
-		end
-	end
-	clear_prolonged_use_info(player)
-end
-
 mcl_player.register_globalstep(function(player, dtime)
 	if mcl_player.get_prolonged_using(player) then
 		local control = player:get_player_control()
 		if not (control.place or control.zoom) then
-			mcl_player.release_prolonged_use(player)
+			release_prolonged_use(player)
 			return
 		end
-		mcl_player.update_prolonged_use(player, dtime)
+		update_prolonged_use(player, dtime)
 	else
 		-- The zoom key can also trigger secondary_use for items defining prolonged use
 		local control = player:get_player_control()
