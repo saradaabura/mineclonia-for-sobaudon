@@ -227,6 +227,7 @@ local function on_secondary_use(itemstack, player, pointed_thing)
 end
 
 local function on_prolonged_use_step(player, wielditem, charge_time)
+	charge_time = charge_time * 1000000
 	local charge_level = bow_levels[wielditem:get_name()]
 	if charge_level == 0 and charge_time >= BOW_CHARGE_TIME_HALF
 	or charge_level == 1 and charge_time >= BOW_CHARGE_TIME_FULL
