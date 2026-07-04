@@ -222,7 +222,7 @@ end
 local function on_secondary_use(itemstack, player, pointed_thing)
 	local new_wield = try_use_start(itemstack, player, pointed_thing)
 	if new_wield then
-		player:set_wielded_item(new_wield)
+		player:set_wielded_item(new_wield, true)
 	end
 end
 

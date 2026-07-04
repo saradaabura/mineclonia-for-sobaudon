@@ -173,7 +173,7 @@ Optional function called every globalstep during a prolonged use.
     - `wielditem`: ItemStack that player is wielding (may be a different item, see above)
     - `time`: The current duration of the prolonged use.
     - `dtime`: The dtime of the previous globalstep. This has already been added to the value of `time`
-Return value: optionally, ItemStack of new item which should replace wielditem
+Return value: optionally, ItemStack of new item which should replace wielditem. If the itemstack changes, the wielditem change animation will not be played.
 
 - `_mcl_on_prolonged_use_release(player, wielditem, time)`
 - `_mcl_on_prolonged_use_interrupt(player, wielditem, time)`

@@ -179,7 +179,7 @@ function mcl_bows.load_crossbow (player, wielditem, usetime)
 	else
 		wielditem:set_name("mcl_bows:crossbow_loaded_enchanted")
 	end
-	player:set_wielded_item(wielditem)
+	player:set_wielded_item(wielditem, true)
 end
 
 local crossbow_levels = {
@@ -299,7 +299,7 @@ S("The speed and damage of the arrow increases the longer you charge. The regula
 	on_secondary_use = function(itemstack, player)
 		local new_wield = try_use_start(itemstack, player)
 		if new_wield then
-			player:set_wielded_item(new_wield)
+			player:set_wielded_item(new_wield, true)
 		end
 	end,
 	_mcl_prolonged_use_duration = math.huge,

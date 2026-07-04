@@ -19,7 +19,12 @@ end
 local function set_actual_item(player, item)
 	local inv = player:get_inventory()
 	local index = mcl_player.players[player].prolonged_use_index
-	inv:set_stack("main", index, item)
+	-- If we can, don't play the change animation
+	if player:get_wield_index() == index then
+		player:set_wielded_item(item, true)
+	else
+		inv:set_stack("main", index, item)
+	end
 end
 
 function mcl_player.get_prolonged_using(player)
