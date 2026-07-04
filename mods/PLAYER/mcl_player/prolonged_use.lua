@@ -27,11 +27,11 @@ function mcl_player.get_prolonged_using(player)
 	return pinfo and pinfo.prolonged_use_item
 end
 
-function mcl_player.start_prolonged_use(player, itemstack, wield_index)
+function mcl_player.start_prolonged_use(player, itemname)
 	local pinfo = mcl_player.players[player]
-	pinfo.prolonged_use_item = itemstack:get_name()
+	pinfo.prolonged_use_item = itemname
 	pinfo.prolonged_use_time = 0
-	pinfo.prolonged_use_index = wield_index
+	pinfo.prolonged_use_index = player:get_wield_index()
 end
 
 local function finish_prolonged_use(player)

@@ -203,7 +203,7 @@ local next_crossbow = {
 local function try_use_start(itemstack, player)
 	if not has_arrow(player) then return end
 
-	mcl_player.start_prolonged_use(player, itemstack, player:get_wield_index())
+	mcl_player.start_prolonged_use(player, itemstack:get_name())
 
 	playerphysics.add_physics_factor(player, "speed", "mcl_bows:use_crossbow", PLAYER_USE_CROSSBOW_SPEED)
 

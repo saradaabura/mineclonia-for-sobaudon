@@ -707,7 +707,7 @@ end
 
 local function try_use_start(wielditem, player)
 	if player_may_launch_trident_p(player, wielditem) then
-		mcl_player.start_prolonged_use(player, wielditem, player:get_wield_index())
+		mcl_player.start_prolonged_use(player, wielditem:get_name())
 	end
 end
 

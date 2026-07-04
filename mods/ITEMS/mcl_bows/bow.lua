@@ -203,7 +203,7 @@ local prolonged_use_duration = math.huge
 local function try_use_start(itemstack, player, pointed_thing)
 	if not has_arrow(player) then return end
 
-	mcl_player.start_prolonged_use(player, itemstack, player:get_wield_index())
+	mcl_player.start_prolonged_use(player, itemstack:get_name())
 
 	playerphysics.add_physics_factor(player, "speed", "mcl_bows:use_bow", PLAYER_USE_BOW_SPEED)
 	playerphysics.add_physics_factor(player, "fov", "mcl_bows:bow_zoom", 0.8)

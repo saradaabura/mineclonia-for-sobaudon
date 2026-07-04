@@ -27,7 +27,7 @@ local function start_eat(itemstack, player, pointed_thing)
 		return complete_eat(itemstack, player, pointed_thing)
 	else
 		playerphysics.add_physics_factor(player, "speed", "mcl_hunger:eat_anim", SPEED_WHILE_EAT)
-		mcl_player.start_prolonged_use(player, itemstack, player:get_wield_index())
+		mcl_player.start_prolonged_use(player, itemstack:get_name())
 	end
 end
 
