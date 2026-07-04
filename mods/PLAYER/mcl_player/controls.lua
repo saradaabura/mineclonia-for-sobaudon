@@ -9,7 +9,6 @@ local function clear_prolonged_use_info(player)
 	pinfo.prolonged_use_index = nil
 	pinfo.prolonged_use_time = nil
 end
--- TODO: Inventory checkers for moving items
 
 local function get_actual_item(player)
 	local inv = player:get_inventory()
@@ -126,46 +125,41 @@ mcl_player.register_globalstep(function(player, dtime)
 			def.on_secondary_use(wielditem, player, mcl_util.get_pointed_thing(player))
 		end
 	end
-
 end)
 
 -- FIXME: If server crashes/shuts down, interrupt won't be called
 core.register_on_leaveplayer(mcl_player.interrupt_prolonged_use)
 core.register_on_dieplayer(mcl_player.interrupt_prolonged_use)
 
-local function prolonged_use_drop(itemstack, dropper, pos)
-	local new_item = call_interrupt_callback(dropper)
-	clear_prolonged_use_info(dropper)
-	return core.item_drop(new_item or itemstack, dropper, pos)
+-- Since the wield index but not the itemstack therein is checked in is_still_using,
+-- we can't allow players to move items in or out of that slot during a prolonged use.
+-- Let's just cancel all inventory actions by a player during prolonged use, with the
+-- exception of dropping an item, as that's the only one that doesn't require a cheat client
+core.register_allow_player_inventory_action(function(player, action, inventory, inventory_info)
+	if not mcl_player.get_prolonged_using(player) then return end
+	local pinfo = mcl_player.players[player]
+	if action == "take"
+	and inventory_info.listname == "main"
+	and inventory_info.index == pinfo.prolonged_use_index then
+		-- This is triggered either when the item is dropped while in use
+		-- or moved to another inv while in use (only with cheat client)
+		-- Manually drop the item and tell engine to disallow the action
+		local drop_item = call_interrupt_callback(player) or inventory_info.itemstack
+		set_actual_item(player, ItemStack())
+		clear_prolonged_use_info(player)
 
-end
-
-local function process_definitions()
-	for itemname, def in pairs(core.registered_items) do
-		local old_on_drop = def.on_drop
-		local new_on_drop
-		if old_on_drop then
-			new_on_drop = function(itemstack, dropper, pos)
-				-- old on_drop is not called if a prolonged use was active
-				if mcl_player.get_prolonged_using(dropper) then
-					return prolonged_use_drop(itemstack, dropper, pos)
-				end
-				return old_on_drop(itemstack, dropper, pos)
-			end
-		else
-			new_on_drop = function(itemstack, dropper, pos)
-				if mcl_player.get_prolonged_using(dropper) then
-					return prolonged_use_drop(itemstack, dropper, pos)
-				end
-			end
+		local take_count = drop_item:get_count()
+		-- On servers < 5.16.0, on_drop will also be called with an empty itemstack by the engine
+		-- (shouldn't be an issue)
+		local leftover = drop_item:get_definition().on_drop(drop_item, player, player:get_pos())
+		local actually_dropped_count = leftover and math.max(0, take_count - leftover:get_count()) or take_count
+		if actually_dropped_count > 0 then
+			local invstack = inventory:get_stack("main", inventory_info.index)
+			invstack:take_item(actually_dropped_count)
+			inventory:set_stack("main", inventory_info.index, invstack)
 		end
-
-		local overrides = {
-			on_drop = new_on_drop
-		}
-
-		core.override_item(itemname, overrides)
+		-- TODO: Doesn't call on_player_inventory callbacks
+		assert(leftover:is_empty())
 	end
-end
-
-core.register_on_mods_loaded(process_definitions)
+	return 0
+end)
