@@ -190,7 +190,7 @@ Note: it is possible for the release and interrupt functions to receive a `time`
 ### mcl_player api functions
 
 - `mcl_player.get_prolonged_using(player)`
-If the player is currently in a prolonged use, return the name of the canonical item of the prolonged use (the name of the itemstack passed to start_prolonged_use). Otherwise, return nil (also returns nil if the mcl_player player-specific data no longer exists, which seems to happen on shutdown)
+If the player is currently in a prolonged use, return the name of the canonical item of the prolonged use (the name of the itemstack passed to start_prolonged_use). Otherwise, return nil.
 
 - `mcl_player.start_prolonged_use(player, itemname)`
 Starts a prolonged use on player ObjectRef `player` where `itemname` is the name of the canonical item.

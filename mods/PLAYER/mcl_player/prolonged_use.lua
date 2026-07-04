@@ -28,8 +28,7 @@ local function set_actual_item(player, item)
 end
 
 function mcl_player.get_prolonged_using(player)
-	local pinfo = mcl_player.players[player]
-	return pinfo and pinfo.prolonged_use_item
+	return mcl_player.players[player].prolonged_use_item
 end
 
 function mcl_player.start_prolonged_use(player, itemname)

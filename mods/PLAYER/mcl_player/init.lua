@@ -61,9 +61,6 @@ core.register_on_joinplayer(function(player)
 	end
 end)
 
-core.register_on_leaveplayer(function(player)
-	mcl_player.players[player] = nil
-end)
 
 core.register_allow_player_inventory_action(function(_, action, _, inventory_info)
 	local from = inventory_info.from_list
@@ -353,7 +350,13 @@ function mcl_player.set_inventory_formspec (player, formspec, priority)
 end
 
 local modpath = core.get_modpath(core.get_current_modname())
+dofile(modpath.."/prolonged_use.lua")
 dofile(modpath.."/animations.lua")
 dofile(modpath.."/settings.lua")
 dofile(modpath.."/compat.lua")
-dofile(modpath.."/prolonged_use.lua")
+
+-- Must be called after the leaveplayer in prolonged_use
+core.register_on_leaveplayer(function(player)
+	core.debug("mcl_player leaveplayer called")
+	mcl_player.players[player] = nil
+end)
