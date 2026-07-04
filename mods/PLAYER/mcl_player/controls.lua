@@ -127,9 +127,13 @@ mcl_player.register_globalstep(function(player, dtime)
 	end
 end)
 
--- FIXME: If server crashes/shuts down, interrupt won't be called
 core.register_on_leaveplayer(mcl_player.interrupt_prolonged_use)
 core.register_on_dieplayer(mcl_player.interrupt_prolonged_use)
+core.register_on_shutdown(function()
+	for _, player in ipairs(core.get_connected_players()) do
+		mcl_player.interrupt_prolonged_use(player)
+	end
+end)
 
 -- Since the wield index but not the itemstack therein is checked in is_still_using,
 -- we can't allow players to move items in or out of that slot during a prolonged use.
