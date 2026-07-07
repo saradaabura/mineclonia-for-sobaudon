@@ -93,7 +93,7 @@ local function register_classic_superflat_biome()
 		humidity_point = 50,
 		heat_point = 50,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 8,
 		_mcl_skycolor = "#78A7FF",
 		_mcl_fogcolor = overworld_fogcolor
 	})
@@ -203,7 +203,7 @@ local function register_biomes()
 		humidity_point = 24,
 		heat_point = -5,
 		_mcl_biome_type = "snowy",
-		_mcl_palette_index = 2,
+		_mcl_palette_index = 22,
 		_mcl_skycolor = "#7FA1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -224,7 +224,7 @@ local function register_biomes()
 		humidity_point = 24,
 		heat_point = -5,
 		_mcl_biome_type = "snowy",
-		_mcl_palette_index = 2,
+		_mcl_palette_index = 22,
 		_mcl_skycolor = "#7FA1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -248,7 +248,7 @@ local function register_biomes()
 		humidity_point = 58,
 		heat_point = 8,
 		_mcl_biome_type = "snowy",
-		_mcl_palette_index = 3,
+		_mcl_palette_index = 22,
 		_mcl_skycolor = "#839EFF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -274,7 +274,7 @@ local function register_biomes()
 		humidity_point = 58,
 		heat_point = 8,
 		_mcl_biome_type = "snowy",
-		_mcl_palette_index = 3,
+		_mcl_palette_index = 22,
 		_mcl_skycolor = "#7FA1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -298,7 +298,7 @@ local function register_biomes()
 		humidity_point = 58,
 		heat_point = 8,
 		_mcl_biome_type = "snowy",
-		_mcl_palette_index = 3,
+		_mcl_palette_index = 22,
 		_mcl_skycolor = "#7FA1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -320,7 +320,7 @@ local function register_biomes()
 		heat_point = 8,
 		vertical_blend = 1,
 		_mcl_biome_type = "snowy",
-		_mcl_palette_index = 3,
+		_mcl_palette_index = 22,
 		_mcl_skycolor = "#7FA1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -344,7 +344,7 @@ local function register_biomes()
 		humidity_point = 76,
 		heat_point = 10,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 4,
+		_mcl_palette_index = 18,
 		_mcl_skycolor = "#7CA3FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -365,7 +365,7 @@ local function register_biomes()
 		humidity_point = 76,
 		heat_point = 10,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 4,
+		_mcl_palette_index = 18,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -389,7 +389,7 @@ local function register_biomes()
 		humidity_point = 100,
 		heat_point = 8,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 5,
+		_mcl_palette_index = 19,
 		_mcl_skycolor = "#7DA3FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -410,7 +410,7 @@ local function register_biomes()
 		humidity_point = 100,
 		heat_point = 8,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 5,
+		_mcl_palette_index = 19,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -435,7 +435,7 @@ local function register_biomes()
 		humidity_point = 10,
 		heat_point = 45,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 6,
+		_mcl_palette_index = 20,
 		_mcl_skycolor = "#7DA2FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -457,7 +457,7 @@ local function register_biomes()
 		humidity_point = 10,
 		heat_point = 45,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 6,
+		_mcl_palette_index = 20,
 		_mcl_skycolor = beach_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -479,7 +479,7 @@ local function register_biomes()
 		humidity_point = 10,
 		heat_point = 45,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 6,
+		_mcl_palette_index = 20,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -504,7 +504,7 @@ local function register_biomes()
 		humidity_point = 0,
 		heat_point = 25,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 7,
+		_mcl_palette_index = 20,
 		_mcl_skycolor = "#7DA2FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -525,7 +525,7 @@ local function register_biomes()
 		humidity_point = 0,
 		heat_point = 25,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 7,
+		_mcl_palette_index = 20,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -552,7 +552,7 @@ local function register_biomes()
 		heat_point = 25,
 		vertical_blend = 6,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 8,
+		_mcl_palette_index = 20,
 		_mcl_skycolor = "#7DA2FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -576,7 +576,7 @@ local function register_biomes()
 		humidity_point = 24,
 		heat_point = 25,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 8,
+		_mcl_palette_index = 20,
 		_mcl_skycolor = "#7DA2FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -597,7 +597,7 @@ local function register_biomes()
 		humidity_point = 24,
 		heat_point = 25,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 8,
+		_mcl_palette_index = 20,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -619,7 +619,7 @@ local function register_biomes()
 		humidity_point = 0,
 		heat_point = 8,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 9,
+		_mcl_palette_index = 20,
 		_mcl_skycolor = "#7DA2FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -640,7 +640,7 @@ local function register_biomes()
 		humidity_point = 0,
 		heat_point = 8,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 9,
+		_mcl_palette_index = 20,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -668,7 +668,7 @@ local function register_biomes()
 		humidity_point = 24,
 		heat_point = 8,
 		_mcl_biome_type = "snowy",
-		_mcl_palette_index = 10,
+		_mcl_palette_index = 22,
 		_mcl_skycolor = "#7FA1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -688,7 +688,7 @@ local function register_biomes()
 		humidity_point = 24,
 		heat_point = 8,
 		_mcl_biome_type = "snowy",
-		_mcl_palette_index = 10,
+		_mcl_palette_index = 22,
 		_mcl_skycolor = "#7FA1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -711,7 +711,7 @@ local function register_biomes()
 		humidity_point = 39,
 		heat_point = 58,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 8,
 		_mcl_skycolor = "#78A7FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -731,7 +731,7 @@ local function register_biomes()
 		humidity_point = 39,
 		heat_point = 58,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 8,
 		_mcl_skycolor = beach_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -751,7 +751,7 @@ local function register_biomes()
 		humidity_point = 39,
 		heat_point = 58,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 8,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -774,7 +774,7 @@ local function register_biomes()
 		humidity_point = 30,
 		heat_point = 26,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 30,
+		_mcl_palette_index = 17,
 		_mcl_skycolor = "#7ba4ff",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -795,7 +795,7 @@ local function register_biomes()
 		humidity_point = 30,
 		heat_point = 26,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 30,
+		_mcl_palette_index = 17,
 		_mcl_skycolor = "#7ba4ff",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -816,7 +816,7 @@ local function register_biomes()
 		humidity_point = 30,
 		heat_point = 26,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 30,
+		_mcl_palette_index = 17,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -838,7 +838,7 @@ local function register_biomes()
 		humidity_point = 41,
 		heat_point = 55,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 11,
+		_mcl_palette_index = 16,
 		_mcl_skycolor = "#78A7FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -870,7 +870,7 @@ local function register_biomes()
 		_mcl_fogcolor = "#c0d8ff",
 		_mcl_skycolor = "#81a0ff",
 		_mcl_biome_type = "snowy",
-		_mcl_palette_index = 2,
+		_mcl_palette_index = 22,
 	})
 
 	core.register_biome ({
@@ -894,7 +894,7 @@ local function register_biomes()
 		_mcl_fogcolor = "#c0d8ff",
 		_mcl_skycolor = "#81a0ff",
 		_mcl_biome_type = "snowy",
-		_mcl_palette_index = 2,
+		_mcl_palette_index = 22,
 	})
 
 	core.register_biome ({
@@ -919,7 +919,7 @@ local function register_biomes()
 		fog_color = "#c0d8ff",
 		sky_color = "#829fff",
 		_mcl_biome_type = "snowy",
-		_mcl_palette_index = 10,
+		_mcl_palette_index = 22,
 	})
 
 	-- Jagged/Stony/Frozen Peaks.
@@ -949,7 +949,7 @@ local function register_biomes()
 		_mcl_fogcolor = "#c0d8ff",
 		_mcl_skycolor = "#859dff",
 		_mcl_biome_type = "snowy",
-		_mcl_palette_index = 2,
+		_mcl_palette_index = 22,
 	})
 
 	core.register_biome ({
@@ -974,7 +974,7 @@ local function register_biomes()
 		_mcl_fogcolor = "#c0d8ff",
 		_mcl_skycolor = "#859dff",
 		_mcl_biome_type = "snowy",
-		_mcl_palette_index = 2,
+		_mcl_palette_index = 22,
 	})
 
 	core.register_biome ({
@@ -997,7 +997,7 @@ local function register_biomes()
 		fog_color = "#c0d8ff",
 		sky_color = "#76a8ff",
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 11,
+		_mcl_palette_index = 2,
 	})
 
 	-- Packed ice.
@@ -1074,7 +1074,7 @@ local function register_biomes()
 		humidity_point = 28,
 		heat_point = 45,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 11,
+		_mcl_palette_index = 8,
 		_mcl_skycolor = "#78A7FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1094,7 +1094,7 @@ local function register_biomes()
 		humidity_point = 28,
 		heat_point = 45,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 11,
+		_mcl_palette_index = 8,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1117,7 +1117,7 @@ local function register_biomes()
 		humidity_point = 58,
 		heat_point = 22,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 12,
+		_mcl_palette_index = 19,
 		_mcl_skycolor = "#7DA3FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1138,7 +1138,7 @@ local function register_biomes()
 		humidity_point = 58,
 		heat_point = 22,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 12,
+		_mcl_palette_index = 19,
 		_mcl_skycolor = beach_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1159,7 +1159,7 @@ local function register_biomes()
 		humidity_point = 58,
 		heat_point = 22,
 		_mcl_biome_type = "cold",
-		_mcl_palette_index = 12,
+		_mcl_palette_index = 19,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1183,7 +1183,7 @@ local function register_biomes()
 		humidity_point = 61,
 		heat_point = 45,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 13,
+		_mcl_palette_index = 10,
 		_mcl_skycolor = "#79A6FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1204,7 +1204,7 @@ local function register_biomes()
 		humidity_point = 61,
 		heat_point = 45,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 13,
+		_mcl_palette_index = 10,
 		_mcl_skycolor = beach_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1225,7 +1225,7 @@ local function register_biomes()
 		humidity_point = 61,
 		heat_point = 45,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 13,
+		_mcl_palette_index = 10,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1249,7 +1249,7 @@ local function register_biomes()
 		humidity_point = 44,
 		heat_point = 32,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 14,
+		_mcl_palette_index = 10,
 		_mcl_skycolor = "#79A6FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1270,7 +1270,7 @@ local function register_biomes()
 		humidity_point = 44,
 		heat_point = 32,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 14,
+		_mcl_palette_index = 10,
 		_mcl_skycolor = beach_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1291,7 +1291,7 @@ local function register_biomes()
 		humidity_point = 44,
 		heat_point = 32,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 14,
+		_mcl_palette_index = 10,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1315,7 +1315,7 @@ local function register_biomes()
 		humidity_point = 78,
 		heat_point = 31,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 15,
+		_mcl_palette_index = 13,
 		_mcl_skycolor = "#7AA5FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1336,7 +1336,7 @@ local function register_biomes()
 		humidity_point = 78,
 		heat_point = 31,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 15,
+		_mcl_palette_index = 13,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1360,7 +1360,7 @@ local function register_biomes()
 		humidity_point = 77,
 		heat_point = 27,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 16,
+		_mcl_palette_index = 13,
 		_mcl_skycolor = "#7AA5FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1381,7 +1381,7 @@ local function register_biomes()
 		humidity_point = 77,
 		heat_point = 27,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 16,
+		_mcl_palette_index = 13,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1406,7 +1406,7 @@ local function register_biomes()
 		humidity_point = 26,
 		heat_point = 94,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 17,
+		_mcl_palette_index = 1,
 		_mcl_skycolor = "#6EB1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1426,7 +1426,7 @@ local function register_biomes()
 		humidity_point = 26,
 		heat_point = 94,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 17,
+		_mcl_palette_index = 1,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1449,7 +1449,7 @@ local function register_biomes()
 		humidity_point = 94,
 		heat_point = 27,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 18,
+		_mcl_palette_index = 11,
 		_mcl_skycolor = "#79A6FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1470,7 +1470,7 @@ local function register_biomes()
 		humidity_point = 94,
 		heat_point = 27,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 18,
+		_mcl_palette_index = 11,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1494,9 +1494,9 @@ local function register_biomes()
 		humidity_point = 80,
 		heat_point = 70,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 31,
-		_mcl_skycolor = "#A4A4A4",
-		_mcl_fogcolor = overworld_fogcolor,
+		_mcl_palette_index = 12,
+		_mcl_skycolor = "#B9B9B9",
+		_mcl_fogcolor = "#817770",
 		_mcl_groups = {
 			is_overworld = true,
 		},
@@ -1514,9 +1514,9 @@ local function register_biomes()
 		humidity_point = 84,
 		heat_point = 70,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 31,
-		_mcl_skycolor = "#A4A4A4",
-		_mcl_fogcolor = overworld_fogcolor,
+		_mcl_palette_index = 12,
+		_mcl_skycolor = "#B9B9B9",
+		_mcl_fogcolor = "#817770",
 		_mcl_groups = {
 			is_overworld = true,
 			is_ocean = true,
@@ -1538,7 +1538,7 @@ local function register_biomes()
 		humidity_point = 0,
 		heat_point = 100,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 19,
+		_mcl_palette_index = 0,
 		_mcl_skycolor = "#6EB1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1561,7 +1561,7 @@ local function register_biomes()
 		humidity_point = 0,
 		heat_point = 100,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 19,
+		_mcl_palette_index = 0,
 		_mcl_skycolor = "#6EB1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1583,7 +1583,7 @@ local function register_biomes()
 		humidity_point = 0,
 		heat_point = 100,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 19,
+		_mcl_palette_index = 0,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1607,7 +1607,7 @@ local function register_biomes()
 		humidity_point = -5,
 		heat_point = 100,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 20,
+		_mcl_palette_index = 0,
 		_mcl_skycolor = "#6EB1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1629,7 +1629,7 @@ local function register_biomes()
 		humidity_point = -5,
 		heat_point = 100,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 20,
+		_mcl_palette_index = 0,
 		_mcl_skycolor = "#6EB1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1651,7 +1651,7 @@ local function register_biomes()
 		humidity_point = -5,
 		heat_point = 100,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 20,
+		_mcl_palette_index = 0,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1679,7 +1679,7 @@ local function register_biomes()
 		heat_point = 60,
 		vertical_blend = 0, -- we want a sharp transition
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 21,
+		_mcl_palette_index = 0,
 		_mcl_skycolor = "#6EB1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1704,7 +1704,7 @@ local function register_biomes()
 		humidity_point = 0,
 		heat_point = 60,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 21,
+		_mcl_palette_index = 0,
 		_mcl_skycolor = "#6EB1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1726,7 +1726,7 @@ local function register_biomes()
 		humidity_point = 0,
 		heat_point = 60,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 21,
+		_mcl_palette_index = 0,
 		_mcl_skycolor = "#6EB1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1748,7 +1748,7 @@ local function register_biomes()
 		humidity_point = 0,
 		heat_point = 60,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 21,
+		_mcl_palette_index = 0,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1776,7 +1776,7 @@ local function register_biomes()
 		heat_point = 60,
 		vertical_blend = 5,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 22,
+		_mcl_palette_index = 0,
 		_mcl_skycolor = "#6EB1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1799,7 +1799,7 @@ local function register_biomes()
 		humidity_point = -5,
 		heat_point = 60,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 22,
+		_mcl_palette_index = 0,
 		_mcl_skycolor = "#6EB1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1823,7 +1823,7 @@ local function register_biomes()
 		heat_point = 60,
 		vertical_blend = 4,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 22,
+		_mcl_palette_index = 0,
 		_mcl_skycolor = "#6EB1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1845,7 +1845,7 @@ local function register_biomes()
 		humidity_point = -5,
 		heat_point = 60,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 22,
+		_mcl_palette_index = 0,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1937,7 +1937,7 @@ local function register_biomes()
 		humidity_point = 48,
 		heat_point = 100,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 23,
+		_mcl_palette_index = 1,
 		_mcl_skycolor = "#6EB1FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1958,7 +1958,7 @@ local function register_biomes()
 		humidity_point = 48,
 		heat_point = 100,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 23,
+		_mcl_palette_index = 1,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -1982,7 +1982,7 @@ local function register_biomes()
 		humidity_point = 88,
 		heat_point = 81,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 24,
+		_mcl_palette_index = 3,
 		_mcl_skycolor = "#77A8FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2003,7 +2003,7 @@ local function register_biomes()
 		humidity_point = 88,
 		heat_point = 81,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 24,
+		_mcl_palette_index = 3,
 		_mcl_skycolor = "#77A8FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2025,7 +2025,7 @@ local function register_biomes()
 		humidity_point = 88,
 		heat_point = 81,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 24,
+		_mcl_palette_index = 3,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2050,7 +2050,7 @@ local function register_biomes()
 		humidity_point = 92,
 		heat_point = 81,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 25,
+		_mcl_palette_index = 3,
 		_mcl_skycolor = "#77A8FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2071,7 +2071,7 @@ local function register_biomes()
 		humidity_point = 92,
 		heat_point = 81,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 25,
+		_mcl_palette_index = 3,
 		_mcl_skycolor = "#77A8FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2093,7 +2093,7 @@ local function register_biomes()
 		humidity_point = 92,
 		heat_point = 81,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 25,
+		_mcl_palette_index = 3,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2117,7 +2117,7 @@ local function register_biomes()
 		humidity_point = 90,
 		heat_point = 79,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 26,
+		_mcl_palette_index = 3,
 		_mcl_skycolor = "#77A8FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2139,7 +2139,7 @@ local function register_biomes()
 		humidity_point = 90,
 		heat_point = 79,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 26,
+		_mcl_palette_index = 3,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2163,7 +2163,7 @@ local function register_biomes()
 		humidity_point = 88,
 		heat_point = 76,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 26,
+		_mcl_palette_index = 4,
 		_mcl_skycolor = "#77A8FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2184,7 +2184,7 @@ local function register_biomes()
 		humidity_point = 88,
 		heat_point = 76,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 26,
+		_mcl_palette_index = 4,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2211,7 +2211,7 @@ local function register_biomes()
 		humidity_point = 90,
 		heat_point = 79,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 26,
+		_mcl_palette_index = 4,
 		_mcl_skycolor = "#77A8FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2232,7 +2232,7 @@ local function register_biomes()
 		humidity_point = 90,
 		heat_point = 79,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 26,
+		_mcl_palette_index = 4,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2257,7 +2257,7 @@ local function register_biomes()
 		humidity_point = 95,
 		heat_point = 94,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 27,
+		_mcl_palette_index = 7,
 		_mcl_skycolor = "#78A7FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2277,7 +2277,7 @@ local function register_biomes()
 		humidity_point = 95,
 		heat_point = 94,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 27,
+		_mcl_palette_index = 7,
 		_mcl_skycolor = "#78A7FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2298,7 +2298,7 @@ local function register_biomes()
 		humidity_point = 95,
 		heat_point = 94,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 27,
+		_mcl_palette_index = 7,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2321,7 +2321,7 @@ local function register_biomes()
 		humidity_point = 90,
 		heat_point = 50,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 28,
+		_mcl_palette_index = 6,
 		_mcl_skycolor = "#78A7FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2341,7 +2341,7 @@ local function register_biomes()
 		humidity_point = 90,
 		heat_point = 50,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 28,
+		_mcl_palette_index = 6,
 		_mcl_skycolor = "#78A7FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2362,7 +2362,7 @@ local function register_biomes()
 		humidity_point = 90,
 		heat_point = 50,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 28,
+		_mcl_palette_index = 6,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2388,7 +2388,7 @@ local function register_biomes()
 		humidity_point = 106,
 		heat_point = 50,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 29,
+		_mcl_palette_index = 5,
 		_mcl_skycolor = "#77A8FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2409,7 +2409,7 @@ local function register_biomes()
 		humidity_point = 106,
 		heat_point = 50,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 29,
+		_mcl_palette_index = 5,
 		_mcl_skycolor = "#77A8FF",
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2429,7 +2429,7 @@ local function register_biomes()
 		humidity_point = 106,
 		heat_point = 50,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 29,
+		_mcl_palette_index = 5,
 		_mcl_skycolor = ocean_skycolor,
 		_mcl_fogcolor = overworld_fogcolor,
 		_mcl_groups = {
@@ -2452,7 +2452,7 @@ local function register_biomes()
 		heat_point = 60,
 		vertical_blend = 8,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 21,
+		_mcl_palette_index = 8,
 		_mcl_groups = {
 			is_overworld = true,
 		},
@@ -2485,7 +2485,7 @@ local function register_biomes()
 		humidity_point = 83,
 		heat_point = 57,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 15,
 		_mcl_groups = {
 			is_overworld = true,
 		},
@@ -2502,7 +2502,7 @@ local function register_biomes()
 		humidity_point = 50,
 		heat_point = 50,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 8,
 		_mcl_groups = {
 			is_overworld = true,
 		},
@@ -2520,7 +2520,7 @@ local function register_biomes()
 		humidity_point = 50,
 		heat_point = 50,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 8,
 		_mcl_groups = {
 			is_overworld = true,
 		},
@@ -2541,7 +2541,7 @@ local function register_biomes()
 		humidity_point = 83,
 		heat_point = 57,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 15,
 		_mcl_groups = {
 			is_overworld = true,
 			is_ocean = true,
@@ -2562,7 +2562,7 @@ local function register_biomes()
 		humidity_point = 83,
 		heat_point = 57,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 15,
 		_mcl_groups = {
 			is_overworld = true,
 		},
@@ -2677,7 +2677,7 @@ local function register_dimension_biomes()
 		heat_point = 100,
 		humidity_point = 0,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 17,
+		_mcl_palette_index = 1,
 		_mcl_skycolor = nether_skycolor,
 		_mcl_fogcolor = "#330808",
 		_mcl_groups = {
@@ -2711,7 +2711,7 @@ local function register_dimension_biomes()
 		heat_point = 77,
 		humidity_point = 33,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 17,
+		_mcl_palette_index = 1,
 		_mcl_skycolor = nether_skycolor,
 		_mcl_fogcolor = "#1B4745",
 		_mcl_groups = {
@@ -2765,7 +2765,7 @@ local function register_dimension_biomes()
 		heat_point = 60,
 		humidity_point = 47,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 17,
+		_mcl_palette_index = 1,
 		_mcl_skycolor = nether_skycolor,
 		_mcl_fogcolor = "#330303",
 		_mcl_groups = {
@@ -2797,7 +2797,7 @@ local function register_dimension_biomes()
 		heat_point = 37,
 		humidity_point = 70,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 17,
+		_mcl_palette_index = 1,
 		_mcl_skycolor = nether_skycolor,
 		_mcl_fogcolor = "#1A051A",
 		_mcl_groups = {
@@ -2829,7 +2829,7 @@ local function register_dimension_biomes()
 		heat_point = 27,
 		humidity_point = 80,
 		_mcl_biome_type = "hot",
-		_mcl_palette_index = 17,
+		_mcl_palette_index = 1,
 		_mcl_skycolor = nether_skycolor,
 		_mcl_fogcolor = "#685F70",
 		_mcl_groups = {
@@ -2889,7 +2889,7 @@ local function register_dimension_biomes()
 		humidity_point = 1000,
 		vertical_blend = 16,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 15,
 		_mcl_skycolor = end_skycolor,
 		_mcl_fogcolor = end_fogcolor,
 		_mcl_groups = {
@@ -2909,7 +2909,7 @@ local function register_dimension_biomes()
 		humidity_point = 1000,
 		vertical_blend = 16,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 15,
 		_mcl_skycolor = end_skycolor,
 		_mcl_fogcolor = end_fogcolor,
 		_mcl_groups = {
@@ -2929,7 +2929,7 @@ local function register_dimension_biomes()
 		humidity_point = 1000,
 		vertical_blend = 16,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 15,
 		_mcl_skycolor = end_skycolor,
 		_mcl_fogcolor = end_fogcolor,
 		_mcl_groups = {
@@ -2949,7 +2949,7 @@ local function register_dimension_biomes()
 		humidity_point = 1000,
 		vertical_blend = 16,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 15,
 		_mcl_skycolor = end_skycolor,
 		_mcl_fogcolor = end_fogcolor,
 		_mcl_groups = {
@@ -2969,7 +2969,7 @@ local function register_dimension_biomes()
 		humidity_point = 1000,
 		vertical_blend = 16,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 15,
 		_mcl_skycolor = end_skycolor,
 		_mcl_fogcolor = end_fogcolor,
 		_mcl_groups = {
@@ -2992,7 +2992,7 @@ local function register_dimension_biomes()
 		max_pos = {x = 1250, y = mcl_vars.mg_end_min + 512, z = 1250},
 		min_pos = {x = -1250, y = mcl_vars.mg_end_min, z = -1250},
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 15,
 		_mcl_skycolor = end_skycolor,
 		_mcl_fogcolor = end_fogcolor,
 		_mcl_groups = {
@@ -3013,7 +3013,7 @@ local function register_dimension_biomes()
 		humidity_point = 50,
 		vertical_blend = 16,
 		_mcl_biome_type = "medium",
-		_mcl_palette_index = 0,
+		_mcl_palette_index = 15,
 		_mcl_skycolor = end_skycolor,
 		_mcl_fogcolor = end_fogcolor,
 		_mcl_groups = {
