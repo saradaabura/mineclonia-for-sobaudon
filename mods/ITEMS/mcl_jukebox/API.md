@@ -37,12 +37,12 @@ My init.lua would contain the following:
 
 ```LUA
 mcl_jukebox.register_record_definition({
-	title = "Awesome Music", --title of the track
-	author = "Author McAuthor", --author of the track
-	id = "awesometrack", -- short string used in the item registration
-	texture = "my_mod_record_awesome.png", -- the texture of the track
-	sound = "my_mod_awesome_music", -- sound file of the track
-	exclude_from_creeperdrop = true, --set to true if this record should be excluded from the random drop when creepers get shot by skeletons.
+	title = "Awesome Music",
+	author = "Author McAuthor",
+	id = "awesometrack",
+	texture = "my_mod_record_awesome.png",
+	sound = "my_mod_awesome_music",
+	exclude_from_creeperdrop = true,
 })
 ```
 
