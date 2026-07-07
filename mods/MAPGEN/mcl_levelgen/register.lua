@@ -119,7 +119,7 @@ elseif core then
 	mcl_levelgen.register_levelgen_script (mcl_levelgen.prefix
 					       .. "/default_features1.lua")
 
-	-- Redefine nodes employing the grass palette to refer to a
+	-- Redefine nodes employing the grass or leaf palette to refer to a
 	-- palette which is free of certain conflicting entries
 	-- defined for the built-in map generators.
 	core.register_on_mods_loaded (function ()
@@ -127,6 +127,11 @@ elseif core then
 			if tbl.palette == "mcl_core_palette_grass.png" then
 				core.override_item (name, {
 					palette = "mcl_core_palette_grass_levelgen.png",
+				})
+			end
+			if tbl.palette == "mcl_core_palette_leaves.png" then
+				core.override_item (name, {
+					palette = "mcl_core_palette_leaves_levelgen.png",
 				})
 			end
 		end
