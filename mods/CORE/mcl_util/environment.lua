@@ -759,7 +759,7 @@ end
 function mcl_util.get_pos_p2(pos, for_trees)
 	if not mcl_levelgen.levelgen_enabled then
 		local biomedef = core.registered_biomes[core.get_biome_name(core.get_biome_data(pos).biome)]
-		return biomedef and biomedef._mcl_palette_index or 0
+		return biomedef and biomedef._mcl_grass_palette_index or 0
 	else
 		local biome = mcl_levelgen.get_biome (pos, true)
 		local biomedef = mcl_levelgen.registered_biomes[biome]
@@ -944,7 +944,7 @@ function mcl_util.create_ground_turnip(pos, fwidth, fdepth)
 	-- Use biome info if we have it
 	if reg_biome and reg_biome.node_top then
 		mat = reg_biome.node_top
-		grass_idx = reg_biome._mcl_palette_index or 0
+		grass_idx = reg_biome._mcl_grass_palette_index or 0
 		if reg_biome.node_filler then
 			filler = reg_biome.node_filler
 			if core.get_item_group(filler, "material_sand") > 0 then
