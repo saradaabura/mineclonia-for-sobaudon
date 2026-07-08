@@ -1,0 +1,75 @@
+This text file explains which biomes use what index of the grass colour palette to colour their grass.
+
+The palette is sorted mostly by temperature, starting with the hottest biomes and ending with the coldest.
+
+
+Index 0 (Default = #90814d):
+Badlands, Wooded Badlands, Eroded Badlands
+
+Index 1 (Default = #bfb755):
+Desert, Windswept Savanna, Savanna, Savanna Plateau,
+Nether Wastes, Warped Forest, Crimson Forest, Soul Sand Valley, Basalt Deltas
+
+Index 2 (Default = #9abe4b):
+Stony Peaks
+
+Index 3 (Default = #59c93c):
+Jungle, Bamboo Jungle
+
+Index 4 (Default = #64c73f):
+Sparse Jungle
+
+Index 5 (Default = #55c93f):
+Mushroom Fields
+
+Index 6 (Default = #6a7039):
+Swamp
+
+Index 7 (Default = #4c763c):
+Mangrove Swamp
+
+Index 8 (Default = #91bd59):
+Plains, Beach, Sunflower Plains, Deep Dark, Dripstone Caves
+
+Index 9 (Default = #aba64f):
+Sulfur Caves
+
+Index 10 (Default = #79c05a):
+Forest, Flower Forest
+
+Index 11 (Default = #507a32):
+Dark Forest
+
+Index 12 (Default = #778272):
+Pale Garden
+
+Index 13 (Default = #88bb67):
+Birch Forest, Old Growth Birch Forest
+
+Index 14 (Default = #df6827):
+Dappled Forest
+
+Index 15 (Default = #8eb971):
+Lush Caves, The Void, River, Warm Ocean, Lukewarm Ocean, Deep Lukewarm Ocean, Ocean, Deep Ocean, Cold Ocean, Deep Cold Ocean, Deep Frozen Ocean,
+The End, End Highlands, End Midlands, Small End Islands, End Barrens
+
+Index 16 (Default = #b6db61):
+Cherry Grove
+
+Index 17 (Default = #83bb6d):
+Meadow
+
+Index 18 (Default = #86b87f):
+Old Growth Pine Taiga
+
+Index 19 (Default = #86b783):
+Old Growth Spruce Taiga, Taiga
+
+Index 20 (Default = #8ab689):
+Windswept Gravelly Hills, Windswept Forest, Windswept Hills, Stony Shore
+
+Index 21 (Default = #83b593):
+Snowy Beach
+
+Index 22: (Default = #80b497):
+Frozen River, Frozen Ocean, Snowy Plains, Ice Spikes, Grove, Snowy Slopes, Snowy Taiga, Frozen Peaks, Jagged Peaks
