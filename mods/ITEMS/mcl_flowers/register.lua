@@ -149,6 +149,7 @@ mcl_flowers.register_ground_flower("wildflowers", {
 	desc = S("Wildflowers"),
 	image = "mcl_flowers_wildflower.png",
 	tiles = {"mcl_flowers_wildflower.png","mcl_flowers_wildflower_stem.png"},
+	groups = {grass_palette = 1},
 }, {
 	_mcl_crafting_output = {single = {output = "mcl_dyes:yellow"}}
 })
@@ -167,6 +168,7 @@ mcl_flowers.register_ground_flower("pink_petals", {
 	longdesc = S("Pink Petals are ground decoration of cherry grove biomes"),
 	image = "mcl_cherry_blossom_pink_petals.png",
 	tiles = {"mcl_cherry_blossom_pink_petals.png","mcl_flowers_wildflower_stem.png"},
+	groups = {grass_palette = 1},
 }, {
 	_mcl_crafting_output = {single = {output = "mcl_dyes:pink"}}
 })
@@ -272,7 +274,7 @@ mcl_flowers.add_large_plant("double_grass", {
 	tiles_top = {"mcl_flowers_double_plant_grass_top.png"},
 	inv_img = "mcl_flowers_double_plant_grass_inv.png",
 	bottom = {
-		groups = {compostability = 50},
+		groups = {compostability = 50, grass_palette = 1},
 		drop = mcl_flowers.wheat_seed_drop,
 		_mcl_fortune_drop = mcl_flowers.fortune_wheat_seed_drop,
 		_mcl_shears_drop = {"mcl_flowers:tallgrass 2"},
@@ -289,7 +291,7 @@ mcl_flowers.add_large_plant("double_fern", {
 	tiles_top = {"mcl_flowers_double_plant_fern_top.png"},
 	inv_img = "mcl_flowers_double_plant_fern_inv.png",
 	bottom = {
-		groups = {compostability = 50},
+		groups = {compostability = 50, grass_palette = 1},
 		drop = mcl_flowers.wheat_seed_drop,
 		_mcl_fortune_drop = mcl_flowers.fortune_wheat_seed_drop,
 		_mcl_shears_drop = {"mcl_flowers:fern 2"},
@@ -355,7 +357,7 @@ core.register_node("mcl_flowers:fern", table.merge(def_tallgrass, {
 		type = "fixed",
 		fixed = {-6/16, -0.5, -6/16, 6/16, 5/16, 6/16},
 	},
-	groups = table.merge(def_tallgrass.groups, {compostability = 65}),
+	groups = table.merge(def_tallgrass.groups, {compostability = 65, grass_palette = 1}),
 	_on_bone_meal = function(_, _, _ , pos, n)
 		local toppos = vector.offset(pos, 0, 1, 0)
 		local topnode = core.get_node(toppos)
@@ -371,6 +373,7 @@ mcl_flowerpots.register_potted_flower("mcl_flowers:fern", {
 	name = "fern",
 	desc = S("Fern"),
 	image = "mcl_flowers_fern.png",
+	groups = {grass_palette = 1},
 })
 
 core.register_lbm({
@@ -394,6 +397,7 @@ core.register_node("mcl_flowers:bush", table.merge(def_tallgrass, {
 		type = "fixed",
 		fixed = {-0.4375, -0.5, -0.4375, 0.4375, 0.25, 0.4375}
 	},
+	groups = {grass_palette = 1},
 	_mcl_shears_drop = true,
 	_mcl_silk_touch_drop = true,
 	_on_bone_meal = mcl_flowers.on_bone_meal,
