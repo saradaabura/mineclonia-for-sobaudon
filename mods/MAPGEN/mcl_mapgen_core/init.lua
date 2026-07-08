@@ -189,7 +189,7 @@ local function world_structure(vm, data, data2, emin, emax, area, minp, maxp, bl
 
 	-- [[ THE NETHER:					mcl_vars.mg_nether_min			       mcl_vars.mg_nether_max							]]
 
-	-- The Air on the Nether roof, https://git.minetest.land/VoxeLibre/VoxeLibre/issues/1186
+	-- The Air on the Nether roof, https://git.core.land/VoxeLibre/VoxeLibre/issues/1186
 	lvm_used = set_layers(data, area, c_air		 , nil, mcl_vars.mg_nether_max			   +1, mcl_vars.mg_nether_max + 128                 , minp, maxp, lvm_used, pr)
 	-- The Void above the Nether below the End:
 	lvm_used = set_layers(data, area, c_void         , nil, mcl_vars.mg_nether_max + 128               +1, mcl_vars.mg_end_min                        -1, minp, maxp, lvm_used, pr)
@@ -286,6 +286,57 @@ local function end_basic(vm, data, data2, emin, emax, area, minp, maxp, blocksee
 	return true, false -- necessary so lighting is correctly initialized
 end
 
+function mcl_mapgen_core.get_palette_indexes_from_pos(pos)
+	if not mcl_levelgen.levelgen_enabled then
+		local biome_data = core.get_biome_data(pos)
+		local biome = biome_data.biome
+		local biome_name = core.get_biome_name(biome)
+		local reg_biome = core.registered_biomes[biome_name]
+		if reg_biome and reg_biome._mcl_grass_palette_index and reg_biome._mcl_foliage_palette_index then
+			local gpi = reg_biome._mcl_grass_palette_index
+			local fpi = reg_biome._mcl_foliage_palette_index
+			local palette_indexes = {grass_palette_index = gpi, foliage_palette_index = fpi}
+			return palette_indexes
+		else
+			return palette_indexes
+		end
+	else
+		local biome = mcl_levelgen.get_biome (pos, true)
+		local biomedef = mcl_levelgen.registered_biomes[biome]
+		local gpi = biomedef.grass_palette_index
+		local fpi = biomedef.leaves_palette_index
+		local palette_indexes = {grass_palette_index = gpi, foliage_palette_index = fpi}
+		return palette_indexes
+	end
+end
+
+core.register_lbm({
+	label = "Update grass palette indexes", -- Set correct palette indexes of grass in old mapblocks.
+	name = "mcl_mapgen_core:update_grass_palette_indexes",
+	nodenames = {"group:grass_palette"},
+	run_at_every_load = false,
+	action = function(pos, node)
+	local grass_palette_index = mcl_mapgen_core.get_palette_indexes_from_pos(pos).grass_palette_index
+	if node.param2 ~= grass_palette_index then
+		node.param2 = grass_palette_index
+		core.swap_node(pos, node)
+	end
+end,
+})
+
+core.register_lbm({
+	label = "Update foliage palette indexes", -- Set correct palette indexes of foliage in old mapblocks.
+	name = "mcl_mapgen_core:update_foliage_palette_indexes",
+	nodenames = {"group:leaves"},
+	run_at_every_load = false,
+	action = function(pos, node)
+	local foliage_palette_index = mcl_mapgen_core.get_palette_indexes_from_pos(pos).foliage_palette_index
+	if node.param2 ~= foliage_palette_index then
+		node.param2 = foliage_palette_index
+		core.swap_node(pos, node)
+	end
+end,
+})
 
 mcl_mapgen_core.register_generator("world_structure", world_structure, nil, 1, false)
 
