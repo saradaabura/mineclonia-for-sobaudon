@@ -340,7 +340,7 @@ core.register_node("mcl_core:dirt_with_grass", {
 		handy=1, shovely=1, dirt=2, grass_block=1, grass_block_no_snow=1,
 		soil=1, soil_sapling=2, soil_flower=1, soil_generic_plant=1, soil_sugarcane=1, soil_bamboo=1, soil_fungus=1, cultivatable=2,
 		spreading_dirt_type=1, enderman_takable=1, building_block=1,
-		compostability=30, biomecolor=1, converts_to_moss=1,
+		compostability=30, biomecolor=1, converts_to_moss=1, grass_palette = 1
 	},
 	drop = "mcl_core:dirt",
 	sounds = mcl_sounds.node_sound_dirt_defaults({
