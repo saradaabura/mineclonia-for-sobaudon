@@ -225,39 +225,63 @@ local function world_structure(vm, data, data2, emin, emax, area, minp, maxp, bl
 end
 
 
-local biome_id_p2 = {}
-local biomecolor_nodes = {}
+local biome_id_p2_grass = {}
+local biome_id_p2_foliage = {}
+local biomecolor_nodes_grass = {}
+local biomecolor_nodes_foliage = {}
 
 core.register_on_mods_loaded(function()
 	for n, _ in pairs(core.registered_nodes) do
-		if core.get_item_group(n, "biomecolor") > 0 then
-			table.insert(biomecolor_nodes, n)
+		if core.get_item_group(n, "grass_palette") > 0 then
+			table.insert(biomecolor_nodes_grass, n)
+		elseif core.get_item_group(n, "leaves") > 0 then
+			table.insert(biomecolor_nodes_foliage, n)
 		end
 	end
 	for k, v in pairs(core.registered_biomes) do
-		biome_id_p2[core.get_biome_id(k)] = v._mcl_grass_palette_index or 0
+		biome_id_p2_grass[core.get_biome_id(k)] = v._mcl_grass_palette_index or 0
+		biome_id_p2_foliage[core.get_biome_id(k)] = v._mcl_foliage_palette_index or 0
 	end
 end)
 
-local function set_param2_nodes(vm, data, data2, emin, emax, area, minp, maxp, blockseed) ---@diagnostic disable-line: unused-local
+local function set_param2_nodes_grass(vm, data, data2, emin, emax, area, minp, maxp, blockseed) ---@diagnostic disable-line: unused-local
 	if emin.y > mcl_vars.mg_overworld_max or emax.y < mcl_vars.mg_overworld_min then return end
 	local biomemap = core.get_mapgen_object("biomemap")
 	if not biomemap then return end
 	local lvm_used = false
 	local aream = VoxelArea (vector.new (minp.x, 0, minp.z),
-				 vector.new (maxp.x, 0, maxp.z))
+							 vector.new (maxp.x, 0, maxp.z))
 	local search_min = vector.new (minp.x, emin.y, minp.z)
 	local search_max = vector.new (maxp.x, emax.y, maxp.z)
-	local nodes = core.find_nodes_in_area (search_min, search_max,
-					       biomecolor_nodes)
+	local nodes = core.find_nodes_in_area (search_min, search_max, biomecolor_nodes_grass)
 	local get_biome_color_type = mcl_levelgen.get_biome_color_type
 	for _, n in ipairs(nodes) do
 		local p_pos = area:index(n.x, n.y, n.z)
-		local p2 = biome_id_p2[biomemap[aream:index(n.x, 0, n.z)]]
+		local p2 = biome_id_p2_grass[biomemap[aream:index(n.x, 0, n.z)]]
 		if p2 then
-			-- These are leaves and their decay distance
-			-- must be preserved.
-			if get_biome_color_type (data[p_pos]) == 2 then
+			data2[p_pos] = p2
+			lvm_used = true
+		end
+	end
+	return lvm_used
+end
+
+local function set_param2_nodes_foliage(vm, data, data2, emin, emax, area, minp, maxp, blockseed) ---@diagnostic disable-line: unused-local
+	if emin.y > mcl_vars.mg_overworld_max or emax.y < mcl_vars.mg_overworld_min then return end
+	local biomemap = core.get_mapgen_object("biomemap")
+	if not biomemap then return end
+	local lvm_used = false
+	local aream = VoxelArea (vector.new (minp.x, 0, minp.z),
+							 vector.new (maxp.x, 0, maxp.z))
+	local search_min = vector.new (minp.x, emin.y, minp.z)
+	local search_max = vector.new (maxp.x, emax.y, maxp.z)
+	local nodes = core.find_nodes_in_area (search_min, search_max, biomecolor_nodes_foliage)
+	local get_biome_color_type = mcl_levelgen.get_biome_color_type
+	for _, n in ipairs(nodes) do
+		local p_pos = area:index(n.x, n.y, n.z)
+		local p2 = biome_id_p2_foliage[biomemap[aream:index(n.x, 0, n.z)]]
+		if p2 then
+			if get_biome_color_type (data[p_pos]) == 2 then -- These are leaves, and their decay distance must be preserved.
 				data2[p_pos] = math.floor(data2[p_pos] / 32) * 32 + p2
 			else
 				data2[p_pos] = p2
@@ -342,7 +366,8 @@ mcl_mapgen_core.register_generator("world_structure", world_structure, nil, 1, f
 
 if mg_name ~= "singlenode" or end_fixes_in_singlenode then
 	mcl_mapgen_core.register_generator("end_fixes", end_basic,nil, 9999, false)
-	mcl_mapgen_core.register_generator("set_param2_nodes", set_param2_nodes, nil, 9999, true)
+	mcl_mapgen_core.register_generator("set_param2_nodes_grass", set_param2_nodes_grass, nil, 9999, true)
+	mcl_mapgen_core.register_generator("set_param2_nodes_foliage", set_param2_nodes_foliage, nil, 9999, true)
 end
 
 -- This should be moved to mcl_structures eventually if the dependencies can be sorted out.
