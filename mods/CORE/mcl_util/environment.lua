@@ -321,8 +321,11 @@ function mcl_util.move_item_container(source_pos, destination_pos, source_list, 
 
 			-- Update furnace
 			if ok and dctype == 4 then
-				-- Start furnace's timer function, it will sort out whether furnace can burn or not.
-				core.get_node_timer(dpos):start(1.0)
+				-- Start furnace's timer function (if inactive), it will sort out whether furnace can burn or not.
+				local ft = core.get_node_timer(dpos)
+				if not ft:is_started() then
+					ft:start(1.0)
+				end
 			end
 
 			return ok
@@ -765,6 +768,30 @@ function mcl_util.get_pos_p2(pos, for_trees)
 		else
 			return (biomedef and biomedef.leaves_palette_index) or 0
 		end
+	end
+end
+
+function mcl_util.get_palette_indexes_from_pos(pos)
+	if not mcl_levelgen.levelgen_enabled then
+		local biome_data = core.get_biome_data(pos)
+		local biome = biome_data.biome
+		local biome_name = core.get_biome_name(biome)
+		local reg_biome = core.registered_biomes[biome_name]
+		if reg_biome and reg_biome._mcl_grass_palette_index and reg_biome._mcl_foliage_palette_index then
+			local gpi = reg_biome._mcl_grass_palette_index
+			local fpi = reg_biome._mcl_foliage_palette_index
+			local palette_indexes = {grass_palette_index = gpi, foliage_palette_index = fpi}
+			return palette_indexes
+		else
+			return palette_indexes
+		end
+	else
+		local biome = mcl_levelgen.get_biome (pos, true)
+		local biomedef = mcl_levelgen.registered_biomes[biome]
+		local gpi = biomedef.grass_palette_index
+		local fpi = biomedef.leaves_palette_index
+		local palette_indexes = {grass_palette_index = gpi, foliage_palette_index = fpi}
+		return palette_indexes
 	end
 end
 
