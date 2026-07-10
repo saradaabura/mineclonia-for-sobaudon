@@ -759,7 +759,7 @@ end
 function mcl_util.get_pos_p2(pos, for_trees)
 	if not mcl_levelgen.levelgen_enabled then
 		local biomedef = core.registered_biomes[core.get_biome_name(core.get_biome_data(pos).biome)]
-		return biomedef and biomedef._mcl_palette_index or 0
+		return biomedef and biomedef._mcl_grass_palette_index or 0
 	else
 		local biome = mcl_levelgen.get_biome (pos, true)
 		local biomedef = mcl_levelgen.registered_biomes[biome]
@@ -768,6 +768,30 @@ function mcl_util.get_pos_p2(pos, for_trees)
 		else
 			return (biomedef and biomedef.leaves_palette_index) or 0
 		end
+	end
+end
+
+function mcl_util.get_palette_indexes_from_pos(pos)
+	if not mcl_levelgen.levelgen_enabled then
+		local biome_data = core.get_biome_data(pos)
+		local biome = biome_data.biome
+		local biome_name = core.get_biome_name(biome)
+		local reg_biome = core.registered_biomes[biome_name]
+		if reg_biome and reg_biome._mcl_grass_palette_index and reg_biome._mcl_foliage_palette_index then
+			local gpi = reg_biome._mcl_grass_palette_index
+			local fpi = reg_biome._mcl_foliage_palette_index
+			local palette_indexes = {grass_palette_index = gpi, foliage_palette_index = fpi}
+			return palette_indexes
+		else
+			return palette_indexes
+		end
+	else
+		local biome = mcl_levelgen.get_biome (pos, true)
+		local biomedef = mcl_levelgen.registered_biomes[biome]
+		local gpi = biomedef.grass_palette_index
+		local fpi = biomedef.leaves_palette_index
+		local palette_indexes = {grass_palette_index = gpi, foliage_palette_index = fpi}
+		return palette_indexes
 	end
 end
 
@@ -944,7 +968,7 @@ function mcl_util.create_ground_turnip(pos, fwidth, fdepth)
 	-- Use biome info if we have it
 	if reg_biome and reg_biome.node_top then
 		mat = reg_biome.node_top
-		grass_idx = reg_biome._mcl_palette_index or 0
+		grass_idx = reg_biome._mcl_grass_palette_index or 0
 		if reg_biome.node_filler then
 			filler = reg_biome.node_filler
 			if core.get_item_group(filler, "material_sand") > 0 then
