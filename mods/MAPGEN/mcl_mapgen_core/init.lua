@@ -315,11 +315,15 @@ core.register_lbm({
 	name = "mcl_mapgen_core:update_grass_palette_indexes",
 	nodenames = {"group:grass_palette"},
 	run_at_every_load = false,
-	action = function(pos, node)
-	local grass_palette_index = mcl_util.get_palette_indexes_from_pos(pos).grass_palette_index
-	if node.param2 ~= grass_palette_index then
-		node.param2 = grass_palette_index
-		core.swap_node(pos, node)
+	bulk_action = function (pos_list, _)
+	for _, pos in ipairs (pos_list) do
+		local raw_node = {core.get_node_raw(pos.x, pos.y, pos.z)}
+		local node_name = core.get_name_from_content_id(core.get_node_raw(pos.x, pos.y, pos.z))
+		local node_param2 = raw_node.param2
+		local correct_param2 = mcl_util.get_palette_indexes_from_pos(pos).grass_palette_index
+		if node_param2 ~= correct_param2 then                                                -- If one node is the wrong colour, then they all likely are.
+			core.bulk_swap_node(pos_list, {name = node_name, param2 = correct_param2}) break -- Knowing this, we can just run a single bulk swap and then break the for loop.
+		end
 	end
 end,
 })
@@ -329,11 +333,15 @@ core.register_lbm({
 	name = "mcl_mapgen_core:update_foliage_palette_indexes",
 	nodenames = {"group:leaves"},
 	run_at_every_load = false,
-	action = function(pos, node)
-	local foliage_palette_index = mcl_util.get_palette_indexes_from_pos(pos).foliage_palette_index
-	if node.param2 ~= foliage_palette_index then
-		node.param2 = foliage_palette_index
-		core.swap_node(pos, node)
+	bulk_action = function (pos_list)
+	for _, pos in ipairs (pos_list) do
+		local raw_node = {core.get_node_raw(pos.x, pos.y, pos.z)}
+		local node_name = core.get_name_from_content_id(core.get_node_raw(pos.x, pos.y, pos.z))
+		local node_param2 = raw_node.param2
+		local correct_param2 = mcl_util.get_palette_indexes_from_pos(pos).foliage_palette_index
+		if node_param2 ~= correct_param2 then                                                -- If one node is the wrong colour, then they all likely are.
+			core.bulk_swap_node(pos_list, {name = node_name, param2 = correct_param2}) break -- Knowing this, we can just run a single bulk swap and then break the for loop.
+		end
 	end
 end,
 })
