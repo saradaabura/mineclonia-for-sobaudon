@@ -322,8 +322,15 @@ core.register_lbm({
 		local node_param1 = raw_node_param1
 		local node_param2 = raw_node_param2
 		local correct_param2 = mcl_biome_dispatch.get_grass_color(pos)
-		if node_param2 ~= correct_param2 then
+		if node_param2 ~= correct_param2 and node_name ~= "mcl_flowers:double_grass" and node_name ~= "mcl_flowers:double_fern" then
 			core.swap_node(pos, {name = node_name, param1 = node_param1, param2 = correct_param2})
+		elseif node_param2 ~= correct_param2 then -- The node must be a double tall grass/fern in this case, so we have to do some extra stuff here...
+			local pos_top = {x=pos.x, y=pos.y+1, z=pos.z}
+			local raw_node_cid_top, raw_node_param1_top, _, _ = core.get_node_raw(pos_top.x, pos_top.y, pos_top.z)
+			local node_name_top = core.get_name_from_content_id(raw_node_cid_top)
+			local node_param1_top = raw_node_param1_top
+			core.swap_node(pos, {name = node_name, param1 = node_param1, param2 = correct_param2})
+			core.swap_node(pos_top, {name = node_name_top, param1 = node_param1_top, param2 = correct_param2})
 		end
 	end
 end,
@@ -339,7 +346,7 @@ core.register_lbm({
 		local raw_node_cid, _, raw_node_param2, _ = core.get_node_raw(pos.x, pos.y, pos.z)
 		local node_name = core.get_name_from_content_id(raw_node_cid)
 		local node_param2 = raw_node_param2
-		local correct_param2 = math.floor(node_param2 / 32) * 32 + mcl_biome_dispatch.get_foliage_color(pos)
+		local correct_param2 = bit.bor(bit.band(node_param2, 224), mcl_biome_dispatch.get_foliage_color(pos))
 		if node_param2 ~= correct_param2 then
 			core.swap_node(pos, {name = node_name, param2 = correct_param2})
 		end
