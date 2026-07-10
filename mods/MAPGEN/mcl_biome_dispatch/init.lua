@@ -83,7 +83,7 @@ function mcl_biome_dispatch.get_foliage_color (pos)
 		local biome = get_biome (pos, false)
 		if biome then
 			local data = registered_biomes[biome]
-			return data.leaves_palette_index
+			return data.foliage_palette_index
 		end
 	else
 		local biome_index = core.get_biome_data (pos).biome
