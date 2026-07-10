@@ -320,9 +320,9 @@ core.register_lbm({
 		local raw_node = {core.get_node_raw(pos.x, pos.y, pos.z)}
 		local node_name = core.get_name_from_content_id(core.get_node_raw(pos.x, pos.y, pos.z))
 		local node_param2 = raw_node.param2
-		local correct_param2 = mcl_util.get_palette_indexes_from_pos(pos).grass_palette_index
-		if node_param2 ~= correct_param2 then                                                -- If one node is the wrong colour, then they all likely are.
-			core.bulk_swap_node(pos_list, {name = node_name, param2 = correct_param2}) break -- Knowing this, we can just run a single bulk swap and then break the for loop.
+		local correct_param2 = mcl_biome_dispatch.get_grass_color(pos)
+		if node_param2 ~= correct_param2 then
+			core.swap_node(pos, {name = node_name, param2 = correct_param2})
 		end
 	end
 end,
@@ -338,13 +338,14 @@ core.register_lbm({
 		local raw_node = {core.get_node_raw(pos.x, pos.y, pos.z)}
 		local node_name = core.get_name_from_content_id(core.get_node_raw(pos.x, pos.y, pos.z))
 		local node_param2 = raw_node.param2
-		local correct_param2 = mcl_util.get_palette_indexes_from_pos(pos).foliage_palette_index
-		if node_param2 ~= correct_param2 then                                                -- If one node is the wrong colour, then they all likely are.
-			core.bulk_swap_node(pos_list, {name = node_name, param2 = correct_param2}) break -- Knowing this, we can just run a single bulk swap and then break the for loop.
+		local correct_param2 = math.floor(core.get_node(pos).param2 / 32) * 32 + mcl_biome_dispatch.get_foliage_color(pos)
+		if node_param2 ~= correct_param2 then
+			core.swap_node(pos, {name = node_name, param2 = correct_param2})
 		end
 	end
 end,
 })
+
 
 mcl_mapgen_core.register_generator("world_structure", world_structure, nil, 1, false)
 
