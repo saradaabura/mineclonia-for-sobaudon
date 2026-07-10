@@ -317,12 +317,13 @@ core.register_lbm({
 	run_at_every_load = false,
 	bulk_action = function (pos_list, _)
 	for _, pos in ipairs (pos_list) do
-		local raw_node_cid, _, raw_node_param2, _ = core.get_node_raw(pos.x, pos.y, pos.z)
+		local raw_node_cid, raw_node_param1, raw_node_param2, _ = core.get_node_raw(pos.x, pos.y, pos.z)
 		local node_name = core.get_name_from_content_id(raw_node_cid)
+		local node_param1 = raw_node_param1
 		local node_param2 = raw_node_param2
 		local correct_param2 = mcl_biome_dispatch.get_grass_color(pos)
 		if node_param2 ~= correct_param2 then
-			core.swap_node(pos, {name = node_name, param2 = correct_param2})
+			core.swap_node(pos, {name = node_name, param1 = node_param1, param2 = correct_param2})
 		end
 	end
 end,
