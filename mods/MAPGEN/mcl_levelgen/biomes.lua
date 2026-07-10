@@ -1697,11 +1697,11 @@ function mcl_levelgen.register_biome (name, def)
 		"Biome definition does not define a grass palette index")
 	assert (def.groups, "Biome definition does not define a group list")
 	if def.grass_palette_index > 31
-		and not def.leaves_palette_index then
+		and not def.foliage_palette_index then
 		error ("Biome definition requires a leaf palette index but none "
 		       .. "is specified")
-	elseif not def.leaves_palette_index then
-		def.leaves_palette_index = def.grass_palette_index
+	elseif not def.foliage_palette_index then
+		def.foliage_palette_index = def.grass_palette_index
 	end
 	-- Copy the feature list, or modifications to it may affect
 	-- unintended different biomes.
@@ -1728,7 +1728,7 @@ mcl_levelgen.register_biome ("TheVoid", {
 	has_precipitation = false,
 	temperature = 0.5,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {},
 })
 
@@ -1842,7 +1842,7 @@ mcl_levelgen.register_biome ("Mesa", {
 	has_precipitation = false,
 	temperature = 2.000000,
 	grass_palette_index = 0,
-	leaves_palette_index = 0,
+	foliage_palette_index = 0,
 	groups = {
 		is_badlands = true,
 		is_overworld = true,
@@ -1902,7 +1902,7 @@ mcl_levelgen.register_biome ("BambooJungle", {
 	has_precipitation = true,
 	temperature = 0.95,
 	grass_palette_index = 3,
-	leaves_palette_index = 3,
+	foliage_palette_index = 3,
 	groups = {
 		is_jungle = true,
 		is_overworld = true,
@@ -1953,7 +1953,7 @@ mcl_levelgen.register_biome ("BasaltDeltas", {
 	},
 	temperature = 2.0,
 	grass_palette_index = 1,
-	leaves_palette_index = 1,
+	foliage_palette_index = 1,
 	groups = {
 		is_nether = true,
 	},
@@ -2006,7 +2006,7 @@ mcl_levelgen.register_biome ("Beach", {
 	},
 	temperature = 0.8,
 	grass_palette_index = 8,
-	leaves_palette_index = 8,
+	foliage_palette_index = 8,
 	groups = {
 		is_beach = true,
 		is_overworld = true,
@@ -2063,7 +2063,7 @@ mcl_levelgen.register_biome ("BirchForest", {
 	has_precipitation = true,
 	temperature = 0.6,
 	grass_palette_index = 13,
-	leaves_palette_index = 11,
+	foliage_palette_index = 11,
 	groups = {
 		is_forest = true,
 		is_overworld = true,
@@ -2149,7 +2149,7 @@ mcl_levelgen.register_biome ("CherryGrove", {
 	has_precipitation = true,
 	temperature = 0.500000,
 	grass_palette_index = 16,
-	leaves_palette_index = 14,
+	foliage_palette_index = 14,
 	groups = {
 		is_mountain = true,
 		is_overworld = true,
@@ -2238,7 +2238,7 @@ mcl_levelgen.register_biome ("ColdOcean", {
 	has_precipitation = true,
 	temperature = 0.500000,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_ocean = true,
 	},
@@ -2288,7 +2288,7 @@ mcl_levelgen.register_biome ("CrimsonForest", {
 	has_precipitation = false,
 	temperature = 2.000000,
 	grass_palette_index = 1,
-	leaves_palette_index = 1,
+	foliage_palette_index = 1,
 	groups = {
 		is_nether = true,
 	},
@@ -2374,7 +2374,7 @@ mcl_levelgen.register_biome ("DarkForest", {
 	has_precipitation = true,
 	temperature = 0.700000,
 	grass_palette_index = 11,
-	leaves_palette_index = 9,
+	foliage_palette_index = 9,
 	groups = {
 		is_forest = true,
 		is_overworld = true,
@@ -2463,7 +2463,7 @@ mcl_levelgen.register_biome ("DeepColdOcean", {
 	has_precipitation = true,
 	temperature = 0.500000,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_deep_ocean = true,
 		is_overworld = true,
@@ -2547,7 +2547,7 @@ mcl_levelgen.register_biome ("DeepDark", {
 	has_precipitation = false,
 	temperature = 0.800000,
 	grass_palette_index = 8,
-	leaves_palette_index = 8,
+	foliage_palette_index = 8,
 	groups = {
 		is_overworld = true,
 	},
@@ -2637,7 +2637,7 @@ mcl_levelgen.register_biome ("DeepFrozenOcean", {
 	temperature = 0.500000,
 	temperature_modifier = "frozen",
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_deep_ocean = true,
 		is_overworld = true,
@@ -2726,7 +2726,7 @@ mcl_levelgen.register_biome ("DeepLukewarmOcean", {
 	has_precipitation = true,
 	temperature = 0.500000,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_deep_ocean = true,
 		is_overworld = true,
@@ -2815,7 +2815,7 @@ mcl_levelgen.register_biome ("DeepOcean", {
 	has_precipitation = true,
 	temperature = 0.500000,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_deep_ocean = true,
 		is_overworld = true,
@@ -2906,7 +2906,7 @@ mcl_levelgen.register_biome ("Desert", {
 	has_precipitation = false,
 	temperature = 2.000000,
 	grass_palette_index = 1,
-	leaves_palette_index = 1,
+	foliage_palette_index = 1,
 	groups = {
 		is_overworld = true,
 	},
@@ -2996,7 +2996,7 @@ mcl_levelgen.register_biome ("DripstoneCaves", {
 	has_precipitation = true,
 	temperature = 0.800000,
 	grass_palette_index = 8,
-	leaves_palette_index = 8,
+	foliage_palette_index = 8,
 	groups = {
 		is_overworld = true,
 	},
@@ -3013,7 +3013,7 @@ mcl_levelgen.register_biome ("EndBarrens", {
 	has_precipitation = false,
 	temperature = 0.500000,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_end = true,
 	},
@@ -3044,7 +3044,7 @@ mcl_levelgen.register_biome ("EndHighlands", {
 	has_precipitation = false,
 	temperature = 0.500000,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_end = true,
 	},
@@ -3061,7 +3061,7 @@ mcl_levelgen.register_biome ("EndMidlands", {
 	has_precipitation = false,
 	temperature = 0.500000,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_end = true,
 	},
@@ -3147,7 +3147,7 @@ mcl_levelgen.register_biome ("ErodedMesa", {
 	has_precipitation = false,
 	temperature = 2.000000,
 	grass_palette_index = 0,
-	leaves_palette_index = 0,
+	foliage_palette_index = 0,
 	groups = {
 		is_badlands = true,
 		is_overworld = true,
@@ -3234,7 +3234,7 @@ mcl_levelgen.register_biome ("FlowerForest", {
 	has_precipitation = true,
 	temperature = 0.700000,
 	grass_palette_index = 10,
-	leaves_palette_index = 9,
+	foliage_palette_index = 9,
 	groups = {
 		is_forest = true,
 		is_overworld = true,
@@ -3321,7 +3321,7 @@ mcl_levelgen.register_biome ("Forest", {
 	has_precipitation = true,
 	temperature = 0.700000,
 	grass_palette_index = 10,
-	leaves_palette_index = 9,
+	foliage_palette_index = 9,
 	groups = {
 		is_forest = true,
 		is_overworld = true,
@@ -3412,7 +3412,7 @@ mcl_levelgen.register_biome ("FrozenOcean", {
 	temperature = 0.000000,
 	temperature_modifier = "frozen",
 	grass_palette_index = 22,
-	leaves_palette_index = 20,
+	foliage_palette_index = 20,
 	groups = {
 		is_ocean = true,
 		is_overworld = true,
@@ -3495,7 +3495,7 @@ mcl_levelgen.register_biome ("FrozenPeaks", {
 	has_precipitation = true,
 	temperature = -0.700000,
 	grass_palette_index = 22,
-	leaves_palette_index = 20,
+	foliage_palette_index = 20,
 	groups = {
 		is_mountain = true,
 		is_overworld = true,
@@ -3581,7 +3581,7 @@ mcl_levelgen.register_biome ("FrozenRiver", {
 	has_precipitation = true,
 	temperature = 0.000000,
 	grass_palette_index = 22,
-	leaves_palette_index = 20,
+	foliage_palette_index = 20,
 	groups = {
 		is_overworld = true,
 	},
@@ -3666,7 +3666,7 @@ mcl_levelgen.register_biome ("Grove", {
 	has_precipitation = true,
 	temperature = -0.200000,
 	grass_palette_index = 22,
-	leaves_palette_index = 20,
+	foliage_palette_index = 20,
 	groups = {
 		is_forest = true,
 		is_overworld = true,
@@ -3755,7 +3755,7 @@ mcl_levelgen.register_biome ("IceSpikes", {
 	has_precipitation = true,
 	temperature = 0.000000,
 	grass_palette_index = 22,
-	leaves_palette_index = 20,
+	foliage_palette_index = 20,
 	groups = {
 		is_overworld = true,
 	},
@@ -3837,7 +3837,7 @@ mcl_levelgen.register_biome ("JaggedPeaks", {
 	has_precipitation = true,
 	temperature = -0.700000,
 	grass_palette_index = 22,
-	leaves_palette_index = 20,
+	foliage_palette_index = 20,
 	groups = {
 		is_mountain = true,
 		is_overworld = true,
@@ -3926,7 +3926,7 @@ mcl_levelgen.register_biome ("Jungle", {
 	has_precipitation = true,
 	temperature = 0.950000,
 	grass_palette_index = 3,
-	leaves_palette_index = 3,
+	foliage_palette_index = 3,
 	groups = {
 		is_jungle = true,
 		is_overworld = true,
@@ -4014,7 +4014,7 @@ mcl_levelgen.register_biome ("LukewarmOcean", {
 	has_precipitation = true,
 	temperature = 0.500000,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_ocean = true,
 		is_overworld = true,
@@ -4102,7 +4102,7 @@ mcl_levelgen.register_biome ("LushCaves", {
 	has_precipitation = true,
 	temperature = 0.500000,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_overworld = true,
 	},
@@ -4186,7 +4186,7 @@ mcl_levelgen.register_biome ("MangroveSwamp", {
 	has_precipitation = true,
 	temperature = 0.800000,
 	grass_palette_index = 7,
-	leaves_palette_index = 7,
+	foliage_palette_index = 7,
 	groups = {
 		is_overworld = true,
 	},
@@ -4271,7 +4271,7 @@ mcl_levelgen.register_biome ("Meadow", {
 	has_precipitation = true,
 	temperature = 0.500000,
 	grass_palette_index = 17,
-	leaves_palette_index = 15,
+	foliage_palette_index = 15,
 	groups = {
 		is_mountain = true,
 		is_overworld = true,
@@ -4355,7 +4355,7 @@ mcl_levelgen.register_biome ("MushroomIslands", {
 	has_precipitation = true,
 	temperature = 0.900000,
 	grass_palette_index = 5,
-	leaves_palette_index = 5,
+	foliage_palette_index = 5,
 	groups = {
 		is_overworld = true,
 	},
@@ -4405,7 +4405,7 @@ mcl_levelgen.register_biome ("NetherWastes", {
 	has_precipitation = false,
 	temperature = 2.000000,
 	grass_palette_index = 1,
-	leaves_palette_index = 1,
+	foliage_palette_index = 1,
 	groups = {
 		is_nether = true,
 	},
@@ -4493,7 +4493,7 @@ mcl_levelgen.register_biome ("Ocean", {
 	has_precipitation = true,
 	temperature = 0.500000,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_ocean = true,
 		is_overworld = true,
@@ -4580,7 +4580,7 @@ mcl_levelgen.register_biome ("OldGrowthBirchForest", {
 	has_precipitation = true,
 	temperature = 0.600000,
 	grass_palette_index = 13,
-	leaves_palette_index = 11,
+	foliage_palette_index = 11,
 	groups = {
 		is_forest = true,
 		is_overworld = true,
@@ -4672,7 +4672,7 @@ mcl_levelgen.register_biome ("OldGrowthPineTaiga", {
 	has_precipitation = true,
 	temperature = 0.300000,
 	grass_palette_index = 18,
-	leaves_palette_index = 16,
+	foliage_palette_index = 16,
 	groups = {
 		is_overworld = true,
 		is_taiga = true,
@@ -4764,7 +4764,7 @@ mcl_levelgen.register_biome ("OldGrowthSpruceTaiga", {
 	has_precipitation = true,
 	temperature = 0.250000,
 	grass_palette_index = 19,
-	leaves_palette_index = 17,
+	foliage_palette_index = 17,
 	groups = {
 		is_overworld = true,
 		is_taiga = true,
@@ -4851,7 +4851,7 @@ mcl_levelgen.register_biome ("Plains", {
 	has_precipitation = true,
 	temperature = 0.800000,
 	grass_palette_index = 8,
-	leaves_palette_index = 8,
+	foliage_palette_index = 8,
 	groups = {
 		is_overworld = true,
 	},
@@ -4937,7 +4937,7 @@ mcl_levelgen.register_biome ("River", {
 	has_precipitation = true,
 	temperature = 0.500000,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_overworld = true,
 		is_river = true,
@@ -5024,7 +5024,7 @@ mcl_levelgen.register_biome ("Savannah", {
 	has_precipitation = false,
 	temperature = 2.000000,
 	grass_palette_index = 1,
-	leaves_palette_index = 1,
+	foliage_palette_index = 1,
 	groups = {
 		is_overworld = true,
 		is_savannah = true,
@@ -5111,7 +5111,7 @@ mcl_levelgen.register_biome ("SavannahPlateau", {
 	has_precipitation = false,
 	temperature = 2.000000,
 	grass_palette_index = 1,
-	leaves_palette_index = 1,
+	foliage_palette_index = 1,
 	groups = {
 		is_overworld = true,
 		is_savannah = true,
@@ -5132,7 +5132,7 @@ mcl_levelgen.register_biome ("SmallEndIslands", {
 	has_precipitation = false,
 	temperature = 0.500000,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_end = true,
 	},
@@ -5216,7 +5216,7 @@ mcl_levelgen.register_biome ("SnowyBeach", {
 	has_precipitation = true,
 	temperature = 0.050000,
 	grass_palette_index = 21,
-	leaves_palette_index = 19,
+	foliage_palette_index = 19,
 	groups = {
 		is_beach = true,
 		is_overworld = true,
@@ -5302,7 +5302,7 @@ mcl_levelgen.register_biome ("SnowyPlains", {
 	has_precipitation = true,
 	temperature = 0.000000,
 	grass_palette_index = 22,
-	leaves_palette_index = 20,
+	foliage_palette_index = 20,
 	groups = {
 		is_overworld = true,
 	},
@@ -5386,7 +5386,7 @@ mcl_levelgen.register_biome ("SnowySlopes", {
 	has_precipitation = true,
 	temperature = -0.300000,
 	grass_palette_index = 22,
-	leaves_palette_index = 20,
+	foliage_palette_index = 20,
 	groups = {
 		is_mountain = true,
 		is_overworld = true,
@@ -5474,7 +5474,7 @@ mcl_levelgen.register_biome ("SnowyTaiga", {
 	has_precipitation = true,
 	temperature = -0.500000,
 	grass_palette_index = 22,
-	leaves_palette_index = 20,
+	foliage_palette_index = 20,
 	groups = {
 		is_overworld = true,
 		is_taiga = true,
@@ -5525,7 +5525,7 @@ mcl_levelgen.register_biome ("SoulSandValley", {
 	has_precipitation = false,
 	temperature = 2.000000,
 	grass_palette_index = 1,
-	leaves_palette_index = 1,
+	foliage_palette_index = 1,
 	groups = {
 		is_nether = true,
 	},
@@ -5612,7 +5612,7 @@ mcl_levelgen.register_biome ("SparseJungle", {
 	has_precipitation = true,
 	temperature = 0.950000,
 	grass_palette_index = 4,
-	leaves_palette_index = 4,
+	foliage_palette_index = 4,
 	groups = {
 		is_jungle = true,
 		is_overworld = true,
@@ -5694,7 +5694,7 @@ mcl_levelgen.register_biome ("StonyPeaks", {
 	has_precipitation = true,
 	temperature = 1.000000,
 	grass_palette_index = 2,
-	leaves_palette_index = 2,
+	foliage_palette_index = 2,
 	groups = {
 		is_mountain = true,
 		is_overworld = true,
@@ -5779,7 +5779,7 @@ mcl_levelgen.register_biome ("StonyShore", {
 	has_precipitation = true,
 	temperature = 0.200000,
 	grass_palette_index = 20,
-	leaves_palette_index = 18,
+	foliage_palette_index = 18,
 	groups = {
 		is_overworld = true,
 	},
@@ -5866,7 +5866,7 @@ mcl_levelgen.register_biome ("SunflowerPlains", {
 	has_precipitation = true,
 	temperature = 0.800000,
 	grass_palette_index = 8,
-	leaves_palette_index = 8,
+	foliage_palette_index = 8,
 	groups = {
 		is_overworld = true,
 	},
@@ -5956,7 +5956,7 @@ mcl_levelgen.register_biome ("Swamp", {
 	has_precipitation = true,
 	temperature = 0.800000,
 	grass_palette_index = 6,
-	leaves_palette_index = 6,
+	foliage_palette_index = 6,
 	groups = {
 		is_overworld = true,
 	},
@@ -6043,7 +6043,7 @@ mcl_levelgen.register_biome ("Taiga", {
 	has_precipitation = true,
 	temperature = 0.250000,
 	grass_palette_index = 19,
-	leaves_palette_index = 17,
+	foliage_palette_index = 17,
 	groups = {
 		is_overworld = true,
 		is_taiga = true,
@@ -6068,7 +6068,7 @@ mcl_levelgen.register_biome ("TheEnd", {
 	has_precipitation = false,
 	temperature = 0.500000,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_end = true,
 	},
@@ -6156,7 +6156,7 @@ mcl_levelgen.register_biome ("WarmOcean", {
 	has_precipitation = true,
 	temperature = 0.500000,
 	grass_palette_index = 15,
-	leaves_palette_index = 13,
+	foliage_palette_index = 13,
 	groups = {
 		is_ocean = true,
 		is_overworld = true,
@@ -6209,7 +6209,7 @@ mcl_levelgen.register_biome ("WarpedForest", {
 	has_precipitation = false,
 	temperature = 2.000000,
 	grass_palette_index = 1,
-	leaves_palette_index = 1,
+	foliage_palette_index = 1,
 	groups = {
 		is_nether = true,
 	},
@@ -6297,7 +6297,7 @@ mcl_levelgen.register_biome ("WindsweptForest", {
 	has_precipitation = true,
 	temperature = 0.200000,
 	grass_palette_index = 20,
-	leaves_palette_index = 18,
+	foliage_palette_index = 18,
 	groups = {
 		is_hill = true,
 		is_overworld = true,
@@ -6386,7 +6386,7 @@ mcl_levelgen.register_biome ("WindsweptGravellyHills", {
 	has_precipitation = true,
 	temperature = 0.200000,
 	grass_palette_index = 20,
-	leaves_palette_index = 18,
+	foliage_palette_index = 18,
 	groups = {
 		is_hill = true,
 		is_overworld = true,
@@ -6475,7 +6475,7 @@ mcl_levelgen.register_biome ("WindsweptHills", {
 	has_precipitation = true,
 	temperature = 0.200000,
 	grass_palette_index = 20,
-	leaves_palette_index = 18,
+	foliage_palette_index = 18,
 	groups = {
 		is_hill = true,
 		is_overworld = true,
@@ -6561,7 +6561,7 @@ mcl_levelgen.register_biome ("WindsweptSavannah", {
 	has_precipitation = false,
 	temperature = 2.000000,
 	grass_palette_index = 1,
-	leaves_palette_index = 1,
+	foliage_palette_index = 1,
 	groups = {
 		is_overworld = true,
 		is_savannah = true,
@@ -6649,7 +6649,7 @@ mcl_levelgen.register_biome ("WoodedMesa", {
 	has_precipitation = false,
 	temperature = 2.000000,
 	grass_palette_index = 0,
-	leaves_palette_index = 0,
+	foliage_palette_index = 0,
 	groups = {
 		is_badlands = true,
 		is_overworld = true,

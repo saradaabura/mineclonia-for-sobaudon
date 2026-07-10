@@ -1202,7 +1202,7 @@ function mcl_levelgen.apply_biomecolor (x, y, z, index_biome, cid, param2)
 			return def.grass_palette_index
 		else
 			local decay = band (param2, -32)
-			return decay + def.leaves_palette_index
+			return decay + def.foliage_palette_index
 		end
 	end
 end
