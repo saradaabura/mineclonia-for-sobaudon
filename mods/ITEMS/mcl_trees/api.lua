@@ -150,7 +150,7 @@ local function set_placed_leaves_p2(pos)
 	local n = core.get_node(pos)
 	local palette_index = 0
 	if core.get_item_group(n.name, "biomecolor") ~= 0 then
-		palette_index = mcl_util.get_palette_indexes_from_pos(pos).foliage_palette_index
+		palette_index = mcl_biome_dispatch.get_foliage_color(pos)
 	end
 
 	-- 32 represents a log distance of 0 (which means the no decay)
