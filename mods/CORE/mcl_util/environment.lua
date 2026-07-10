@@ -321,11 +321,8 @@ function mcl_util.move_item_container(source_pos, destination_pos, source_list, 
 
 			-- Update furnace
 			if ok and dctype == 4 then
-				-- Start furnace's timer function (if inactive), it will sort out whether furnace can burn or not.
-				local ft = core.get_node_timer(dpos)
-				if not ft:is_started() then
-					ft:start(1.0)
-				end
+				-- Start furnace's timer function, it will sort out whether furnace can burn or not.
+				core.get_node_timer(dpos):start(1.0)
 			end
 
 			return ok
@@ -766,7 +763,7 @@ function mcl_util.get_pos_p2(pos, for_trees)
 		if not for_trees then
 			return (biomedef and biomedef.grass_palette_index) or 0
 		else
-			return (biomedef and biomedef.leaves_palette_index) or 0
+			return (biomedef and biomedef.foliage_palette_index) or 0
 		end
 	end
 end
