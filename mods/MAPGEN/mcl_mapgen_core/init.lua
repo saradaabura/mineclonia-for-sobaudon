@@ -325,12 +325,8 @@ core.register_lbm({
 		if node_param2 ~= correct_param2 and node_name ~= "mcl_flowers:double_grass" and node_name ~= "mcl_flowers:double_fern" then
 			core.swap_node(pos, {name = node_name, param1 = node_param1, param2 = correct_param2})
 		elseif node_param2 ~= correct_param2 then -- The node must be a double tall grass/fern in this case, so we have to do some extra stuff here...
-			local pos_top = {x=pos.x, y=pos.y+1, z=pos.z}
-			local raw_node_cid_top, raw_node_param1_top, _, _ = core.get_node_raw(pos_top.x, pos_top.y, pos_top.z)
-			local node_name_top = core.get_name_from_content_id(raw_node_cid_top)
-			local node_param1_top = raw_node_param1_top
 			core.swap_node(pos, {name = node_name, param1 = node_param1, param2 = correct_param2})
-			core.swap_node(pos_top, {name = node_name_top, param1 = node_param1_top, param2 = correct_param2})
+			core.swap_node({x=pos.x, y=pos.y+1, z=pos.z}, {name = node_name.."_top", param1 = node_param1, param2 = correct_param2})
 		end
 	end
 end,
