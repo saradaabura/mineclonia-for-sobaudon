@@ -62,6 +62,38 @@ function mcl_biome_dispatch.is_position_arid (biome_name)
 	end
 end
 
+function mcl_biome_dispatch.get_grass_color (pos)
+	if levelgen_enabled then
+		local biome = get_biome (pos, false)
+		if biome then
+			local data = registered_biomes[biome]
+			return data.grass_palette_index
+		end
+	else
+		local biome_index = core.get_biome_data (pos).biome
+		local biome_name = core.get_biome_name (biome_index)
+		local biome = core.registered_biomes[biome_name]
+		return biome and biome._mcl_grass_palette_index
+	end
+	return false
+end
+
+function mcl_biome_dispatch.get_foliage_color (pos)
+	if levelgen_enabled then
+		local biome = get_biome (pos, false)
+		if biome then
+			local data = registered_biomes[biome]
+			return data.leaves_palette_index
+		end
+	else
+		local biome_index = core.get_biome_data (pos).biome
+		local biome_name = core.get_biome_name (biome_index)
+		local biome = core.registered_biomes[biome_name]
+		return biome and biome._mcl_foliage_palette_index
+	end
+	return false
+end
+
 function mcl_biome_dispatch.get_sky_color (pos)
 	if levelgen_enabled then
 		local biome = get_biome (pos, false)
