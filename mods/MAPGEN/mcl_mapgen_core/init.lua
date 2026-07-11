@@ -317,16 +317,14 @@ core.register_lbm({
 	run_at_every_load = false,
 	bulk_action = function (pos_list, _)
 	for _, pos in ipairs (pos_list) do
-		local raw_node_cid, raw_node_param1, raw_node_param2, _ = core.get_node_raw(pos.x, pos.y, pos.z)
+		local raw_node_cid, node_param1, node_param2, _ = core.get_node_raw(pos.x, pos.y, pos.z)
 		local node_name = core.get_name_from_content_id(raw_node_cid)
-		local node_param1 = raw_node_param1
-		local node_param2 = raw_node_param2
 		local correct_param2 = mcl_biome_dispatch.get_grass_color(pos)
-		if node_param2 ~= correct_param2 and node_name ~= "mcl_flowers:double_grass" and node_name ~= "mcl_flowers:double_fern" then
+		if node_param2 ~= correct_param2 then
 			core.swap_node(pos, {name = node_name, param1 = node_param1, param2 = correct_param2})
-		elseif node_param2 ~= correct_param2 then -- The node must be a double tall grass/fern in this case, so we have to do some extra stuff here...
-			core.swap_node(pos, {name = node_name, param1 = node_param1, param2 = correct_param2})
-			core.swap_node({x=pos.x, y=pos.y+1, z=pos.z}, {name = node_name.."_top", param1 = node_param1, param2 = correct_param2})
+			if node_name == "mcl_flowers:double_grass" or node_name == "mcl_flowers:double_fern" then
+				core.swap_node(vector.offset(pos, 0, 1, 0), {name = node_name.."_top", param1 = node_param1, param2 = correct_param2})
+			end
 		end
 	end
 end,
@@ -339,12 +337,11 @@ core.register_lbm({
 	run_at_every_load = false,
 	bulk_action = function (pos_list)
 	for _, pos in ipairs (pos_list) do
-		local raw_node_cid, _, raw_node_param2, _ = core.get_node_raw(pos.x, pos.y, pos.z)
+		local raw_node_cid, node_param1, node_param2, _ = core.get_node_raw(pos.x, pos.y, pos.z)
 		local node_name = core.get_name_from_content_id(raw_node_cid)
-		local node_param2 = raw_node_param2
 		local correct_param2 = bit.bor(bit.band(node_param2, 224), mcl_biome_dispatch.get_foliage_color(pos))
 		if node_param2 ~= correct_param2 then
-			core.swap_node(pos, {name = node_name, param2 = correct_param2})
+			core.swap_node(pos, {name = node_name, param1 = node_param1, param2 = correct_param2})
 		end
 	end
 end,
