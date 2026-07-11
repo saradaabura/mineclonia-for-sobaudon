@@ -189,7 +189,7 @@ local tpl_leaves = {
 	paramtype = "light",
 	paramtype2 = "color",
 	is_ground_content = false,
-	palette = "mcl_core_palette_leaves.png",
+	palette = "mcl_core_palette_foliage.png",
 	groups = {
 		handy = 1, hoey = 1, shearsy = 1, swordy = 1, dig_by_piston = 1,
 		deco_block = 1, leaves = 1, biomecolor = 2,
