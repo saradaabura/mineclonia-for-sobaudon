@@ -282,7 +282,7 @@ local function set_param2_nodes_foliage(vm, data, data2, emin, emax, area, minp,
 		local p2 = biome_id_p2_foliage[biomemap[aream:index(n.x, 0, n.z)]]
 		if p2 then
 			if get_biome_color_type (data[p_pos]) == 2 then -- These are leaves, and their decay distance must be preserved.
-				data2[p_pos] = math.floor(data2[p_pos] / 32) * 32 + p2
+				data2[p_pos] = bit.bor(bit.band(data2[p_pos], 224), p2)
 			else
 				data2[p_pos] = p2
 			end
