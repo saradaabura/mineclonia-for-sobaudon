@@ -2,7 +2,7 @@ This text file explains which biomes use what index of the foliage colour palett
 
 The palette is sorted mostly by temperature, starting with the hottest biomes and ending with the coldest.
 
-NOTE: Due to the way that foliage work with palettes, the foliage palette is a repeating sequence of the first 32 colours.
+NOTE: Due to the way that foliage works with param2, the foliage palette is a repeating sequence of the first 32 colours.
 
 
 Index 0 (Default = #9e814d):
@@ -69,3 +69,6 @@ Snowy Beach
 
 Index 20 (Default = #60a17b):
 Frozen River, Frozen Ocean, Snowy Plains, Ice Spikes, Grove, Snowy Slopes, Snowy Taiga, Frozen Peaks, Jagged Peaks
+
+Indexes 21 to 31 (UNUSED)
+The colours that you see here, are to prevent black foliage in old mapblocks with unconverted nodes.

@@ -73,3 +73,6 @@ Snowy Beach
 
 Index 22: (Default = #80b497):
 Frozen River, Frozen Ocean, Snowy Plains, Ice Spikes, Grove, Snowy Slopes, Snowy Taiga, Frozen Peaks, Jagged Peaks
+
+Index 23 to 34 (UNUSED)
+The colours that you see here, are to prevent black grass in old mapblocks with unconverted nodes.
