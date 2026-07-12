@@ -289,7 +289,7 @@ function mcl_trees.generate_leaves_def(modname, subname, def, sapling, drop_appl
 	local stick_chances = {50, 45, 30, 35, 10}
 
 	local palette = tpl_leaves.palette
-	if def.palette == "" then
+	if def.palette ~= "" then
 		palette = def.palette
 	end
 
