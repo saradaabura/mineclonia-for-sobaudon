@@ -1,6 +1,16 @@
 local modname = core.get_current_modname()
 local modpath = core.get_modpath(modname)
 
+local birch_and_spruce_biome_coloring = core.settings:get_bool("birch_and_spruce_biome_coloring", true)
+
+if birch_and_spruce_biome_coloring then
+	birch_palette = "mcl_core_palette_foliage.png"
+	spruce_palette = "mcl_core_palette_foliage.png"
+else
+	birch_palette = "mcl_core_palette_foliage_birch.png"
+	spruce_palette = "mcl_core_palette_foliage_spruce.png"
+end
+
 -- All required translation strings are currently generated in mcl_trees
 -- local S = core.get_translator(core.get_current_modname())
 
@@ -131,7 +141,8 @@ mcl_trees.register_wood("spruce",{
 		{ file = modpath.."/schematics/mcl_core_spruce_huge_up_3.mts"},
 	},
 	leaves = {
-		color = "#2bbb0f",
+		color = "#619961",
+		palette = spruce_palette
 	},
 	sapling = {
 		_after_grow = function(pos, _, is_2by2)
@@ -184,7 +195,8 @@ mcl_trees.register_wood("birch",{
 		{ file = modpath.."/schematics/mcl_core_birch.mts"},
 	},
 	leaves = {
-		color = "#68a55f",
+		color = "#80a755",
+		palette = birch_palette
 	},
 	sapling = {
 		_after_grow=mcl_trees.sapling_add_bee_nest,
