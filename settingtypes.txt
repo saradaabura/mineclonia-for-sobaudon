@@ -171,6 +171,10 @@ mobs_drop_items (Mob drops) bool true
 mobs_griefing (Mob griefing) bool true
 
 [Features]
+# If enabled, birch & spruce leaves will use the same palette as all the other leaves.
+# Disable this if you prefer Minecraft-like birch & spruce foliage coloring.
+birch_and_spruce_biome_coloring (Birch & spruce biome coloring) bool true
+
 # Enabling this setting adds an inventory to bookshelves
 mcl_bookshelf_inventories (Bookshelf inventories) bool true
 
@@ -207,6 +211,7 @@ mcl_damage_particles (Damage particles) bool true
 # This may vary depending on the texture pack you use.
 # Form: Image height / Image width
 fire_animation_frames (Fire animation frames) int 8
+
 
 [Redstone]
 
