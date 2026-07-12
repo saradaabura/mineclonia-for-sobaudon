@@ -212,7 +212,6 @@ mcl_damage_particles (Damage particles) bool true
 # Form: Image height / Image width
 fire_animation_frames (Fire animation frames) int 8
 
-
 [Redstone]
 
 # Redstone update interval in seconds.
