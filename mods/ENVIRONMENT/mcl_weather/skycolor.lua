@@ -39,6 +39,7 @@ function mcl_weather.set_sky_box_clear(player, sky, fog)
 		type = "regular",
 		sky_color = sc,
 		clouds =  mcl_player.get_player_setting(player, "mcl_weather:enable_clouds", true),
+		auto_dim_skybox = false,
 	})
 end
 
@@ -53,6 +54,7 @@ function mcl_weather.set_sky_color(player, def)
 		type = def.type,
 		sky_color = def.sky_color,
 		clouds = def.clouds,
+		auto_dim_skybox = false,
 	})
 end
 
