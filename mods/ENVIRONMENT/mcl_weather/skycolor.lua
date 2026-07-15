@@ -67,10 +67,10 @@ function mcl_weather.set_sky_color(player, def)
 	player:set_sky({
 		type = def.type,
 		sky_color = def.sky_color,
-		clouds = def.clouds,
-		fog = {
+        fog = {
 			fog_start = mcl_fog_start,
 		},
+		clouds = def.clouds,
 		auto_dim_skybox = false,
 	})
 end
