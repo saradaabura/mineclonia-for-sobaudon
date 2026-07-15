@@ -11,7 +11,7 @@ mcl_player.register_player_setting("mcl_weather:enable_clouds", {
 local mcl_fog_style_setting = core.settings:get("mcl_fog_style")
 if mcl_fog_style_setting == "Modern" or not mcl_fog_style_setting or mcl_fog_style_setting == "" then
 	mcl_fog_start = 0.92
-elseif mcl_fog_style_setting == "Nostalgia" then
+elseif mcl_fog_style_setting == "Nostalgic" then
 	mcl_fog_start = 0.25
 elseif mcl_fog_style_setting == "Custom" then
 	mcl_fog_start = -1
