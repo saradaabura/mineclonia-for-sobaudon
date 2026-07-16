@@ -15,7 +15,7 @@ local function carve_pumpkin(itemstack, placer, pointed_thing)
 		local wear = mcl_autogroup.get_wear(toolname, "shearsy")
 		itemstack:add_wear(wear)
 	end
-	core.sound_play({name="default_grass_footstep", gain=1}, {pos = pointed_thing.above}, true)
+	core.sound_play({name="mcl_tools_shears_cut", gain=1.0, pitch=1.0}, {pos = pointed_thing.above}, true)
 	local dir = vector.subtract(pointed_thing.under, pointed_thing.above)
 	local param2 = core.dir_to_facedir(dir)
 	core.set_node(pointed_thing.under, {name="mcl_farming:pumpkin_face", param2 = param2})

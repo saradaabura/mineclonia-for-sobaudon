@@ -57,9 +57,7 @@ local commdef = {
 	},
 	description = S("Target"),
 	groups = {hoey = 1},
-	sounds = mcl_sounds.node_sound_dirt_defaults({
-		footstep = {gain = 0.1, name = "default_grass_footstep"}
-	}),
+	sounds = mcl_sounds.node_sound_grass_defaults(),
 	tiles = {
 		"mcl_target_target_top.png", "mcl_target_target_top.png", "mcl_target_target_side.png"
 	}

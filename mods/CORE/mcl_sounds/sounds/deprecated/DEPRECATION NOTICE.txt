@@ -1,2 +1,0 @@
-These sounds are only here for compatibility reasons, and will be removed entirely once
-the nodes, items, etc. utilising them are updated to use the new sounds.

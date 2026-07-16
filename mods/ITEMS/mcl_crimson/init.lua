@@ -431,10 +431,7 @@ core.register_node("mcl_crimson:warped_wart_block", {
 	groups = {handy = 1, hoey = 7, swordy = 1, deco_block = 1, compostability = 85},
 	_mcl_hardness = 1,
 	is_ground_content = false,
-	sounds = mcl_sounds.node_sound_leaves_defaults({
-			footstep={name="default_dirt_footstep", gain=0.7},
-			dug={name="default_dirt_footstep", gain=1.5},
-	}),
+	sounds = mcl_sounds.node_sound_grass_defaults(), -- Temporary, until a "wart_block" sound group is made.
 })
 
 core.register_node("mcl_crimson:shroomlight", {
@@ -444,10 +441,7 @@ core.register_node("mcl_crimson:shroomlight", {
 	light_source = core.LIGHT_MAX,
 	paramtype = "light",
 	_mcl_hardness = 1,
-	sounds = mcl_sounds.node_sound_leaves_defaults({
-			footstep={name="default_dirt_footstep", gain=0.7},
-			dug={name="default_dirt_footstep", gain=1.5},
-	}),
+	sounds = mcl_sounds.node_sound_wood_defaults(), -- Temporary, until a "shroomlight" sound group is made.
 })
 
 core.register_node("mcl_crimson:warped_nylium", {

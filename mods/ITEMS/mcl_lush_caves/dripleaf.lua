@@ -23,9 +23,10 @@ function mcl_lush_caves.grow_big_dripleaf(pos)
 	core.remove_node(pos)
 	core.set_node(pos_above, {name="mcl_lush_caves:dripleaf_big", param2=dir})
 	core.set_node(pos, {name="mcl_lush_caves:dripleaf_big_stem", param2=dir})
-	core.sound_play({name="default_grass_footstep", gain=0.4}, {
+	core.sound_play({name="mcl_sounds_grass_place"}, {
 		pos = pos,
-		gain= 0.4,
+		gain = 1.0,
+		pitch = 0.8,
 		max_hear_distance = 16,
 	}, true)
 end

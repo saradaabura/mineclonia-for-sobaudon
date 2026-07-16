@@ -223,9 +223,10 @@ function vindicator:gwp_open_door (door, nodedef, dtime)
 		self:set_animation ("punch")
 		self._punch_animation_timeout = 1.0
 		core.dig_node (door)
-		core.sound_play ("default_dig_choppy", {
+		core.sound_play ("mcl_sounds_wood_dug", {
 			pos = door,
-			gain = 0.5,
+			gain = 1.0,
+			pitch = 0.8,
 		})
 	else
 		mob_class.gwp_open_door (self, door, nodedef, dtime)

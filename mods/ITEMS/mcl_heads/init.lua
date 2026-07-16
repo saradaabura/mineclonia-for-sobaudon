@@ -32,9 +32,7 @@ mcl_heads.deftemplate = {
 	},
 
 	sunlight_propagates = true,
-	sounds = mcl_sounds.node_sound_defaults{
-		footstep = {name="default_hard_footstep", gain=0.3},
-	},
+	sounds = mcl_sounds.node_sound_stone_defaults(),
 	is_ground_content = false,
 	_mcl_armor_element = "head",
 	_mcl_hardness = 1,

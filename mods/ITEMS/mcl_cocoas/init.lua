@@ -16,7 +16,7 @@ local function cocoa_place(itemstack, placer, pt, plantname)
 	if clickdir.y ~= 0 then return end
 	-- Add the node, set facedir and remove 1 item from the itemstack
 	core.set_node(pt.above, {name = plantname, param2 = core.dir_to_facedir(clickdir)})
-	core.sound_play("default_place_node", {pos = pt.above, gain = 1.0}, true)
+	core.sound_play("mcl_sounds_wood_place", {pos = pt.above, gain = 1.0, pitch=0.8}, true)
 	if not core.is_creative_enabled(placer:get_player_name()) then
 		itemstack:take_item()
 	end

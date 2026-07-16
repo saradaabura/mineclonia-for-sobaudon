@@ -342,8 +342,10 @@ local function rabbit_grief_garden (self, self_pos, dtime)
 			-- Grief this carrot block and wait a random
 			-- period before proceeding to do so again.
 			if core.remove_node (target) then
-				core.sound_play ("default_grass_footstep", {
+				core.sound_play ("mcl_sounds_grass_dug", {
 					pos = target,
+					gain = 1.0,
+					pitch = 0.8,
 				}, true)
 
 				local carrot = "mcl_farming:carrot_"

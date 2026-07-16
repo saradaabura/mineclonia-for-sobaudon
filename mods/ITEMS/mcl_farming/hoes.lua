@@ -6,7 +6,7 @@ function mcl_farming.cultivate_soil(itemstack, placer, pointed_thing)
 		local node = core.get_node(pos)
 		node.name = "mcl_farming:soil"
 		core.set_node(pos, node)
-		core.sound_play("default_dig_crumbly", { pos = pos, gain = 0.5 }, true)
+		core.sound_play("mcl_sounds_gravel_place", { pos = pos, gain = 1.0, pitch = 0.8 }, true)
 		return itemstack, false
 	end
 
@@ -19,7 +19,7 @@ function mcl_farming.cultivate_dirt(itemstack, placer, pointed_thing)
 		local node = core.get_node(pos)
 		node.name = "mcl_core:dirt"
 		core.set_node(pos, node)
-		core.sound_play("default_dig_crumbly", { pos = pos, gain = 0.5 }, true)
+		core.sound_play("mcl_sounds_gravel_place", { pos = pos, gain = 1.0, pitch = 0.8 }, true)
 		return itemstack, false
 	end
 

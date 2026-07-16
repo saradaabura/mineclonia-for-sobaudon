@@ -234,12 +234,7 @@ core.register_node("mcl_nether:nether_wart_block", {
 	tiles = {"mcl_nether_nether_wart_block.png"},
 	is_ground_content = false,
 	groups = {handy=1, hoey=7, swordy=1, building_block=1, compostability = 85},
-	sounds = mcl_sounds.node_sound_leaves_defaults(
-		{
-			footstep={name="default_dirt_footstep", gain=0.7},
-			dug={name="default_dirt_footstep", gain=1.5},
-		}
-	),
+	sounds = mcl_sounds.node_sound_grass_defaults(),
 	_mcl_hardness = 1,
 })
 

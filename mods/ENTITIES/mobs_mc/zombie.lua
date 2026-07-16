@@ -462,9 +462,10 @@ function zombie:break_door_step (door_node, dtime, velocity)
 
 	if t >= DOOR_BREAK_TIME and not core.is_protected (door_node, "") then
 		core.dig_node (door_node)
-		core.sound_play ("default_dig_choppy", {
+		core.sound_play ("mcl_sounds_wood_dig", {
 			pos = door_node,
-			gain = 0.5,
+			gain = 0.25,
+			pitch = 0.5,
 		})
 		self._breaking_door = nil
 		self._door_break_time = nil

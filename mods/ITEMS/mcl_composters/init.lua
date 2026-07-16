@@ -77,7 +77,7 @@ local function compost_item(pos, node, itemstack, auto_cycle)
 			mcl_bone_meal.add_bone_meal_particle(vector.offset(pos, 0, level/8, 0))
 			level = level + 1
 			mcl_redstone.swap_node(pos, {name = "mcl_composters:composter_" .. level})
-			core.sound_play({name="default_grass_footstep", gain=0.4}, {
+			core.sound_play({name="mcl_sounds_gravel_dug", gain=1.0, pitch=0.8}, {
 				pos = pos,
 				gain= 0.4,
 				max_hear_distance = 16,
@@ -121,7 +121,7 @@ local function composter_add_item(pos, node, player, itemstack, _)
 	end
 	if compost_item(pos, node, itemstack) and not core.is_creative_enabled(name) then
 		itemstack:take_item()
-		core.sound_play({name="default_gravel_dug", gain=1}, {
+		core.sound_play({name="mcl_sounds_gravel_dig", gain=0.25, pitch=0.5}, {
 				pos = pos,
 				max_hear_distance = 16,
 		}, true)
@@ -142,7 +142,7 @@ local function composter_ready(pos, _)
 	if get_composter_level(pos) ~= 7 then return false end
 	mcl_redstone.swap_node(pos, {name = "mcl_composters:composter_ready"})
 	-- maybe spawn particles again?
-	core.sound_play({name="default_dig_snappy", gain=1}, {
+	core.sound_play({name="mcl_sounds_grass_place", gain=1.0, pitch=0.8}, {
 		pos = pos,
 		max_hear_distance = 16,
 	}, true)

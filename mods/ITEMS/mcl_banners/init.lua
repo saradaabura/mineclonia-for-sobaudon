@@ -569,7 +569,7 @@ local function init_banner_registration ()
 				if not core.is_creative_enabled(placer:get_player_name()) then
 					itemstack:take_item()
 				end
-				core.sound_play({name="default_place_node_hard", gain=1.0}, {pos = place_pos}, true)
+				core.sound_play({name="mcl_sounds_wood_place", gain=1.0, pitch=0.8}, {pos = place_pos}, true)
 
 				return itemstack
 			end,

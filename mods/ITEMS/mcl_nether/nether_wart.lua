@@ -127,7 +127,7 @@ core.register_craftitem("mcl_nether:nether_wart_item", {
 			-- Check if node above soil node allows placement
 			if core.registered_items[core.get_node(placepos).name].buildable_to then
 				-- Place nether wart
-				core.sound_play({name="default_place_node", gain=1.0}, {pos=placepos}, true)
+				core.sound_play({name="mcl_sounds_grass_place", gain=1.0, pitch=0.8}, {pos=placepos}, true) -- Placeholder sound, until we find a unique one for nether wart...
 				core.set_node(placepos, {name="mcl_nether:nether_wart_0", param2 = 3})
 
 				if not core.is_creative_enabled(placer:get_player_name()) then
