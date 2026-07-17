@@ -8,17 +8,6 @@ mcl_player.register_player_setting("mcl_weather:enable_clouds", {
 	ui_default = "true",
 })
 
-local mcl_fog_style_setting = core.settings:get("mcl_fog_style")
-if mcl_fog_style_setting == "Modern" or not mcl_fog_style_setting or mcl_fog_style_setting == "" then
-	mcl_fog_start = 0.92
-elseif mcl_fog_style_setting == "Nostalgic" then
-	mcl_fog_start = 0.25
-elseif mcl_fog_style_setting == "Custom" then
-	mcl_fog_start = -1
-else
-	mcl_fog_start = 0.99 -- Set to 0.99 to make it easier to notice that something is wrong.
-end
-
 function mcl_weather.set_sky_box_clear(player, sky, fog)
 	if mcl_serverplayer.is_csm_at_least (player, 2) then
 		return
@@ -50,7 +39,7 @@ function mcl_weather.set_sky_box_clear(player, sky, fog)
 		type = "regular",
 		sky_color = sc,
 		fog = {
-			fog_start = mcl_fog_start,
+			fog_start = -1,
 		},
 		clouds =  mcl_player.get_player_setting(player, "mcl_weather:enable_clouds", true),
 		auto_dim_skybox = false,
@@ -68,7 +57,7 @@ function mcl_weather.set_sky_color(player, def)
 		type = def.type,
 		sky_color = def.sky_color,
         fog = {
-			fog_start = mcl_fog_start,
+			fog_start = -1,
 		},
 		clouds = def.clouds,
 		auto_dim_skybox = false,
