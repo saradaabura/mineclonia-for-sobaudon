@@ -104,3 +104,10 @@ Alecia Shepherd (CC BY-SA 4.0):
 
 Unknown authors (WTFPL):
   pedology_snow_soft_footstep.*.ogg
+
+JordyPorgeyYT (CC0)
+  mcl_sounds_unknown_*.ogg
+    Source: https://freesound.org/people/JordyPorgeyYT/sounds/468875/?
+
+Sn0wShepherd (CC-BY-SA 4.0)
+  mcl_sounds_wood_*.ogg
