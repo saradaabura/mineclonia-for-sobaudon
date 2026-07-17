@@ -2,18 +2,6 @@
 # minetest.conf
 
 [World]
-# This setting changes at what percentage of the player's viewing range the
-# world's fog begins to set in.
-#
-# Modern: Fog starts at 92% of the player's viewing range.
-# This is the default in modern Minecraft.
-#
-# Nostalgic: Fog starts at 25% of the player's viewing range.
-# This was the default in older Minecraft versions, such as Minecraft Beta.
-#
-# Custom: Use Luanti's fog start distance, as defined in the Luanti settings.
-mcl_fog_style (Fog Style) enum Modern Modern,Nostalgic,Custom
-
 # Fire spreads and flammable blocks might be destroyed by nearby fire.
 # Destructive fire may cause severe destruction.
 # Fire blocks will be non-destructive and stops spreading when this
