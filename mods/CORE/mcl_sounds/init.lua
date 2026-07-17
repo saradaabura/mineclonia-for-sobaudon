@@ -169,8 +169,8 @@ function mcl_sounds.node_sound_water_defaults(table) -- NOTE: These sounds shoul
 		{name="mcl_sounds_water_dug",      gain=1.0,  pitch=0.8}
 	table.place = table.place or
 		{name="mcl_sounds_water_place",    gain=1.0,  pitch=0.8}
--- 	table.dig = table.dig or
--- 		{name="mcl_sounds_water_dig",      gain=0.25, pitch=0.5}
+	table.dig = table.dig or
+		{name="",      gain=0.25, pitch=0.5}
 -- 	table.slam = table.slam or
 -- 		{name="mcl_sounds_water_slam",     gain=0.5,  pitch=0.75}
 	table.footstep = table.footstep or
@@ -185,12 +185,12 @@ function mcl_sounds.node_sound_lava_defaults(table) -- NOTE: These sounds should
 		{name="mcl_sounds_lava_dug",      gain=1.0,  pitch=0.8}
 	table.place = table.place or
 		{name="mcl_sounds_lava_place",    gain=1.0,  pitch=0.8}
--- 	table.dig = table.dig or
--- 		{name="mcl_sounds_lava_dig",      gain=0.25, pitch=0.5}
+	table.dig = table.dig or
+		{name="",      gain=0.25, pitch=0.5}
 -- 	table.slam = table.slam or
 -- 		{name="mcl_sounds_lava_slam",     gain=0.5,  pitch=0.75}
--- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_lava_footstep", gain=0.15, pitch=1.0}
+	table.footstep = table.footstep or
+		{name="", gain=0.15, pitch=1.0}
 	mcl_sounds.node_sound_defaults(table)
 	return table
 end
