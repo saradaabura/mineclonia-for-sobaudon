@@ -74,6 +74,10 @@ local bud_def = {
 		selection_box = {
 			type = "fixed",
 			fixed = { -4/16, -7/16, -4/16, 4/16, -3/16, 4/16 },
+		},
+		collision_box = {
+			type = "fixed",
+			fixed = { -4/16, -7/16, -4/16, 4/16, -3/16, 4/16 },
 		}
 	},
 	medium = {
@@ -84,6 +88,10 @@ local bud_def = {
 		selection_box = {
 			type = "fixed",
 			fixed = { -4.5/16, -8/16, -4.5/16, 4.5/16, -2/16, 4.5/16 },
+		},
+		collision_box = {
+			type = "fixed",
+			fixed = { -4.5/16, -8/16, -4.5/16, 4.5/16, -2/16, 4.5/16 },
 		}
 	},
 	large = {
@@ -92,6 +100,10 @@ local bud_def = {
 		light_source  = 4,
 		_mcl_amethyst_next_grade = "mcl_amethyst:amethyst_cluster",
 		selection_box = {
+			type = "fixed",
+			fixed = { -4.5/16, -8/16, -4.5/16, 4.5/16, -1/16, 4.5/16 },
+		},
+		collision_box = {
 			type = "fixed",
 			fixed = { -4.5/16, -8/16, -4.5/16, 4.5/16, -1/16, 4.5/16 },
 		},
@@ -108,7 +120,6 @@ for size, def in pairs(bud_def) do
 		drawtype = "plantlike",
 		use_texture_alpha = "clip",
 		sunlight_propagates = true,
-		walkable = true,
 		groups = {
 			dig_by_piston = 1,
 			unsticky = 1,
@@ -145,7 +156,6 @@ core.register_node("mcl_amethyst:amethyst_cluster",{
 	drawtype = "plantlike",
 	use_texture_alpha = "clip",
 	sunlight_propagates = true,
-	walkable = false,
 	light_source = 5,
 	groups = {
 		dig_by_piston = 1,
@@ -156,6 +166,10 @@ core.register_node("mcl_amethyst:amethyst_cluster",{
 	},
 	sounds = sounds,
 	selection_box = {
+		type = "fixed",
+		fixed = { -4.8/16, -8/16, -4.8/16, 4.8/16, 3.9/16, 4.8/16 },
+	},
+	collision_box = {
 		type = "fixed",
 		fixed = { -4.8/16, -8/16, -4.8/16, 4.8/16, 3.9/16, 4.8/16 },
 	},
