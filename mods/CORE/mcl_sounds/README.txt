@@ -110,5 +110,4 @@ JordyPorgeyYT (CC0)
     Source: https://freesound.org/people/JordyPorgeyYT/sounds/468875/?
 
 Sn0wShepherd (CC-BY-SA 4.0)
-  mcl_sounds_sand_*.ogg
   mcl_sounds_wood_*.ogg
