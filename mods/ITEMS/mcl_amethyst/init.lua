@@ -75,10 +75,6 @@ local bud_def = {
 			type = "fixed",
 			fixed = { -4/16, -7/16, -4/16, 4/16, -3/16, 4/16 },
 		},
-		collision_box = {
-			type = "fixed",
-			fixed = { -4/16, -7/16, -4/16, 4/16, -3/16, 4/16 },
-		}
 	},
 	medium = {
 		description   = S("Medium Amethyst Bud"),
@@ -89,10 +85,6 @@ local bud_def = {
 			type = "fixed",
 			fixed = { -4.5/16, -8/16, -4.5/16, 4.5/16, -2/16, 4.5/16 },
 		},
-		collision_box = {
-			type = "fixed",
-			fixed = { -4.5/16, -8/16, -4.5/16, 4.5/16, -2/16, 4.5/16 },
-		}
 	},
 	large = {
 		description   = S("Large Amethyst Bud"),
@@ -103,14 +95,11 @@ local bud_def = {
 			type = "fixed",
 			fixed = { -4.5/16, -8/16, -4.5/16, 4.5/16, -1/16, 4.5/16 },
 		},
-		collision_box = {
-			type = "fixed",
-			fixed = { -4.5/16, -8/16, -4.5/16, 4.5/16, -1/16, 4.5/16 },
-		},
 	},
 }
 
 for size, def in pairs(bud_def) do
+	def.collision_box = def.selection_box
 	core.register_node("mcl_amethyst:" .. size .. "_amethyst_bud", table.merge(def, {
 		drop = "",
 		tiles = { 	"mcl_amethyst_amethyst_bud_" .. size .. ".png" },
