@@ -408,18 +408,18 @@ end
 -- Cherry Sapling Sound Group
 -- Nodes: Cherry Sapling
 
--- function mcl_sounds.node_sound_cherry_sapling‌_defaults(table)
+-- function mcl_sounds.node_sound_cherry_sapling_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_cherry_sapling‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_cherry_sapling_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_cherry_sapling‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_cherry_sapling_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_cherry_sapling‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_cherry_sapling_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_cherry_sapling‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_cherry_sapling_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_cherry_sapling‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_cherry_sapling_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -489,18 +489,18 @@ end
 -- Cobweb Sound Group
 -- Nodes: Cobweb
 
--- function mcl_sounds.node_sound_cobweb‌_defaults(table)
+-- function mcl_sounds.node_sound_cobweb_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_cobweb‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_cobweb_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_cobweb‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_cobweb_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_cobweb‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_cobweb_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_cobweb‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_cobweb_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_cobweb‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_cobweb_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -570,18 +570,18 @@ end
 -- Coral Block Sound Group
 -- Nodes: All Coral Blocks
 
--- function mcl_sounds.node_sound_coral_block‌_defaults(table)
+-- function mcl_sounds.node_sound_coral_block_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_coral_block‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_coral_block_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_coral_block‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_coral_block_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_coral_block‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_coral_block_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_coral_block‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_coral_block_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_coral_block‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_coral_block_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -610,18 +610,18 @@ end
 -- Crop Sound Group
 -- Nodes: Beetroots, Carrots, Pitcher Crop, Pitcher Plant, Potatoes, Torchflower Crop, Wheat
 
--- function mcl_sounds.node_sound_crop‌_defaults(table)
+-- function mcl_sounds.node_sound_crop_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_crop‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_crop_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_crop‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_crop_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_crop‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_crop_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_crop‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_crop_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_crop‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_crop_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -650,18 +650,18 @@ end
 -- Decorated Pot Cracked Sound Group
 -- Nodes: Decorated Pot (shattered)
 
--- function mcl_sounds.node_sound_decorated_pot_cracked‌_defaults(table)
+-- function mcl_sounds.node_sound_decorated_pot_cracked_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_decorated_pot_cracked‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_decorated_pot_cracked_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_decorated_pot_cracked‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_decorated_pot_cracked_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_decorated_pot_cracked‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_decorated_pot_cracked_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_decorated_pot_cracked‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_decorated_pot_cracked_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_decorated_pot_cracked‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_decorated_pot_cracked_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -711,18 +711,18 @@ end
 -- Deepslate Tiles Sound Group
 -- Nodes: Cracked Deepslate Tiles, Deepslate Tile Slab, Deepslate Tile Stairs, Deepslate Tile Wall, Deepslate Tiles
 
--- function mcl_sounds.node_sound_deepslate_tiles‌_defaults(table)
+-- function mcl_sounds.node_sound_deepslate_tiles_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_deepslate_tiles‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_deepslate_tiles_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_deepslate_tiles‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_deepslate_tiles_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_deepslate_tiles‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_deepslate_tiles_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_deepslate_tiles‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_deepslate_tiles_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_deepslate_tiles‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_deepslate_tiles_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -771,18 +771,18 @@ end
 -- Empty Sound Group
 -- Nodes: Bubble Column, Lava, Water
 
--- function mcl_sounds.node_sound_empty‌_defaults(table)
+-- function mcl_sounds.node_sound_empty_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_empty‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_empty_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_empty‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_empty_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_empty‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_empty_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_empty‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_empty_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_empty‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_empty_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -791,18 +791,18 @@ end
 -- Flowering Azalea Sound Group
 -- Nodes: Flowering Azalea
 
--- function mcl_sounds.node_sound_flowering_azalea‌_defaults(table)
+-- function mcl_sounds.node_sound_flowering_azalea_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_flowering_azalea‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_flowering_azalea_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_flowering_azalea‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_flowering_azalea_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_flowering_azalea‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_flowering_azalea_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_flowering_azalea‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_flowering_azalea_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_flowering_azalea‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_flowering_azalea_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -831,18 +831,18 @@ end
 -- Frogspawn Sound Group
 -- Nodes: Frogspawn
 
--- function mcl_sounds.node_sound_frogspawn‌_defaults(table)
+-- function mcl_sounds.node_sound_frogspawn_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_frogspawn‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_frogspawn_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_frogspawn‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_frogspawn_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_frogspawn‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_frogspawn_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_frogspawn‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_frogspawn_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_frogspawn‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_frogspawn_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -871,18 +871,18 @@ end
 -- Gilded Blackstone Sound Group
 -- Nodes: Gilded Blackstone
 
--- function mcl_sounds.node_sound_gilded_blackstone‌_defaults(table)
+-- function mcl_sounds.node_sound_gilded_blackstone_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_gilded_blackstone‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_gilded_blackstone_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_gilded_blackstone‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_gilded_blackstone_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_gilded_blackstone‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_gilded_blackstone_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_gilded_blackstone‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_gilded_blackstone_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_gilded_blackstone‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_gilded_blackstone_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -1016,18 +1016,18 @@ end
 -- Hard Crop Sound Group
 -- Nodes: Attached Melon Stem, Attached Pumpkin Stem, Melon Stem, Pumpkin Stem
 
--- function mcl_sounds.node_sound_hard_crop‌_defaults(table)
+-- function mcl_sounds.node_sound_hard_crop_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_hard_crop‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_hard_crop_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_hard_crop‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_hard_crop_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_hard_crop‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_hard_crop_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_hard_crop‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_hard_crop_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_hard_crop‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_hard_crop_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -1176,18 +1176,18 @@ end
 -- Lily Pad Sound Group
 -- Nodes: Lily Pad
 
--- function mcl_sounds.node_sound_lily_pad‌_defaults(table)
+-- function mcl_sounds.node_sound_lily_pad_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_lily_pad‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_lily_pad_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_lily_pad‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_lily_pad_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_lily_pad‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_lily_pad_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_lily_pad‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_lily_pad_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_lily_pad‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_lily_pad_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -1277,18 +1277,18 @@ end
 -- Moss Sound Group
 -- Nodes: Moss Block, Pale Moss Block
 
--- function mcl_sounds.node_sound_moss‌_defaults(table)
+-- function mcl_sounds.node_sound_moss_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_moss‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_moss_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_moss‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_moss_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_moss‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_moss_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_moss‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_moss_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_moss‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_moss_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -1378,18 +1378,18 @@ end
 -- Nodes: Chiseled Nether Bricks, Cracked Nether Bricks, Nether Brick Fence, Nether Brick Slab, Nether Brick Stairs, Nether Brick Wall,
 -- Nether Bricks, Red Nether Brick Slab, Red Nether Brick Stairs, Red Nether Brick Wall, Red Nether Bricks
 
--- function mcl_sounds.node_sound_nether_bricks‌_defaults(table)
+-- function mcl_sounds.node_sound_nether_bricks_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_nether_bricks‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_nether_bricks_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_nether_bricks‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_nether_bricks_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_nether_bricks‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_nether_bricks_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_nether_bricks‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_nether_bricks_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_nether_bricks‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_nether_bricks_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -1418,18 +1418,18 @@ end
 -- Nether Ore Sound Group
 -- Nodes: Nether Quartz Ore
 
--- function mcl_sounds.node_sound_nether_ore‌_defaults(table)
+-- function mcl_sounds.node_sound_nether_ore_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_nether_ore‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_nether_ore_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_nether_ore‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_nether_ore_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_nether_ore‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_nether_ore_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_nether_ore‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_nether_ore_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_nether_ore‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_nether_ore_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -1519,18 +1519,18 @@ end
 -- Netherite Block Sound Group
 -- Nodes: Block of Netherite
 
--- function mcl_sounds.node_sound_netherite_block‌_defaults(table)
+-- function mcl_sounds.node_sound_netherite_block_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_netherite_block‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_netherite_block_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_netherite_block‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_netherite_block_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_netherite_block‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_netherite_block_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_netherite_block‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_netherite_block_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_netherite_block‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_netherite_block_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -1639,18 +1639,18 @@ end
 -- Polished Deepslate Sound Group
 -- Nodes: Polished Deepslate, Polished Deepslate Slab, Polished Deepslate Stairs, Polished Deepslate Wall
 
--- function mcl_sounds.node_sound_polished_deepslate‌_defaults(table)
+-- function mcl_sounds.node_sound_polished_deepslate_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_polished_deepslate‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_polished_deepslate_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_polished_deepslate‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_polished_deepslate_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_polished_deepslate‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_polished_deepslate_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_polished_deepslate‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_polished_deepslate_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_polished_deepslate‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_polished_deepslate_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -1719,18 +1719,18 @@ end
 -- Resin Bricks Sound Group
 -- Nodes: Chiseled Resin Bricks, Resin Brick Slab, Resin Brick Stairs, Resin Brick Wall, Resin Bricks
 
--- function mcl_sounds.node_sound_resin_bricks‌_defaults(table)
+-- function mcl_sounds.node_sound_resin_bricks_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_resin_bricks‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_resin_bricks_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_resin_bricks‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_resin_bricks_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_resin_bricks‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_resin_bricks_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_resin_bricks‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_resin_bricks_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_resin_bricks‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_resin_bricks_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -1739,18 +1739,18 @@ end
 -- Rooted Dirt Sound Group
 -- Nodes: Rooted Dirt
 
--- function mcl_sounds.node_sound_rooted_dirt‌_defaults(table)
+-- function mcl_sounds.node_sound_rooted_dirt_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_rooted_dirt‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_rooted_dirt_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_rooted_dirt‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_rooted_dirt_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_rooted_dirt‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_rooted_dirt_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_rooted_dirt‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_rooted_dirt_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_rooted_dirt‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_rooted_dirt_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -1939,18 +1939,18 @@ end
 -- Slime Block Sound Group
 -- Nodes: Sea Pickle, Slime
 
--- function mcl_sounds.node_sound_slime_block‌_defaults(table)
+-- function mcl_sounds.node_sound_slime_block_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_slime_block‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_slime_block_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_slime_block‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_slime_block_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_slime_block‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_slime_block_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_slime_block‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_slime_block_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_slime_block‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_slime_block_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -1979,18 +1979,18 @@ end
 -- Small Dripleaf Sound Group
 -- Nodes: Small Dripleaf
 
--- function mcl_sounds.node_sound_small_dripleaf‌_defaults(table)
+-- function mcl_sounds.node_sound_small_dripleaf_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_small_dripleaf‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_small_dripleaf_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_small_dripleaf‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_small_dripleaf_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_small_dripleaf‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_small_dripleaf_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_small_dripleaf‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_small_dripleaf_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_small_dripleaf‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_small_dripleaf_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -2059,18 +2059,18 @@ end
 -- Spawner Sound Group
 -- Nodes: Monster Spawner
 
--- function mcl_sounds.node_sound_spawner‌_defaults(table)
+-- function mcl_sounds.node_sound_spawner_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_spawner‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_spawner_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_spawner‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_spawner_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_spawner‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_spawner_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_spawner‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_spawner_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_spawner‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_spawner_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -2138,35 +2138,35 @@ end
 
 
 -- Stone Sound Group
--- Nodes: Air‌, Andesite, Andesite Slab, Andesite Stairs, Andesite Wall, Barrier‌, Beacon‌, Bedrock
+-- Nodes: Air, Andesite, Andesite Slab, Andesite Stairs, Andesite Wall, Barrier, Beacon, Bedrock
 -- All Concrete, All Glazed Terracotta, All Shulker Boxes, All Terracotta, Blackstone, Blackstone Slab, Blackstone Stairs, Blackstone Wall
--- Blast Furnace, Brewing Stand, Brick Slab, Brick Stairs‌, Brick Wall, Bricks‌, Cauldron‌, Cave Air‌
--- All Command Blocks‌, Redstone Comparator‌, Chiseled Polished Blackstone, Chiseled Quartz Block, Chiseled Red Sandstone, Chiseled Sandstone, Chiseled Stone Bricks, Block of Coal
--- Coal Ore, Cobblestone, Cobblestone Slab, Cobblestone Stairs‌, Cobblestone Wall, Conduit, Copper Ore, Cracked Polished Blackstone Bricks
+-- Blast Furnace, Brewing Stand, Brick Slab, Brick Stairs, Brick Wall, Bricks, Cauldron, Cave Air
+-- All Command Blocks, Redstone Comparator, Chiseled Polished Blackstone, Chiseled Quartz Block, Chiseled Red Sandstone, Chiseled Sandstone, Chiseled Stone Bricks, Block of Coal
+-- Coal Ore, Cobblestone, Cobblestone Slab, Cobblestone Stairs, Cobblestone Wall, Conduit, Copper Ore, Cracked Polished Blackstone Bricks
 -- Cracked Stone Bricks, Crafter, Creeper Head, Creeper Wall Head, Crying Obsidian, Cut Red Sandstone, Cut Red Sandstone Slab, Cut Sandstone
 -- Cut Sandstone Slab, Dark Prismarine, Dark Prismarine Slab, Dark Prismarine Stairs, All Dead Coral, All Dead Coral Blocks, Diamond Ore, Diorite
 -- Diorite Slab, Diorite Stairs, Diorite Wall, Dispenser, Dragon Egg, Dragon Head, Dragon Wall Head, Dropper
--- Emerald Ore, Enchanting Table‌, End Gateway‌, End Portal‌, End Stone, End Stone Brick Slab, End Stone Brick Stairs, End Stone Brick Wall
--- End Stone Bricks, Ender Chest‌, Flower Pot‌, Furnace, Gold Ore, Granite, Granite Slab, Granite Stairs
+-- Emerald Ore, Enchanting Table, End Gateway, End Portal, End Stone, End Stone Brick Slab, End Stone Brick Stairs, End Stone Brick Wall
+-- End Stone Bricks, Ender Chest, Flower Pot, Furnace, Gold Ore, Granite, Granite Slab, Granite Stairs
 -- Granite Wall, Grindstone, Infested Chiseled Stone Bricks, Infested Cobblestone, Infested Cracked Stone Bricks, Infested Mossy Stone Bricks, Infested Stone, Infested Stone Bricks
--- Iron Ore, Jigsaw Block‌, Block of Lapis Lazuli, Lapis Lazuli Ore, Lava Cauldron‌, Lever‌, Light, Magma Block
+-- Iron Ore, Jigsaw Block, Block of Lapis Lazuli, Lapis Lazuli Ore, Lava Cauldron, Lever, Light, Magma Block
 -- Mossy Cobblestone, Mossy Cobblestone Slab, Mossy Cobblestone Stairs, Mossy Cobblestone Wall, Mossy Stone Brick Slab, Mossy Stone Brick Stairs, Mossy Stone Brick Wall, Mossy Stone Bricks
--- Moving Piston‌, Observer‌, Obsidian, Petrified Oak Slab, Piglin Head, Piglin Wall Head, Piston, Piston Head‌
+-- Moving Piston, Observer, Obsidian, Petrified Oak Slab, Piglin Head, Piglin Wall Head, Piston, Piston Head
 -- Player Head, Player Wall Head, Polished Andesite, Polished Andesite Slab, Polished Andesite Stairs, Polished Blackstone, Polished Blackstone Brick Slab, Polished Blackstone Brick Stairs
 -- Polished Blackstone Brick Wall, Polished Blackstone Bricks, Polished Blackstone Button, Polished Blackstone Pressure Plate, Polished Blackstone Slab, Polished Blackstone Stairs, Polished Blackstone Wall, Polished Diorite
--- Polished Diorite Slab, Polished Diorite Stairs, Polished Granite, Polished Granite Slab, Polished Granite Stairs, Potted Acacia Sapling, Potted Allium‌, Potted Azalea Bush‌
--- Potted Azure Bluet‌, Potted Bamboo‌, Potted Birch Sapling‌, Potted Blue Orchid‌, Potted Brown Mushroom‌, Potted Cactus‌, Potted Cherry Sapling‌, Potted Closed Eyeblossom‌
--- Potted Cornflower‌, Potted Crimson Fungus‌, Potted Crimson Roots‌, Potted Dandelion‌, Potted Dark Oak Sapling‌, Potted Dead Bush‌, Potted Fern‌, Potted Flowering Azalea Bush‌
--- Potted Jungle Sapling‌, Potted Lily of the Valley‌, Potted Mangrove Propagule‌, Potted Oak Sapling‌, Potted Open Eyeblossom‌, Potted Orange Tulip‌, Potted Oxeye Daisy‌, Potted Pale Oak Sapling‌
--- Potted Pink Tulip‌, Potted Poppy‌, Potted Red Mushroom‌, Potted Red Tulip‌, Potted Spruce Sapling‌, Potted Torchflower‌, Potted Warped Fungus‌, Potted Warped Roots‌
--- Potted White Tulip‌, Potted Wither Rose‌, Powder Snow Cauldron‌, Prismarine, Prismarine Brick Slab, Prismarine Brick Stairs, Prismarine Bricks, Prismarine Slab
--- Prismarine Stairs, Prismarine Wall, Purpur Block, Purpur Pillar, Purpur Slab, Purpur Stairs‌, Block of Quartz, Quartz Bricks
--- Quartz Pillar, Quartz Slab, Quartz Stairs‌, Block of Raw Copper, Block of Raw Gold, Block of Raw Iron, Red Sandstone, Red Sandstone Slab
--- Red Sandstone Stairs‌, Red Sandstone Wall, Redstone Ore, Redstone Dust‌, Redstone Repeater‌, Respawn Anchor‌, Sandstone, Sandstone Slab
--- Sandstone Stairs‌, Sandstone Wall, Skeleton Skull, Skeleton Wall Skull, Smoker, Smooth Quartz, Smooth Quartz Slab, Smooth Quartz Stairs
+-- Polished Diorite Slab, Polished Diorite Stairs, Polished Granite, Polished Granite Slab, Polished Granite Stairs, Potted Acacia Sapling, Potted Allium, Potted Azalea Bush
+-- Potted Azure Bluet, Potted Bamboo, Potted Birch Sapling, Potted Blue Orchid, Potted Brown Mushroom, Potted Cactus, Potted Cherry Sapling, Potted Closed Eyeblossom
+-- Potted Cornflower, Potted Crimson Fungus, Potted Crimson Roots, Potted Dandelion, Potted Dark Oak Sapling, Potted Dead Bush, Potted Fern, Potted Flowering Azalea Bush
+-- Potted Jungle Sapling, Potted Lily of the Valley, Potted Mangrove Propagule, Potted Oak Sapling, Potted Open Eyeblossom, Potted Orange Tulip, Potted Oxeye Daisy, Potted Pale Oak Sapling
+-- Potted Pink Tulip, Potted Poppy, Potted Red Mushroom, Potted Red Tulip, Potted Spruce Sapling, Potted Torchflower, Potted Warped Fungus, Potted Warped Roots
+-- Potted White Tulip, Potted Wither Rose, Powder Snow Cauldron, Prismarine, Prismarine Brick Slab, Prismarine Brick Stairs, Prismarine Bricks, Prismarine Slab
+-- Prismarine Stairs, Prismarine Wall, Purpur Block, Purpur Pillar, Purpur Slab, Purpur Stairs, Block of Quartz, Quartz Bricks
+-- Quartz Pillar, Quartz Slab, Quartz Stairs, Block of Raw Copper, Block of Raw Gold, Block of Raw Iron, Red Sandstone, Red Sandstone Slab
+-- Red Sandstone Stairs, Red Sandstone Wall, Redstone Ore, Redstone Dust, Redstone Repeater, Respawn Anchor, Sandstone, Sandstone Slab
+-- Sandstone Stairs, Sandstone Wall, Skeleton Skull, Skeleton Wall Skull, Smoker, Smooth Quartz, Smooth Quartz Slab, Smooth Quartz Stairs
 -- Smooth Red Sandstone, Smooth Red Sandstone Slab, Smooth Red Sandstone Stairs, Smooth Sandstone, Smooth Sandstone Slab, Smooth Sandstone Stairs, Smooth Stone, Smooth Stone Slab
--- Sticky Piston, Stone, Stone Brick Slab, Stone Brick Stairs‌, Stone Brick Wall, Stone Bricks, Stone Button, Stone Pressure Plate
--- Stone Slab, Stone Stairs, Stonecutter, Structure Block‌, Structure Void‌, Tripwire‌, Void Air‌, Wither Skeleton Skull, Wither Skeleton Wall Skull, Zombie Head, Zombie Wall Head
+-- Sticky Piston, Stone, Stone Brick Slab, Stone Brick Stairs, Stone Brick Wall, Stone Bricks, Stone Button, Stone Pressure Plate
+-- Stone Slab, Stone Stairs, Stonecutter, Structure Block, Structure Void, Tripwire, Void Air, Wither Skeleton Skull, Wither Skeleton Wall Skull, Zombie Head, Zombie Wall Head
 
 function mcl_sounds.node_sound_stone_defaults(table)
 	table = table or {}
@@ -2308,18 +2308,18 @@ end
 -- Twisting Vines Sound Group
 -- Nodes:
 
--- function mcl_sounds.node_sound_twisting_vines‌_defaults(table)
+-- function mcl_sounds.node_sound_twisting_vines_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_twisting_vines‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_twisting_vines_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_twisting_vines‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_twisting_vines_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_twisting_vines‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_twisting_vines_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_twisting_vines‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_twisting_vines_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_twisting_vines‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_twisting_vines_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -2348,18 +2348,18 @@ end
 -- Vine Sound Group
 -- Nodes: Vines
 
--- function mcl_sounds.node_sound_vine‌_defaults(table)
+-- function mcl_sounds.node_sound_vine_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_vine‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_vine_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_vine‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_vine_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_vine‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_vine_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_vine‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_vine_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_vine‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_vine_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -2368,18 +2368,18 @@ end
 -- Wart Block Sound Group
 -- Nodes: Nether Wart Block, Warped Wart Block
 
--- function mcl_sounds.node_sound_wart_block‌_defaults(table)
+-- function mcl_sounds.node_sound_wart_block_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_wart_block‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_wart_block_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_wart_block‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_wart_block_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_wart_block‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_wart_block_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_wart_block‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_wart_block_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_wart_block‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_wart_block_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -2408,18 +2408,18 @@ end
 -- Wet Grass Sound Group
 -- Nodes: All Coral, All Coral Fans, Kelp, Kelp Plant, Seagrass, Tall Seagrass
 
--- function mcl_sounds.node_sound_wet_grass‌_defaults(table)
+-- function mcl_sounds.node_sound_wet_grass_defaults(table)
 -- 	table = table or {}
 -- 	table.dug = table.dug or
--- 		{name="mcl_sounds_wet_grass‌_dug",      gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_wet_grass_dug",      gain=1.0, pitch=0.8}
 -- 	table.place = table.place or
--- 		{name="mcl_sounds_wet_grass‌_place",    gain=1.0, pitch=0.8}
+-- 		{name="mcl_sounds_wet_grass_place",    gain=1.0, pitch=0.8}
 -- 	table.dig = table.dig or
--- 		{name="mcl_sounds_wet_grass‌_dig",      gain=0.25, pitch=0.5}
+-- 		{name="mcl_sounds_wet_grass_dig",      gain=0.25, pitch=0.5}
 -- -- 	table.slam = table.slam or
--- -- 		{name="mcl_sounds_wet_grass‌_slam",     gain=0.5,  pitch=0.75}
+-- -- 		{name="mcl_sounds_wet_grass_slam",     gain=0.5,  pitch=0.75}
 -- 	table.footstep = table.footstep or
--- 		{name="mcl_sounds_wet_grass‌_footstep", gain=0.15, pitch=1.0}
+-- 		{name="mcl_sounds_wet_grass_footstep", gain=0.15, pitch=1.0}
 -- 	mcl_sounds.node_sound_defaults(table)
 -- 	return table
 -- end
@@ -2447,10 +2447,10 @@ end
 
 -- Wood Sound Group
 -- Nodes: Acacia Button, Acacia Door, Acacia Fence, Acacia Fence Gate, Acacia Log, Acacia Planks, Acacia Pressure Plate, Acacia Sign, Acacia Slab, Acacia Stairs
--- Acacia Trapdoor, Acacia Wall Sign, Acacia Wood, Attached Melon Stem, Attached Pumpkin Stem, Barrel, Bee Nest‌, Beehive‌, Birch Button, Birch Door
+-- Acacia Trapdoor, Acacia Wall Sign, Acacia Wood, Attached Melon Stem, Attached Pumpkin Stem, Barrel, Bee Nest, Beehive, Birch Button, Birch Door
 -- Birch Fence, Birch Fence Gate, Birch Log, Birch Planks, Birch Pressure Plate, Birch Sign, Birch Slab, Birch Stairs, Birch Trapdoor, Birch Wall Sign
--- Birch Wood, All Banners, All Beds, Bookshelf, All Mushroom Blocks, Campfire, Cartography Table, Carved Pumpkin, Chest, Chorus Flower‌
--- Chorus Plant‌, Cocoa, Composter, Crafting Table, Dark Oak Button, Dark Oak Door, Dark Oak Fence, Dark Oak Fence Gate, Dark Oak Log, Dark Oak Planks
+-- Birch Wood, All Banners, All Beds, Bookshelf, All Mushroom Blocks, Campfire, Cartography Table, Carved Pumpkin, Chest, Chorus Flower
+-- Chorus Plant, Cocoa, Composter, Crafting Table, Dark Oak Button, Dark Oak Door, Dark Oak Fence, Dark Oak Fence Gate, Dark Oak Log, Dark Oak Planks
 -- Dark Oak Pressure Plate, Dark Oak Sign, Dark Oak Slab, Dark Oak Stairs, Dark Oak Trapdoor, Dark Oak Wall Sign, Dark Oak Wood, Daylight Detector, End Rod, Fletching Table
 -- Jack o'Lantern, Jukebox, Jungle Button, Jungle Door, Jungle Fence, Jungle Fence Gate, Jungle Log, Jungle Planks, Jungle Pressure Plate, Jungle Sign
 -- Jungle Slab, Jungle Stairs, Jungle Trapdoor, Jungle Wall Sign, Jungle Wood, Lectern, Loom, Mangrove Button, Mangrove Door, Mangrove Fence
@@ -2482,9 +2482,9 @@ end
 
 -- Wool Sound Group
 -- Nodes: Cake with Black Candle, All Carpets, All Wool, Cake with Blue Candle, Cake with Brown Candle, Cactus
--- Cake, Cake with Candle, Cake with Cyan Candle, Fire‌, Cake with Gray Candle, Cake with Green Candle
+-- Cake, Cake with Candle, Cake with Cyan Candle, Fire, Cake with Gray Candle, Cake with Green Candle
 -- Cake with Light Blue Candle, Cake with Light Gray Candle, Cake with Lime Candle, Cake with Magenta Candle, Cake with Orange Candle, Cake with Pink Candle
--- Cake with Purple Candle, Cake with Red Candle, Soul Fire‌, Cake with White Candle, Cake with Yellow Candle
+-- Cake with Purple Candle, Cake with Red Candle, Soul Fire, Cake with White Candle, Cake with Yellow Candle
 
 function mcl_sounds.node_sound_wool_defaults(table)
 	table = table or {}
