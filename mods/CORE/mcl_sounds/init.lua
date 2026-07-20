@@ -938,15 +938,15 @@ end
 function mcl_sounds.node_sound_grass_defaults(table)
 	table = table or {}
 	table.dug = table.dug or
-		{name="mcl_sounds_grass_dug",      gain=1.0,  pitch=0.8}
+		{name="mcl_sounds_grass_dug",     gain=1.0,  pitch=0.8}
 	table.place = table.place or
-		{name="mcl_sounds_grass_place",    gain=1.0,  pitch=0.8}
+		{name="mcl_sounds_grass_generic", gain=1.0,  pitch=0.8}
 	table.dig = table.dig or
-		{name="mcl_sounds_grass_dig",      gain=0.25, pitch=0.5}
+		{name="mcl_sounds_grass_generic", gain=0.25, pitch=0.5}
 -- 	table.slam = table.slam or
--- 		{name="mcl_sounds_grass_slam",     gain=0.5,  pitch=0.75}
+-- 		{name="mcl_sounds_grass_slam",    gain=0.5,  pitch=0.75}
 	table.footstep = table.footstep or
-		{name="mcl_sounds_grass_footstep", gain=0.15, pitch=1.0}
+		{name="mcl_sounds_grass_generic", gain=0.15, pitch=1.0}
 	mcl_sounds.node_sound_defaults(table)
 	return table
 end
@@ -2512,7 +2512,7 @@ function mcl_sounds.node_sound_water_defaults(table) -- NOTE: These sounds shoul
 	table.place = table.place or
 		{name="mcl_sounds_water_place",    gain=1.0,  pitch=0.8}
 	table.dig = table.dig or
-		{name="",      gain=0.25, pitch=0.5}
+		{name="",                          gain=0.25, pitch=0.5}
 -- 	table.slam = table.slam or
 -- 		{name="mcl_sounds_water_slam",     gain=0.5,  pitch=0.75}
 	table.footstep = table.footstep or
@@ -2528,11 +2528,11 @@ function mcl_sounds.node_sound_lava_defaults(table) -- NOTE: These sounds should
 	table.place = table.place or
 		{name="mcl_sounds_lava_place",    gain=1.0,  pitch=0.8}
 	table.dig = table.dig or
-		{name="",      gain=0.25, pitch=0.5}
+		{name="",                         gain=0.25, pitch=0.5}
 -- 	table.slam = table.slam or
 -- 		{name="mcl_sounds_lava_slam",     gain=0.5,  pitch=0.75}
 	table.footstep = table.footstep or
-		{name="", gain=0.15, pitch=1.0}
+		{name="",                         gain=0.15, pitch=1.0}
 	mcl_sounds.node_sound_defaults(table)
 	return table
 end
@@ -2581,15 +2581,15 @@ end
 function mcl_sounds.node_sound_leaves_defaults(table) -- This table is deprecated, and will be fully replaced with the grass sound group in the future.
 	table = table or {}
 	table.dug = table.dug or
-		{name="mcl_sounds_grass_dug",      gain=1.0,  pitch=0.8}
+		{name="mcl_sounds_grass_dug",     gain=1.0,  pitch=0.8}
 	table.place = table.place or
-		{name="mcl_sounds_grass_place",    gain=1.0,  pitch=0.8}
+		{name="mcl_sounds_grass_generic", gain=1.0,  pitch=0.8}
 	table.dig = table.dig or
-		{name="mcl_sounds_grass_dig",      gain=0.25, pitch=0.5}
+		{name="mcl_sounds_grass_generic", gain=0.25, pitch=0.5}
 -- 	table.slam = table.slam or
--- 		{name="mcl_sounds_grass_slam",     gain=0.5,  pitch=0.75}
+-- 		{name="mcl_sounds_grass_slam",    gain=0.5,  pitch=0.75}
 	table.footstep = table.footstep or
-		{name="mcl_sounds_grass_footstep", gain=0.15, pitch=1.0}
+		{name="mcl_sounds_grass_generic", gain=0.15, pitch=1.0}
 	mcl_sounds.node_sound_defaults(table)
 	return table
 end
