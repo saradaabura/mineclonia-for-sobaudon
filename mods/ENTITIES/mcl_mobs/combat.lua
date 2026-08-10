@@ -547,7 +547,7 @@ function mob_class:on_punch(hitter, tflp, tool_capabilities, dir)
 
 	-- exhaust attacker
 	if is_player then
-		mcl_hunger.exhaust(hitter_playername, mcl_hunger.EXHAUST_ATTACK)
+		mcl_hunger.exhaust(hitter, mcl_hunger.EXHAUST_ATTACK)
 	end
 
 	-- calculate mob damage

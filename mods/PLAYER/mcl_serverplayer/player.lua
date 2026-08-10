@@ -384,14 +384,13 @@ function mcl_serverplayer.check_movement (state, player, self_pos)
 	if last_pos and not vector.equals (self_pos, last_pos) then
 		local stats = state.movement_statistics
 		local d = vector.distance (self_pos, last_pos)
-		local name = player:get_player_name ()
 		if state.in_water or state.pose == POSE_SWIMMING then
 			local old = math.floor (stats.dist_swum)
 			stats.dist_swum = stats.dist_swum + d
 			local new = math.floor (stats.dist_swum)
 			if new - old > 0 then
 				local exhaustion = mcl_hunger.EXHAUST_SWIM * (new - old)
-				mcl_hunger.exhaust (name, exhaustion)
+				mcl_hunger.exhaust (player, exhaustion)
 			end
 		elseif state.is_sprinting then
 			local old = math.floor (stats.dist_sprinted)
@@ -399,7 +398,7 @@ function mcl_serverplayer.check_movement (state, player, self_pos)
 			local new = math.floor (stats.dist_sprinted)
 			if new - old > 0 then
 				local exhaustion = mcl_hunger.EXHAUST_SPRINT * (new - old)
-				mcl_hunger.exhaust (name, exhaustion)
+				mcl_hunger.exhaust (player, exhaustion)
 			end
 		end
 	end
@@ -673,7 +672,7 @@ function mcl_serverplayer.handle_movement_event (player, event)
 		else
 			exhaustion = mcl_hunger.EXHAUST_JUMP
 		end
-		mcl_hunger.exhaust (player:get_player_name (), exhaustion)
+		mcl_hunger.exhaust (player, exhaustion)
 	else
 		error ("Unknown movement event " .. event)
 	end

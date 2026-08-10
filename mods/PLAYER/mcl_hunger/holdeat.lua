@@ -37,8 +37,7 @@ local function is_player_trying_to_eat(player, keypress)
 	end
 
 	local itemstack = player:get_wielded_item ()
-	local itemname = itemstack:get_name ()
-	if core.get_item_group(itemname, "food") == 0 then
+	if core.get_item_group(itemstack:get_name(), "food") == 0 then
 		return false
 	end
 
@@ -53,7 +52,6 @@ local function is_player_trying_to_eat(player, keypress)
 			local meta = core.get_meta (pointed_thing.under)
 			local fs = meta:get_string ("formspec")
 			if fs ~= "" then
-				local pname = player:get_player_name ()
 				core.show_formspec(pname, node.name, fs)
 			end
 		end
@@ -95,11 +93,9 @@ function mcl_hunger.prevent_eating (player)
 end
 
 local function check_eat(player)
-	local itemstack = player:get_wielded_item ()
-	local itemname = itemstack:get_name ()
-	local is_full = mcl_hunger.is_player_full (player)
+	local itemname = player:get_wielded_item():get_name()
 
-	if is_full and not mcl_hunger.can_eat_when_full(player, itemstack) then
+	if mcl_hunger.is_player_full (player) and not mcl_hunger.can_eat_when_full(player, itemname) then
 		return
 	end
 

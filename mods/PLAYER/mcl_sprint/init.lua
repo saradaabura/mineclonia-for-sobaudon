@@ -151,7 +151,7 @@ core.register_globalstep(function()
 				players[playerName].sprintDistance = players[playerName].sprintDistance + dist
 				if players[playerName].sprintDistance >= 1 then
 					local superficial = math.floor(players[playerName].sprintDistance)
-					mcl_hunger.exhaust(playerName, mcl_hunger.EXHAUST_SPRINT * superficial)
+					mcl_hunger.exhaust(player, mcl_hunger.EXHAUST_SPRINT * superficial)
 					players[playerName].sprintDistance = players[playerName].sprintDistance - superficial
 				end
 

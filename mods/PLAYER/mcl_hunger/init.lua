@@ -76,15 +76,14 @@ end)
 -- PvP combat exhaustion
 core.register_on_punchplayer(function(victim, puncher, time_from_last_punch, tool_capabilities, dir, damage) ---@diagnostic disable-line: unused-local
 	if puncher:is_player() then
-		mcl_hunger.exhaust(puncher:get_player_name(), mcl_hunger.EXHAUST_ATTACK)
+		mcl_hunger.exhaust(puncher, mcl_hunger.EXHAUST_ATTACK)
 	end
 end)
 
 -- Exhaust on taking damage
 core.register_on_player_hpchange(function(player, hp_change)
 	if hp_change < 0 then
-		local name = player:get_player_name()
-		mcl_hunger.exhaust(name, mcl_hunger.EXHAUST_DAMAGE)
+		mcl_hunger.exhaust(player, mcl_hunger.EXHAUST_DAMAGE)
 	end
 end)
 
@@ -94,7 +93,6 @@ local peaceful_nourish_timer = {}
 
 mcl_player.register_globalstep(function(player, dtime)
 	local food_tick_timer = food_tick_timers[player] and food_tick_timers[player] + dtime or 0
-	local player_name = player:get_player_name()
 	local food_level = mcl_hunger.get_hunger(player)
 	local food_saturation_level = mcl_hunger.get_saturation(player)
 	local player_health = mcl_damage.get_hp (player)
@@ -128,7 +126,7 @@ mcl_player.register_globalstep(function(player, dtime)
 		if food_level >= 18 then -- slow regeneration
 			if player_health > 0 and player_health < props.hp_max then
 				mcl_damage.heal_player (player, 1)
-				mcl_hunger.exhaust(player_name, mcl_hunger.EXHAUST_REGEN)
+				mcl_hunger.exhaust(player, mcl_hunger.EXHAUST_REGEN)
 			end
 		elseif food_level == 0 then -- starvation
 			-- the amount of health at which a player will stop to get
@@ -150,7 +148,7 @@ mcl_player.register_globalstep(function(player, dtime)
 		if player_health > 0 and player_health < props.hp_max then
 			food_tick_timer = 0
 			mcl_damage.heal_player (player, 1)
-			mcl_hunger.exhaust(player_name, mcl_hunger.EXHAUST_REGEN)
+			mcl_hunger.exhaust(player, mcl_hunger.EXHAUST_REGEN)
 		end
 	end
 
@@ -212,9 +210,9 @@ mcl_player.register_globalstep(function(player, dtime)
 
 			-- Cause exhaustion for jumping
 			if mcl_sprint.is_sprinting(name) then
-				mcl_hunger.exhaust(name, mcl_hunger.EXHAUST_SPRINT_JUMP)
+				mcl_hunger.exhaust(player, mcl_hunger.EXHAUST_SPRINT_JUMP)
 			else
-				mcl_hunger.exhaust(name, mcl_hunger.EXHAUST_JUMP)
+				mcl_hunger.exhaust(player, mcl_hunger.EXHAUST_JUMP)
 			end
 
 			-- Reset cooldown timer
@@ -238,7 +236,7 @@ mcl_player.register_globalstep_slow(function(player)
 			mcl_player.players[player].swimDistance = mcl_player.players[player].swimDistance + dist
 			if mcl_player.players[player].swimDistance >= 1 then
 				local superficial = math.floor(mcl_player.players[player].swimDistance)
-				mcl_hunger.exhaust(player:get_player_name(), mcl_hunger.EXHAUST_SWIM * superficial)
+				mcl_hunger.exhaust(player, mcl_hunger.EXHAUST_SWIM * superficial)
 				mcl_player.players[player].swimDistance = mcl_player.players[player].swimDistance - superficial
 			end
 		end
@@ -252,7 +250,6 @@ core.register_on_dignode(function(_, _, player)
 	if not player or not player:is_player() or player.is_fake_player == true then
 		return
 	end
-	local name = player:get_player_name()
 	-- dig event
-	mcl_hunger.exhaust(name, mcl_hunger.EXHAUST_DIG)
+	mcl_hunger.exhaust(player, mcl_hunger.EXHAUST_DIG)
 end)

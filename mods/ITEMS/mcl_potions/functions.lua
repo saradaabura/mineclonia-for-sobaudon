@@ -991,7 +991,7 @@ mcl_potions.register_effect({
 	end,
 	on_step = function(dtime, object, factor)
 		if object:is_player () and mcl_hunger.active then
-			mcl_hunger.exhaust(object:get_player_name(), dtime*factor)
+			mcl_hunger.exhaust(object, dtime*factor)
 		end
 	end,
 	on_end = function(object)
@@ -1046,7 +1046,7 @@ mcl_potions.register_effect({
 	on_step = function(dtime, object, factor)
 		if object:is_player () then
 		mcl_hunger.set_hunger(object, math.min(mcl_hunger.get_hunger(object)+dtime*factor, 20))
-		mcl_hunger.saturate(object:get_player_name(), dtime*factor)
+		mcl_hunger.saturate(object, dtime*factor)
 		end
 	end,
 	particle_color = "#F82423",

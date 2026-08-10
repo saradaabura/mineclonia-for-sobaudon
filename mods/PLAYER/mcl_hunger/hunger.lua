@@ -1,6 +1,6 @@
-function mcl_hunger.can_eat_when_full (player, itemstack)
+function mcl_hunger.can_eat_when_full (player, itemname)
 	return (mcl_hunger.active == false)
-		or (core.get_item_group (itemstack:get_name (), "can_eat_when_full") == 1)
+		or (core.get_item_group (itemname, "can_eat_when_full") == 1)
 		or core.is_creative_enabled(player:get_player_name())
 end
 
@@ -14,8 +14,7 @@ function core.do_item_eat(hunger_points, replace_with_item, itemstack, user, poi
 	end
 
 	local itemname = itemstack:get_name()
-	local playername = user:get_player_name()
-	local creative = core.is_creative_enabled(playername)
+	local creative = core.is_creative_enabled(user:get_player_name())
 	local def = core.registered_items[itemname]
 
 	if def and def._mcl_eat_effect then
@@ -25,7 +24,7 @@ function core.do_item_eat(hunger_points, replace_with_item, itemstack, user, poi
 	local old_itemstack = itemstack
 
 	if mcl_hunger.active and hunger_points then
-		mcl_hunger.saturate(playername, core.registered_items[itemname]._mcl_saturation or 0, false)
+		mcl_hunger.saturate(user, def._mcl_saturation or 0, false)
 
 		local h = mcl_hunger.get_hunger(user)
 		mcl_hunger.set_hunger(user, h + hunger_points, true)

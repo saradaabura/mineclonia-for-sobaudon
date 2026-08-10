@@ -66,11 +66,11 @@ if mcl_hunger.active then
 		return true
 	end
 
-	function mcl_hunger.exhaust(playername, increase)
-		local player = core.get_player_by_name(playername)
+	function mcl_hunger.exhaust(player, increase)
 		if not player or mcl_vars.difficulty == 0 then return false end
-		mcl_hunger.set_exhaustion(player, mcl_hunger.get_exhaustion(player) + increase)
-		if mcl_hunger.get_exhaustion(player) >= mcl_hunger.EXHAUST_LVL then
+		local exhaustion = mcl_hunger.get_exhaustion(player)
+		mcl_hunger.set_exhaustion(player, exhaustion + increase)
+		if exhaustion >= mcl_hunger.EXHAUST_LVL then
 			mcl_hunger.set_exhaustion(player, 0.0)
 			local s = mcl_hunger.get_saturation(player)
 			if s > 0 then
@@ -84,8 +84,7 @@ if mcl_hunger.active then
 		return true
 	end
 
-	function mcl_hunger.saturate(playername, increase)
-		local player = core.get_player_by_name(playername)
+	function mcl_hunger.saturate(player, increase)
 		local ok = mcl_hunger.set_saturation(player,
 			math.min(mcl_hunger.get_saturation(player) + increase, mcl_hunger.get_hunger(player)))
 		return ok
