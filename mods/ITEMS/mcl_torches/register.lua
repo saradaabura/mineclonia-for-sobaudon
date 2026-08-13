@@ -24,4 +24,8 @@ core.register_craft({
 		{"mcl_core:stick"},
 	}
 })
-
+core.register_craft({
+     type = "fuel",
+     recipe = "mcl_torches:torch",
+     burntime = 22,
+})
