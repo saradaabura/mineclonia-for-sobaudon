@@ -68,8 +68,8 @@ if mcl_hunger.active then
 
 	function mcl_hunger.exhaust(player, increase)
 		if not player or mcl_vars.difficulty == 0 then return false end
-		local exhaustion = mcl_hunger.get_exhaustion(player)
-		mcl_hunger.set_exhaustion(player, exhaustion + increase)
+		local exhaustion = mcl_hunger.get_exhaustion(player) + increase
+		mcl_hunger.set_exhaustion(player, exhaustion)
 		if exhaustion >= mcl_hunger.EXHAUST_LVL then
 			mcl_hunger.set_exhaustion(player, 0.0)
 			local s = mcl_hunger.get_saturation(player)
