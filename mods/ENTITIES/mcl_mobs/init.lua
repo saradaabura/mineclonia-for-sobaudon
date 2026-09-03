@@ -390,7 +390,8 @@ function mcl_mobs.register_mob(name, def)
 	local can_despawn
 	if def.can_despawn ~= nil then
 		can_despawn = def.can_despawn
-	elseif def._spawn_category == "misc" then
+	elseif def._spawn_category == "misc"
+		or def._spawn_category == "creature" then
 		can_despawn = false
 	else
 		can_despawn = true
