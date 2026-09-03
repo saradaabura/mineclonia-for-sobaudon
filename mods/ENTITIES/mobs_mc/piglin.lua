@@ -1961,7 +1961,7 @@ local piglin_spawner = table.merge (mobs_mc.monster_spawner, {
 		"NetherWastes",
 	},
 	weight = 15,
-	max_artificial_light = 7,
+	max_artificial_light = 15,
 })
 
 function piglin_spawner:test_spawn_position (spawn_pos, node_pos, sdata, node_cache,
@@ -1991,7 +1991,7 @@ local piglin_spawner_crimson_forest = table.merge (piglin_spawner, {
 		"CrimsonForest",
 	},
 	weight = 5,
-	max_artificial_light = 7,
+	max_artificial_light = 15,
 })
 
 local zombified_piglin_spawner = table.merge (mobs_mc.monster_spawner, {
@@ -2003,7 +2003,7 @@ local zombified_piglin_spawner = table.merge (mobs_mc.monster_spawner, {
 		"NetherWastes",
 	},
 	weight = 100,
-	max_artificial_light = 11,
+	max_artificial_light = 15,
 })
 
 local zombified_piglin_spawner_crimson_forest = table.merge (mobs_mc.monster_spawner, {
@@ -2015,7 +2015,7 @@ local zombified_piglin_spawner_crimson_forest = table.merge (mobs_mc.monster_spa
 		"CrimsonForest",
 	},
 	weight = 1,
-	max_artificial_light = 11,
+	max_artificial_light = 15,
 })
 
 local zombified_piglin_spawner_nether_fortress = table.merge (mobs_mc.monster_spawner, {
@@ -2023,8 +2023,8 @@ local zombified_piglin_spawner_nether_fortress = table.merge (mobs_mc.monster_sp
 	weight = 5,
 	pack_min = 4,
 	pack_max = 4,
-	max_light = 11,
-	max_artificial_light = 11,
+	max_light = 15,
+	max_artificial_light = 15,
 	biomes = {},
 	structures = {
 		"mcl_levelgen:nether_fortress",

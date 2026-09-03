@@ -5,8 +5,8 @@ local ipairs = ipairs
 local mob_class = mcl_mobs.mob_class
 local is_valid = mcl_util.is_valid_objectref
 
-local instant_despawn_range = 128
-local random_despawn_range = 32
+local instant_despawn_range = 96
+local random_despawn_range = 40
 
 --do mobs spawn?
 local mobs_spawn = core.settings:get_bool("mobs_spawn", true) ~= false
@@ -82,6 +82,14 @@ end
 
 local scale_chance = mcl_mobs.scale_chance
 
+function mob_class:is_mob_active ()
+	if self._recent_attacker and is_valid (self._recent_attacker) then
+		return true
+	end
+	local target = self._active_target
+	return target ~= nil and target:is_valid ()
+end
+
 function mob_class:check_despawn (pos, dtime)
 	if self:despawn_allowed () then
 		local min_dist = math.huge
@@ -96,6 +104,14 @@ function mob_class:check_despawn (pos, dtime)
 			self:kill_me ("no players within distance " .. instant_despawn_range)
 			return true
 		elseif min_dist > random_despawn_range then
+			if self:is_mob_active () then
+				self._inactivity_timer = 0
+				return false
+			end
+			if self._spawn_category == "creature" then
+				self._inactivity_timer = 0
+				return false
+			end
 			if self._inactivity_timer >= 30.0 then
 				if math.random (1, scale_chance (800, dtime)) == 1 then
 					self:kill_me ("random chance at distance " .. math.round(min_dist))
@@ -110,6 +126,9 @@ function mob_class:check_despawn (pos, dtime)
 				self._inactivity_timer = t
 			end
 
+			return false
+		else
+			self._inactivity_timer = 0
 			return false
 		end
 	end
@@ -205,35 +224,96 @@ core.register_chatcommand("spawn_mob",{
 local SPAWN_DISTANCE = tonumber (core.settings:get ("active_block_range")) or 4
 local MOB_CAP_DIVISOR = 289
 local MOB_CAP_RECIPROCAL = 1 / MOB_CAP_DIVISOR
-local OVERWORLD_CEILING_MARGIN = 64
 local OVERWORLD_DEFAULT_CEILING = 256
+
+local RANDOM_Y_BAND = 6
+local RANDOM_Y_SUCCESS_RATE = 0.1
 
 -- Return a range of positions along the vertical axes in which to
 -- spawn mobs around a player at POS in the dimension LEVEL.
 
 local function level_y_range (level, pos)
+	local nodepos = math.floor (pos.y + 0.5)
+	local start, fin = nodepos - RANDOM_Y_BAND, nodepos + RANDOM_Y_BAND
 	if level == "overworld" then
-		local nodepos = math.floor (pos.y + 0.5)
-		-- Spawn mobs between the bottom of the overworld and
-		-- OVERWORLD_DEFAULT_CEILING.
-		if nodepos < OVERWORLD_DEFAULT_CEILING - OVERWORLD_CEILING_MARGIN then
-			return mcl_vars.mg_overworld_min, OVERWORLD_DEFAULT_CEILING
-		else
-			-- Otherwise spawn between nodepos - 236 and
-			-- nodepos + 64.
-			return nodepos
-				- OVERWORLD_DEFAULT_CEILING
-				+ OVERWORLD_CEILING_MARGIN
-				+ mcl_vars.mg_overworld_min,
-				nodepos + OVERWORLD_CEILING_MARGIN
-		end
+		start = math.max (start, mcl_vars.mg_overworld_min)
+		fin = math.min (fin, OVERWORLD_DEFAULT_CEILING)
 	elseif level == "nether" then
-		return mcl_vars.mg_nether_min,
-			mcl_vars.mg_nether_max - 1
+		start = math.max (start, mcl_vars.mg_nether_min)
+		fin = math.min (fin, mcl_vars.mg_nether_max - 1)
 	elseif level == "end" then
-		return mcl_vars.mg_end_min,
-			mcl_vars.mg_end_max_official - 1
+		start = math.max (start, mcl_vars.mg_end_min)
+		fin = math.min (fin, mcl_vars.mg_end_max_official - 1)
 	end
+	if start > fin then
+		start = fin
+	end
+	return start, fin
+end
+
+local function level_surface_bounds (level)
+	if level == "overworld" then
+		return OVERWORLD_DEFAULT_CEILING, mcl_vars.mg_overworld_min
+	elseif level == "nether" then
+		return mcl_vars.mg_nether_deco_max, mcl_vars.mg_nether_min
+	elseif level == "end" then
+		return mcl_vars.mg_end_max_official - 1, mcl_vars.mg_end_min
+	end
+	return nil, nil
+end
+
+local function level_loaded_bounds (level, players)
+	local top, bottom = -math.huge, math.huge
+	local dim_top, dim_bottom = level_surface_bounds (level)
+	if not dim_top then
+		return nil, nil
+	end
+	for _, pos in pairs (players) do
+		top = math.max (top, pos.y + SPAWN_DISTANCE * 16)
+		bottom = math.min (bottom, pos.y - SPAWN_DISTANCE * 16)
+	end
+	if top == -math.huge then
+		return nil, nil
+	end
+	return math.min (dim_top, top), math.max (dim_bottom, bottom)
+end
+
+local function find_surface_y (x, z, top, bottom)
+	local v = {x = x, y = top, z = z}
+	while v.y >= bottom do
+		local node = core.get_node (v)
+		if node.name == "ignore" then
+			return nil
+		end
+		local def = core.registered_nodes[node.name]
+		if def then
+			local groups = def.groups
+			local group_leaves = groups and groups.leaves or 0
+			local group_tree = groups and groups.tree or 0
+			local group_liquid = groups and groups.liquid or 0
+			if group_leaves == 0 and group_tree == 0 and (group_liquid ~= 0 or def.walkable) then
+				return v.y + 1
+			end
+		end
+		v.y = v.y - 1
+	end
+	return nil
+end
+
+local function find_grass_surface_y (x, z, top, bottom)
+	local v = {x = x, y = top, z = z}
+	while v.y >= bottom do
+		local node = core.get_node (v)
+		if node.name == "ignore" then
+			return nil
+		end
+		local groups = core.registered_nodes[node.name] and core.registered_nodes[node.name].groups
+		if groups and groups.grass_block and groups.grass_block > 0 then
+			return v.y + 1
+		end
+		v.y = v.y - 1
+	end
+	return nil
 end
 
 local function merge_range (rangearray, start, fin)
@@ -532,13 +612,13 @@ mcl_mobs.registered_structure_spawners = registered_structure_spawners
 
 local spawn_categories = {
 	["monster"] = {
-		chunk_mob_cap = 70,
+		chunk_mob_cap = 65,
 		min_chunk_mob_cap = 16,
 		is_friendly = false,
 		is_animal = false,
 	},
 	["creature"] = {
-		chunk_mob_cap = 10,
+		chunk_mob_cap = 50,
 		min_chunk_mob_cap = 10,
 		is_friendly = false,
 		is_animal = true,
@@ -550,25 +630,25 @@ local spawn_categories = {
 		is_animal = false,
 	},
 	["axolotl"] = {
-		chunk_mob_cap = 5,
+		chunk_mob_cap = 10,
 		min_chunk_mob_cap = 5,
 		is_friendly = true,
 		is_animal = false,
 	},
 	["underground_water_creature"] = {
-		chunk_mob_cap = 5,
+		chunk_mob_cap = 10,
 		min_chunk_mob_cap = 5,
 		is_friendly = true,
 		is_animal = false,
 	},
 	["water_creature"] = {
-		chunk_mob_cap = 5,
+		chunk_mob_cap = 10,
 		min_chunk_mob_cap = 5,
 		is_friendly = true,
 		is_animal = false,
 	},
 	["water_ambient"] = {
-		chunk_mob_cap = 5,
+		chunk_mob_cap = 10,
 		min_chunk_mob_cap = 5,
 		is_friendly = true,
 		is_animal = false,
@@ -688,9 +768,15 @@ local function spawn_a_pack (pos, players, category, scratch0,
 
 	local mob_def = get_eligible_spawn_type (pos, category)
 	if not mob_def then
-		return
+		return 0
 	end
 	local pack_size = math.random (mob_def.pack_min, mob_def.pack_max)
+
+	-- Distribute mobs evenly: skip if too many of this category
+	-- already occupy a small area.
+	local density_radius = mob_def.density_radius or 24
+	local density_cap = mob_def.density_cap or 6
+	local density_checked = density_cap <= 0
 
 	local sdata = mob_def:prepare_to_spawn (pack_size, pos)
 	local x, y, z = pos.x, pos.y, pos.z
@@ -709,10 +795,30 @@ local function spawn_a_pack (pos, players, category, scratch0,
 
 		-- Is it possible to spawn mobs here?
 		if dist < mob_def.despawn_distance_sqr
-			and dist > 576.0
+			and dist >= 2500.0
 			and test_spawn_position (mob_def, spawn_pos, pos, sdata, {}, nil)
 			and test_spawn_clearance (mob_def, spawn_pos, sdata)
 			and test_generation (pos, mob_def) then
+			if not density_checked then
+				density_checked = true
+				local radius_sqr = density_radius * density_radius
+				local nearby = 0
+				for _, e in pairs (core.luaentities) do
+					if e.is_mob and e._spawn_category == category then
+						local epos = e.object and e.object:get_pos ()
+						if epos then
+							local dx = epos.x - pos.x
+							local dz = epos.z - pos.z
+							if dx * dx + dz * dz <= radius_sqr then
+								nearby = nearby + 1
+								if nearby >= density_cap then
+									return n_spawned
+								end
+							end
+						end
+					end
+				end
+			end
 			local object = mob_def:spawn (spawn_pos, n_spawned + 1, sdata)
 			if object then
 				n_spawned = n_spawned + 1
@@ -744,10 +850,47 @@ local function spawn_a_pack (pos, players, category, scratch0,
 	if n_spawned > 0 and mob_def.init_group then
 		mob_def:init_group (spawned, sdata)
 	end
+	return n_spawned
 end
 
 local function unpack3 (x)
 	return x[1], x[2], x[3]
+end
+
+local function spawn_a_pack_on_surface (level, x, z, pos, players, category, scratch0,
+					existing, global_max)
+	local top, bottom = level_loaded_bounds (level, players)
+	if not top then
+		return 0
+	end
+	local sx = math.random (x * 16, x * 16 + 15)
+	local sz = math.random (z * 16, z * 16 + 15)
+	local sy = find_surface_y (sx, sz, top, bottom)
+	if not sy then
+		return 0
+	end
+	pos.x = sx
+	pos.z = sz
+	pos.y = sy
+	return spawn_a_pack (pos, players, category, scratch0, existing, global_max)
+end
+
+local function spawn_a_pack_on_grass (level, x, z, pos, players, category, scratch0,
+				     existing, global_max)
+	local top, bottom = level_loaded_bounds (level, players)
+	if not top then
+		return 0
+	end
+	local sx = math.random (x * 16, x * 16 + 15)
+	local sz = math.random (z * 16, z * 16 + 15)
+	local sy = find_grass_surface_y (sx, sz, top, bottom)
+	if not sy then
+		return 0
+	end
+	pos.x = sx
+	pos.z = sz
+	pos.y = sy
+	return spawn_a_pack (pos, players, category, scratch0, existing, global_max)
 end
 
 function mcl_mobs.spawn_cycle (level, chunks, n_chunks, spawn_animals)
@@ -821,12 +964,30 @@ function mcl_mobs.spawn_cycle (level, chunks, n_chunks, spawn_animals)
 					-- Verify that global mob caps
 					-- have not been exceeded.
 					if existing < global_max then
-						-- Select a random position.
-						test_pos.x = math.random (x * 16, x * 16 + 15)
-						test_pos.z = math.random (z * 16, z * 16 + 15)
-						test_pos.y = position_in_chunk (chunk_data[chunk])
-						spawn_a_pack (test_pos, players, category, scratch0,
-							      existing, global_max)
+						if category ~= "monster"
+							or math.random () < RANDOM_Y_SUCCESS_RATE then
+							-- Select a random position.
+							test_pos.x = math.random (x * 16, x * 16 + 15)
+							test_pos.z = math.random (z * 16, z * 16 + 15)
+							test_pos.y = position_in_chunk (chunk_data[chunk])
+							local n_spawned
+								= spawn_a_pack (test_pos, players,
+									category, scratch0,
+									existing, global_max)
+							if n_spawned == 0 then
+								if data.is_animal then
+									spawn_a_pack_on_grass (level, x, z,
+										test_pos, players,
+										category, scratch0,
+										existing, global_max)
+								elseif category == "monster" then
+									spawn_a_pack_on_surface (level, x, z,
+										test_pos, players,
+										category, scratch0,
+										existing, global_max)
+								end
+							end
+						end
 					end
 				end
 			end
@@ -838,13 +999,15 @@ local default_spawner = {
 	weight = 100,
 	biomes = {},
 	structures = {},
-	despawn_distance_sqr = 128 * 128,
+	despawn_distance_sqr = 96 * 96,
 	spawn_placement = "ground", -- misc, ground, aquatic, lava
 	spawn_category = "misc", -- Should be identical to that of the
 				 -- mob def.
 	fire_immune = false,
 	pack_min = 4,
 	pack_max = 4,
+	density_radius = 24,
+	density_cap = 6,
 	is_canonical = false, 	-- If true, this is the only spawner
 				-- that will be invoked by
 				-- `mcl_mobs.spawn_abnormally'.
@@ -1253,13 +1416,273 @@ core.register_globalstep (function (dtime)
 		mcl_mobs.spawn_cycle ("overworld", chunks, n_chunks, false)
 		mcl_mobs.spawn_cycle ("nether", chunks, n_chunks, false)
 		mcl_mobs.spawn_cycle ("end", chunks, n_chunks, false)
-		spawn_timer = 0.05
+		spawn_timer = 0.2
 	end
 	if passive_spawn_timer <= 0 then
 		mcl_mobs.spawn_cycle ("overworld", chunks, n_chunks, true)
 		mcl_mobs.spawn_cycle ("nether", chunks, n_chunks, true)
 		mcl_mobs.spawn_cycle ("end", chunks, n_chunks, true)
-		passive_spawn_timer = 10.0
+		passive_spawn_timer = 2.0
+	end
+end)
+
+local CAVE_FILL_RADIUS = 9
+local CAVE_FILL_SPACING = 8
+local CAVE_FILL_MAX_SAMPLES = 40
+local CAVE_FILL_PROBE_MIN = 5
+local CAVE_FILL_TARGET = 9
+local CAVE_FILL_SPREAD = 8
+local CAVE_FILL_ATTEMPTS = 45
+local CAVE_FILL_FLOOR_SCAN = 6
+local CAVE_FILL_SURFACE_MARGIN = 4
+local CAVE_FILL_COOLDOWN = 2.0
+local CAVE_FILL_MOVE = 8
+local CAVE_FILL_BAT_CHANCE = 0.25
+local CAVE_FILL_MIN_HEIGHT = 2
+local CAVE_FILL_MAX_CAVES = 4
+
+local function is_cave_material (name)
+	local def = core.registered_nodes[name]
+	return def and def.is_ground_content ~= false
+		and (def.groups and def.groups.material_stone or 0) > 0
+end
+
+local function cave_rock_floor (x, y, z)
+	for dy = 0, CAVE_FILL_FLOOR_SCAN do
+		local node = core.get_node ({x = x, y = y - dy, z = z})
+		if node.name == "ignore" then
+			return nil
+		end
+		local def = core.registered_nodes[node.name]
+		if def and def.walkable then
+			if is_cave_material (node.name) then
+				return y - dy
+			end
+			return nil
+		end
+	end
+	return nil
+end
+
+local function cave_pocket_at (x, z, top, bottom)
+	local ceiling = nil
+	local run_height = 0
+	for y = top, bottom, -1 do
+		local here = core.get_node ({x = x, y = y, z = z})
+		if here.name == "ignore" then
+			return nil
+		end
+		if here.name == "air" then
+			run_height = run_height + 1
+			if run_height >= CAVE_FILL_MIN_HEIGHT and ceiling and is_cave_material (ceiling) then
+				local floor_y = cave_rock_floor (x, y, z)
+				if floor_y then
+					return floor_y + 1
+				end
+			end
+		else
+			run_height = 0
+			ceiling = here.name
+		end
+	end
+	return nil
+end
+
+local function find_cave_near (pos)
+	local top = math.min (OVERWORLD_DEFAULT_CEILING, pos.y + CAVE_FILL_RADIUS * 2)
+	local bottom = math.max (mcl_vars.mg_overworld_min, pos.y - CAVE_FILL_RADIUS - CAVE_FILL_FLOOR_SCAN)
+	local samples = {}
+	local n = 0
+	local spacing = CAVE_FILL_SPACING
+	local radius = CAVE_FILL_RADIUS
+	local radius_sqr = radius * radius
+	local min_dist_sqr = CAVE_FILL_PROBE_MIN * CAVE_FILL_PROBE_MIN
+	local start_x = math.floor ((pos.x - radius) / spacing) * spacing
+	local start_z = math.floor ((pos.z - radius) / spacing) * spacing
+	for x = start_x, pos.x + radius, spacing do
+		local dx = x - pos.x
+		for z = start_z, pos.z + radius, spacing do
+			local dz = z - pos.z
+			local d_sqr = dx * dx + dz * dz
+			if d_sqr <= radius_sqr and d_sqr >= min_dist_sqr then
+				n = n + 1
+				samples[n] = {x = x, z = z, d = d_sqr}
+			end
+		end
+	end
+	table.sort (samples, function (a, b)
+		return a.d < b.d
+	end)
+	local anchors = {}
+	n = 0
+	for i = 1, math.min (#samples, CAVE_FILL_MAX_SAMPLES) do
+		local s = samples[i]
+		local anchor_y = cave_pocket_at (s.x, s.z, top, bottom)
+		if anchor_y then
+			n = n + 1
+			anchors[n] = {x = s.x, y = anchor_y, z = s.z}
+			if n >= CAVE_FILL_MAX_CAVES then
+				break
+			end
+		end
+	end
+	return anchors
+end
+
+local function category_has_space (category)
+	local caps = current_mob_caps
+	local max = caps[category]
+	if not max then
+		return false
+	end
+	local active = mcl_mobs.active_mobs_by_category[category] or 0
+	return active < max
+end
+
+local function count_cave_mobs (pos)
+	local radius_sqr = (CAVE_FILL_SPREAD + 4) ^ 2
+	local count = 0
+	for _, e in pairs (core.luaentities) do
+		if e.is_mob then
+			local category = e._spawn_category
+			if category == "monster" or category == "ambient" then
+				local epos = e.object and e.object:get_pos ()
+				if epos then
+					local dx = epos.x - pos.x
+					local dy = epos.y - pos.y
+					local dz = epos.z - pos.z
+					if dx * dx + dy * dy + dz * dz <= radius_sqr then
+						count = count + 1
+					end
+				end
+			end
+		end
+	end
+	return count
+end
+
+local CAVE_FILL_MOBS = {
+	{name = "mobs_mc:zombie", weight = 95},
+	{name = "mobs_mc:skeleton", weight = 100},
+	{name = "mobs_mc:spider", weight = 100},
+	{name = "mobs_mc:creeper", weight = 100},
+	{name = "mobs_mc:witch", weight = 5},
+	{name = "mobs_mc:enderman", weight = 10},
+}
+
+local function pick_cave_mob ()
+	local total = 0
+	for i = 1, #CAVE_FILL_MOBS do
+		total = total + CAVE_FILL_MOBS[i].weight
+	end
+	local roll = math.random (total)
+	for i = 1, #CAVE_FILL_MOBS do
+		roll = roll - CAVE_FILL_MOBS[i].weight
+		if roll <= 0 then
+			return CAVE_FILL_MOBS[i].name
+		end
+	end
+	return "mobs_mc:zombie"
+end
+
+local function fill_cave (anchor, player_pos)
+	local top = math.min (OVERWORLD_DEFAULT_CEILING, player_pos.y + SPAWN_DISTANCE * 16)
+	local bottom = math.max (mcl_vars.mg_overworld_min, player_pos.y - SPAWN_DISTANCE * 16)
+	local sy = find_surface_y (anchor.x, anchor.z, top, bottom)
+	if sy and anchor.y > sy - CAVE_FILL_SURFACE_MARGIN then
+		return 0
+	end
+
+	local existing = count_cave_mobs (anchor)
+	if existing >= CAVE_FILL_TARGET then
+		return 0
+	end
+
+	local n_spawned = 0
+	local v = vector.zero ()
+	for i = 1, CAVE_FILL_ATTEMPTS do
+		if existing + n_spawned >= CAVE_FILL_TARGET then
+			break
+		end
+		v.x = anchor.x + math.random (0, CAVE_FILL_SPREAD) - math.random (0, CAVE_FILL_SPREAD)
+		v.z = anchor.z + math.random (0, CAVE_FILL_SPREAD) - math.random (0, CAVE_FILL_SPREAD)
+		local y = anchor.y + math.random (0, 3) - math.random (0, 1)
+		local floor_y = nil
+		for dy = 0, CAVE_FILL_FLOOR_SCAN do
+			local node = core.get_node ({x = v.x, y = y - dy, z = v.z})
+			if node.name == "ignore" then
+				break
+			end
+			local def = core.registered_nodes[node.name]
+			if def and def.walkable then
+				floor_y = y - dy
+				break
+			end
+		end
+		if not floor_y then
+			break
+		end
+		v.y = floor_y + 1
+
+		local mob_name
+		if anchor.y < 0 and math.random () < CAVE_FILL_BAT_CHANCE and category_has_space ("ambient") then
+			mob_name = "mobs_mc:bat"
+		else
+			if not category_has_space ("monster") then
+				break
+			end
+			mob_name = pick_cave_mob ()
+		end
+
+		if mcl_mobs.spawn_abnormally (v, mob_name) then
+			n_spawned = n_spawned + 1
+		end
+	end
+	return n_spawned
+end
+
+local cave_fill_state = {}
+local cave_fill_timer = 0
+
+core.register_globalstep (function (dtime)
+	cave_fill_timer = cave_fill_timer - dtime
+	if cave_fill_timer > 0 then
+		return
+	end
+	cave_fill_timer = CAVE_FILL_COOLDOWN
+
+	for player in mcl_util.connected_players () do
+		local pos = player:get_pos ()
+		if pos and mcl_worlds.pos_to_dimension (pos) == "overworld" then
+			local chunk = ((math.floor (pos.x / 16) + 2048) * 4096) + (math.floor (pos.z / 16) + 2048)
+			local state = cave_fill_state[player]
+			if not state or state.filled_chunk ~= chunk then
+				if not state or vector.distance (pos, state.last_probe_pos) >= CAVE_FILL_MOVE then
+					local anchors = find_cave_near (pos)
+					local n = 0
+					local anchor = nil
+					for i = 1, #anchors do
+						anchor = anchors[i]
+						n = fill_cave (anchor, pos)
+						if n > 0 then
+							break
+						end
+					end
+					if n > 0 and logging then
+						core.log ("action", table.concat ({
+							"[mcl_mobs] Spawned ",
+							tostring (n),
+							" cave mobs at ",
+							vector.to_string (anchor),
+						}))
+					end
+					cave_fill_state[player] = {
+						filled_chunk = chunk,
+						last_probe_pos = pos,
+					}
+				end
+			end
+		end
 	end
 end)
 
