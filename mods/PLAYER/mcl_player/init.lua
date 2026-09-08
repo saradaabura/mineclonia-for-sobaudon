@@ -56,6 +56,9 @@ core.register_on_joinplayer(function(player)
 	for bone, pos in pairs(bone_start_positions) do
 		mcl_util.set_bone_position(player, bone, pos, vector.zero())
 	end
+	if mcl_util.supports_step_up_mode () then
+		player:set_properties ({ step_up_mode = "floaty" })
+	end
 end)
 
 core.register_on_leaveplayer(function(player)

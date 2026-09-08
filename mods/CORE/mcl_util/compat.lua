@@ -22,6 +22,25 @@ function mcl_util.is_valid_objectref (object)
 	return object:is_valid ()
 end
 
+-- Luanti 5.16+ supports the object property `step_up_mode` which 
+-- allows to reconfigure the old jolting upwards at the edge of nodes
+-- https://github.com/luanti-org/luanti/pull/16971/changes
+local step_up_mode_supported
+function mcl_util.supports_step_up_mode ()
+	if step_up_mode_supported ~= nil then
+		return step_up_mode_supported
+	end
+	step_up_mode_supported = false
+	for _, player in ipairs (core.get_connected_players ()) do
+		if player:is_valid () then
+			local props = player:get_properties ()
+			step_up_mode_supported = props and props.step_up_mode ~= nil
+			break
+		end
+	end
+	return step_up_mode_supported
+end
+
 local function valid_object_iterator(objects)
 	local i = 0
 	local function next_valid_object()
