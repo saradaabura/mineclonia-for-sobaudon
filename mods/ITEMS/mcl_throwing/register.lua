@@ -178,8 +178,10 @@ local function egg_on_step(self, dtime)
 
 	self._lastpos={x=pos.x, y=pos.y, z=pos.z} -- Set lastpos-->Node will be added at last pos outside the node
 end
-
 local function pearl_tp(player, pos)
+	local player_velocity = player:get_velocity()
+	-- Reset the player's velocity to avoid leftover fall damage after teleporting
+	player:add_velocity(vector.multiply(player_velocity, -1))
 	player:set_pos(pos)
 	mcl_damage.damage_player (player, 5, { type = "fall", })
 end
