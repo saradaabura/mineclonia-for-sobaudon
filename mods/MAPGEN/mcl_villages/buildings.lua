@@ -82,72 +82,22 @@ local function record_building(record)
 	areas:insert_area(minp, maxp, record.name)
 end
 
--- TODO is there a good way to calculate this?
-local squares = {
-	-- center
-	{ x = 0, z = 0 },
-
-	--around center
-	{ x = 1, z = 0 },
-	{ x = -1, z = 0 },
-	{ x = 1, z = 1 },
-	{ x = -1, z = -1 },
-	{ x = 1, z = -1 },
-	{ x = -1, z = -1 },
-	{ x = 0, z = 1 },
-	{ x = 0, z = -1 },
-
-	--one out
-	{ x = 2, z = 0 },
-	{ x = -2, z = 0 },
-
-	{ x = 2, z = 1 },
-	{ x = -2, z = -1 },
-	{ x = 2, z = -1 },
-	{ x = -2, z = 1 },
-
-	{ x = 2, z = 2 },
-	{ x = -2, z = -2 },
-	{ x = 2, z = -2 },
-	{ x = -2, z = 2 },
-
-	{ x = 0, z = 2 },
-	{ x = 0, z = -2 },
-	{ x = 1, z = 2 },
-	{ x = -1, z = -2 },
-	{ x = 1, z = -2 },
-	{ x = -1, z = 2 },
-
-	--two out
-	{ x = 3, z = 0 }, --25
-	{ x = -3, z = 0 },
-
-	{ x = 0, z = 3 },
-	{ x = 0, z = -3 },
-	{ x = 3, z = 1 },
-	{ x = -3, z = -1 },
-
-	{ x = -1, z = 3 },
-	{ x = 1, z = -3 },
-	{ x = 3, z = -1 },
-	{ x = -3, z = 1 },
-
-	{ x = 1, z = 3 },
-	{ x = -1, z = -3 },
-	{ x = 3, z = 2 },
-	{ x = -3, z = -2 },
-	{ x = 3, z = -2 },
-	{ x = -3, z = 2 }, --40
-
-	{ x = 3, z = -2 },
-	{ x = -3, z = 2 },
-	{ x = 2, z = 3 },
-	{ x = -2, z = -3 },
-	{ x = 3, z = 3 },
-	{ x = -3, z = -3 },
-	{ x = -3, z = 3 },
-	{ x = 3, z = -3 },
-}
+-- generates a square array of point with local coordinates x and z, both are in rangee [-maxOffset, maxOffset]
+-- param - maxOffset from center (default 3)
+local function squares_generator(maxOffset)
+    maxOffset = maxOffset or 3
+	local t = { { x = 0, z = 0 } }
+	for r = 1, maxOffset do
+		for i = -r + 1, r do
+			table.insert(t, { x = i, z = r })
+			table.insert(t, { x = -i, z = -r })
+			table.insert(t, { x = r, z = -i })
+			table.insert(t, { x = -r, z = i })
+		end
+	end
+	return t
+end
+local squares=squares_generator()
 
 local function layout_grid(_, input_settlement_info, settlement_info, _)
 
