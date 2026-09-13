@@ -92,6 +92,8 @@ mcl_villages.biome_map = {
 
 	CherryGrove = "cherry",
 
+	PaleGarden = "pale",
+
 	-- no change
 	--FlowerForest = "oak",
 	--Forest = "oak",
@@ -227,5 +229,18 @@ mcl_villages.material_substitions = {
 		{ "mcl_trees:wood_oak", "mcl_trees:wood_cherry_blossom" },
 		{ '"mcl_fences:oak_fence([^"]*)"', '"mcl_fences:cherry_blossom_fence%1"' },
 		{ '"mcl_stairs:stair_oak([^"]*)"', '"mcl_stairs:stair_cherry_blossom%1"' },
+	},
+	pale = {
+		{ '"mcl_stairs:slab_oak([^"]*)"', '"mcl_stairs:slab_pale_oak%1"' },
+		{
+			'"mcl_pressureplates:pressure_plate_oak_([^"]+)"',
+			'"mcl_pressureplates:pressure_plate_pale_oak_%1"',
+		},
+		{ '"mcl_doors:trapdoor_oak([^"]*)"', '"mcl_doors:trapdoor_pale_oak%1"' },
+		{ '"mcl_doors:door_oak([^"]*)"', '"mcl_doors:door_pale_oak%1"' },
+		{ "mcl_trees:tree_oak", "mcl_trees:tree_pale_oak" },
+		{ "mcl_trees:wood_oak", "mcl_trees:wood_pale_oak" },
+		{ '"mcl_fences:oak_fence([^"]*)"', '"mcl_fences:pale_oak_fence%1"' },
+		{ '"mcl_stairs:stair_oak([^"]*)"', '"mcl_stairs:stair_pale_oak%1"' },
 	},
 }
