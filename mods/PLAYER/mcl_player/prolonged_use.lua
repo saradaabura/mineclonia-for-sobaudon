@@ -153,7 +153,7 @@ core.register_allow_player_inventory_action(function(player, action, inventory, 
 		-- This is triggered either when the item is dropped while in use
 		-- or moved to another inv while in use (only with cheat client)
 		-- Manually drop the item and tell engine to disallow the action
-		local drop_item = call_interrupt_callback(player) or inventory_info.itemstack
+		local drop_item = call_interrupt_callback(player) or inventory_info.stack
 		set_actual_item(player, ItemStack())
 		clear_prolonged_use_info(player)
 
