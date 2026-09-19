@@ -773,7 +773,6 @@ core.register_tool ("mcl_tridents:trident", {
 			player:set_wielded_item(new_wield)
 		end
 	end,
-	_mcl_prolonged_use_duration = math.huge,
 	_mcl_on_prolonged_use_step = on_prolonged_use_step,
 	_mcl_on_prolonged_use_finish = on_prolonged_use_finish,
 	_on_set_item_entity = function (_, _)

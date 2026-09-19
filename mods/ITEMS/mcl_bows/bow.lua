@@ -204,8 +204,6 @@ function mcl_bows.player_shoot (player, wielditem, usetime_us)
 	player:set_wielded_item(do_shoot(player, wielditem, usetime_us))
 end
 
-local prolonged_use_duration = math.huge
-
 local function try_use_start(itemstack, player, pointed_thing)
 	if not has_arrow(player) then return end
 
@@ -271,7 +269,6 @@ S("The speed and damage of the arrow increases the longer you charge. The regula
 	on_use = function() end,
 	on_place = on_place,
 	on_secondary_use = on_secondary_use,
-	_mcl_prolonged_use_duration = prolonged_use_duration,
 	_mcl_on_prolonged_use_step = on_prolonged_use_step,
 	_mcl_on_prolonged_use_finish = on_prolonged_use_finish,
 	touch_interaction = "short_dig_long_place",

@@ -151,21 +151,17 @@ This is new, so there could be changes to the api. If you are writing an externa
 
 ### Explanation
 
-An item supports prolonged use iff it has a `_mcl_prolonged_use_duration` field in its definition.
+`mcl_player` will determine that an item supports prolonged use iff it has a truthy `_mcl_on_prolonged_use_step` field in its definition. If so, it must be a correctly-behaved callback, as described below.
 
 For items which support prolonged use, `mcl_player.start_prolonged_use(player, itemname)` may be called to initiate a prolonged use. In general, it should be called from an `on_place` or `on_secondary_use` callback. mcl_player will automatically call `on_secondary_use` when the player presses zoom while holding an item which supports prolonged use.
 
 In this documentation file, the registered item whose name is passed to `mcl_player.start_prolonged_use` is referred to as the "canonical item" of the prolonged use.
 
-`mcl_player` will interrupt the prolonged use if the player's wield index changes. However, the player's wielditem being different to the canonical item will not cause the prolonged use to be interrupted. This means that the player's wielditem can be changed during the prolonged use (e.g. to get a different wield image, or to change other properties of the item). However, the `_mcl_on_prolonged_use*` callbacks and duration from the canonical item definition will still be used.
+`mcl_player` will interrupt the prolonged use if the player's wield index changes. However, the player's wielditem being different to the canonical item will not cause the prolonged use to be interrupted. This means that the player's wielditem can be changed during the prolonged use (e.g. to get a different wield image, or to change other properties of the item). However, the `_mcl_on_prolonged_use*` callbacks from the canonical item definition will still be used.
 
 Although it doesn't need to be, it is recommended that the canonical item is the item the player is holding when `mcl_player.start_prolonged_use` is called, as this is semantically more correct.
 
 ### Item definition fields (on the canonical item)
-
-- `_mcl_prolonged_use_duration`
-Number giving the length of time a prolonged use of this item takes. In order for an item to support prolonged use, it must define this field.
-Set this field to `math.huge` in order to allow the player to prolonged-use the item indefinitely. The only items in Mineclonia which use non-infinite values here are consumable items such as food.
 
 - `_mcl_on_prolonged_use_step(player, wielditem, time, dtime)`
 Optional function called every globalstep during a prolonged use.
@@ -179,11 +175,9 @@ Return value: optionally, ItemStack of new item which should replace wielditem. 
 Required function called at the end of a prolonged use; it will be called exactly once per prolonged use.
 Arguments and return value are as in `_step` (without dtime), but also includes `reason`, which may be:
 
-- mcl_player.prolonged_finish_reason.RELEASE: When the player is no longer pressing either of RMB or zoom, and the time is less than `_mcl_prolonged_use_duration`
-- mcl_player.prolonged_finish_reason.INTERRUPT: When the player has switched to a different wield index, dropped the item they are prolonged-using, died, left the game, or the server has shut down, and the time is less than `_mcl_prolonged_use_duration`
-- mcl_player.prolonged_finish_reason.FINISH: When the prolonged use time is at least `_mcl_prolonged_use_duration`
-
-Note: it is possible for the `time` value to be slightly greater than `_mcl_prolonged_use_duration` even if `reason` is not `SUCCESS`, if the release/interrupt occurs during the globalstep before finish would be called.
+- mcl_player.prolonged_finish_reason.RELEASE: When the player is no longer pressing either of RMB or zoom.
+- mcl_player.prolonged_finish_reason.INTERRUPT: When the player has switched to a different wield index, dropped the item they are prolonged-using, died, left the game, or the server has shut down.
+- mcl_player.prolonged_finish_reason.SUCCESS: Never called by mcl_player, you should call this in your `_mcl_on_prolonged_use_step` callback. This should be used when neither of the above reasons apply.
 
 ### mcl_player api functions
 

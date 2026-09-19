@@ -302,7 +302,6 @@ S("The speed and damage of the arrow increases the longer you charge. The regula
 			player:set_wielded_item(new_wield, true)
 		end
 	end,
-	_mcl_prolonged_use_duration = math.huge,
 	_mcl_on_prolonged_use_step = on_prolonged_use_step,
 	_mcl_on_prolonged_use_finish = on_prolonged_use_finish,
 	touch_interaction = "short_dig_long_place",

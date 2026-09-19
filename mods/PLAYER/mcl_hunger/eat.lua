@@ -111,6 +111,10 @@ local function on_prolonged_use_step(player, itemstack, time)
 		local hunger_points = core.get_item_group(itemname, "eatable")
 		play_eat_anim_sound(player, itemstack:get_name(), hunger_points, def)
 	end
+
+	if time > EAT_DELAY then
+		mcl_player.finish_prolonged_use(player, mcl_player.prolonged_finish_reason.SUCCESS)
+	end
 end
 
 local function hud_stop_eating(player)
@@ -161,7 +165,6 @@ core.register_on_mods_loaded(function()
 				-- was handled. So let's not call core.item_place if on_place was not defined for the item
 				on_place = maybe_append_to_use_callback(rawget(def, "on_place"), extra_use_callback),
 				on_secondary_use = maybe_append_to_use_callback(rawget(def, "on_secondary_use"), extra_use_callback),
-				_mcl_prolonged_use_duration = EAT_DELAY,
 				_mcl_on_prolonged_use_step = on_prolonged_use_step,
 				_mcl_on_prolonged_use_finish = on_prolonged_use_finish,
 			})

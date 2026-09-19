@@ -83,9 +83,6 @@ local function update_prolonged_use(player, dtime)
 			set_actual_item(player, new_item)
 		end
 	end
-	if time_using > def._mcl_prolonged_use_duration then
-		mcl_player.finish_prolonged_use(player, finish_reason.SUCCESS)
-	end
 end
 
 mcl_player.register_globalstep(function(player, dtime)
@@ -101,7 +98,7 @@ mcl_player.register_globalstep(function(player, dtime)
 		local control = player:get_player_control()
 		local wielditem = player:get_wielded_item()
 		local def = wielditem:get_definition()
-		if control.zoom and def._mcl_prolonged_use_duration then
+		if control.zoom and def._mcl_on_prolonged_use_step then
 			def.on_secondary_use(wielditem, player, mcl_util.get_pointed_thing(player))
 		end
 	end
