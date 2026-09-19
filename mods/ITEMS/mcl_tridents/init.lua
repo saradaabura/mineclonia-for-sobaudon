@@ -699,6 +699,9 @@ end
 -- Server-side trident support.
 ------------------------------------------------------------------------
 
+-- FIXME: This constant is only read during server side trident launching
+mcl_tridents.TRIDENT_CHARGE_TIME = 0.5
+
 function mcl_tridents.obj_attached_to_riptide_trident_p (obj)
 	local attach = obj:get_attach ()
 	local entity = attach and attach:get_luaentity () or nil
@@ -712,7 +715,7 @@ local function try_use_start(wielditem, player)
 end
 
 local function on_prolonged_use_step(player, _, charge_time, dtime)
-	if charge_time >= 0.5 and charge_time - dtime < 0.5 then
+	if charge_time >= mcl_tridents.TRIDENT_CHARGE_TIME and charge_time - dtime < mcl_tridents.TRIDENT_CHARGE_TIME then
 		mcl_title.set (player, "actionbar", {
 			text = S ("Trident charged.  Release RMB to launch."),
 			stay = 20,
@@ -722,7 +725,7 @@ end
 
 local function on_prolonged_use_finish(player, wielditem, reason, charge_time)
 	if reason ~= mcl_player.prolonged_finish_reason.RELEASE
-	or charge_time < 0.5
+	or charge_time < mcl_tridents.TRIDENT_CHARGE_TIME
 	or not player_may_launch_trident_p (player, wielditem) then return end
 
 	local riptide_level = mcl_enchanting.get_enchantments(wielditem).riptide or 0
