@@ -133,13 +133,9 @@ local function player_shoot_arrow(wielditem, player, is_critical)
 	return true
 end
 
-local function get_crossbow_charge_time (wielditem)
-	local enchantments = mcl_enchanting.get_enchantments (wielditem)
-	if enchantments.quick_charge then
-		return _BOW_CHARGE_TIME_FULL
-			- (enchantments.quick_charge * 0.13 * 1.0e+6)
-	end
-	return _BOW_CHARGE_TIME_FULL
+local function get_crossbow_charge_time(wielditem)
+	local enchantments = mcl_enchanting.get_enchantments(wielditem)
+	return _BOW_CHARGE_TIME_FULL - (enchantments.quick_charge or 0) * 0.13 * 1.0e+6
 end
 
 function mcl_bows.crossbow_charge_time_multiplier (quick_charge)
@@ -176,7 +172,7 @@ function mcl_bows.load_crossbow (player, wielditem, usetime)
 
 	if mcl_enchanting.is_enchanted(wielditem:get_name()) then
 		wielditem:set_name("mcl_bows:crossbow_loaded_enchanted")
-		else
+	else
 		wielditem:set_name("mcl_bows:crossbow_loaded")
 	end
 	player:set_wielded_item(wielditem, true)
@@ -198,6 +194,28 @@ local next_crossbow = {
 	["mcl_bows:crossbow_0_enchanted"] = "mcl_bows:crossbow_1_enchanted",
 	["mcl_bows:crossbow_1"] = "mcl_bows:crossbow_2",
 	["mcl_bows:crossbow_1_enchanted"] = "mcl_bows:crossbow_2_enchanted",
+}
+
+local base_crossbow = {
+	["mcl_bows:crossbow"] = "mcl_bows:crossbow",
+	["mcl_bows:crossbow_enchanted"] = "mcl_bows:crossbow_enchanted",
+	["mcl_bows:crossbow_0"] = "mcl_bows:crossbow",
+	["mcl_bows:crossbow_0_enchanted"] = "mcl_bows:crossbow_enchanted",
+	["mcl_bows:crossbow_1"] = "mcl_bows:crossbow",
+	["mcl_bows:crossbow_1_enchanted"] = "mcl_bows:crossbow_enchanted",
+	["mcl_bows:crossbow_2"] = "mcl_bows:crossbow",
+	["mcl_bows:crossbow_2_enchanted"] = "mcl_bows:crossbow_enchanted",
+}
+
+local base_loaded_crossbow = {
+	["mcl_bows:crossbow"] = "mcl_bows:crossbow_loaded",
+	["mcl_bows:crossbow_enchanted"] = "mcl_bows:crossbow_loaded_enchanted",
+	["mcl_bows:crossbow_0"] = "mcl_bows:crossbow_loaded",
+	["mcl_bows:crossbow_0_enchanted"] = "mcl_bows:crossbow_loaded_enchanted",
+	["mcl_bows:crossbow_1"] = "mcl_bows:crossbow_loaded",
+	["mcl_bows:crossbow_1_enchanted"] = "mcl_bows:crossbow_loaded_enchanted",
+	["mcl_bows:crossbow_2"] = "mcl_bows:crossbow_loaded",
+	["mcl_bows:crossbow_2_enchanted"] = "mcl_bows:crossbow_loaded_enchanted",
 }
 
 local function try_use_start(itemstack, player)
@@ -241,12 +259,9 @@ end
 local function on_prolonged_use_finish(player, wielditem)
 	playerphysics.remove_physics_factor(player, "speed", "mcl_bows:use_crossbow")
 	if wielditem:get_meta():get_string("arrow") == "" then
-		-- Not loaded
-		local original_name = mcl_enchanting.is_enchanted(wielditem:get_name()) and "mcl_bows:crossbow_enchanted" or "mcl_bows:crossbow"
-		wielditem:set_name(original_name)
+		wielditem:set_name(base_crossbow[wielditem:get_name()])
 	else
-		local loaded_name = mcl_enchanting.is_enchanted(wielditem:get_name()) and "mcl_bows:crossbow_loaded_enchanted" or "mcl_bows:crossbow_loaded"
-		wielditem:set_name(loaded_name)
+		wielditem:set_name(base_loaded_crossbow[wielditem:get_name()])
 	end
 	return wielditem
 end
