@@ -712,7 +712,7 @@ local function try_use_start(wielditem, player)
 end
 
 local function on_prolonged_use_step(player, wielditem, charge_time, dtime)
-	if charge_time > 0.5 and charge_time - dtime <= 0.5 then
+	if charge_time >= 0.5 and charge_time - dtime < 0.5 then
 		mcl_title.set (player, "actionbar", {
 			text = S ("Trident charged.  Release RMB to launch."),
 			stay = 20,
