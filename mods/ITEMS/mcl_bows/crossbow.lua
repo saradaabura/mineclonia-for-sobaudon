@@ -174,10 +174,10 @@ function mcl_bows.load_crossbow (player, wielditem, usetime)
 	wielditem = add_arrow_to_crossbow(player, wielditem)
 	if wielditem == nil then return end
 
-	if not mcl_enchanting.is_enchanted (wielditem:get_name ()) then
-		wielditem:set_name("mcl_bows:crossbow_loaded")
-	else
+	if mcl_enchanting.is_enchanted(wielditem:get_name()) then
 		wielditem:set_name("mcl_bows:crossbow_loaded_enchanted")
+		else
+		wielditem:set_name("mcl_bows:crossbow_loaded")
 	end
 	player:set_wielded_item(wielditem, true)
 end
