@@ -126,13 +126,15 @@ local function hud_stop_eating(player)
 end
 
 local function on_prolonged_use_finish(player, itemstack, reason)
+	local replacement_stack
 	if reason == mcl_player.prolonged_finish_reason.SUCCESS then
 		local pointed_thing = mcl_util.get_pointed_thing(player)
-		complete_eat(itemstack, player, pointed_thing)
+		replacement_stack = complete_eat(itemstack, player, pointed_thing)
 	end
 	hud_stop_eating(player)
 	last_eat_sound[player] = nil
 	playerphysics.remove_physics_factor(player, "speed", "mcl_hunger:eat_anim")
+	return replacement_stack
 end
 
 -- TODO: may cause redundant call to call_on_rightclick if on_place defined for food
