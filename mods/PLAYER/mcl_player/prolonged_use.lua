@@ -75,10 +75,10 @@ local function update_prolonged_use(player, dtime)
 		return
 	end
 	local def = core.registered_items[prolonged_use_item]
-	local prolonged_step_cb = def._mcl_on_prolonged_use_step
-	if prolonged_step_cb then
+	local prolonged_step_func = def._mcl_on_prolonged_use_step
+	if prolonged_step_func then
 		local current_item_state = get_actual_item(player)
-		local new_item, new_context = prolonged_step_cb(player, current_item_state, time_using, dtime, pinfo.prolonged_use_context)
+		local new_item, new_context = prolonged_step_func(player, current_item_state, time_using, dtime, pinfo.prolonged_use_context)
 		-- The step callback may have called finish, we should check that the prolonged use is ongoing
 		if pinfo.prolonged_use_time == nil then return end
 		pinfo.prolonged_use_context = new_context
