@@ -175,17 +175,15 @@ Optional function called every globalstep during a prolonged use.
     - `dtime`: The dtime of the previous globalstep. This has already been added to the value of `time`
 Return value: optionally, ItemStack of new item which should replace wielditem. If the itemstack changes, the wielditem change animation will not be played.
 
-- `_mcl_on_prolonged_use_release(player, wielditem, time)`
-- `_mcl_on_prolonged_use_interrupt(player, wielditem, time)`
-- `_mcl_on_prolonged_use_finish(player, wielditem, time)`
-Optional functions called during a prolonged use; which one of these is called depends on what happened, but exactly one will be called per prolonged use, and after it is called, the prolonged use will finish.
-Arguments and return value are as in `_step` (without dtime)
+- `_mcl_on_prolonged_use_finish(player, wielditem, reason, time)`
+Required function called at the end of a prolonged use; it will be called exactly once per prolonged use.
+Arguments and return value are as in `_step` (without dtime), but also includes `reason`, which may be:
 
-- release: When the player is no longer pressing either of RMB or zoom, and the time is less than `_mcl_prolonged_use_duration`
-- interrupt: When the player has switched to a different wield index, dropped the item they are prolonged-using, died, left the game, or the server has shut down, and the time is less than `_mcl_prolonged_use_duration`
-- finish: When the prolonged use time is at least `_mcl_prolonged_use_duration`
+- mcl_player.prolonged_finish_reason.RELEASE: When the player is no longer pressing either of RMB or zoom, and the time is less than `_mcl_prolonged_use_duration`
+- mcl_player.prolonged_finish_reason.INTERRUPT: When the player has switched to a different wield index, dropped the item they are prolonged-using, died, left the game, or the server has shut down, and the time is less than `_mcl_prolonged_use_duration`
+- mcl_player.prolonged_finish_reason.FINISH: When the prolonged use time is at least `_mcl_prolonged_use_duration`
 
-Note: it is possible for the release and interrupt functions to receive a `time` value slightly greater than `_mcl_prolonged_use_duration`, if the release/interrupt occurs during the globalstep before finish would be called.
+Note: it is possible for the `time` value to be slightly greater than `_mcl_prolonged_use_duration` even if `reason` is not `SUCCESS`, if the release/interrupt occurs during the globalstep before finish would be called.
 
 ### mcl_player api functions
 
@@ -195,6 +193,6 @@ If the player is currently in a prolonged use, return the name of the canonical 
 - `mcl_player.start_prolonged_use(player, itemname)`
 Starts a prolonged use on player ObjectRef `player` where `itemname` is the name of the canonical item.
 
-- `mcl_player.interrupt_prolonged_use(player)`
-Interrupts a prolonged use for player ObjectRef `player`, calling `_mcl_on_prolonged_use_interrupt` on the canonical item.
-mcl_player tries to cover all of the cases where a prolonged use should be interrupted, so you probably don't need to call this.
+- `mcl_player.finish_prolonged_use(player, reason)`
+Finishes a prolonged use on player ObjectRef `player` where `reason` must be a value in `mcl_player.prolonged_finish_reason`. Only to be called during a prolonged use.
+mcl_player handles the release reason, and tries to cover all of the cases where a prolonged use should be interrupted, so you probably don't need to call this outside `_mcl_on_prolonged_use_step`

@@ -1,3 +1,10 @@
+local finish_reason = {
+	SUCCESS = 0,
+	RELEASE = 1,
+	INTERRUPT = 2
+}
+mcl_player.prolonged_finish_reason = finish_reason
+
 local function is_still_using(player)
 	local pinfo = mcl_player.players[player]
 	return player:get_wield_index() == pinfo.prolonged_use_index
@@ -38,31 +45,17 @@ function mcl_player.start_prolonged_use(player, itemname)
 	pinfo.prolonged_use_index = player:get_wield_index()
 end
 
-local function finish_prolonged_use(player)
-	assert(mcl_player.get_prolonged_using(player))
-	local pinfo = mcl_player.players[player]
-	local def = core.registered_items[pinfo.prolonged_use_item]
-	local finish_cb = def._mcl_on_prolonged_use_finish
-	local current_item_state = get_actual_item(player)
-	if finish_cb then
-		local new_item = finish_cb(player, current_item_state, pinfo.prolonged_use_time)
-		if new_item then
-			set_actual_item(player, new_item)
-		end
+function mcl_player.finish_prolonged_use(player, reason)
+	if not mcl_player.get_prolonged_using(player) then
+		core.log("warning", "mcl_player.finish_prolonged_use called outside a prolonged use")
+		return
 	end
-	clear_prolonged_use_info(player)
-end
-
-local function release_prolonged_use(player)
 	local pinfo = mcl_player.players[player]
 	local def = core.registered_items[pinfo.prolonged_use_item]
-	local release_cb = def._mcl_on_prolonged_use_release
 	local current_item_state = get_actual_item(player)
-	if release_cb then
-		local new_item = release_cb(player, current_item_state, pinfo.prolonged_use_time)
-		if new_item then
-			set_actual_item(player, new_item)
-		end
+	local new_item = def._mcl_on_prolonged_use_finish(player, current_item_state, reason, pinfo.prolonged_use_time)
+	if new_item then
+		set_actual_item(player, new_item)
 	end
 	clear_prolonged_use_info(player)
 end
@@ -76,7 +69,7 @@ local function update_prolonged_use(player, dtime)
 	local prolonged_use_item = pinfo.prolonged_use_item
 	assert(prolonged_use_item)
 	if not is_still_using(player) then
-		mcl_player.interrupt_prolonged_use(player)
+		mcl_player.finish_prolonged_use(player, finish_reason.INTERRUPT)
 		return
 	end
 	local def = core.registered_items[prolonged_use_item]
@@ -84,40 +77,22 @@ local function update_prolonged_use(player, dtime)
 	if prolonged_step_cb then
 		local current_item_state = get_actual_item(player)
 		local new_item = prolonged_step_cb(player, current_item_state, time_using, dtime)
+		-- The step callback may have called finish, we should check that the prolonged use is ongoing
+		if pinfo.prolonged_use_time == nil then return end
 		if new_item then
 			set_actual_item(player, new_item)
 		end
 	end
 	if time_using > def._mcl_prolonged_use_duration then
-		finish_prolonged_use(player)
+		mcl_player.finish_prolonged_use(player, finish_reason.SUCCESS)
 	end
-end
-
-local function call_interrupt_callback(player)
-	assert(mcl_player.get_prolonged_using(player))
-	local pinfo = mcl_player.players[player]
-	local def = core.registered_items[pinfo.prolonged_use_item]
-	local interrupt_cb = def._mcl_on_prolonged_use_interrupt
-	if interrupt_cb then
-		local current_item_state = get_actual_item(player)
-		return interrupt_cb(player, current_item_state, pinfo.prolonged_use_time)
-	end
-end
-
-function mcl_player.interrupt_prolonged_use(player)
-	if not mcl_player.get_prolonged_using(player) then return end
-	local new_item = call_interrupt_callback(player)
-	if new_item then
-		set_actual_item(player, new_item)
-	end
-	clear_prolonged_use_info(player)
 end
 
 mcl_player.register_globalstep(function(player, dtime)
 	if mcl_player.get_prolonged_using(player) then
 		local control = player:get_player_control()
 		if not (control.place or control.zoom) then
-			release_prolonged_use(player)
+			mcl_player.finish_prolonged_use(player, finish_reason.RELEASE)
 			return
 		end
 		update_prolonged_use(player, dtime)
@@ -132,11 +107,11 @@ mcl_player.register_globalstep(function(player, dtime)
 	end
 end)
 
-core.register_on_leaveplayer(mcl_player.interrupt_prolonged_use)
-core.register_on_dieplayer(mcl_player.interrupt_prolonged_use)
+core.register_on_leaveplayer(function(player) mcl_player.finish_prolonged_use(player, finish_reason.INTERRUPT) end)
+core.register_on_dieplayer(function(player) mcl_player.finish_prolonged_use(player, finish_reason.INTERRUPT) end)
 core.register_on_shutdown(function()
 	for _, player in ipairs(core.get_connected_players()) do
-		mcl_player.interrupt_prolonged_use(player)
+		mcl_player.finish_prolonged_use(player, finish_reason.INTERRUPT)
 	end
 end)
 
@@ -153,7 +128,11 @@ core.register_allow_player_inventory_action(function(player, action, inventory, 
 		-- This is triggered either when the item is dropped while in use
 		-- or moved to another inv while in use (only with cheat client)
 		-- Manually drop the item and tell engine to disallow the action
-		local drop_item = call_interrupt_callback(player) or inventory_info.stack
+		local pinfo = mcl_player.players[player]
+		local def = core.registered_items[pinfo.prolonged_use_item]
+		local current_item_state = get_actual_item(player)
+		local drop_item = def._mcl_on_prolonged_use_finish(player, current_item_state, finish_reason.INTERRUPT, pinfo.prolonged_use_time)
+			or inventory_info.stack
 		set_actual_item(player, ItemStack())
 		clear_prolonged_use_info(player)
 

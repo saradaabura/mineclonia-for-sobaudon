@@ -711,7 +711,7 @@ local function try_use_start(wielditem, player)
 	end
 end
 
-local function on_prolonged_use_step(player, wielditem, charge_time, dtime)
+local function on_prolonged_use_step(player, _, charge_time, dtime)
 	if charge_time >= 0.5 and charge_time - dtime < 0.5 then
 		mcl_title.set (player, "actionbar", {
 			text = S ("Trident charged.  Release RMB to launch."),
@@ -720,8 +720,9 @@ local function on_prolonged_use_step(player, wielditem, charge_time, dtime)
 	end
 end
 
-local function on_prolonged_use_release(player, wielditem, charge_time)
-	if charge_time < 0.5
+local function on_prolonged_use_finish(player, wielditem, reason, charge_time)
+	if reason ~= mcl_player.prolonged_finish_reason.RELEASE
+	or charge_time < 0.5
 	or not player_may_launch_trident_p (player, wielditem) then return end
 
 	local riptide_level = mcl_enchanting.get_enchantments(wielditem).riptide or 0
@@ -774,7 +775,7 @@ core.register_tool ("mcl_tridents:trident", {
 	end,
 	_mcl_prolonged_use_duration = math.huge,
 	_mcl_on_prolonged_use_step = on_prolonged_use_step,
-	_mcl_on_prolonged_use_release = on_prolonged_use_release,
+	_mcl_on_prolonged_use_finish = on_prolonged_use_finish,
 	_on_set_item_entity = function (_, _)
 		return nil, WIELDITEM_PROP_OVERRIDES
 	end,

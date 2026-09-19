@@ -121,7 +121,11 @@ local function hud_stop_eating(player)
 	eat_anim_hud[player] = nil
 end
 
-local function on_stop_prolonged_use(player)
+local function on_prolonged_use_finish(player, itemstack, reason)
+	if reason == mcl_player.prolonged_finish_reason.SUCCESS then
+		local pointed_thing = mcl_util.get_pointed_thing(player)
+		complete_eat(itemstack, player, pointed_thing)
+	end
 	hud_stop_eating(player)
 	last_eat_sound[player] = nil
 	playerphysics.remove_physics_factor(player, "speed", "mcl_hunger:eat_anim")
@@ -159,13 +163,7 @@ core.register_on_mods_loaded(function()
 				on_secondary_use = maybe_append_to_use_callback(rawget(def, "on_secondary_use"), extra_use_callback),
 				_mcl_prolonged_use_duration = EAT_DELAY,
 				_mcl_on_prolonged_use_step = on_prolonged_use_step,
-				_mcl_on_prolonged_use_interrupt = on_stop_prolonged_use,
-				_mcl_on_prolonged_use_release = on_stop_prolonged_use,
-				_mcl_on_prolonged_use_finish = function(player, itemstack)
-					local pointed_thing = mcl_util.get_pointed_thing(player)
-					complete_eat(itemstack, player, pointed_thing)
-					on_stop_prolonged_use(player)
-				end
+				_mcl_on_prolonged_use_finish = on_prolonged_use_finish,
 			})
 		end
 	end

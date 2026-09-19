@@ -238,7 +238,7 @@ local function on_prolonged_use_step(player, wielditem, charge_time)
 	end
 end
 
-local function on_stop_prolonged_use(player, wielditem)
+local function on_prolonged_use_finish(player, wielditem)
 	playerphysics.remove_physics_factor(player, "speed", "mcl_bows:use_crossbow")
 	if wielditem:get_meta():get_string("arrow") == "" then
 		-- Not loaded
@@ -304,8 +304,7 @@ S("The speed and damage of the arrow increases the longer you charge. The regula
 	end,
 	_mcl_prolonged_use_duration = math.huge,
 	_mcl_on_prolonged_use_step = on_prolonged_use_step,
-	_mcl_on_prolonged_use_interrupt = on_stop_prolonged_use,
-	_mcl_on_prolonged_use_release = on_stop_prolonged_use,
+	_mcl_on_prolonged_use_finish = on_prolonged_use_finish,
 	touch_interaction = "short_dig_long_place",
 	groups = {weapon = 1, weapon_ranged = 1, enchantability = 1, offhand_item = 1},
 	_mcl_uses = 326,

@@ -13,6 +13,35 @@ local BOW_CHARGE_TIME_FULL = 500000 -- bow level 2 (full charge)
 mcl_bows.BOW_CHARGE_TIME_HALF = 200000 / 1.0e6
 mcl_bows.BOW_CHARGE_TIME_FULL = 500000 / 1.0e6
 
+local bow_levels = {
+	["mcl_bows:bow_0"] = 0,
+	["mcl_bows:bow_0_enchanted"] = 0,
+	["mcl_bows:bow_1"] = 1,
+	["mcl_bows:bow_1_enchanted"] = 1,
+	["mcl_bows:bow_2"] = 2,
+	["mcl_bows:bow_2_enchanted"] = 2,
+}
+
+local next_bow = {
+	["mcl_bows:bow"] = "mcl_bows:bow_0",
+	["mcl_bows:bow_enchanted"] = "mcl_bows:bow_0_enchanted",
+	["mcl_bows:bow_0"] = "mcl_bows:bow_1",
+	["mcl_bows:bow_0_enchanted"] = "mcl_bows:bow_1_enchanted",
+	["mcl_bows:bow_1"] = "mcl_bows:bow_2",
+	["mcl_bows:bow_1_enchanted"] = "mcl_bows:bow_2_enchanted",
+}
+
+local base_bow = {
+	["mcl_bows:bow"] = "mcl_bows:bow",
+	["mcl_bows:bow_enchanted"] = "mcl_bows:bow_enchanted",
+	["mcl_bows:bow_0"] = "mcl_bows:bow",
+	["mcl_bows:bow_0_enchanted"] = "mcl_bows:bow_enchanted",
+	["mcl_bows:bow_1"] = "mcl_bows:bow",
+	["mcl_bows:bow_1_enchanted"] = "mcl_bows:bow_enchanted",
+	["mcl_bows:bow_2"] = "mcl_bows:bow",
+	["mcl_bows:bow_2_enchanted"] = "mcl_bows:bow_enchanted",
+}
+
 -- Factor to multiply with player speed while player uses bow
 -- This emulates the sneak speed.
 local PLAYER_USE_BOW_SPEED = tonumber(core.settings:get("movement_speed_crouch")) / tonumber(core.settings:get("movement_speed_walk"))
@@ -146,7 +175,6 @@ local function player_shoot_arrow (player, power, is_critical)
 end
 
 local function do_shoot(player, wielditem, usetime_us)
-	local enchanted = mcl_enchanting.is_enchanted(wielditem:get_name())
 	local charge = math.max(math.min(usetime_us, BOW_CHARGE_TIME_FULL), 0)
 	local charge_ratio = charge / BOW_CHARGE_TIME_FULL
 	charge_ratio = math.max(math.min(charge_ratio, 1), 0)
@@ -159,11 +187,7 @@ local function do_shoot(player, wielditem, usetime_us)
 
 	local has_shot = player_shoot_arrow (player, charge_ratio, is_critical)
 
-	if enchanted then
-		wielditem:set_name("mcl_bows:bow_enchanted")
-	else
-		wielditem:set_name("mcl_bows:bow")
-	end
+	wielditem:set_name(base_bow[wielditem:get_name()])
 
 	if has_shot and not core.is_creative_enabled(player:get_player_name()) then
 		local durability = BOW_DURABILITY
@@ -179,24 +203,6 @@ end
 function mcl_bows.player_shoot (player, wielditem, usetime_us)
 	player:set_wielded_item(do_shoot(player, wielditem, usetime_us))
 end
-
-local bow_levels = {
-	["mcl_bows:bow_0"] = 0,
-	["mcl_bows:bow_0_enchanted"] = 0,
-	["mcl_bows:bow_1"] = 1,
-	["mcl_bows:bow_1_enchanted"] = 1,
-	["mcl_bows:bow_2"] = 2,
-	["mcl_bows:bow_2_enchanted"] = 2,
-}
-
-local next_bow = {
-	["mcl_bows:bow"] = "mcl_bows:bow_0",
-	["mcl_bows:bow_enchanted"] = "mcl_bows:bow_0_enchanted",
-	["mcl_bows:bow_0"] = "mcl_bows:bow_1",
-	["mcl_bows:bow_0_enchanted"] = "mcl_bows:bow_1_enchanted",
-	["mcl_bows:bow_1"] = "mcl_bows:bow_2",
-	["mcl_bows:bow_1_enchanted"] = "mcl_bows:bow_2_enchanted",
-}
 
 local prolonged_use_duration = math.huge
 
@@ -237,22 +243,15 @@ local function on_prolonged_use_step(player, wielditem, charge_time)
 	end
 end
 
-local function on_prolonged_use_interrupt(player, item, charge_time)
+local function on_prolonged_use_finish(player, item, reason, charge_time)
 	playerphysics.remove_physics_factor(player, "speed", "mcl_bows:use_bow")
 	playerphysics.remove_physics_factor(player, "fov", "mcl_bows:bow_zoom")
-	local itemname = item:get_name()
-	if itemname:sub(-#"_enchanted") == "_enchanted" then
-		item:set_name("mcl_bows:bow_enchanted")
+	if reason == mcl_player.prolonged_finish_reason.INTERRUPT then
+		item:set_name(base_bow[item:get_name()])
+		return item
 	else
-		item:set_name("mcl_bows:bow")
+		return do_shoot(player, item, charge_time * 1000000)
 	end
-	return item
-end
-
-local function on_prolonged_use_release(player, item, charge_time)
-	playerphysics.remove_physics_factor(player, "speed", "mcl_bows:use_bow")
-	playerphysics.remove_physics_factor(player, "fov", "mcl_bows:bow_zoom")
-	return do_shoot(player, item, charge_time * 1000000)
 end
 
 
@@ -274,8 +273,7 @@ S("The speed and damage of the arrow increases the longer you charge. The regula
 	on_secondary_use = on_secondary_use,
 	_mcl_prolonged_use_duration = prolonged_use_duration,
 	_mcl_on_prolonged_use_step = on_prolonged_use_step,
-	_mcl_on_prolonged_use_release = on_prolonged_use_release,
-	_mcl_on_prolonged_use_interrupt = on_prolonged_use_interrupt,
+	_mcl_on_prolonged_use_finish = on_prolonged_use_finish,
 	touch_interaction = "short_dig_long_place",
 	groups = {weapon = 2, weapon_ranged = 1, bow = 1, enchantability = 1, offhand_item = 1},
 	_mcl_uses = 385,
