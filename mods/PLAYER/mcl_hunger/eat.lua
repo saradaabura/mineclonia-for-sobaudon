@@ -117,9 +117,8 @@ local function on_prolonged_use_step(player, itemstack, time, _, context)
 end
 
 local function hud_stop_eating(player, hudid)
-	if not hudid then return end
 	player:hud_set_flags({wielditem = true})
-	player:hud_remove(hudid)
+	if hudid then player:hud_remove(hudid) end
 end
 
 local function on_prolonged_use_finish(player, itemstack, reason, time, context)
