@@ -2,9 +2,6 @@
 local SPEED_WHILE_EAT = tonumber(core.settings:get("movement_speed_crouch")) / tonumber(core.settings:get("movement_speed_walk"))
 local EAT_DELAY = 1.61
 
-local eat_anim_hud = {}
-local last_eat_sound = {}
-
 local function complete_eat(itemstack, player, pointed_thing)
 	local itemname = itemstack:get_name()
 	local def = core.registered_items[itemname]
@@ -27,7 +24,7 @@ local function start_eat(itemstack, player, pointed_thing)
 		return complete_eat(itemstack, player, pointed_thing)
 	else
 		playerphysics.add_physics_factor(player, "speed", "mcl_hunger:eat_anim", SPEED_WHILE_EAT)
-		mcl_player.start_prolonged_use(player, itemstack:get_name())
+		mcl_player.start_prolonged_use(player, itemstack:get_name(), {})
 	end
 end
 
@@ -47,7 +44,7 @@ local function get_sprite_scale(player)
 	}
 end
 
-local function hud_step(player, itemstack, time)
+local function hud_step(player, itemstack, time, eat_anim_hudid)
 	local def = itemstack:get_definition()
 	local wield_image = def.wield_image
 	if not wield_image or wield_image == "" then
@@ -56,8 +53,8 @@ local function hud_step(player, itemstack, time)
 
 	local pos = get_sprite_pos(time)
 
-	if not eat_anim_hud[player] then
-		eat_anim_hud[player] = player:hud_add({
+	if not eat_anim_hudid then
+		eat_anim_hudid = player:hud_add({
 			type = "image",
 			scale = get_sprite_scale(player),
 			alignment = {x = 0, y = 0},
@@ -68,9 +65,10 @@ local function hud_step(player, itemstack, time)
 		})
 		player:hud_set_flags({wielditem = false})
 	else
-		player:hud_change(eat_anim_hud[player], "text", wield_image)
-		player:hud_change(eat_anim_hud[player], "position", get_sprite_pos(time))
+		player:hud_change(eat_anim_hudid, "text", wield_image)
+		player:hud_change(eat_anim_hudid, "position", get_sprite_pos(time))
 	end
+	return eat_anim_hudid
 end
 
 local function play_eat_anim_sound(user, itemname, hunger_points, item_def)
@@ -98,14 +96,13 @@ local function play_eat_anim_sound(user, itemname, hunger_points, item_def)
 	}, true)
 end
 
-local function on_prolonged_use_step(player, itemstack, time)
-	hud_step(player, itemstack, time)
+local function on_prolonged_use_step(player, itemstack, time, _, context)
+	context.eat_anim_hudid = hud_step(player, itemstack, time, context.eat_anim_hudid)
 
 	-- Eat animation sound
 	local step = math.floor(time / 0.2)
-	local last_step = last_eat_sound[player] or 0
-	if step > last_step then
-		last_eat_sound[player] = step
+	if step > (context.last_eat_sound or 0) then
+		context.last_eat_sound = step
 		local itemname = itemstack:get_name()
 		local def = core.registered_items[itemname]
 		local hunger_points = core.get_item_group(itemname, "eatable")
@@ -115,24 +112,23 @@ local function on_prolonged_use_step(player, itemstack, time)
 	if time > EAT_DELAY then
 		mcl_player.finish_prolonged_use(player, mcl_player.prolonged_finish_reason.SUCCESS)
 	end
+
+	return nil, context
 end
 
-local function hud_stop_eating(player)
-	local hudid = eat_anim_hud[player]
+local function hud_stop_eating(player, hudid)
 	if not hudid then return end
 	player:hud_set_flags({wielditem = true})
 	player:hud_remove(hudid)
-	eat_anim_hud[player] = nil
 end
 
-local function on_prolonged_use_finish(player, itemstack, reason)
+local function on_prolonged_use_finish(player, itemstack, reason, time, context)
 	local replacement_stack
 	if reason == mcl_player.prolonged_finish_reason.SUCCESS then
 		local pointed_thing = mcl_util.get_pointed_thing(player)
 		replacement_stack = complete_eat(itemstack, player, pointed_thing)
 	end
-	hud_stop_eating(player)
-	last_eat_sound[player] = nil
+	hud_stop_eating(player, context.eat_anim_hudid)
 	playerphysics.remove_physics_factor(player, "speed", "mcl_hunger:eat_anim")
 	return replacement_stack
 end

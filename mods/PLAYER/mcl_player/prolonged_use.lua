@@ -15,6 +15,7 @@ local function clear_prolonged_use_info(player)
 	pinfo.prolonged_use_item = nil
 	pinfo.prolonged_use_index = nil
 	pinfo.prolonged_use_time = nil
+	pinfo.prolonged_use_context = nil
 end
 
 local function get_actual_item(player)
@@ -38,11 +39,12 @@ function mcl_player.get_prolonged_using(player)
 	return mcl_player.players[player].prolonged_use_item
 end
 
-function mcl_player.start_prolonged_use(player, itemname)
+function mcl_player.start_prolonged_use(player, itemname, context)
 	local pinfo = mcl_player.players[player]
 	pinfo.prolonged_use_item = itemname
 	pinfo.prolonged_use_time = 0
 	pinfo.prolonged_use_index = player:get_wield_index()
+	pinfo.prolonged_use_context = context
 end
 
 function mcl_player.finish_prolonged_use(player, reason)
@@ -53,7 +55,7 @@ function mcl_player.finish_prolonged_use(player, reason)
 	local pinfo = mcl_player.players[player]
 	local def = core.registered_items[pinfo.prolonged_use_item]
 	local current_item_state = get_actual_item(player)
-	local new_item = def._mcl_on_prolonged_use_finish(player, current_item_state, reason, pinfo.prolonged_use_time)
+	local new_item = def._mcl_on_prolonged_use_finish(player, current_item_state, reason, pinfo.prolonged_use_time, pinfo.prolonged_use_context)
 	if new_item then
 		set_actual_item(player, new_item)
 	end
@@ -76,9 +78,10 @@ local function update_prolonged_use(player, dtime)
 	local prolonged_step_cb = def._mcl_on_prolonged_use_step
 	if prolonged_step_cb then
 		local current_item_state = get_actual_item(player)
-		local new_item = prolonged_step_cb(player, current_item_state, time_using, dtime)
+		local new_item, new_context = prolonged_step_cb(player, current_item_state, time_using, dtime, pinfo.prolonged_use_context)
 		-- The step callback may have called finish, we should check that the prolonged use is ongoing
 		if pinfo.prolonged_use_time == nil then return end
+		pinfo.prolonged_use_context = new_context
 		if new_item then
 			set_actual_item(player, new_item)
 		end

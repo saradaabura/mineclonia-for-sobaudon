@@ -161,17 +161,22 @@ In this documentation file, the registered item whose name is passed to `mcl_pla
 
 Although it doesn't need to be, it is recommended that the canonical item is the item the player is holding when `mcl_player.start_prolonged_use` is called, as this is semantically more correct.
 
+A prolonged use has an associated "context" value, which is `nil` by default. It is passed to each call of the `_mcl_on_prolonged_use_step` callback, which will return the new value of the context (context is set to nil if too few values are returned). mcl_player does not limit what this context can be. Note that any mod can call `mcl_player.start_prolonged_use` with any context value.
+
 ### Item definition fields (on the canonical item)
 
-- `_mcl_on_prolonged_use_step(player, wielditem, time, dtime)`
+- `_mcl_on_prolonged_use_step(player, wielditem, time, dtime, context)`
 Optional function called every globalstep during a prolonged use.
     - `player`: ObjectRef of player doing the prolonged use
     - `wielditem`: ItemStack that player is wielding (may be a different item, see above)
     - `time`: The current duration of the prolonged use.
     - `dtime`: The dtime of the previous globalstep. This has already been added to the value of `time`
-Return value: optionally, ItemStack of new item which should replace wielditem. If the itemstack changes, the wielditem change animation will not be played.
+    - `context`: The prolonged use context, see above.
+Return values:
+1. optionally, ItemStack of new item which should replace wielditem. If the itemstack changes, the wielditem change animation will not be played.
+2. optionally, the new value of the prolonged use context which will be passed to the next call of this function.
 
-- `_mcl_on_prolonged_use_finish(player, wielditem, reason, time)`
+- `_mcl_on_prolonged_use_finish(player, wielditem, reason, time, context)`
 Required function called at the end of a prolonged use; it will be called exactly once per prolonged use.
 Arguments and return value are as in `_step` (without dtime), but also includes `reason`, which may be:
 
@@ -184,8 +189,8 @@ Arguments and return value are as in `_step` (without dtime), but also includes 
 - `mcl_player.get_prolonged_using(player)`
 If the player is currently in a prolonged use, return the name of the canonical item of the prolonged use (the name of the itemstack passed to start_prolonged_use). Otherwise, return nil.
 
-- `mcl_player.start_prolonged_use(player, itemname)`
-Starts a prolonged use on player ObjectRef `player` where `itemname` is the name of the canonical item.
+- `mcl_player.start_prolonged_use(player, itemname, context)`
+Starts a prolonged use on player ObjectRef `player` where `itemname` is the name of the canonical item. Optionally pass `context` which is the starting value of prolonged use context.
 
 - `mcl_player.finish_prolonged_use(player, reason)`
 Finishes a prolonged use on player ObjectRef `player` where `reason` must be a value in `mcl_player.prolonged_finish_reason`. Only to be called during a prolonged use.

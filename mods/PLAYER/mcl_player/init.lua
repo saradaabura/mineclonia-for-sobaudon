@@ -16,6 +16,7 @@ local tpl_playerinfo = {
 	prolonged_use_item = nil,
 	prolonged_use_index = nil,
 	prolonged_use_time = nil,
+	prolonged_use_context = nil,
 	lastPos = nil,
 	swimDistance = 0,
 	jump_cooldown = -1,	-- Cooldown timer for jumping, we need this to prevent the jump exhaustion to increase rapidly
