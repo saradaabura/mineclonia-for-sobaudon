@@ -107,7 +107,7 @@ mcl_player.register_globalstep(function(player, dtime)
 	end
 end)
 
-core.register_on_leaveplayer(function(player) mcl_player.finish_prolonged_use(player, finish_reason.INTERRUPT) end)
+-- leaveplayer handled in mcl_player/init.lua
 core.register_on_dieplayer(function(player) mcl_player.finish_prolonged_use(player, finish_reason.INTERRUPT) end)
 core.register_on_shutdown(function()
 	for _, player in ipairs(core.get_connected_players()) do

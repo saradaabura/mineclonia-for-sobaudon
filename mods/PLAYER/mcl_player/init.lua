@@ -356,8 +356,7 @@ dofile(modpath.."/animations.lua")
 dofile(modpath.."/settings.lua")
 dofile(modpath.."/compat.lua")
 
--- Must be called after the leaveplayer in prolonged_use
 core.register_on_leaveplayer(function(player)
-	core.debug("mcl_player leaveplayer called")
+	mcl_player.finish_prolonged_use(player, mcl_player.prolonged_finish_reason.INTERRUPT)
 	mcl_player.players[player] = nil
 end)
