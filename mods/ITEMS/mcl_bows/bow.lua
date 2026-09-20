@@ -134,10 +134,20 @@ function mcl_bows.get_arrow_stack_for_bow (player)
 	return get_arrow (player)
 end
 
-local function player_shoot_arrow (player, power, is_critical)
+local function do_shoot(player, wielditem, usetime_us)
+	local charge = math.max(math.min(usetime_us, BOW_CHARGE_TIME_FULL), 0)
+	local charge_ratio = charge / BOW_CHARGE_TIME_FULL
+	charge_ratio = math.max(math.min(charge_ratio, 1), 0)
+
+	-- Calculate damage and power.
+	local is_critical = false
+	if charge >= BOW_CHARGE_TIME_FULL then
+		is_critical = true
+	end
+
 	local arrow_stack, arrow_stack_id = get_arrow(player)
 	local arrow_itemstring
-	local has_infinity_enchantment = mcl_enchanting.has_enchantment(player:get_wielded_item(), "infinity")
+	local has_infinity_enchantment = mcl_enchanting.has_enchantment(wielditem, "infinity")
 
 	if core.is_creative_enabled(player:get_player_name()) then
 		if arrow_stack then
@@ -169,39 +179,28 @@ local function player_shoot_arrow (player, power, is_critical)
 	arrow_itemstring = arrow_itemstring:to_string()
 
 	mcl_bows.shoot_arrow (arrow_itemstring, playerpos, dir, yaw, player,
-			      power, nil, is_critical, player:get_wielded_item (),
+			      charge_ratio, nil, is_critical, wielditem,
 			      not has_infinity_enchantment)
 	return true
 end
 
-local function do_shoot(player, wielditem, usetime_us)
-	local charge = math.max(math.min(usetime_us, BOW_CHARGE_TIME_FULL), 0)
-	local charge_ratio = charge / BOW_CHARGE_TIME_FULL
-	charge_ratio = math.max(math.min(charge_ratio, 1), 0)
-
-	-- Calculate damage and power.
-	local is_critical = false
-	if charge >= BOW_CHARGE_TIME_FULL then
-		is_critical = true
+-- TODO: Isn't there a util function for this?
+local function apply_shooting_durability(wielditem)
+	local durability = BOW_DURABILITY
+	local unbreaking = mcl_enchanting.get_enchantment(wielditem, "unbreaking")
+	if unbreaking > 0 then
+		durability = durability * (unbreaking + 1)
 	end
-
-	local has_shot = player_shoot_arrow (player, charge_ratio, is_critical)
-
-	wielditem:set_name(base_bow[wielditem:get_name()])
-
-	if has_shot and not core.is_creative_enabled(player:get_player_name()) then
-		local durability = BOW_DURABILITY
-		local unbreaking = mcl_enchanting.get_enchantment(wielditem, "unbreaking")
-		if unbreaking > 0 then
-			durability = durability * (unbreaking + 1)
-		end
-		wielditem:add_wear(65535/durability)
-	end
-	return wielditem
+	wielditem:add_wear(65535/durability)
 end
 
-function mcl_bows.player_shoot (player, wielditem, usetime_us)
-	player:set_wielded_item(do_shoot(player, wielditem, usetime_us))
+function mcl_bows.player_shoot(player, wielditem, usetime_us)
+	local has_shot = do_shoot(player, wielditem, usetime_us)
+	wielditem:set_name(base_bow[wielditem:get_name()])
+	if has_shot and not core.is_creative_enabled(player:get_player_name()) then
+		apply_shooting_durability(wielditem)
+	end
+	player:set_wielded_item(wielditem)
 end
 
 local function try_use_start(itemstack, player, pointed_thing)
@@ -244,12 +243,14 @@ end
 local function on_prolonged_use_finish(player, item, reason, charge_time)
 	playerphysics.remove_physics_factor(player, "speed", "mcl_bows:use_bow")
 	playerphysics.remove_physics_factor(player, "fov", "mcl_bows:bow_zoom")
-	if reason == mcl_player.prolonged_finish_reason.INTERRUPT then
-		item:set_name(base_bow[item:get_name()])
-		return item
-	else
-		return do_shoot(player, item, charge_time * 1000000)
+	if reason ~= mcl_player.prolonged_finish_reason.INTERRUPT then
+		local has_shot = do_shoot(player, item, charge_time * 1000000)
+		if has_shot and not core.is_creative_enabled(player:get_player_name()) then
+			apply_shooting_durability(item)
+		end
 	end
+	item:set_name(base_bow[item:get_name()])
+	return item
 end
 
 
