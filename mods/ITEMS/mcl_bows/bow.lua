@@ -133,17 +133,14 @@ local function do_shoot(player, wielditem, usetime_us)
 		else
 			arrow_itemstring = "mcl_bows:arrow"
 		end
-	else
-		if not arrow_stack then
-			return false
-		end
+	elseif arrow_stack then
 		arrow_itemstring = arrow_stack:to_string()
 		if not (has_infinity_enchantment and core.get_item_group(arrow_stack:get_name(), mcl_bows.ammo_group_bow_regular) > 0) then
 			arrow_stack:take_item()
 		end
 		local inv = player:get_inventory()
 		inv:set_stack("main", arrow_stack_id, arrow_stack)
-	end
+	else return false end
 	if not arrow_itemstring then
 		return false
 	end

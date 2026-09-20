@@ -125,19 +125,17 @@ local function add_arrow_to_crossbow(player, wielditem)
 	local arrow_stack, arrow_stack_id = mcl_bows.get_ammo(player, mcl_bows.ammo_group_crossbow)
 	local arrow_itemstring
 
-	if not arrow_stack then return end
-
 	if core.is_creative_enabled(player:get_player_name()) then
 		if arrow_stack then
 			arrow_itemstring = arrow_stack:get_name()
 		else
 			arrow_itemstring = "mcl_bows:arrow"
 		end
-	else
+	elseif arrow_stack then
 		arrow_itemstring = arrow_stack:get_name()
 		arrow_stack:take_item()
 		player:get_inventory():set_stack("main", arrow_stack_id, arrow_stack)
-	end
+	else return end
 
 	wielditem:get_meta():set_string("arrow", arrow_itemstring)
 	return wielditem
