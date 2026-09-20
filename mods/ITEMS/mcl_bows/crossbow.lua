@@ -9,14 +9,10 @@ local S = core.get_translator(core.get_current_modname())
 local GRAVITY = 9.81
 local BOW_DURABILITY = 385
 
--- Charging time in microseconds
-local _BOW_CHARGE_TIME_HALF = 350000 -- bow level 1
-local _BOW_CHARGE_TIME_FULL = 900000 -- bow level 2 (full charge)
-
-local BOW_CHARGE_TIME_HALF = 350000 -- bow level 1
-local BOW_CHARGE_TIME_FULL = 900000 -- bow level 2 (full charge)
-mcl_bows.CROSSBOW_CHARGE_TIME_HALF = BOW_CHARGE_TIME_HALF / 1e+6
-mcl_bows.CROSSBOW_CHARGE_TIME_FULL = BOW_CHARGE_TIME_FULL / 1e+6
+-- FIXME: These no longer correspond with server-based charging values
+-- change in mcl_serverplayer/CSM
+mcl_bows.CROSSBOW_CHARGE_TIME_HALF = 0.35
+mcl_bows.CROSSBOW_CHARGE_TIME_FULL = 0.9
 
 -- Factor to multiply with player speed while player uses bow
 -- This emulates the sneak speed.
@@ -111,14 +107,18 @@ local function player_shoot_arrow(wielditem, player, is_critical)
 	return true
 end
 
-local function get_crossbow_charge_time(wielditem)
-	local enchantments = mcl_enchanting.get_enchantments(wielditem)
-	return _BOW_CHARGE_TIME_FULL - (enchantments.quick_charge or 0) * 0.13 * 1.0e+6
+local function get_charge_time(quick_charge_level)
+	return math.max(0, 1.25 - (quick_charge_level or 0) * 0.25)
 end
 
-function mcl_bows.crossbow_charge_time_multiplier (quick_charge)
-	local time = _BOW_CHARGE_TIME_FULL - (quick_charge * 0.13 * 1.0e+6)
-	return math.max (0.0, time / _BOW_CHARGE_TIME_FULL)
+local function charge_time_from_item(wielditem)
+	local enchantments = mcl_enchanting.get_enchantments(wielditem)
+	return get_charge_time(enchantments.quick_charge)
+end
+
+-- TODO: Rewrite wherever this is used in serverplayer
+function mcl_bows.crossbow_charge_time_multiplier(quick_charge)
+	return get_charge_time(quick_charge) / 1.25
 end
 
 local function add_arrow_to_crossbow(player, wielditem)
@@ -142,7 +142,7 @@ local function add_arrow_to_crossbow(player, wielditem)
 end
 
 function mcl_bows.load_crossbow (player, wielditem, usetime)
-	if usetime < get_crossbow_charge_time(wielditem) then return end
+	if usetime < charge_time_from_item(wielditem) then return end
 	wielditem = add_arrow_to_crossbow(player, wielditem)
 	if wielditem == nil then return end
 
@@ -207,23 +207,15 @@ local function try_use_start(itemstack, player)
 end
 
 local function on_prolonged_use_step(player, wielditem, charge_time)
-	charge_time = charge_time * 1000000
-	local enchantments = mcl_enchanting.get_enchantments(wielditem)
-	if enchantments.quick_charge then
-		BOW_CHARGE_TIME_HALF = _BOW_CHARGE_TIME_HALF - (enchantments.quick_charge * 0.13 * 1000000 * .5)
-		BOW_CHARGE_TIME_FULL = _BOW_CHARGE_TIME_FULL - (enchantments.quick_charge * 0.13 * 1000000)
-	else
-		BOW_CHARGE_TIME_HALF = _BOW_CHARGE_TIME_HALF
-		BOW_CHARGE_TIME_FULL = _BOW_CHARGE_TIME_FULL
-	end
-
+	local charge_proportion = charge_time / charge_time_from_item(wielditem)
 	local charge_level = crossbow_levels[wielditem:get_name()]
-	if charge_level == 0 and charge_time >= BOW_CHARGE_TIME_HALF then
+
+	if charge_level == 0 and charge_proportion >= 0.5 then
 		wielditem:set_name(next_crossbow[wielditem:get_name()])
 		play_load_sound(1, player)
 		return wielditem
 	end
-	if charge_level == 1 and charge_time >= BOW_CHARGE_TIME_FULL then
+	if charge_level == 1 and charge_proportion >= 1 then
 		wielditem:set_name(next_crossbow[wielditem:get_name()])
 		play_load_sound(2, player)
 		local item_with_arrow = add_arrow_to_crossbow(player, wielditem)

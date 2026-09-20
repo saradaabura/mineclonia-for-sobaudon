@@ -1,6 +1,8 @@
 ------------------------------------------------------------------------
 -- Bows and other usable items.
 ------------------------------------------------------------------------
+---
+-- FIXME: CROSSBOW_CHARGE_TIME_HALF and full don't make sense any more
 
 local glint = mcl_enchanting.overlay
 
