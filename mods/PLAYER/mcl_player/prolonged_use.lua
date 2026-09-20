@@ -69,7 +69,6 @@ local function update_prolonged_use(player, dtime)
 	local time_using = pinfo.prolonged_use_time
 
 	local prolonged_use_item = pinfo.prolonged_use_item
-	assert(prolonged_use_item)
 	if not is_still_using(player) then
 		mcl_player.finish_prolonged_use(player, finish_reason.INTERRUPT)
 		return
@@ -128,26 +127,32 @@ core.register_allow_player_inventory_action(function(player, action, inventory, 
 		-- This is triggered either when the item is dropped while in use
 		-- or moved to another inv while in use (only with cheat client)
 		-- Manually drop the item and tell engine to disallow the action
+		--
+		-- Note that inventory_info.stack isn't necessarily the same as the held
+		-- itemstack; it might have a lower count if the player only drops
+		-- one of an item.
+		-- How many items the player tried to drop
+		local requested_drop_count = inventory_info.stack:get_count()
 		local pinfo = mcl_player.players[player]
 		local def = core.registered_items[pinfo.prolonged_use_item]
 		local current_item_state = get_actual_item(player)
-		local drop_item = def._mcl_on_prolonged_use_finish(player, current_item_state, finish_reason.INTERRUPT, pinfo.prolonged_use_time)
-			or inventory_info.stack
-		set_actual_item(player, ItemStack())
-		clear_prolonged_use_info(player)
+		local stack_after_finish = def._mcl_on_prolonged_use_finish(player, current_item_state, finish_reason.INTERRUPT, pinfo.prolonged_use_time, pinfo.prolonged_use_context)
+			or current_item_state
+		-- How many items we will try to drop give the player's request.
+		-- This could be fewer if the finish callback decreased itemstack size
+		local attempt_drop_count = math.min(requested_drop_count, stack_after_finish:get_count())
 
-		local take_count = drop_item:get_count()
 		-- On servers < 5.16.0, on_drop will also be called with an empty itemstack by the engine
 		-- (shouldn't be an issue)
-		local leftover = drop_item:get_definition().on_drop(drop_item, player, player:get_pos())
-		local actually_dropped_count = leftover and math.max(0, take_count - leftover:get_count()) or take_count
-		if actually_dropped_count > 0 then
-			local invstack = inventory:get_stack("main", inventory_info.index)
-			invstack:take_item(actually_dropped_count)
-			inventory:set_stack("main", inventory_info.index, invstack)
-		end
-		-- TODO: Doesn't call on_player_inventory callbacks
-		assert(leftover:is_empty())
+		local leftover = stack_after_finish:get_definition().on_drop(stack_after_finish, player, player:get_pos())
+		-- How many items the on_drop definition callback actually allowed us to drop
+		local actually_dropped_count = leftover
+			and math.max(0, attempt_drop_count - leftover:get_count())
+			or attempt_drop_count
+
+		stack_after_finish:take_item(actually_dropped_count)
+		set_actual_item(player, stack_after_finish)
+		clear_prolonged_use_info(player)
 	end
 	return 0
 end)
