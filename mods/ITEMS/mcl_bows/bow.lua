@@ -112,28 +112,6 @@ function mcl_bows.shoot_arrow(arrow_item, pos, dir, yaw, shooter, power, damage,
 	return obj
 end
 
-local function get_arrow(player)
-	local inv = player:get_inventory()
-	local arrow_stack, arrow_stack_id
-	for i=1, inv:get_size("main") do
-		local it = inv:get_stack("main", i)
-		if not it:is_empty() and core.get_item_group(it:get_name(), "ammo_bow") ~= 0 then
-			arrow_stack = it
-			arrow_stack_id = i
-			break
-		end
-	end
-	return arrow_stack, arrow_stack_id
-end
-
-local function has_arrow(player)
-	return core.is_creative_enabled(player:get_player_name()) or (get_arrow(player) and true or false)
-end
-
-function mcl_bows.get_arrow_stack_for_bow (player)
-	return get_arrow (player)
-end
-
 local function do_shoot(player, wielditem, usetime_us)
 	local charge = math.max(math.min(usetime_us, BOW_CHARGE_TIME_FULL), 0)
 	local charge_ratio = charge / BOW_CHARGE_TIME_FULL
@@ -145,7 +123,7 @@ local function do_shoot(player, wielditem, usetime_us)
 		is_critical = true
 	end
 
-	local arrow_stack, arrow_stack_id = get_arrow(player)
+	local arrow_stack, arrow_stack_id = mcl_bows.get_ammo(player, mcl_bows.ammo_group_bow)
 	local arrow_itemstring
 	local has_infinity_enchantment = mcl_enchanting.has_enchantment(wielditem, "infinity")
 
@@ -160,7 +138,7 @@ local function do_shoot(player, wielditem, usetime_us)
 			return false
 		end
 		arrow_itemstring = arrow_stack:to_string()
-		if not (has_infinity_enchantment and core.get_item_group(arrow_stack:get_name(), "ammo_bow_regular") > 0) then
+		if not (has_infinity_enchantment and core.get_item_group(arrow_stack:get_name(), mcl_bows.ammo_group_bow_regular) > 0) then
 			arrow_stack:take_item()
 		end
 		local inv = player:get_inventory()
@@ -204,7 +182,7 @@ function mcl_bows.player_shoot(player, wielditem, usetime_us)
 end
 
 local function try_use_start(itemstack, player, pointed_thing)
-	if not has_arrow(player) then return end
+	if not mcl_bows.has_ammo(player, mcl_bows.ammo_group_bow) then return end
 
 	mcl_player.start_prolonged_use(player, itemstack:get_name())
 

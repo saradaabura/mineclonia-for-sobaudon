@@ -69,9 +69,11 @@ function mcl_serverplayer.update_ammo (state, player, always)
 		return
 	end
 
-	local ammo = core.get_item_group (name, "crossbow") > 0
-		and mcl_bows.get_arrow_stack_for_crossbow (player)
-		or mcl_bows.get_arrow_stack_for_bow (player)
+	local ammo = mcl_bows.get_ammo(player,
+		core.get_item_group (name, "crossbow") > 0
+			and mcl_bows.ammo_group_crossbow
+			or mcl_bows.ammo_group_bow
+	)
 	local count = ammo and ammo:get_count () or 0
 	if state.ammo ~= count or always then
 		local challenge = state.ammo_challenge

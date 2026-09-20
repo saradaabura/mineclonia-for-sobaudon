@@ -14,7 +14,7 @@ end
 function mcl_potions.register_arrow(name, desc, color, def)
 	local id = def._id_override or "mcl_potions:"..name
 	local tt = def._tt or ""
-	local groups = {ammo=1, ammo_bow=1, ammo_crossbow=1, brewitem=1, tipped_arrow = 1, _mcl_potion=1}
+	local groups = {ammo=1, [mcl_bows.ammo_group_bow]=1, [mcl_bows.ammo_group_crossbow]=1, brewitem=1, tipped_arrow = 1, _mcl_potion=1}
 	if def.nocreative then groups.not_in_creative_inventory = 1 end
 	core.register_craftitem(":" .. id.."_arrow", table.merge (arrow_def, {
 		description = desc,

@@ -93,28 +93,6 @@ function mcl_bows.shoot_arrow_crossbow (arrow_item, pos, dir, yaw, shooter, spee
 	end
 end
 
-local function get_arrow(player)
-	local inv = player:get_inventory()
-	local arrow_stack, arrow_stack_id
-	for i=1, inv:get_size("main") do
-		local it = inv:get_stack("main", i)
-		if not it:is_empty() and core.get_item_group(it:get_name(), "ammo_crossbow") ~= 0 then
-			arrow_stack = it
-			arrow_stack_id = i
-			break
-		end
-	end
-	return arrow_stack, arrow_stack_id
-end
-
-local function has_arrow(player)
-	return core.is_creative_enabled(player:get_player_name()) or (get_arrow(player) and true or false)
-end
-
-function mcl_bows.get_arrow_stack_for_crossbow (player)
-	return get_arrow (player)
-end
-
 local function player_shoot_arrow(wielditem, player, is_critical)
 	local arrow_itemstring = wielditem:get_meta():get("arrow")
 	local arrow_item_name = ItemStack(arrow_itemstring):get_name()
@@ -144,7 +122,7 @@ function mcl_bows.crossbow_charge_time_multiplier (quick_charge)
 end
 
 local function add_arrow_to_crossbow(player, wielditem)
-	local arrow_stack, arrow_stack_id = get_arrow(player)
+	local arrow_stack, arrow_stack_id = mcl_bows.get_ammo(player, mcl_bows.ammo_group_crossbow)
 	local arrow_itemstring
 
 	if not arrow_stack then return end
@@ -219,7 +197,7 @@ local base_loaded_crossbow = {
 }
 
 local function try_use_start(itemstack, player)
-	if not has_arrow(player) then return end
+	if not mcl_bows.has_ammo(player, mcl_bows.ammo_group_crossbow) then return end
 
 	mcl_player.start_prolonged_use(player, itemstack:get_name())
 
