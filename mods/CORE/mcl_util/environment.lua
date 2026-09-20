@@ -439,7 +439,7 @@ end
 
 function mcl_util.call_on_rightclick(itemstack, player, pointed_thing)
 	if player and player:is_player() then
-		if mcl_player.get_prolonged_using(player) then
+		if mcl_player.is_prolonged_using(player) then
 			return itemstack
 		end
 	else return end

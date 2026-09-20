@@ -186,8 +186,8 @@ Arguments and return value are as in `_step` (without dtime), but also includes 
 
 ### mcl_player api functions
 
-- `mcl_player.get_prolonged_using(player)`
-If the player is currently in a prolonged use, return the name of the canonical item of the prolonged use (the name of the itemstack passed to start_prolonged_use). Otherwise, return nil.
+- `mcl_player.is_prolonged_using(player)`
+Returns a boolean value indicating whether there is an ongoing prolonged use associated with that player.
 
 - `mcl_player.start_prolonged_use(player, itemname, context)`
 Starts a prolonged use on player ObjectRef `player` where `itemname` is the name of the canonical item. Optionally pass `context` which is the starting value of prolonged use context.

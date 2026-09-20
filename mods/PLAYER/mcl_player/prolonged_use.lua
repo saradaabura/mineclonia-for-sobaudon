@@ -35,8 +35,8 @@ local function set_actual_item(player, item)
 	end
 end
 
-function mcl_player.get_prolonged_using(player)
-	return mcl_player.players[player].prolonged_use_item
+function mcl_player.is_prolonged_using(player)
+	return mcl_player.players[player].prolonged_use_index ~= nil
 end
 
 function mcl_player.start_prolonged_use(player, itemname, context)
@@ -48,7 +48,7 @@ function mcl_player.start_prolonged_use(player, itemname, context)
 end
 
 function mcl_player.finish_prolonged_use(player, reason)
-	if not mcl_player.get_prolonged_using(player) then
+	if not mcl_player.is_prolonged_using(player) then
 		core.log("warning", "mcl_player.finish_prolonged_use called outside a prolonged use")
 		return
 	end
@@ -89,7 +89,7 @@ local function update_prolonged_use(player, dtime)
 end
 
 mcl_player.register_globalstep(function(player, dtime)
-	if mcl_player.get_prolonged_using(player) then
+	if mcl_player.is_prolonged_using(player) then
 		local control = player:get_player_control()
 		if not (control.place or control.zoom) then
 			mcl_player.finish_prolonged_use(player, finish_reason.RELEASE)
@@ -120,7 +120,7 @@ end)
 -- Let's just cancel all inventory actions by a player during prolonged use, with the
 -- exception of dropping an item, as that's the only one that doesn't require a cheat client
 core.register_allow_player_inventory_action(function(player, action, inventory, inventory_info)
-	if not mcl_player.get_prolonged_using(player) then return end
+	if not mcl_player.is_prolonged_using(player) then return end
 	local pinfo = mcl_player.players[player]
 	if action == "take"
 	and inventory_info.listname == "main"
