@@ -38,24 +38,24 @@ local function resolve_entry(entry, phase)
 end
 
 -- def = {
---   day     = {6 textures},        -- 
---   sunset  = {6 textures},        -- 
---   night   = {6 textures},        -- 
---   sunrise = {6 textures},        -- , falls back to sunset
+--   day     = {6 textures},
+--   sunset  = {6 textures},
+--   night   = {6 textures},
+--   sunrise = {6 textures},        -- falls back to sunset
 --
---   rain    = {6 textures},        -- ; also used for snowfall
+--   rain    = {6 textures},        -- also used for snowfall
 --                                  -- may instead be {day = {...}, night = {...}, ...}
---   thunder = {6 textures},        -- , falls back to rain (same forms)
+--   thunder = {6 textures},        -- falls back to rain (same forms)
 --
---   water       = {6 textures},    -- , seen while the head is underwater
+--   water       = {6 textures},    -- seen while the head is underwater
 --                                  -- if omitted, the current state's sky is kept
---   river_water = {6 textures},    -- , falls back to water (same forms)
+--   river_water = {6 textures},    -- falls back to water (same forms)
 --
 --   fog     = {day=, sunset=, night=, sunrise=, rain=, thunder=, lightning=,
---              water=, river_water=, underwater=},                          -- 
---   times   = {sunrise_start=, day_start=, sunset_start=, night_start=},      -- 
+--              water=, river_water=, underwater=},
+--   times   = {sunrise_start=, day_start=, sunset_start=, night_start=},
 --
---   visibility = {              -- , per-state toggles
+--   visibility = {              -- per-state toggles
 --     default    = {clouds = true},          -- every state
 --     clear      = {sun = true, moon = true},-- day, sunrise, sunset, night
 --     weather    = {clouds = false},         -- rain, thunder
@@ -73,11 +73,6 @@ end
 -- Visibility keys: sun, moon, stars, clouds, sunrise_glow.
 -- State names: day, sunrise, sunset, night, rain, thunder.
 -- Group names: default (all states), clear, weather.
--- Unless overridden, clear skies show sun/moon/stars and rain/thunder hide them.
--- Underwater is not a state of its own: 'underwater', 'water' and 'river_water'
--- are merged on top of whatever state applies, so anything they leave out keeps
--- the setting it already had above water. Give none of them and going under the
--- surface changes nothing but the fog.
 -- 'clouds' may also be a table of cloud parameters (density, color, height,
 -- thickness, speed) instead of true; the defaults return when the state changes.
 -- Texture order: Y+ (up), Y- (down), X- (west), X+ (east), Z+ (north), Z- (south)
