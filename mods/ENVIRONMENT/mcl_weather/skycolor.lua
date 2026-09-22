@@ -356,12 +356,6 @@ local function apply_custom_skybox(player, fallback_fog, state, lightning, water
 	return true
 end
 
--- Players whose sky is controlled by skybox_api (if that mod is loaded)
-local function uses_external_sky(player)
-	local api = rawget(_G, "skybox_api")
-	return api ~= nil and api.get_active ~= nil and api.get_active(player) ~= nil
-end
-
 core.register_on_leaveplayer(function(player)
 	local name = player:get_player_name()
 	skybox_last_key[name] = nil
@@ -709,13 +703,12 @@ mcl_weather.skycolor = {
 		end,
 
 		-- Simply getter. Ether returns user given players list or get all connected players if none provided.
-		-- Skips CSM players and players whose sky is controlled by skybox_api.
+		-- Skips CSM players.
 		get_players = function(players_in)
 			local players = {}
 			local source = players_in or core.get_connected_players()
 			for _, player in ipairs (source) do
-				if not mcl_serverplayer.is_csm_at_least (player, 2)
-					and not uses_external_sky (player) then
+				if not mcl_serverplayer.is_csm_at_least (player, 2) then
 					table.insert (players, player)
 				end
 			end
@@ -759,7 +752,7 @@ local function initsky(player)
 	if player.set_lighting then
 		player:set_lighting({
 			shadows = { intensity = 0.33 },
-			volumetric_light = { strength = 0.2 },
+			volumetric_light = { strength = 0.45 },
 			exposure = {
 				luminance_min = -3.5,
 				luminance_max = -2.5,
