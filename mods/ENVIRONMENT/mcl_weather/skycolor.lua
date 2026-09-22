@@ -1,6 +1,22 @@
 local NIGHT_VISION_RATIO = 0.45
 local S = core.get_translator(core.get_current_modname())
 
+mcl_player.register_player_setting("mcl_weather:enable_clouds", {
+	type = "boolean",
+	section = "Graphics",
+	short_desc = S("Enable clouds"),
+	settings_ui_default = true,
+	on_change = function()
+		if mcl_weather.skycolor then
+			mcl_weather.skycolor.force_update = true
+		end
+	end,
+})
+
+local function clouds_enabled(player)
+	return mcl_player.get_player_setting(player, "mcl_weather:enable_clouds", true)
+end
+
 mcl_weather.skybox = {
 	def = nil,
 	-- Time-of-day boundaries (0 = midnight, 0.25 = sunrise, 0.5 = noon, 0.75 = sunset)
@@ -55,7 +71,7 @@ end
 --              water=, river_water=, underwater=},
 --   times   = {sunrise_start=, day_start=, sunset_start=, night_start=},
 --
---   visibility = {              -- per-state toggles
+--   visibility = {                 -- per-state toggles
 --     default    = {clouds = true},          -- every state
 --     clear      = {sun = true, moon = true},-- day, sunrise, sunset, night
 --     weather    = {clouds = false},         -- rain, thunder
@@ -81,7 +97,7 @@ local SKYBOX_STATES = {
 }
 
 function mcl_weather.register_skybox(def)
-	-- Every state is , but anything that is given has to be usable
+	-- Every state is optional, but anything given has to be usable
 	local registered = 0
 	for _, state in ipairs(SKYBOX_STATES) do
 		if def[state] ~= nil then
@@ -106,7 +122,6 @@ function mcl_weather.register_skybox(def)
 	end
 end
 
--- Go back to Mineclonia's normal colored sky
 function mcl_weather.clear_skybox()
 	mcl_weather.skybox.def = nil
 	skybox_last_key = {}
@@ -146,7 +161,6 @@ local DEFAULT_VISIBILITY = {
 	weather = {sun = false, moon = false, stars = false, clouds = true, sunrise_glow = false},
 }
 
--- Which set of built-in defaults a state starts from
 local function default_visibility_for(state)
 	if state == "rain" or state == "thunder" then
 		return DEFAULT_VISIBILITY.weather
@@ -294,7 +308,9 @@ local function apply_custom_skybox(player, fallback_fog, state, lightning, water
 		vis = overlay_water_visibility(vis, def, water_state)
 	end
 	local clouds_visible = vis.clouds ~= false and vis.clouds ~= nil
-	local cloud_params = type(vis.clouds) == "table" and vis.clouds or nil
+		and clouds_enabled(player)
+	local cloud_params = (clouds_visible and type(vis.clouds) == "table")
+		and vis.clouds or nil
 
 	local fog
 	if def.fog then
@@ -352,8 +368,6 @@ core.register_on_leaveplayer(function(player)
 	skybox_custom_clouds[name] = nil
 end)
 
--- ============================================================================
-
 function mcl_weather.set_sky_box_clear(player, sky, fog)
 	if mcl_serverplayer.is_csm_at_least (player, 2) then
 		return
@@ -384,7 +398,7 @@ function mcl_weather.set_sky_box_clear(player, sky, fog)
 	player:set_sky({
 		type = "regular",
 		sky_color = sc,
-		clouds = true,
+		clouds = clouds_enabled(player),
 	})
 end
 
@@ -509,12 +523,10 @@ mcl_weather.skycolor = {
 			local checkname = core.get_node(vector.new(pos.x,pos.y+1.5,pos.z)).name
 			local underwater = core.get_item_group(checkname, "water") ~= 0
 			local water_fog = nil
-			-- Which weather state the custom skybox would use right now
 			local weather_state = nil
 			if mcl_weather.state ~= "none" then
 				weather_state = (mcl_weather.state == "thunder") and "thunder" or "rain"
 			end
-			-- nil unless the player's head is submerged
 			local water_state, water_color = nil, nil
 			if underwater then
 				local is_river = checkname == "mclx_core:river_water_source"
@@ -556,7 +568,7 @@ mcl_weather.skycolor = {
 				-- Underwater the fog stays the water color unless def.fog says otherwise
 				local fog_hint = water_fog or biomefog
 				if (mcl_weather.state == "none") then
-					-- Clear weather: use custom skybox textures if registered
+					-- Clear weather
 					if not apply_custom_skybox(player, fog_hint, nil, false, water_state) then
 						mcl_weather.set_sky_box_clear(player,biomesky,biomefog)
 						player:set_sun({visible = true, sunrise_visible = true})
@@ -580,7 +592,7 @@ mcl_weather.skycolor = {
 								night_sky = night_color,
 								night_horizon = night_color,
 							},
-							clouds = true,
+							clouds = clouds_enabled(player),
 						})
 						player:set_sun({visible = false, sunrise_visible = false})
 						player:set_moon({visible = false})
@@ -603,7 +615,7 @@ mcl_weather.skycolor = {
 								night_sky = night_color,
 								night_horizon = night_color,
 							},
-							clouds = true,
+							clouds = clouds_enabled(player),
 						})
 						player:set_sun({visible = false, sunrise_visible = false})
 						player:set_moon({visible = false})
