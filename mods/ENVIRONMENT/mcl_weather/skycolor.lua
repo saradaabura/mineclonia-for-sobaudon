@@ -5,7 +5,7 @@ mcl_player.register_player_setting("mcl_weather:enable_clouds", {
 	type = "boolean",
 	section = "Graphics",
 	short_desc = S("Enable clouds"),
-	ui_default = true,
+	ui_default = "true",
 	on_change = function()
 		if mcl_weather.skycolor then
 			mcl_weather.skycolor.force_update = true
