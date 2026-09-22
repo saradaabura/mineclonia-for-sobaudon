@@ -18,14 +18,24 @@ local function clouds_enabled(player)
 end
 
 mcl_weather.skybox = {
+	defs = {},
 	def = nil,
-	-- Time-of-day boundaries (0 = midnight, 0.25 = sunrise, 0.5 = noon, 0.75 = sunset)
+	-- Default time-of-day boundaries (0 = midnight, 0.25 = sunrise,
+	-- 0.5 = noon, 0.75 = sunset). A def's own 'times' override these for
+	-- that def only.
 	times = {
 		sunrise_start = 0.19,
 		day_start     = 0.26,
 		sunset_start  = 0.73,
 		night_start   = 0.81,
 	},
+}
+
+local SKYBOX_DIMENSIONS = {
+	overworld = true,
+	nether    = true,
+	["end"]   = true,
+	void      = true,
 }
 
 local skybox_last_key = {}
@@ -53,22 +63,32 @@ local function resolve_entry(entry, phase)
 	return entry[phase] or entry.sunset or entry.day or entry.night
 end
 
+-- mcl_weather.register_skybox(def, dimension)
+--
+-- dimension: "overworld" (default), "nether", "end" or "void".
+-- Each dimension has its own def; registering again replaces it.
+--
 -- def = {
+--   sky     = {6 textures},        -- used for any state below that has no
+--                                  -- textures of its own (not for water)
+--                                  -- may instead be {day = {...}, night = {...}, ...}
+--
 --   day     = {6 textures},
 --   sunset  = {6 textures},
 --   night   = {6 textures},
 --   sunrise = {6 textures},        -- falls back to sunset
 --
---   rain    = {6 textures},        -- also used for snowfall
+--   rain    = {6 textures},        -- overworld only, also used for snowfall
 --                                  -- may instead be {day = {...}, night = {...}, ...}
---   thunder = {6 textures},        -- falls back to rain (same forms)
+--   thunder = {6 textures},        -- overworld only, falls back to rain
 --
 --   water       = {6 textures},    -- seen while the head is underwater
 --                                  -- if omitted, the current state's sky is kept
 --   river_water = {6 textures},    -- falls back to water (same forms)
 --
---   fog     = {day=, sunset=, night=, sunrise=, rain=, thunder=, lightning=,
---              water=, river_water=, underwater=},
+--   fog     = "#RRGGBB"            -- one color for everything, or per state:
+--             {day=, sunset=, night=, sunrise=, rain=, thunder=, lightning=,
+--              water=, river_water=, underwater=, sky=},
 --   times   = {sunrise_start=, day_start=, sunset_start=, night_start=},
 --
 --   visibility = {                 -- per-state toggles
@@ -86,6 +106,12 @@ end
 --   clouds = true,                 -- default for every state
 -- }
 --
+-- Outside the overworld there is no weather, so only the time-of-day states
+-- (day, sunrise, sunset, night), 'sky' and the water states are used. The
+-- time of day there still follows the world clock; give just 'sky' for a sky
+-- that never changes. Sun, moon, stars and clouds are all hidden by default
+-- outside the overworld.
+--
 -- Visibility keys: sun, moon, stars, clouds, sunrise_glow.
 -- State names: day, sunrise, sunset, night, rain, thunder.
 -- Group names: default (all states), clear, weather.
@@ -93,10 +119,24 @@ end
 -- thickness, speed) instead of true; the defaults return when the state changes.
 -- Texture order: Y+ (up), Y- (down), X- (west), X+ (east), Z+ (north), Z- (south)
 local SKYBOX_STATES = {
-	"day", "sunrise", "sunset", "night", "rain", "thunder", "water", "river_water",
+	"sky", "day", "sunrise", "sunset", "night", "rain", "thunder", "water", "river_water",
 }
 
-function mcl_weather.register_skybox(def)
+local WATER_STATES = { water = true, river_water = true }
+
+local function skybox_changed()
+	skybox_last_key = {}
+	if mcl_weather.skycolor then
+		mcl_weather.skycolor.force_update = true
+	end
+end
+
+function mcl_weather.register_skybox(def, dimension)
+	dimension = dimension or "overworld"
+	assert(SKYBOX_DIMENSIONS[dimension], "[mcl_weather] register_skybox: unknown dimension '"
+		.. tostring(dimension) .. "'")
+	assert(type(def) == "table", "[mcl_weather] register_skybox: def must be a table")
+
 	-- Every state is optional, but anything given has to be usable
 	local registered = 0
 	for _, state in ipairs(SKYBOX_STATES) do
@@ -107,31 +147,42 @@ function mcl_weather.register_skybox(def)
 		end
 	end
 	if registered == 0 then
-		core.log("warning", "[mcl_weather] register_skybox: no textures given, "
-			.. "the normal sky will be used everywhere")
+		core.log("warning", "[mcl_weather] register_skybox: no textures given for "
+			.. dimension .. ", the normal sky will be used there")
 	end
-	if def.times then
-		for k, v in pairs(def.times) do
-			mcl_weather.skybox.times[k] = v
-		end
+
+	mcl_weather.skybox.defs[dimension] = def
+	if dimension == "overworld" then
+		mcl_weather.skybox.def = def
 	end
-	mcl_weather.skybox.def = def
-	skybox_last_key = {}
-	if mcl_weather.skycolor then
-		mcl_weather.skycolor.force_update = true
-	end
+	skybox_changed()
 end
 
-function mcl_weather.clear_skybox()
-	mcl_weather.skybox.def = nil
-	skybox_last_key = {}
-	if mcl_weather.skycolor then
-		mcl_weather.skycolor.force_update = true
+-- Removes the custom sky of one dimension (default: overworld)
+function mcl_weather.clear_skybox(dimension)
+	dimension = dimension or "overworld"
+	mcl_weather.skybox.defs[dimension] = nil
+	if dimension == "overworld" then
+		mcl_weather.skybox.def = nil
 	end
+	skybox_changed()
 end
 
-local function get_skybox_phase(t)
-	local times = mcl_weather.skybox.times
+-- Time boundaries for one def: its own 'times' over the shared defaults
+local function get_times(def)
+	local base = mcl_weather.skybox.times
+	local t = def and def.times
+	if not t then return base end
+	return {
+		sunrise_start = t.sunrise_start or base.sunrise_start,
+		day_start     = t.day_start     or base.day_start,
+		sunset_start  = t.sunset_start  or base.sunset_start,
+		night_start   = t.night_start   or base.night_start,
+	}
+end
+
+local function get_skybox_phase(def, t)
+	local times = get_times(def)
 	if t < times.sunrise_start or t >= times.night_start then
 		return "night"
 	elseif t < times.day_start then
@@ -157,11 +208,16 @@ local STATE_GROUP = {
 }
 
 local DEFAULT_VISIBILITY = {
-	clear   = {sun = true,  moon = true,  stars = true,  clouds = true, sunrise_glow = false},
-	weather = {sun = false, moon = false, stars = false, clouds = true, sunrise_glow = false},
+	clear     = {sun = true,  moon = true,  stars = true,  clouds = true,  sunrise_glow = false},
+	weather   = {sun = false, moon = false, stars = false, clouds = true,  sunrise_glow = false},
+	-- Nether, End and void: matches the built-in skies there
+	dimension = {sun = false, moon = false, stars = false, clouds = false, sunrise_glow = false},
 }
 
-local function default_visibility_for(state)
+local function default_visibility_for(dim, state)
+	if dim ~= "overworld" then
+		return DEFAULT_VISIBILITY.dimension
+	end
 	if state == "rain" or state == "thunder" then
 		return DEFAULT_VISIBILITY.weather
 	end
@@ -172,9 +228,9 @@ end
 -- Order, later wins: built-in default -> legacy top-level fields ->
 -- visibility.default -> visibility.<group> -> visibility.<inherited state>
 -- -> visibility.<state>
-local function get_visibility(def, state, is_clear)
+local function get_visibility(def, dim, state, is_clear)
 	local v = {}
-	for k, val in pairs(default_visibility_for(state)) do
+	for k, val in pairs(default_visibility_for(dim, state)) do
 		v[k] = val
 	end
 
@@ -249,42 +305,81 @@ local function apply_cloud_parameters(player, params)
 end
 
 -- Textures for one state, following the inheritance table (thunder -> rain,
--- river_water -> water, sunrise -> sunset). nil if the state has none.
+-- river_water -> water, sunrise -> sunset), then 'sky'. Water states never
+-- use 'sky': without water textures the current state's sky is kept instead.
+-- nil if the state has none.
 local function textures_for(def, state, phase)
 	if not state then return nil end
 	local parent = STATE_FALLBACK[state]
-	return resolve_entry(def[state] or (parent and def[parent]), phase)
+	local entry = def[state] or (parent and def[parent])
+	if entry == nil and not WATER_STATES[state] then
+		entry = def.sky
+	end
+	return resolve_entry(entry, phase)
 end
 
 -- True if custom textures exist for the situation the player is in right now.
 -- Anything without textures falls through to Mineclonia's normal sky.
-local function skybox_available(weather, water_state)
-	local def = mcl_weather.skybox.def
+local function skybox_available(dim, weather, water_state)
+	local def = mcl_weather.skybox.defs[dim]
 	if not def then return false end
-	local phase = get_skybox_phase(core.get_timeofday())
+	local phase = get_skybox_phase(def, core.get_timeofday())
 	if water_state and textures_for(def, water_state, phase) then
 		return true
 	end
 	return textures_for(def, weather or phase, phase) ~= nil
 end
 
--- Called for other dimensions and any sky this module does not draw
+-- Called whenever this module is not drawing the sky for a player. Forgetting
+-- the cache key makes sure the custom sky is resent when it takes over again,
+-- even if the sky in between (e.g. the End's) was also of type "skybox".
 local function release_skybox(player)
+	skybox_last_key[player:get_player_name()] = nil
 	apply_cloud_parameters(player, nil)
 end
 
--- state:       nil for clear skies, otherwise "rain" or "thunder"
+local function resolve_fog(def, phase, state, is_clear, lightning, water_state)
+	local f = def.fog
+	if f == nil then return nil end
+	if type(f) ~= "table" then return f end
+
+	local fog
+	if water_state then
+		fog = f[water_state] or f.water or f.underwater
+	end
+	if not fog and lightning then
+		fog = f.lightning
+	end
+	if not fog and not is_clear and not water_state then
+		local parent = STATE_FALLBACK[state]
+		fog = f[state] or (parent and f[parent])
+	end
+	-- Underwater keeps the water color if no fog was given for it;
+	-- every other state can fall back to the time-of-day fog, then 'sky'.
+	if not fog and not water_state then
+		fog = f[phase] or f.sunset or f.sky
+	end
+	return fog
+end
+
+-- dim:         dimension the player is in
+-- state:       nil for clear skies, otherwise "rain" or "thunder" (overworld)
 -- lightning:   true while a lightning flash is on screen
 -- water_state: nil, "water" or "river_water" while the head is submerged
 -- Returns true if a custom skybox was applied, false if none is registered
 -- for this situation (caller should then draw the normal sky).
-local function apply_custom_skybox(player, fallback_fog, state, lightning, water_state)
-	local def = mcl_weather.skybox.def
+local function apply_custom_skybox(player, dim, fallback_fog, state, lightning, water_state)
+	local def = mcl_weather.skybox.defs[dim]
 	if not def then
 		return false
 	end
 
-	local phase = get_skybox_phase(core.get_timeofday())
+	-- No weather outside the overworld
+	if dim ~= "overworld" then
+		state, lightning = nil, false
+	end
+
+	local phase = get_skybox_phase(def, core.get_timeofday())
 	local is_clear = state == nil
 	if is_clear then
 		state = phase
@@ -303,7 +398,7 @@ local function apply_custom_skybox(player, fallback_fog, state, lightning, water
 		return false
 	end
 
-	local vis = get_visibility(def, state, is_clear)
+	local vis = get_visibility(def, dim, state, is_clear)
 	if water_state then
 		vis = overlay_water_visibility(vis, def, water_state)
 	end
@@ -312,30 +407,13 @@ local function apply_custom_skybox(player, fallback_fog, state, lightning, water
 	local cloud_params = (clouds_visible and type(vis.clouds) == "table")
 		and vis.clouds or nil
 
-	local fog
-	if def.fog then
-		if water_state then
-			fog = def.fog[water_state] or def.fog.water or def.fog.underwater
-		end
-		if not fog and lightning then
-			fog = def.fog.lightning
-		end
-		if not fog and not is_clear and not water_state then
-			local parent = STATE_FALLBACK[state]
-			fog = def.fog[state] or (parent and def.fog[parent])
-		end
-		-- Underwater keeps the water color if no fog was given for it;
-		-- every other state can fall back to the time-of-day fog.
-		if not fog and not water_state then
-			fog = def.fog[phase] or def.fog.sunset
-		end
-	end
-	fog = fog or fallback_fog or "#C0D8FF"
+	local fog = resolve_fog(def, phase, state, is_clear, lightning, water_state)
+		or fallback_fog or "#C0D8FF"
 
-	-- Only resend when the state/fog/clouds changed or something else replaced
-	-- the sky (water, another dimension), so textures aren't resent every tick.
+	-- Only resend when the dimension/state/fog/clouds changed or something
+	-- else replaced the sky, so textures aren't resent every tick.
 	local name = player:get_player_name()
-	local key = state .. "|" .. tostring(water_state) .. "|" .. phase .. "|"
+	local key = dim .. "|" .. state .. "|" .. tostring(water_state) .. "|" .. phase .. "|"
 		.. tostring(fog) .. "|" .. tostring(clouds_visible)
 	local current = player:get_sky(true)
 	if current.type ~= "skybox" or skybox_last_key[name] ~= key then
@@ -517,8 +595,9 @@ mcl_weather.skycolor = {
 			local checkname = core.get_node(vector.new(pos.x,pos.y+1.5,pos.z)).name
 			local underwater = core.get_item_group(checkname, "water") ~= 0
 			local water_fog = nil
+			-- Weather only exists in the overworld
 			local weather_state = nil
-			if mcl_weather.state ~= "none" then
+			if dim == "overworld" and mcl_weather.state ~= "none" then
 				weather_state = (mcl_weather.state == "thunder") and "thunder" or "rain"
 			end
 			local water_state, water_color = nil, nil
@@ -530,32 +609,29 @@ mcl_weather.skycolor = {
 				water_fog = water_color
 			end
 
-			-- Does the custom skybox cover this player's situation? If it does,
+			-- Does a custom skybox cover this player's situation? If it does,
 			-- it draws the underwater sky too, so the water sky below is skipped.
-			local skybox_handles = dim == "overworld"
-				and skybox_available(weather_state, water_state)
+			local skybox_handles = skybox_available(dim, weather_state, water_state)
 			if not skybox_handles then
 				release_skybox(player)
 			end
 
-			if underwater then
-				if not skybox_handles then
-					player:set_sky({ type = "regular",
-						sky_color = {
-							day_sky = water_color,
-							day_horizon = water_color,
-							dawn_sky = water_color,
-							dawn_horizon = water_color,
-							night_sky = water_color,
-							night_horizon = water_color,
-							indoors = water_color,
-							fog_sun_tint = water_color,
-							fog_moon_tint = water_color,
-							fog_tint_type = "custom"
-						},
-						clouds = false,
-					})
-				end
+			if underwater and not skybox_handles then
+				player:set_sky({ type = "regular",
+					sky_color = {
+						day_sky = water_color,
+						day_horizon = water_color,
+						dawn_sky = water_color,
+						dawn_horizon = water_color,
+						night_sky = water_color,
+						night_horizon = water_color,
+						indoors = water_color,
+						fog_sun_tint = water_color,
+						fog_moon_tint = water_color,
+						fog_tint_type = "custom"
+					},
+					clouds = false,
+				})
 			end
 			if dim == "overworld" then
 				local biomesky, biomefog = get_both_colors (pos)
@@ -563,7 +639,7 @@ mcl_weather.skycolor = {
 				local fog_hint = water_fog or biomefog
 				if (mcl_weather.state == "none") then
 					-- Clear weather
-					if not apply_custom_skybox(player, fog_hint, nil, false, water_state) then
+					if not apply_custom_skybox(player, dim, fog_hint, nil, false, water_state) then
 						mcl_weather.set_sky_box_clear(player,biomesky,biomefog)
 						player:set_sun({visible = true, sunrise_visible = true})
 						player:set_moon({visible = true})
@@ -572,7 +648,7 @@ mcl_weather.skycolor = {
 					mcl_weather.skycolor.override_day_night_ratio(player, nil)
 				elseif not has_weather then
 					-- Weather is running, but nothing is falling here
-					if not apply_custom_skybox(player, fog_hint, weather_state, false, water_state) then
+					if not apply_custom_skybox(player, dim, fog_hint, weather_state, false, water_state) then
 						local day_color = mcl_weather.skycolor.get_sky_layer_color(0.15)
 						local dawn_color = mcl_weather.skycolor.get_sky_layer_color(0.27)
 						local night_color = mcl_weather.skycolor.get_sky_layer_color(0.1)
@@ -595,7 +671,7 @@ mcl_weather.skycolor = {
 				elseif has_weather then
 					-- Weather skies
 					local lightning = mcl_weather.skycolor.current_layer_name() == "lightning"
-					if not apply_custom_skybox(player, fog_hint, weather_state, lightning, water_state) then
+					if not apply_custom_skybox(player, dim, fog_hint, weather_state, lightning, water_state) then
 						local day_color = mcl_weather.skycolor.get_sky_layer_color(0.5)
 						local dawn_color = mcl_weather.skycolor.get_sky_layer_color(0.75)
 						local night_color = mcl_weather.skycolor.get_sky_layer_color(0)
@@ -634,46 +710,52 @@ mcl_weather.skycolor = {
 				end
 			elseif dim == "end" then
 				local biomesky = get_sky_color (pos) or "#000000"
-				local t = "mcl_playerplus_end_sky.png"
-				player:set_sky({ type = "skybox",
-					base_color = biomesky,
-					textures = {t,t,t,t,t,t},
-					clouds = false,
-				})
-				player:set_sun({visible = false , sunrise_visible = false})
-				player:set_moon({visible = false})
-				player:set_stars({visible = false})
+				if not apply_custom_skybox(player, dim, water_fog or biomesky, nil, false, water_state) then
+					local t = "mcl_playerplus_end_sky.png"
+					player:set_sky({ type = "skybox",
+						base_color = biomesky,
+						textures = {t,t,t,t,t,t},
+						clouds = false,
+					})
+					player:set_sun({visible = false , sunrise_visible = false})
+					player:set_moon({visible = false})
+					player:set_stars({visible = false})
+				end
 				mcl_weather.skycolor.override_day_night_ratio(player, 0.5)
 			elseif dim == "nether" then
 				local biomefog = get_fog_color (pos) or "#330808"
-				mcl_weather.set_sky_color(player, {
-					type = "regular",
-					sky_color = {
-						day_sky = biomefog,
-						day_horizon = biomefog,
-						dawn_sky = biomefog,
-						dawn_horizon = biomefog,
-						night_sky = biomefog,
-						night_horizon = biomefog,
-						indoors = biomefog,
-						fog_sun_tint = biomefog,
-						fog_moon_tint = biomefog,
-						fog_tint_type = "custom"
-					},
-					clouds = false,
-				})
-				player:set_sun({visible = false , sunrise_visible = false})
-				player:set_moon({visible = false})
-				player:set_stars({visible = false})
+				if not apply_custom_skybox(player, dim, water_fog or biomefog, nil, false, water_state) then
+					mcl_weather.set_sky_color(player, {
+						type = "regular",
+						sky_color = {
+							day_sky = biomefog,
+							day_horizon = biomefog,
+							dawn_sky = biomefog,
+							dawn_horizon = biomefog,
+							night_sky = biomefog,
+							night_horizon = biomefog,
+							indoors = biomefog,
+							fog_sun_tint = biomefog,
+							fog_moon_tint = biomefog,
+							fog_tint_type = "custom"
+						},
+						clouds = false,
+					})
+					player:set_sun({visible = false , sunrise_visible = false})
+					player:set_moon({visible = false})
+					player:set_stars({visible = false})
+				end
 				mcl_weather.skycolor.override_day_night_ratio(player, nil)
 			elseif dim == "void" then
-				player:set_sky({ type = "plain",
-					base_color = "#000000",
-					clouds = false,
-				})
-				player:set_sun({visible = false, sunrise_visible = false})
-				player:set_moon({visible = false})
-				player:set_stars({visible = false})
+				if not apply_custom_skybox(player, dim, water_fog or "#000000", nil, false, water_state) then
+					player:set_sky({ type = "plain",
+						base_color = "#000000",
+						clouds = false,
+					})
+					player:set_sun({visible = false, sunrise_visible = false})
+					player:set_moon({visible = false})
+					player:set_stars({visible = false})
+				end
 			end
 		end
 	end,
@@ -703,7 +785,6 @@ mcl_weather.skycolor = {
 		end,
 
 		-- Simply getter. Ether returns user given players list or get all connected players if none provided.
-		-- Skips CSM players.
 		get_players = function(players_in)
 			local players = {}
 			local source = players_in or core.get_connected_players()
@@ -752,7 +833,7 @@ local function initsky(player)
 	if player.set_lighting then
 		player:set_lighting({
 			shadows = { intensity = 0.33 },
-			volumetric_light = { strength = 0.45 },
+			volumetric_light = { strength = 0.2 },
 			exposure = {
 				luminance_min = -3.5,
 				luminance_max = -2.5,
