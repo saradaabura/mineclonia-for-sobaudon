@@ -71,8 +71,8 @@ local function hud_step(player, itemstack, time, eat_anim_hudid)
 	return eat_anim_hudid
 end
 
-local function play_eat_anim_sound(user, itemname, hunger_points, item_def)
-	if not (user and itemname and hunger_points and item_def) then
+local function play_eat_anim_sound(user, itemname)
+	if not (user and itemname) then
 		return false
 	end
 
@@ -103,10 +103,7 @@ local function on_prolonged_use_step(player, itemstack, time, _, context)
 	local step = math.floor(time / 0.2)
 	if step > (context.last_eat_sound or 0) then
 		context.last_eat_sound = step
-		local itemname = itemstack:get_name()
-		local def = core.registered_items[itemname]
-		local hunger_points = core.get_item_group(itemname, "eatable")
-		play_eat_anim_sound(player, itemstack:get_name(), hunger_points, def)
+		play_eat_anim_sound(player, itemstack:get_name())
 	end
 
 	if time > EAT_DELAY then
