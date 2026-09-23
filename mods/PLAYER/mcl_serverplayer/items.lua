@@ -110,9 +110,9 @@ function mcl_serverplayer.release_useitem (state, player, usetime, challenge)
 	local name = wielditem:get_name ()
 
 	if core.get_item_group (name, "bow") > 0 then
-		mcl_bows.player_shoot (player, wielditem, usetime * 1.0e+6)
+		mcl_bows.player_shoot(player, wielditem, usetime)
 	elseif core.get_item_group (name, "crossbow") > 0 then
-		mcl_bows.load_crossbow (player, wielditem, usetime * 1.0e+6)
+		mcl_bows.load_crossbow(player, wielditem, usetime)
 	end
 
 	state.ammo_challenge = challenge

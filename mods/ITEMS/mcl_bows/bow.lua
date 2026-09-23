@@ -7,11 +7,9 @@ local S = core.get_translator(core.get_current_modname())
 local GRAVITY = 9.81
 local BOW_DURABILITY = 385
 
--- Charging time in microseconds
-local BOW_CHARGE_TIME_HALF = 200000 -- bow level 1
-local BOW_CHARGE_TIME_FULL = 500000 -- bow level 2 (full charge)
-mcl_bows.BOW_CHARGE_TIME_HALF = 200000 / 1.0e6
-mcl_bows.BOW_CHARGE_TIME_FULL = 500000 / 1.0e6
+-- Charging time in seconds
+mcl_bows.BOW_CHARGE_TIME_HALF = 0.65
+mcl_bows.BOW_CHARGE_TIME_FULL = 0.9
 
 local bow_levels = {
 	["mcl_bows:bow_0"] = 0,
@@ -112,14 +110,14 @@ function mcl_bows.shoot_arrow(arrow_item, pos, dir, yaw, shooter, power, damage,
 	return obj
 end
 
-local function do_shoot(player, wielditem, usetime_us)
-	local charge = math.max(math.min(usetime_us, BOW_CHARGE_TIME_FULL), 0)
-	local charge_ratio = charge / BOW_CHARGE_TIME_FULL
+local function do_shoot(player, wielditem, usetime)
+	local charge = math.max(math.min(usetime, mcl_bows.BOW_CHARGE_TIME_FULL), 0)
+	local charge_ratio = charge / mcl_bows.BOW_CHARGE_TIME_FULL
 	charge_ratio = math.max(math.min(charge_ratio, 1), 0)
 
 	-- Calculate damage and power.
 	local is_critical = false
-	if charge >= BOW_CHARGE_TIME_FULL then
+	if charge_ratio == 1 then
 		is_critical = true
 	end
 
@@ -169,8 +167,8 @@ local function apply_shooting_durability(wielditem)
 	wielditem:add_wear(65535/durability)
 end
 
-function mcl_bows.player_shoot(player, wielditem, usetime_us)
-	local has_shot = do_shoot(player, wielditem, usetime_us)
+function mcl_bows.player_shoot(player, wielditem, usetime)
+	local has_shot = do_shoot(player, wielditem, usetime)
 	wielditem:set_name(base_bow[wielditem:get_name()])
 	if has_shot and not core.is_creative_enabled(player:get_player_name()) then
 		apply_shooting_durability(wielditem)
@@ -204,11 +202,10 @@ local function on_secondary_use(itemstack, player, pointed_thing)
 	end
 end
 
-local function on_prolonged_use_step(player, wielditem, charge_time)
-	charge_time = charge_time * 1000000
+local function on_prolonged_use_step(_, wielditem, charge_time)
 	local charge_level = bow_levels[wielditem:get_name()]
-	if charge_level == 0 and charge_time >= BOW_CHARGE_TIME_HALF
-	or charge_level == 1 and charge_time >= BOW_CHARGE_TIME_FULL
+	if charge_level == 0 and charge_time >= mcl_bows.BOW_CHARGE_TIME_HALF
+	or charge_level == 1 and charge_time >= mcl_bows.BOW_CHARGE_TIME_FULL
 	then
 		wielditem:set_name(next_bow[wielditem:get_name()])
 		return wielditem
@@ -219,7 +216,7 @@ local function on_prolonged_use_finish(player, item, reason, charge_time)
 	playerphysics.remove_physics_factor(player, "speed", "mcl_bows:use_bow")
 	playerphysics.remove_physics_factor(player, "fov", "mcl_bows:bow_zoom")
 	if reason ~= mcl_player.prolonged_finish_reason.INTERRUPT then
-		local has_shot = do_shoot(player, item, charge_time * 1000000)
+		local has_shot = do_shoot(player, item, charge_time)
 		if has_shot and not core.is_creative_enabled(player:get_player_name()) then
 			apply_shooting_durability(item)
 		end
