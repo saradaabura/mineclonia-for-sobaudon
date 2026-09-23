@@ -195,6 +195,7 @@ local base_loaded_crossbow = {
 }
 
 local function try_use_start(itemstack, player)
+	if mcl_serverplayer.is_csm_at_least(player, 0) then return end
 	if not mcl_bows.has_ammo(player, mcl_bows.ammo_group_crossbow) then return end
 
 	mcl_player.start_prolonged_use(player, itemstack:get_name())

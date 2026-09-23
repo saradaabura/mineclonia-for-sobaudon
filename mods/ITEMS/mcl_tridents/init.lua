@@ -709,7 +709,8 @@ function mcl_tridents.obj_attached_to_riptide_trident_p (obj)
 end
 
 local function try_use_start(wielditem, player)
-	if player_may_launch_trident_p(player, wielditem) then
+	if player_may_launch_trident_p(player, wielditem)
+	and not mcl_serverplayer.is_csm_at_least(player, 4) then
 		mcl_player.start_prolonged_use(player, wielditem:get_name())
 	end
 end

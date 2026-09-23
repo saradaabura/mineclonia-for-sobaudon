@@ -177,6 +177,7 @@ function mcl_bows.player_shoot(player, wielditem, usetime)
 end
 
 local function try_use_start(itemstack, player, pointed_thing)
+	if mcl_serverplayer.is_csm_at_least(player, 0) then return end
 	if not mcl_bows.has_ammo(player, mcl_bows.ammo_group_bow) then return end
 
 	mcl_player.start_prolonged_use(player, itemstack:get_name())

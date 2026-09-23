@@ -17,6 +17,7 @@ local function complete_eat(itemstack, player, pointed_thing)
 end
 
 local function start_eat(itemstack, player, pointed_thing)
+	if mcl_serverplayer.is_csm_at_least(player, 1) then return end
 	if mcl_hunger.is_player_full(player) and not mcl_hunger.can_eat_when_full(player, itemstack) then
 		return
 	end
