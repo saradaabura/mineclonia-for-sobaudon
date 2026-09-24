@@ -9,10 +9,8 @@ local S = core.get_translator(core.get_current_modname())
 local GRAVITY = 9.81
 local CROSSBOW_DURABILITY = 465
 
--- FIXME: These no longer correspond with server-based charging values
--- change in mcl_serverplayer/CSM
-mcl_bows.CROSSBOW_CHARGE_TIME_HALF = 0.35
-mcl_bows.CROSSBOW_CHARGE_TIME_FULL = 0.9
+mcl_bows.CROSSBOW_CHARGE_TIME_HALF = 0.625
+mcl_bows.CROSSBOW_CHARGE_TIME_FULL = 1.25
 
 -- Factor to multiply with player speed while player uses bow
 -- This emulates the sneak speed.
@@ -116,7 +114,6 @@ local function charge_time_from_item(wielditem)
 	return get_charge_time(enchantments.quick_charge)
 end
 
--- TODO: Rewrite wherever this is used in serverplayer
 function mcl_bows.crossbow_charge_time_multiplier(quick_charge)
 	return get_charge_time(quick_charge) / 1.25
 end
