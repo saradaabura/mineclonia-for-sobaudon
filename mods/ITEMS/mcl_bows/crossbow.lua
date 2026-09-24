@@ -7,7 +7,7 @@ local S = core.get_translator(core.get_current_modname())
 -- }
 
 local GRAVITY = 9.81
-local BOW_DURABILITY = 385
+local CROSSBOW_DURABILITY = 465
 
 -- FIXME: These no longer correspond with server-based charging values
 -- change in mcl_serverplayer/CSM
@@ -246,16 +246,12 @@ local function loaded_crossbow_use(wielditem, player, _)
 	end
 
 	if has_shot and not core.is_creative_enabled(player:get_player_name()) then
-		local durability = BOW_DURABILITY
-		local unbreaking = mcl_enchanting.get_enchantment(wielditem, "unbreaking")
-		local multishot = mcl_enchanting.get_enchantment(wielditem, "multishot")
-		if unbreaking > 0 then
-			durability = durability * (unbreaking + 1)
+		local durability_points = 1
+		if mcl_enchanting.get_enchantment(wielditem, "multishot") then
+			durability_points = durability_points * 3
 		end
-		if multishot then
-			durability = durability / 3
-		end
-		wielditem:add_wear(65535/durability)
+		-- FIXME: If shooting a firework, should use * 3 durability
+		mcl_util.use_item_durability(wielditem, durability_points)
 	end
 	return wielditem
 end
@@ -267,7 +263,7 @@ core.register_tool("mcl_bows:crossbow", {
 	_doc_items_longdesc = S("Crossbows are ranged weapons to shoot arrows at your foes.").."\n"..
 S("The speed and damage of the arrow increases the longer you charge. The regular damage of the arrow is between 1 and 9. At full charge, there's also a 20% of a critical hit, dealing 10 damage instead."),
 	_doc_items_usagehelp = S("To use the crossbow, you first need to have at least one arrow anywhere in your inventory (unless in Creative Mode). Hold down the right mouse button (or zoom key) to charge, release to load an arrow into the chamber, then to shoot press left mouse."),
-	_doc_items_durability = BOW_DURABILITY,
+	_doc_items_durability = CROSSBOW_DURABILITY,
 	inventory_image = "mcl_bows_crossbow.png",
 	wield_scale = mcl_vars.tool_wield_scale,
 	stack_max = 1,
@@ -290,7 +286,7 @@ S("The speed and damage of the arrow increases the longer you charge. The regula
 	_mcl_on_prolonged_use_finish = on_prolonged_use_finish,
 	touch_interaction = "short_dig_long_place",
 	groups = {weapon = 1, weapon_ranged = 1, enchantability = 1, offhand_item = 1},
-	_mcl_uses = 326,
+	_mcl_uses = CROSSBOW_DURABILITY,
 	_mcl_burntime = 15
 })
 
@@ -300,7 +296,7 @@ core.register_tool("mcl_bows:crossbow_loaded", {
 	_doc_items_longdesc = S("Crossbows are ranged weapons to shoot arrows at your foes.").."\n"..
 S("The speed and damage of the arrow increases the longer you charge. The regular damage of the arrow is between 1 and 9. At full charge, there's also a 20% of a critical hit, dealing 10 damage instead."),
 	_doc_items_usagehelp = S("To use the crossbow, you first need to have at least one arrow anywhere in your inventory (unless in Creative Mode). Hold down the right mouse button to charge, release to load an arrow into the chamber, then to shoot press left mouse."),
-	_doc_items_durability = BOW_DURABILITY,
+	_doc_items_durability = CROSSBOW_DURABILITY,
 	inventory_image = "mcl_bows_crossbow_3.png",
 	wield_scale = mcl_vars.tool_wield_scale,
 	stack_max = 1,
@@ -325,7 +321,7 @@ for level=0, 2 do
 		-- Trick to disable digging as well
 		on_use = function() end,
 		touch_interaction = "short_dig_long_place",
-		_mcl_uses = 385,
+		_mcl_uses = CROSSBOW_DURABILITY,
 	})
 end
 

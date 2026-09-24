@@ -157,26 +157,16 @@ local function do_shoot(player, wielditem, usetime)
 	return true
 end
 
--- TODO: Isn't there a util function for this?
-local function apply_shooting_durability(wielditem)
-	local durability = BOW_DURABILITY
-	local unbreaking = mcl_enchanting.get_enchantment(wielditem, "unbreaking")
-	if unbreaking > 0 then
-		durability = durability * (unbreaking + 1)
-	end
-	wielditem:add_wear(65535/durability)
-end
-
 function mcl_bows.player_shoot(player, wielditem, usetime)
 	local has_shot = do_shoot(player, wielditem, usetime)
 	wielditem:set_name(base_bow[wielditem:get_name()])
 	if has_shot and not core.is_creative_enabled(player:get_player_name()) then
-		apply_shooting_durability(wielditem)
+		mcl_util.use_item_durability(wielditem, 1)
 	end
 	player:set_wielded_item(wielditem)
 end
 
-local function try_use_start(itemstack, player, pointed_thing)
+local function try_use_start(itemstack, player)
 	if mcl_serverplayer.is_csm_at_least(player, 0) then return end
 	if not mcl_bows.has_ammo(player, mcl_bows.ammo_group_bow) then return end
 
@@ -219,7 +209,7 @@ local function on_prolonged_use_finish(player, item, reason, charge_time)
 	if reason ~= mcl_player.prolonged_finish_reason.INTERRUPT then
 		local has_shot = do_shoot(player, item, charge_time)
 		if has_shot and not core.is_creative_enabled(player:get_player_name()) then
-			apply_shooting_durability(item)
+			mcl_util.use_item_durability(item, 1)
 		end
 	end
 	item:set_name(base_bow[item:get_name()])
@@ -247,7 +237,7 @@ S("The speed and damage of the arrow increases the longer you charge. The regula
 	_mcl_on_prolonged_use_finish = on_prolonged_use_finish,
 	touch_interaction = "short_dig_long_place",
 	groups = {weapon = 2, weapon_ranged = 1, bow = 1, enchantability = 1, offhand_item = 1},
-	_mcl_uses = 385,
+	_mcl_uses = BOW_DURABILITY,
 	_mcl_burntime = 15
 })
 
