@@ -151,7 +151,7 @@ This is new, so there could be changes to the api. If you are writing an externa
 
 ### Explanation
 
-`mcl_player` will determine that an item supports prolonged use iff it has a truthy `_mcl_on_prolonged_use_step` field in its definition. If so, it must be a correctly-behaved callback, as described below.
+`mcl_player` will determine that an item supports prolonged use if it has a truthy `_mcl_on_prolonged_use_step` field in its definition. If so, it must be a correctly-behaved callback, as described below.
 
 For items which support prolonged use, `mcl_player.start_prolonged_use(player, itemname)` may be called to initiate a prolonged use. In general, it should be called from an `on_place` or `on_secondary_use` callback. mcl_player will automatically call `on_secondary_use` when the player presses zoom while holding an item which supports prolonged use.
 
