@@ -700,6 +700,8 @@ end
 ------------------------------------------------------------------------
 
 -- FIXME: This constant is only read during server side trident launching
+-- as the value of 0.5 is hardcoded in the CSM
+-- How come the server sends bow charging time but not that of trident?
 mcl_tridents.TRIDENT_CHARGE_TIME = 0.5
 
 function mcl_tridents.obj_attached_to_riptide_trident_p (obj)
