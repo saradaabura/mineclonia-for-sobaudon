@@ -257,61 +257,57 @@ local function get_random_item(pos)
 	end
 end
 
-local function brush_node(itemstack, user, pointed_thing)
-	if pointed_thing and pointed_thing.type == "node" then
-		local pos = core.get_pointed_thing_position(pointed_thing)
-		local node = core.get_node(pos)
-		if core.get_item_group(node.name,"brushable") == 0 then return end
-		local ph = core.hash_node_position(vector.round(pos))
-		local dir = vector.direction(pointed_thing.under,pointed_thing.above)
-		local def = core.registered_nodes[node.name]
+local function do_brush_step(itemstack, user, pos, dir)
+	local node = core.get_node(pos)
+	if core.get_item_group(node.name,"brushable") == 0 then return end
+	local ph = core.hash_node_position(vector.round(pos))
+	local def = core.registered_nodes[node.name]
 
-		if not item_entities[ph] then
-			local item = get_random_item(pos)
-			if not item then
-				return
-			end
-			local o = core.add_entity(pos + (dir * 0.38),"mcl_sus_nodes:item_entity")
-			local l = o:get_luaentity()
-			l._item = item
-			if not l._item then
-				o:remove()
-				return
-			end
-			l._stage = 1
-			l._nodepos = pos
-			l._poshash = ph
-			l._dir = dir
-			o:set_properties({
-				wield_item = l._item,
-			})
-			if dir.z ~= 0 then
-				o:set_rotation(vector.new(0,0.5*math.pi,0))
-			end
-			item_entities[ph] = l
-		else
-			local p = item_entities[ph].object:get_pos()
-			item_entities[ph]._hide = nil
-			item_entities[ph]._hide_timer = HIDE_DELAY
-			if p and math.random(3) == 1  then
-				item_entities[ph]._stage = item_entities[ph]._stage + 1
-				item_entities[ph].object:set_pos(p + ( vector.new(item_entities[ph]._dir) * ( 0.02 * item_entities[ph]._stage )))
-			end
+	if not item_entities[ph] then
+		local item = get_random_item(pos)
+		if not item then
+			return
 		end
-		if item_entities[ph]._stage >= 4 then
-			core.add_item(pos+dir,item_entities[ph]._item)
-			item_entities[ph].object:remove()
-			item_entities[ph] = nil
-			core.swap_node(pos,{name = def._mcl_sus_nodes_parent})
-			if not core.is_creative_enabled(user and user:get_player_name()) then
-				local uses = mcl_util.calculate_durability(itemstack)
-				itemstack:add_wear_by_uses(uses)
-			end
-		elseif item_entities[ph]._stage <= 0 then
-			core.swap_node(pos,{name=def._mcl_sus_nodes_main})
-		else
-			core.swap_node(pos,{name=def._mcl_sus_nodes_main.."_"..item_entities[ph]._stage})
+		local o = core.add_entity(pos + (dir * 0.38),"mcl_sus_nodes:item_entity")
+		local l = o:get_luaentity()
+		l._item = item
+		if not l._item then
+			o:remove()
+			return
 		end
+		l._stage = 1
+		l._nodepos = pos
+		l._poshash = ph
+		l._dir = dir
+		o:set_properties({
+			wield_item = l._item,
+		})
+		if dir.z ~= 0 then
+			o:set_rotation(vector.new(0,0.5*math.pi,0))
+		end
+		item_entities[ph] = l
+	else
+		local p = item_entities[ph].object:get_pos()
+		item_entities[ph]._hide = nil
+		item_entities[ph]._hide_timer = HIDE_DELAY
+		if p and math.random(3) == 1  then
+			item_entities[ph]._stage = item_entities[ph]._stage + 1
+			item_entities[ph].object:set_pos(p + ( vector.new(item_entities[ph]._dir) * ( 0.02 * item_entities[ph]._stage )))
+		end
+	end
+	if item_entities[ph]._stage >= 4 then
+		core.add_item(pos+dir,item_entities[ph]._item)
+		item_entities[ph].object:remove()
+		item_entities[ph] = nil
+		core.swap_node(pos,{name = def._mcl_sus_nodes_parent})
+		if not core.is_creative_enabled(user and user:get_player_name()) then
+			local uses = mcl_util.calculate_durability(itemstack)
+			itemstack:add_wear_by_uses(uses)
+		end
+	elseif item_entities[ph]._stage <= 0 then
+		core.swap_node(pos,{name=def._mcl_sus_nodes_main})
+	else
+		core.swap_node(pos,{name=def._mcl_sus_nodes_main.."_"..item_entities[ph]._stage})
 	end
 	return itemstack
 end
@@ -422,6 +418,41 @@ core.register_entity("mcl_sus_nodes:item_entity", {
 	end,
 })
 
+---@class BrushProlongedContext
+---@field sus_node_pos any The vector position of node being brushed
+---@field next_brush_step number The minimum duration of the prolonged use
+---   at which the next step of uncovering the item will take place
+
+local function try_use_start(player, wielditem, pointed_thing)
+	if not pointed_thing or pointed_thing.type ~= "node" then return end
+	local pos = core.get_pointed_thing_position(pointed_thing)
+	local node = core.get_node(pos)
+	if core.get_item_group(node.name,"brushable") == 0 then return end
+	---@type BrushProlongedContext
+	local initial_context = {
+		sus_node_pos = pos,
+		next_brush_step = 1,
+		dir = vector.direction(pointed_thing.under, pointed_thing.above),
+	}
+	mcl_player.start_prolonged_use(player, wielditem:get_name(), initial_context)
+end
+
+---@param context BrushProlongedContext
+---@return any
+---@return BrushProlongedContext
+local function prolonged_use_step(player, wielditem, time, _, context)
+	local current_pointed_thing = mcl_util.get_pointed_thing(player)
+	if not vector.equals(core.get_pointed_thing_position(current_pointed_thing), context.sus_node_pos) then
+		mcl_player.finish_prolonged_use(player, mcl_player.prolonged_finish_reason.INTERRUPT)
+		return nil, context
+	end
+	if time >= context.next_brush_step then
+		do_brush_step(wielditem, player, context.sus_node_pos, context.dir)
+		context.next_brush_step = context.next_brush_step + 1
+	end
+	return nil, context
+end
+
 core.register_tool("mcl_sus_nodes:brush", {
 	description = S("Brush"),
 	_doc_items_longdesc = S("Brushes are used in archeology to discover hidden items"),
@@ -429,7 +460,14 @@ core.register_tool("mcl_sus_nodes:brush", {
 	_doc_items_hidden = false,
 	inventory_image = "mcl_sus_nodes_brush.png",
 	groups = { tool=2, brush = 1, dig_speed_class=0, enchantability=-1 },
-	on_use = brush_node,
+	on_place = function(itemstack, player, pointed_thing)
+		local rc = mcl_util.call_on_rightclick(itemstack, player, pointed_thing)
+		if rc then return rc end
+
+		return try_use_start(player, itemstack, pointed_thing)
+	end,
+	_mcl_on_prolonged_use_step = prolonged_use_step,
+	_mcl_on_prolonged_use_finish = function() end,
 	sound = { breaks = "default_tool_breaks" },
 	_mcl_toollike_wield = true,
 	_mcl_uses = 64
