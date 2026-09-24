@@ -114,12 +114,9 @@ local function limit_vel_yaw(player_vel_yaw, yaw)
 	return player_vel_yaw
 end
 
-local function get_mouse_button(player)
+local function should_show_digging_animation(player)
 	local controls = player:get_player_control()
-	local get_wielded_item_name = player:get_wielded_item():get_name()
-	if controls.RMB and core.get_item_group(get_wielded_item_name, "bow") == 0 and
-		core.get_item_group(get_wielded_item_name, "crossbow") == 0 and
-		not mcl_shields.wielding_shield(player, 1) and not mcl_shields.wielding_shield(player, 2) or controls.LMB then
+	if controls.RMB and not mcl_player.is_prolonged_using(player) or controls.LMB then
 		return true
 	else
 		return false
@@ -410,7 +407,7 @@ mcl_player.register_globalstep (function (player, dtime)
 			end
 			if not control.sneak and head_in_water and is_sprinting then --swimming
 				tbl.is_swimming = true
-				if get_mouse_button(player) then
+				if should_show_digging_animation(player) then
 					set_swimming(player, "swim_walk_mine", animation_speed_mod)
 				else
 					set_swimming(player, "swim_walk", animation_speed_mod)
@@ -427,21 +424,21 @@ mcl_player.register_globalstep (function (player, dtime)
 				mcl_player.player_set_animation(player, "bow_sneak", animation_speed_mod)
 			elseif no_arm_moving and control.RMB or core.get_item_group(wielded_itemname, "crossbow") > 0 then
 				mcl_player.player_set_animation(player, "bow_walk", animation_speed_mod)
-			elseif is_sprinting and get_mouse_button(player) and not control.sneak and not head_in_water then
+			elseif is_sprinting and should_show_digging_animation(player) and not control.sneak and not head_in_water then
 				mcl_player.player_set_animation(player, "run_walk_mine", animation_speed_mod)
-			elseif get_mouse_button(player) and not control.sneak then
+			elseif should_show_digging_animation(player) and not control.sneak then
 				mcl_player.player_set_animation(player, "walk_mine", animation_speed_mod)
-			elseif get_mouse_button(player) and control.sneak and is_sprinting ~= true then
+			elseif should_show_digging_animation(player) and control.sneak and is_sprinting ~= true then
 				mcl_player.player_set_animation(player, "sneak_walk_mine", animation_speed_mod)
 			elseif is_sprinting and not control.sneak and not head_in_water then
 				mcl_player.player_set_animation(player, "run_walk", animation_speed_mod)
-			elseif control.sneak and get_mouse_button(player) ~= true then
+			elseif control.sneak and should_show_digging_animation(player) ~= true then
 				mcl_player.player_set_animation(player, "sneak_walk", animation_speed_mod)
 			else
 				mcl_player.player_set_animation(player, "walk", animation_speed_mod)
 			end
 		elseif not control.sneak and head_in_water and is_sprinting then --swim-stand
-			if get_mouse_button(player) then
+			if should_show_digging_animation(player) then
 				set_swimming(player, "swim_mine")
 			else
 				set_swimming(player, "swim_stand")
@@ -454,12 +451,12 @@ mcl_player.register_globalstep (function (player, dtime)
 			mcl_util.set_properties(player, player_props_normal)
 			set_bone_pos(player,"Head_Control", nil, vector.new(pitch, player_vel_yaw - yaw, 0))
 			set_bone_pos(player,"Body_Control", nil, vector.new(0, -player_vel_yaw + yaw, 0))
-		elseif get_mouse_button(player) and not control.sneak then
+		elseif should_show_digging_animation(player) and not control.sneak then
 			set_bone_pos(player, "Head_Control", nil, vector.new(pitch, player_vel_yaw - yaw, 0))
 			set_bone_pos(player, "Body_Control", nil, vector.new(0, -player_vel_yaw + yaw, 0))
 			mcl_util.set_properties(player, player_props_normal)
 			mcl_player.player_set_animation(player, "mine")
-		elseif get_mouse_button(player) and control.sneak then
+		elseif should_show_digging_animation(player) and control.sneak then
 			set_bone_pos(player, "Head_Control", nil, vector.new(pitch, player_vel_yaw - yaw, player_vel_yaw - yaw))
 			set_bone_pos(player, "Body_Control", nil, vector.new(0, -player_vel_yaw + yaw, 0))
 			mcl_util.set_properties(player, player_props_sneaking)

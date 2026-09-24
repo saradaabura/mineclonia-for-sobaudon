@@ -352,7 +352,7 @@ end
 
 local modpath = core.get_modpath(core.get_current_modname())
 dofile(modpath.."/prolonged_use.lua")
-dofile(modpath.."/animations.lua")
+dofile(modpath.."/animations.lua") -- depends on prolonged_use.lua
 dofile(modpath.."/settings.lua")
 dofile(modpath.."/compat.lua")
 
