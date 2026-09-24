@@ -1,5 +1,3 @@
--- FIXME: Removing crossbow item group has probably broken mcl_serverplayer
--- should be easy to fix
 local S = core.get_translator(core.get_current_modname())
 
 -- local arrows = {
@@ -282,7 +280,11 @@ S("The speed and damage of the arrow increases the longer you charge. The regula
 	_mcl_on_prolonged_use_step = on_prolonged_use_step,
 	_mcl_on_prolonged_use_finish = on_prolonged_use_finish,
 	touch_interaction = "short_dig_long_place",
-	groups = {weapon = 1, weapon_ranged = 1, enchantability = 1, offhand_item = 1},
+	-- Explanation of "crossbow" group:
+	-- crossbow = 1: Unloaded or mid-charging crossbow
+	-- crossbow = 5: Loaded crossbow
+	-- Other values are unused
+	groups = {weapon = 1, weapon_ranged = 1, crossbow = 1, enchantability = 1, offhand_item = 1},
 	_mcl_uses = CROSSBOW_DURABILITY,
 	_mcl_burntime = 15
 })
@@ -300,7 +302,7 @@ S("The speed and damage of the arrow increases the longer you charge. The regula
 	range = 4,
 	on_use = loaded_crossbow_use,
 	touch_interaction = "short_dig_long_place",
-	groups = {weapon = 2, weapon_ranged = 1, enchantability = 1, not_in_creative_inventory = 1, offhand_item = 1},
+	groups = {weapon = 2, weapon_ranged = 1, crossbow = 5, enchantability = 1, not_in_creative_inventory = 1, offhand_item = 1},
 	_mcl_uses = 326,
 	_mcl_burntime = 15
 })
@@ -314,7 +316,7 @@ for level=0, 2 do
 		wield_scale = mcl_vars.tool_wield_scale,
 		stack_max = 1,
 		range = 0, -- Pointing range to 0 to prevent punching with bow :D
-		groups = {not_in_creative_inventory=1, not_in_craft_guide=1, enchantability=1},
+		groups = {not_in_creative_inventory=1, not_in_craft_guide=1, crossbow = 1, enchantability=1},
 		-- Trick to disable digging as well
 		on_use = function() end,
 		touch_interaction = "short_dig_long_place",
