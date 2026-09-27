@@ -23,7 +23,13 @@ mcl_levelgen.register_loot_table ("mcl_levelgen:igloo", {
 			{ itemstring = "mcl_mobitems:rotten_flesh", weight = 10 },
 			{ itemstring = "mcl_tools:axe_stone", weight = 2 },
 			{ itemstring = "mcl_core:emerald", weight = 1 },
-			{ itemstring = "mcl_core:apple_gold", weight = 1 },
+		}
+	},
+	{
+		stacks_min = 1,
+		stacks_max = 1,
+		items = {
+			{ nothing = true, weight = 7 },
 			{ itemstring = "mcl_jukebox:record_blocks", weight = 3 },
 		},
 	},
