@@ -24,44 +24,59 @@ mcl_structures.register_structure("pillager_outpost",{
 		modpath.."/schematics/mcl_structures_pillager_outpost_2.mts"
 	},
 	loot = {
-		["mcl_chests:chest_small" ] ={
+		["mcl_chests:chest_small" ] = {
 		{
 			stacks_min = 2,
 			stacks_max = 3,
 			items = {
-				{ itemstring = "mcl_farming:wheat_item", weight = 7, amount_min = 3, amount_max=5 },
-				{ itemstring = "mcl_farming:carrot_item", weight = 5, amount_min = 3, amount_max=5 },
-				{ itemstring = "mcl_farming:potato_item", weight = 5, amount_min = 2, amount_max=5 },
+				{ itemstring = "mcl_farming:wheat_item", weight = 7, amount_min = 3, amount_max = 5 },
+				{ itemstring = "mcl_farming:carrot_item", weight = 5, amount_min = 3, amount_max = 5 },
+				{ itemstring = "mcl_farming:potato_item", weight = 5, amount_min = 2, amount_max = 5 },
 			}
 		},
 		{
-			stacks_min = 1,
-			stacks_max = 2,
+			stacks_min = 2,
+			stacks_max = 3,
 			items = {
-				{ itemstring = "mcl_experience:bottle", weight = 6, amount_min = 0, amount_max=1 },
+				{ itemstring = "mcl_experience:bottle", weight = 7 },
 				{ itemstring = "mcl_bows:arrow", weight = 4, amount_min = 2, amount_max=7 },
-				{ itemstring = "mcl_mobitems:string", weight = 4, amount_min = 1, amount_max=6 },
+				{ itemstring = "mcl_mobitems:string", weight = 4, amount_min = 1, amount_max = 6 },
 				{ itemstring = "mcl_core:iron_ingot", weight = 3, amount_min = 1, amount_max = 3 },
 				{ itemstring = "mcl_books:book", weight = 1, func = function(stack, pr)
 					mcl_enchanting.enchant_uniform_randomly(stack, {"soul_speed"}, pr)
 				end },
-				{ itemstring = "mcl_armor:sentry"},
+				-- { itemstring = "FIXME TRIPWIRE HOOK", weight = 3, amount_min = 1, amount_max = 3 },
 			}
 		},
 		{
 			stacks_min = 1,
 			stacks_max = 3,
 			items = {
-				{ itemstring = "mcl_trees:tree_dark_oak", amount_min = 2, amount_max=3 },
+				{ itemstring = "mcl_trees:tree_dark_oak", amount_min = 2, amount_max = 3 },
 			}
 		},
 		{
-			stacks_min = 1,
+			stacks_min = 0,
 			stacks_max = 1,
 			items = {
 				{ itemstring = "mcl_bows:crossbow" },
 			}
-		}}
+		},
+		-- {
+		-- 	stacks_min = 0,
+		-- 	stacks_max = 1,
+		-- 	items = {
+		-- 		{ itemstring = "FIXME GOAT HORN", weight = 1 }
+		-- 	}
+		-- },
+		{
+			stacks_min = 1,
+			stacks_max = 1,
+			items = {
+				{ nothing = true, weight = 3 },
+				{ itemstring = "mcl_armor:sentry", amount_min = 2, amount_max = 2 },
+			},
+		}},
 	},
 	after_place = function(p, _, pr)
 		local p1 = vector.offset(p,-9,0,-9)
