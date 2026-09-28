@@ -4800,43 +4800,69 @@ local villager_gift_tables = {
 				weight = 26,
 			},
 			{
-				itemstring = "mcl_potions:fire_resistance_arrow"
+				itemstring = "mcl_potions:fire_resistance_arrow",
+				amount_min = 0,
+				amount_max = 1,
 			},
 			{
-				itemstring = "mcl_potions:harming_arrow"
+				itemstring = "mcl_potions:harming_arrow",
+				amount_min = 0,
+				amount_max = 1,
 			},
 			{
-				itemstring = "mcl_potions:healing_arrow"
+				itemstring = "mcl_potions:healing_arrow",
+				amount_min = 0,
+				amount_max = 1,
 			},
 			{
-				itemstring = "mcl_potions:invisibility_arrow"
+				itemstring = "mcl_potions:invisibility_arrow",
+				amount_min = 0,
+				amount_max = 1,
 			},
 			{
-				itemstring = "mcl_potions:leaping_arrow"
+				itemstring = "mcl_potions:leaping_arrow",
+				amount_min = 0,
+				amount_max = 1,
 			},
 			{
-				itemstring = "mcl_potions:night_vision_arrow"
+				itemstring = "mcl_potions:night_vision_arrow",
+				amount_min = 0,
+				amount_max = 1,
 			},
 			{
-				itemstring = "mcl_potions:poison_arrow"
+				itemstring = "mcl_potions:poison_arrow",
+				amount_min = 0,
+				amount_max = 1,
 			},
 			{
-				itemstring = "mcl_potions:regeneration_arrow"
+				itemstring = "mcl_potions:regeneration_arrow",
+				amount_min = 0,
+				amount_max = 1,
 			},
 			{
-				itemstring = "mcl_potions:slowness_arrow"
+				itemstring = "mcl_potions:slowness_arrow",
+				amount_min = 0,
+				amount_max = 1,
 			},
 			{
-				itemstring = "mcl_potions:strength_arrow"
+				itemstring = "mcl_potions:strength_arrow",
+				amount_min = 0,
+				amount_max = 1,
 			},
 			{
-				itemstring = "mcl_potions:swiftness_arrow"
+				itemstring = "mcl_potions:swiftness_arrow",
+				amount_min = 0,
+				amount_max = 1,
 			},
 			{
-				itemstring = "mcl_potions:water_breathing_arrow"
+				itemstring = "mcl_potions:water_breathing_arrow",
+				amount_min = 0,
+				amount_max = 1,
 			},
 			{
-				itemstring = "mcl_potions:weakness_arrow"
+				itemstring = "mcl_potions:weakness_arrow",
+				amount_min = 0,
+				amount_max = 1,
 			},
 		},
 	},
