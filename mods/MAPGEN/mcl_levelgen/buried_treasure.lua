@@ -9,7 +9,7 @@ mcl_levelgen.register_loot_table ("mcl_levelgen:buried_treasure", {
 		stacks_min = 1,
 		stacks_max = 1,
 		items = {
-			{ itemstring = "mcl_mobitems:heart_of_the_sea", weight = 100, amount_min = 1, amount_max = 1 },
+			{ itemstring = "mcl_mobitems:heart_of_the_sea", weight = 1 },
 		}
 	},
 	{
@@ -18,7 +18,7 @@ mcl_levelgen.register_loot_table ("mcl_levelgen:buried_treasure", {
 		items = {
 			{ itemstring = "mcl_core:iron_ingot", weight = 20, amount_min = 1, amount_max = 4 },
 			{ itemstring = "mcl_core:gold_ingot", weight = 10, amount_min = 1, amount_max = 4 },
-			{ itemstring = "mcl_tnt:tnt", weight = 1, amount_min = 1, amount_max = 2 },
+			{ itemstring = "mcl_tnt:tnt", weight = 5, amount_min = 1, amount_max = 2 },
 		}
 	},
 	{
@@ -31,7 +31,7 @@ mcl_levelgen.register_loot_table ("mcl_levelgen:buried_treasure", {
 	},
 	{
 		stacks_min = 1,
-		stacks_max = 4,
+		stacks_max = 3,
 		items = {
 			{ itemstring = "mcl_core:emerald", weight = 5, amount_min = 4, amount_max = 8 },
 			{ itemstring = "mcl_ocean:prismarine_crystals", weight = 5, amount_min = 1, amount_max = 5 },
@@ -42,10 +42,29 @@ mcl_levelgen.register_loot_table ("mcl_levelgen:buried_treasure", {
 		stacks_min = 0,
 		stacks_max = 1,
 		items = {
-			{ itemstring = "mcl_armor:chestplate_leather", weight = 1, amount_min = 1, amount_max = 1 },
-			{ itemstring = "mcl_tools:sword_iron", weight = 1, amount_min = 1, amount_max = 1 },
+			{ itemstring = "mcl_armor:chestplate_leather", weight = 1 },
+			{ itemstring = "mcl_tools:sword_iron", weight = 1 },
+			-- { itemstring = "FIXME IRON SPEAR", weight = 1 },
 		}
 	},
+	{
+		stacks_min = 0,
+		stacks_max = 2,
+		items = {
+			{ itemstring = "mcl_potions:water_breathing", weight = 1 },
+		}
+	},
+	-- {
+	--     stacks_min = 1,
+	--     stacks_max = 1,
+	--     items = {
+	--         { nothing = true, weight = 148 },
+	--         { itemstring = "minecraft:FIXME COPPER NAUTILUS ARMOR", weight = 20 },
+	--         { itemstring = "minecraft:FIXME IRON NAUTILUS ARMOR", weight = 10 },
+	--         { itemstring = "minecraft:FIXME GOLD NAUTILUS ARMOR", weight = 5 },
+	--         { itemstring = "minecraft:FIXME DIAMOND NAUTILUS ARMOR", weight = 2 },
+	--     },
+	-- },
 })
 
 
