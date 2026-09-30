@@ -24,7 +24,7 @@ local minecart_loot = {
 			{ itemstring = "mcl_books:book", weight = 10, func = function(stack, pr)
 				  mcl_enchanting.enchant_uniform_randomly(stack, {"soul_speed"}, pr)
 			end },
-			{ itemstring = "", weight = 5},
+			{ nothing = true, weight = 5},
 			{ itemstring = "mcl_tools:pick_iron", weight = 5 },
 			{ itemstring = "mcl_core:apple_gold_enchanted", weight = 1 },
 		}
@@ -43,6 +43,7 @@ local minecart_loot = {
 			{ itemstring = "mcl_redstone:redstone", weight = 5, amount_min = 4, amount_max = 9 },
 			{ itemstring = "mcl_core:gold_ingot", weight = 5, amount_min = 1, amount_max = 3 },
 			{ itemstring = "mcl_core:diamond", weight = 3, amount_min = 1, amount_max = 2 },
+			{ itemstring = "mcl_lush_caves:glow_berry", weight = 15, amount_min = 3, amount_max = 6 }
 		}
 	},
 	{
@@ -54,6 +55,7 @@ local minecart_loot = {
 			{ itemstring = "mcl_minecarts:activator_rail", weight = 5, amount_min = 1, amount_max = 4 },
 			{ itemstring = "mcl_minecarts:detector_rail", weight = 5, amount_min = 1, amount_max = 4 },
 			{ itemstring = "mcl_minecarts:golden_rail", weight = 5, amount_min = 1, amount_max = 4 },
+			-- { itemstring = "FIXME MUSIC DISC BOUNCE IN SULFUR CAVES", weight = 10 }
 		}
 	},
 }
