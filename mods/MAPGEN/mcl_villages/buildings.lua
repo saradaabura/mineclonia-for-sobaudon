@@ -82,16 +82,19 @@ local function record_building(record)
 	areas:insert_area(minp, maxp, record.name)
 end
 
--- generates a square array of point with local coordinates x and z, both are in rangee [-maxOffset, maxOffset]
--- param - maxOffset from center (default 3)
-local function squares_generator(maxOffset)
-    maxOffset = maxOffset or 3
+-- generates a square array of points (x, z) with x, z in [-max_offset, max_offset]
+-- value ordered by offset from center, first element is {x = 0, z = 0},
+-- next elements - for offset n give n*8 elements - first {x = -n+1, z = n}, last {x = -n, z = n}
+-- param - max_offset from center (default 3)
+local function squares_generator(max_offset)
+    max_offset = max_offset or 3
 	local t = { { x = 0, z = 0 } }
-	for r = 1, maxOffset do
+	for r = 1, max_offset do
 		for i = -r + 1, r do
+			local minus_i = (i == 0) and 0 or -i
 			table.insert(t, { x = i, z = r })
-			table.insert(t, { x = -i, z = -r })
-			table.insert(t, { x = r, z = -i })
+			table.insert(t, { x = r, z = minus_i })
+			table.insert(t, { x = minus_i, z = -r })
 			table.insert(t, { x = -r, z = i })
 		end
 	end
