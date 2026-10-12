@@ -162,6 +162,9 @@ local function on_dripstone_place(itemstack, player, pointed_thing)
 	if core.is_protected(pointed_thing.above, player:get_player_name()) then
 		core.record_protection_violation(pointed_thing.above, player:get_player_name())
 		return itemstack
+	elseif core.is_protected(pointed_thing.under, player:get_player_name()) then
+		core.record_protection_violation(pointed_thing.under, player:get_player_name())
+		return itemstack
 	end
 
 	local under_node = core.get_node(pointed_thing.under)
