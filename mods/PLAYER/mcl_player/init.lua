@@ -116,11 +116,20 @@ end
 
 -- Check each player and run callbacks
 core.register_globalstep(function(dtime)
+	local function get_plcache(player)
+		--to prevent these functions running several times per step
+		return {
+			wielded_item = player:get_wielded_item(),
+			inventory = player:get_inventory(),
+			properties = player:get_properties(),
+		}
+	end
 	connected_player_cache = {}
 	for player in mcl_util.connected_players() do
+		local plcache = get_plcache(player)
 		for _, func in pairs(mcl_player.registered_globalsteps) do
 			if mcl_player.players[player] then
-				func(player, dtime)
+				func(player, dtime, plcache)
 			end
 		end
 		table.insert (connected_player_cache, {
@@ -134,9 +143,10 @@ core.register_globalstep(function(dtime)
 	if slow_gs_timer > 0 then return end
 	slow_gs_timer = 0.5
 	for player in mcl_util.connected_players() do
+		local plcache = get_plcache(player)
 		for _, func in pairs(mcl_player.registered_globalsteps_slow) do
 			if mcl_player.players[player] then
-				func(player, dtime)
+				func(player, dtime, plcache)
 			end
 		end
 		mcl_player.players[player].lastPos = player:get_pos()
