@@ -260,7 +260,7 @@ end
 
 local ENTITY_CRAMMING_MAX = 24
 
-mcl_player.register_globalstep (function (player, dtime)
+mcl_player.register_globalstep (function (player, dtime, plcache)
 	local tbl = mcl_player.players[player]
 	local cx, cz, count = player_collision (player)
 	local self_pos = player:get_pos ()
@@ -315,9 +315,9 @@ mcl_player.register_globalstep (function (player, dtime)
 	local model = model_name and mcl_player.registered_player_models[model_name]
 	local control = player:get_player_control()
 	local parent = player:get_attach()
-	local wielded = player:get_wielded_item()
+	local wielded = plcache.wielded_item
 	local wielded_def = wielded:get_definition()
-	local wielded_itemname = player:get_wielded_item():get_name()
+	local wielded_itemname = plcache.wielded_item:get_name()
 	local player_velocity = player:get_velocity()
 	local elytra = tbl.elytra and tbl.elytra.active
 
