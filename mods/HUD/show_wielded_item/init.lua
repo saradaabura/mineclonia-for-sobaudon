@@ -61,9 +61,9 @@ local function get_first_line(text)
 	return text
 end
 
-mcl_player.register_globalstep(function(player, dtime)
+mcl_player.register_globalstep(function(player, dtime, plcache)
 	local player_name = player:get_player_name()
-	local wstack = player:get_wielded_item()
+	local wstack = plcache.wielded_item
 	local wname = wstack:get_name()
 	local windex = player:get_wield_index()
 
