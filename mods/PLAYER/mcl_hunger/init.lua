@@ -92,13 +92,13 @@ local food_tick_timers = {} -- one food_tick_timer per player, keys are the play
 local peaceful_heal_timer = {}
 local peaceful_nourish_timer = {}
 
-mcl_player.register_globalstep(function(player, dtime)
+mcl_player.register_globalstep(function(player, dtime, plcache)
 	local food_tick_timer = food_tick_timers[player] and food_tick_timers[player] + dtime or 0
 	local player_name = player:get_player_name()
 	local food_level = mcl_hunger.get_hunger(player)
 	local food_saturation_level = mcl_hunger.get_saturation(player)
 	local player_health = mcl_damage.get_hp (player)
-	local props = player:get_properties ()
+	local props = plcache.properties
 
 	if mcl_vars.difficulty == 0 then
 		-- Heal player by 1 heart every two seconds and grant
