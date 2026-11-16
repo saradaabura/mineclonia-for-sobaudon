@@ -406,12 +406,12 @@ core.register_chatcommand ("attach_elytra", {
 local jump_counters = {}
 local jump_min_interval = 0.1
 
-mcl_player.register_globalstep(function (player)
+mcl_player.register_globalstep(function (player, dtime, plcache)
 	if mcl_serverplayer.is_csm_capable (player) then
 		return
 	end
 	local self_pos = player:get_pos()
-	local inv = mcl_util.get_inventory(player)
+	local inv = plcache.inventory
 	local itemstack = inv:get_stack("armor", 3)
 	local armor_name = itemstack:get_name()
 
