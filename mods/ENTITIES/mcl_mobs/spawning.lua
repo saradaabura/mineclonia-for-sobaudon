@@ -322,15 +322,16 @@ end
 local function collect_unique_chunks (level)
 	local chunk_data, chunks, players = {}, {}, {}
 	for player in mcl_util.connected_players () do
-		-- Players outside any dimension should not be
-		-- considered for spawning.
 		local pos = player:get_pos ()
-		local chunk_x = math.floor (pos.x / 16.0)
-		local chunk_z = math.floor (pos.z / 16.0)
 		local chunk_dim = mcl_worlds.pos_to_dimension (pos)
-		players[player] = pos
 
+		-- Players outside this dimension (including those
+		-- outside any dimension) should not be considered
+		-- for spawning in it.
 		if chunk_dim == level then
+			local chunk_x = math.floor (pos.x / 16.0)
+			local chunk_z = math.floor (pos.z / 16.0)
+			players[player] = pos
 			local start, fin = level_y_range (level, pos)
 
 			for x = chunk_x - SPAWN_DISTANCE, chunk_x + SPAWN_DISTANCE do
@@ -478,6 +479,11 @@ function mob_class:check_despawn_on_activation (self_pos)
 	return false
 end
 
+-- Non-persistent mobs in capped spawn categories, keyed by
+-- spawn category, for purposes of evaluating the per-player
+-- mob caps.
+local active_mob_set = {}
+
 function mob_class:announce_for_spawning ()
 	local category = self._spawn_category
 	local n_active = mcl_mobs.active_mobs_by_category[category]
@@ -485,6 +491,16 @@ function mob_class:announce_for_spawning ()
 		n_active = 0
 	end
 	mcl_mobs.active_mobs_by_category[category] = n_active + 1
+	-- Mobs in uncapped categories (e.g., `misc') don't
+	-- count against the per-player mob caps.
+	if mcl_mobs.spawn_categories[category] then
+		local set = active_mob_set[category]
+		if not set then
+			set = {}
+			active_mob_set[category] = set
+		end
+		set[self] = true
+	end
 	self._activated = true
 	local self_pos = self.object:get_pos ()
 	return self:check_despawn_on_activation (self_pos)
@@ -496,10 +512,13 @@ function mob_class:remove_for_spawning ()
 	-- Record this mob's absence.
 	local category = self._spawn_category
 	local n_active = mcl_mobs.active_mobs_by_category[category]
-	if not n_active or n_active <= 0 then
-		return
+	if n_active and n_active > 0 then
+		mcl_mobs.active_mobs_by_category[category] = n_active - 1
 	end
-	mcl_mobs.active_mobs_by_category[category] = n_active - 1
+	local set = active_mob_set[category]
+	if set then
+		set[self] = nil
+	end
 end
 
 function mob_class:update_mob_caps ()
@@ -524,6 +543,7 @@ local registered_structure_spawners = {}
 local total_weight = {}
 
 mcl_mobs.active_mobs_by_category = active_mobs_by_category
+mcl_mobs.active_mob_set = active_mob_set
 mcl_mobs.registered_spawners = registered_spawners
 mcl_mobs.registered_structure_spawners = registered_structure_spawners
 
@@ -687,7 +707,7 @@ local function spawn_a_pack (pos, players, category, scratch0,
 
 	local mob_def = get_eligible_spawn_type (pos, category)
 	if not mob_def then
-		return
+		return 0
 	end
 	local pack_size = math.random (mob_def.pack_min, mob_def.pack_max)
 
@@ -743,6 +763,7 @@ local function spawn_a_pack (pos, players, category, scratch0,
 	if n_spawned > 0 and mob_def.init_group then
 		mob_def:init_group (spawned, sdata)
 	end
+	return n_spawned
 end
 
 local function unpack3 (x)
@@ -772,9 +793,12 @@ function mcl_mobs.spawn_cycle (level, chunks, n_chunks, spawn_animals)
 
 	-- Calculate mob caps and cache them in current_mob_caps.
 	local caps = current_mob_caps
+	-- Per-player mob caps are the unscaled category caps.
+	local per_player_caps = {}
 
 	for category, data in pairs (spawn_categories) do
 		local mob_cap = data.chunk_mob_cap
+		per_player_caps[category] = mob_cap
 		-- Verify that global mob caps have not been exceeded.
 		local global_max
 			= math.floor ((n_chunks_orig * mob_cap)
@@ -788,6 +812,39 @@ function mcl_mobs.spawn_cycle (level, chunks, n_chunks, spawn_animals)
 		caps[category] = global_max
 	end
 
+	-- Compute the number of non-persistent mobs in chunks whose
+	-- centers are within 128 blocks of each player, by category,
+	-- for purposes of the per-player mob caps.
+	local player_cap_counts = {}
+	for player in pairs (players) do
+		player_cap_counts[player] = {}
+	end
+	for category, set in pairs (active_mob_set) do
+		for entity in pairs (set) do
+			local object = entity.object
+			if object and object:is_valid () then
+				local pos = object:get_pos ()
+				-- Mobs in other dimensions don't count
+				-- against the caps of players in this one.
+				if mcl_worlds.pos_to_dimension (pos) == level then
+					-- A mob counts against the caps of
+					-- players within 128 blocks of the
+					-- center of its chunk.
+					local center_x = math.floor (pos.x / 16.0) * 16 + 7.5
+					local center_z = math.floor (pos.z / 16.0) * 16 + 7.5
+					for player, ppos in pairs (players) do
+						local dx = ppos.x - center_x
+						local dz = ppos.z - center_z
+						if dx * dx + dz * dz < 16384.0 then
+							local counts = player_cap_counts[player]
+							counts[category] = (counts[category] or 0) + 1
+						end
+					end
+				end
+			end
+		end
+	end
+
 	local n_chunks = math.ceil (#chunks / num_categories)
 	for i = 1, n_chunks do
 		local chunk = chunks[i]
@@ -795,20 +852,21 @@ function mcl_mobs.spawn_cycle (level, chunks, n_chunks, spawn_animals)
 		local z = chunk % 4096 - 2048
 		local center_x = (x * 16) + 7.5
 		local center_z = (z * 16) + 7.5
-		local eligible = false
+		local n_eligible = 0
+		local eligible_players = {}
 
 		-- Is any player within 128 blocks of this chunk
 		-- horizontally?
-		for _, pos in pairs (players) do
+		for player, pos in pairs (players) do
 			local dist = (pos.x - center_x) * (pos.x - center_x)
 				+ (pos.z - center_z) * (pos.z - center_z)
 			if dist < 16384.0 then
-				eligible = true
-				break
+				n_eligible = n_eligible + 1
+				eligible_players[n_eligible] = player
 			end
 		end
 
-		if eligible then
+		if n_eligible > 0 then
 			for key, _ in pairs (spawn_categories) do
 				mobs_spawned[key] = active_mobs_by_category[key] or 0
 			end
@@ -820,12 +878,39 @@ function mcl_mobs.spawn_cycle (level, chunks, n_chunks, spawn_animals)
 					-- Verify that global mob caps
 					-- have not been exceeded.
 					if existing < global_max then
-						-- Select a random position.
-						test_pos.x = math.random (x * 16, x * 16 + 15)
-						test_pos.z = math.random (z * 16, z * 16 + 15)
-						test_pos.y = position_in_chunk (chunk_data[chunk])
-						spawn_a_pack (test_pos, players, category, scratch0,
-							      existing, global_max)
+						-- Verify that at least one player in
+						-- range has not reached their
+						-- per-player mob cap.
+						local per_player_max = per_player_caps[category]
+						local spawn_allowed = false
+						for j = 1, n_eligible do
+							local n
+								= player_cap_counts[eligible_players[j]][category]
+							if not n or n < per_player_max then
+								spawn_allowed = true
+								break
+							end
+						end
+						if spawn_allowed then
+							-- Select a random position.
+							test_pos.x = math.random (x * 16, x * 16 + 15)
+							test_pos.z = math.random (z * 16, z * 16 + 15)
+							test_pos.y = position_in_chunk (chunk_data[chunk])
+							local n_spawned
+								= spawn_a_pack (test_pos, players,
+								                category, scratch0, existing,
+								                global_max)
+							-- Account for the newly spawned mobs in
+							-- the per-player mob counts.
+							if n_spawned > 0 then
+								for j = 1, n_eligible do
+									local player = eligible_players[j]
+									local counts = player_cap_counts[player]
+									counts[category]
+										= (counts[category] or 0) + n_spawned
+								end
+							end
+						end
 					end
 				end
 			end
