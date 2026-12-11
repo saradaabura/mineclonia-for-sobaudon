@@ -323,8 +323,9 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 	end
 
 	local airs, fires = {}, {}
+	local grouped_drops = {}
 
-	-- Remove destroyed blocks and drop items
+	-- Remove destroyed blocks and collect drops
 	for hash, idx in pairs(destroy) do
 		local do_drop = math.random() <= drop_chance
 		local cid = data[idx]
@@ -334,7 +335,6 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 		local npos = core.get_position_from_hash(hash)
 
 		if on_blast then
-			local npos = core.get_position_from_hash(hash)
 			on_blast(npos, 1.0, do_drop)
 			remove = false
 		elseif call_dig_node then
@@ -344,10 +344,12 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 			local drop = core.get_node_drops(name, "")
 
 			for _, item in ipairs(drop) do
-				if type(item) ~= "string" then
-					item = item:get_name() .. item:get_count()
+				local stack = ItemStack(item)
+				local item_name = stack:get_name()
+				local item_count = stack:get_count()
+				if item_name ~= "" and item_count > 0 then
+					grouped_drops[item_name] = (grouped_drops[item_name] or 0) + item_count
 				end
-				core.add_item(npos, item)
 			end
 		end
 		if remove then
@@ -366,6 +368,31 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 	if #fires > 0 then
 		core.bulk_set_node(fires, { name = "mcl_fire:fire" })
 	end
+
+	-- Spawn grouped item stacks after nodes are removed
+	local spawn_radius = math.max(1, math.floor(radius * 0.5))
+	for item_name, total_count in pairs(grouped_drops) do
+		local max_stack = ItemStack(item_name):get_stack_max()
+		if max_stack <= 0 then
+			max_stack = 64
+		end
+
+		while total_count > 0 do
+			local count = math.min(total_count, max_stack)
+			local stack = ItemStack(item_name)
+			stack:set_count(count)
+
+			local drop_pos = vector.offset(
+				pos,
+				math.random(-spawn_radius, spawn_radius) * 0.5,
+				math.random(0, spawn_radius) * 0.5,
+				math.random(-spawn_radius, spawn_radius) * 0.5
+			)
+			core.add_item(drop_pos, stack)
+			total_count = total_count - count
+		end
+	end
+	
 	-- Update falling nodes
 	for a = 1, #airs do
 		local p = airs[a]
