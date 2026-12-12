@@ -370,17 +370,19 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 	end
 
 	-- Spawn grouped item stacks after nodes are removed
+	-- Scatter drops within half of the effect radius (minimum 1 node)
 	local spawn_radius = math.max(1, math.floor(radius * 0.5))
+
 	for item_name, total_count in pairs(grouped_drops) do
-		local max_stack = ItemStack(item_name):get_stack_max()
+		local def = core.registered_items[item_name]
+		local max_stack = (def and def.stack_max) or 64
 		if max_stack <= 0 then
-			max_stack = 64
+			max_stack = 1
 		end
 
 		while total_count > 0 do
 			local count = math.min(total_count, max_stack)
-			local stack = ItemStack(item_name)
-			stack:set_count(count)
+			local stack = ItemStack(item_name .. " " .. count)
 
 			local drop_pos = vector.offset(
 				pos,
