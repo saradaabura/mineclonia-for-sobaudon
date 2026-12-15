@@ -376,9 +376,6 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 	for item_name, total_count in pairs(grouped_drops) do
 		local def = core.registered_items[item_name]
 		local max_stack = (def and def.stack_max) or 64
-		if max_stack <= 0 then
-			max_stack = 1
-		end
 
 		while total_count > 0 do
 			local count = math.min(total_count, max_stack)
