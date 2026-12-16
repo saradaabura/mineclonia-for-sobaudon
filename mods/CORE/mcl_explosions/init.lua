@@ -347,7 +347,7 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 				local stack = ItemStack(item)
 				local item_name = stack:get_name()
 				local item_count = stack:get_count()
-				if item_name ~= "" and item_count > 0 then
+				if item_name ~= "" then
 					grouped_drops[item_name] = (grouped_drops[item_name] or 0) + item_count
 				end
 			end
@@ -374,8 +374,7 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 	local spawn_radius = math.max(1, math.floor(radius * 0.5))
 
 	for item_name, total_count in pairs(grouped_drops) do
-		local def = core.registered_items[item_name]
-		local max_stack = (def and def.stack_max) or 64
+		local max_stack = core.registered_items[item_name].stack_max
 
 		while total_count > 0 do
 			local count = math.min(total_count, max_stack)
@@ -391,7 +390,7 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 			total_count = total_count - count
 		end
 	end
-	
+
 	-- Update falling nodes
 	for a = 1, #airs do
 		local p = airs[a]
