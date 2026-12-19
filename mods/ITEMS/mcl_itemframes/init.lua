@@ -243,6 +243,13 @@ function mcl_itemframes.tpl_entity:set_item(itemstack, pos)
 	}, prop_overrides or {}, def.object_properties or {}))
 end
 
+function mcl_itemframes.tpl_entity:on_activate(staticdata)
+	-- Remove entities saved by older versions, the LBM respawns them.
+	if staticdata ~= "" then
+		self.object:remove()
+	end
+end
+
 function mcl_itemframes.tpl_entity:on_step(dtime)
 	local def = core.registered_items[self._item]
 	if def and def._on_entity_step then
