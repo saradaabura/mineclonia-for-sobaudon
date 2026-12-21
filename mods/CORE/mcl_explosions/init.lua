@@ -12,6 +12,10 @@ under the LGPLv2.1 license.
 
 mcl_explosions = {}
 
+-- Explosion control
+-- Set to true to enable explosions.
+local EXPLOSIONS_ENABLED = false
+
 -- Saved sphere explosion shapes for various radiuses
 local sphere_shapes = {}
 
@@ -43,13 +47,8 @@ core.register_on_mods_loaded(function()
 	end
 end)
 
--- Compute the rays which make up a sphere with radius.	Returns a list of rays
--- which can be used to trace explosions. This function is not efficient
--- (especially for larger radiuses), so the generated rays for various radiuses
--- should be cached and reused.
---
--- Should be possible to improve by using a midpoint circle algorithm multiple
--- times to create the sphere, currently uses more of a brute-force approach.
+-- Compute the rays which make up a sphere with radius.
+-- Returns a list of rays which can be used to trace explosions.
 local function compute_sphere_rays(radius)
 	local rays = {}
 	local sphere = {}
@@ -126,6 +125,7 @@ local function add_particles(pos, radius)
 		texture = "mcl_particles_smoke.png",
 	})
 end
+
 mcl_explosions.add_particles = add_particles
 
 -- Traces the rays of an explosion, and updates the environment.
@@ -151,15 +151,14 @@ mcl_explosions.add_particles = add_particles
 --
 -- damage_type - Overrides the mcl_damage type used for entity damage
 --               (default: "explosion")
---
--- Note that this function has been optimized, it contains code which has been
--- inlined to avoid function calls and unnecessary table creation. This was
--- measured to give a significant performance increase.
 local function trace_explode(pos, strength, raydirs, radius, info, direct, source)
 	local vm = core.get_voxel_manip()
 
-	local emin, emax = vm:read_from_map(vector.subtract(pos, radius),
-		vector.add(pos, radius))
+	local emin, emax = vm:read_from_map(
+		vector.subtract(pos, radius),
+		vector.add(pos, radius)
+	)
+
 	local emin_x = emin.x
 	local emin_y = emin.y
 	local emin_z = emin.z
@@ -167,10 +166,6 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 	local ystride = (emax.x - emin_x + 1)
 	local zstride = ystride * (emax.y - emin_y + 1)
 
-	--[[local area = VoxelArea:new {
-		MinEdge = emin,
-		MaxEdge = emax
-	}]]
 	local data = vm:get_data()
 	local destroy = {}
 
@@ -194,12 +189,19 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 				local npos_x = math.floor(rpos_x + 0.5)
 				local npos_y = math.floor(rpos_y + 0.5)
 				local npos_z = math.floor(rpos_z + 0.5)
-				local npos = { x = npos_x, y = npos_y, z = npos_z }
-				local idx = (npos_z - emin_z) * zstride + (npos_y - emin_y) * ystride +
-					npos_x - emin_x + 1
+				local npos = {
+					x = npos_x,
+					y = npos_y,
+					z = npos_z
+				}
+
+				local idx = (npos_z - emin_z) * zstride
+					+ (npos_y - emin_y) * ystride
+					+ npos_x - emin_x + 1
 
 				local cid = data[idx]
 				local br = node_blastres[cid] or INDESTRUCT_BLASTRES
+
 				if br < INDESTRUCT_BLASTRES and br > max_blast_resistance then
 					br = max_blast_resistance
 				end
@@ -210,7 +212,8 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 				rpos_y = rpos_y + STEP_LENGTH * rdir_y
 				rpos_z = rpos_z + STEP_LENGTH * rdir_z
 
-				rstr = rstr - 0.75 * STEP_LENGTH - (br + 0.3) * STEP_LENGTH
+				rstr = rstr - 0.75 * STEP_LENGTH
+					- (br + 0.3) * STEP_LENGTH
 
 				if rstr <= 0 then
 					break
@@ -234,9 +237,13 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 		local immortal = tonumber(obj:get_armor_groups().immortal) or 0
 
 		-- Ignore immortal entities to lower lag
-		if obj:get_hp() > 0 and ((ent and ent.is_mob) or immortal == 0) or obj:is_player() or ent.tnt_knockback
+		if obj:get_hp() > 0
+			and ((ent and ent.is_mob) or immortal == 0)
+			or obj:is_player()
+			or ent.tnt_knockback
 		-- It doesn't make sense to damage the direct source.
 			and obj ~= direct then
+
 			local opos = obj:get_pos()
 			local collisionbox = obj:get_properties().collisionbox
 
@@ -248,6 +255,7 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 				local x2 = collisionbox[4]
 				local y2 = collisionbox[5]
 				local z2 = collisionbox[6]
+
 				local x_len = math.abs(x2 - x1)
 				local y_len = math.abs(y2 - y1)
 				local z_len = math.abs(z2 - z1)
@@ -264,10 +272,16 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 					local rpos_x = opos.x + math.random() * x_len - x_len / 2
 					local rpos_y = opos.y + math.random() * y_len - y_len / 2
 					local rpos_z = opos.z + math.random() * z_len - z_len / 2
+
 					local rdir_x = pos.x - rpos_x
 					local rdir_y = pos.y - rpos_y
 					local rdir_z = pos.z - rpos_z
-					local rdir_len = math.hypot(rdir_x, math.hypot(rdir_y, rdir_z))
+
+					local rdir_len = math.hypot(
+						rdir_x,
+						math.hypot(rdir_y, rdir_z)
+					)
+
 					rdir_x = rdir_x / rdir_len
 					rdir_y = rdir_y / rdir_len
 					rdir_z = rdir_z / rdir_len
@@ -276,12 +290,14 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 						rpos_x = rpos_x + rdir_x * STEP_LENGTH
 						rpos_y = rpos_y + rdir_y * STEP_LENGTH
 						rpos_z = rpos_z + rdir_z * STEP_LENGTH
+
 						local npos_x = math.floor(rpos_x + 0.5)
 						local npos_y = math.floor(rpos_y + 0.5)
 						local npos_z = math.floor(rpos_z + 0.5)
-						local idx = (npos_z - emin_z) * zstride + (npos_y - emin_y) * ystride +
-							npos_x - emin_x + 1
 
+						local idx = (npos_z - emin_z) * zstride
+							+ (npos_y - emin_y) * ystride
+							+ npos_x - emin_x + 1
 
 						local cid = data[idx]
 						local walkable = node_walkable[cid]
@@ -298,13 +314,24 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 				local exposure = count / N_EXPOSURE_RAYS
 				local punch_vec = vector.subtract(opos, pos)
 				local punch_dir = vector.normalize(punch_vec)
-				local impact = (1 - vector.length(punch_vec) / punch_radius) * exposure
+
+				local impact = (
+					1 - vector.length(punch_vec) / punch_radius
+				) * exposure
+
 				if impact < 0 then
 					impact = 0
 				end
-				local damage = math.floor((impact * impact + impact) * 7 * strength + 1)
 
-				mcl_util.deal_damage(obj, damage, { type = info.damage_type or "explosion", direct = direct, source = source })
+				local damage = math.floor(
+					(impact * impact + impact) * 7 * strength + 1
+				)
+
+				mcl_util.deal_damage(obj, damage, {
+					type = info.damage_type or "explosion",
+					direct = direct,
+					source = source
+				})
 
 				if obj:is_player() or ent.tnt_knockback then
 					obj:add_velocity(vector.multiply(punch_dir, impact * 20))
@@ -315,9 +342,11 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 		-- Punch End Crystals to make them explode
 		if ent and ent.name == "mcl_end:crystal" then
 			-- Trigger end crystals.
-			ent.object:punch (direct, 1.0, {
+			ent.object:punch(direct, 1.0, {
 				full_punch_interval = 1.0,
-				damage_groups = {fleshy = 1},
+				damage_groups = {
+					fleshy = 1
+				},
 			}, nil, nil)
 		end
 	end
@@ -347,9 +376,11 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 				if type(item) ~= "string" then
 					item = item:get_name() .. item:get_count()
 				end
+
 				core.add_item(npos, item)
 			end
 		end
+
 		if remove then
 			if fire and math.random(1, 3) == 1 then
 				table.insert(fires, npos)
@@ -358,27 +389,39 @@ local function trace_explode(pos, strength, raydirs, radius, info, direct, sourc
 			end
 		end
 	end
-	-- We use core.bulk_set_node instead of LVM because we want to have on_destruct and
-	-- on_construct being called
+
+	-- We use core.bulk_set_node instead of LVM because we want
+	-- on_destruct and on_construct being called
 	if #airs > 0 then
-		core.bulk_set_node(airs, { name = "air" })
+		core.bulk_set_node(airs, {
+			name = "air"
+		})
 	end
+
 	if #fires > 0 then
-		core.bulk_set_node(fires, { name = "mcl_fire:fire" })
+		core.bulk_set_node(fires, {
+			name = "mcl_fire:fire"
+		})
 	end
+
 	-- Update falling nodes
 	for a = 1, #airs do
 		local p = airs[a]
 		core.check_for_falling(vector.offset(p, 0, 1, 0))
 	end
+
 	for f = 1, #fires do
 		local p = fires[f]
 		core.check_for_falling(vector.offset(p, 0, 1, 0))
 	end
 
 	-- Log explosion
-	core.log("action", "Explosion at " .. core.pos_to_string(pos) .. " with strength " .. strength .. " and radius " ..
-		radius)
+	core.log(
+		"action",
+		"Explosion at " .. core.pos_to_string(pos)
+			.. " with strength " .. strength
+			.. " and radius " .. radius
+	)
 end
 
 -- Create an explosion with strength at pos.
@@ -405,25 +448,51 @@ end
 -- damage_type - Overrides the mcl_damage type used for entity damage
 --               (default: "explosion")
 function mcl_explosions.explode(pos, strength, info, direct, source)
+	-- Completely disable explosions
+	if not EXPLOSIONS_ENABLED then
+		return false
+	end
+
 	if info == nil then
 		info = {}
 	end
 
 	-- The maximum blast radius (in the air)
-	local radius = math.ceil(1.3 * strength / (0.3 * 0.75) * 0.3)
+	local radius = math.ceil(
+		1.3 * strength / (0.3 * 0.75) * 0.3
+	)
 
 	if not sphere_shapes[radius] then
 		sphere_shapes[radius] = compute_sphere_rays(radius)
 	end
+
 	local shape = sphere_shapes[radius]
 
 	-- Default values
-	if info.drop_chance == nil then info.drop_chance = 1 / strength end
-	if info.particles == nil then info.particles = true end
-	if info.sound == nil then info.sound = true end
-	if info.fire == nil then info.fire = false end
-	if info.griefing == nil then info.griefing = true end
-	if info.grief_protected == nil then info.grief_protected = false end
+	if info.drop_chance == nil then
+		info.drop_chance = 1 / strength
+	end
+
+	if info.particles == nil then
+		info.particles = true
+	end
+
+	if info.sound == nil then
+		info.sound = true
+	end
+
+	if info.fire == nil then
+		info.fire = false
+	end
+
+	if info.griefing == nil then
+		info.griefing = true
+	end
+
+	if info.grief_protected == nil then
+		info.grief_protected = false
+	end
+
 	if info.max_blast_resistance == nil then
 		info.max_blast_resistance = INDESTRUCT_BLASTRES
 	end
@@ -438,9 +507,11 @@ function mcl_explosions.explode(pos, strength, info, direct, source)
 	if info.particles then
 		add_particles(pos, radius)
 	end
+
 	if info.sound then
 		core.sound_play("tnt_explode", {
-			pos = pos, gain = 1.0,
+			pos = pos,
+			gain = 1.0,
 			max_hear_distance = strength * 16
 		}, true)
 	end
